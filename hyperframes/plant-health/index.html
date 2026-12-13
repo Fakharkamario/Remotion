@@ -351,6 +351,11 @@
         vertical-align: -0.12em;
         margin-left: 1px;
       }
+      #lbub .caret {
+        height: 0.93em;
+        vertical-align: -0.2em;
+        width: 3px;
+      }
       .prow {
         top: 300px;
         transform: translateY(-50%);
@@ -641,7 +646,7 @@
       .bign {
         position: absolute;
         color: #fff;
-        font-weight: 600;
+        font-weight: 500;
         letter-spacing: -2px;
         white-space: pre;
         font-variant-numeric: tabular-nums;
@@ -858,7 +863,7 @@
           <div id="lsteps"></div>
           <div id="logpill" class="a">
             <div class="a ball" style="left: 26px; top: 25px; width: 57px; height: 57px"></div>
-            <div class="a" style="left: 104px; top: 30px; font-size: 38px; letter-spacing: -0.4px">Logging care</div>
+            <div id="logtx" class="a" style="left: 104px; top: 30px; font-size: 38px; letter-spacing: -0.4px; white-space: pre"></div>
             <svg id="logspin" class="a" style="left: 410px; top: 38px; width: 32px; height: 32px" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#333" stroke-width="2.4" stroke-dasharray="52 80" stroke-linecap="round" /></svg>
           </div>
           <div id="lpill" class="a">
@@ -895,18 +900,18 @@
               <circle id="ringTrack" cx="453" cy="355" r="353" fill="none" stroke="#bdeedb" stroke-width="106" />
               <path id="ringArc" d="" fill="none" stroke="#14a874" stroke-width="106" stroke-linecap="round" />
             </svg>
-            <div id="ringN" class="bign" style="font-size: 112px"></div>
-            <div id="ringS" class="dsub" style="font-size: 41px">health out of 100</div>
+            <div id="ringN" class="bign" style="font-size: 155px"></div>
+            <div id="ringS" class="dsub" style="font-size: 41px; color: #eeeeef">health out of 100</div>
           </div>
           <div id="dC" class="dk">
             <div id="mIcon" class="a emo" style="font-size: 50px">💧</div>
             <div id="mLab" class="dsub" style="font-size: 47px; color: #bdbbc0"></div>
-            <div id="mNum" class="bign" style="font-size: 134px"></div>
+            <div id="mNum" class="bign" style="font-size: 110px"></div>
             <div id="bar" class="a"><div id="barFill" class="a"></div></div>
             <div id="mLeft" class="dsub" style="font-size: 35px">27% to go</div>
           </div>
           <div id="dD" class="dk">
-            <div id="gIcon" class="a emo" style="font-size: 66px">🌱</div>
+            <div id="gIcon" class="a emo" style="font-size: 84px">🌱</div>
             <div id="gLab" class="dsub" style="font-size: 56px; color: #bdbbc0">Recovery</div>
             <div id="gNum" class="bign" style="font-size: 178px; letter-spacing: -4px"></div>
             <div id="gSub" class="dsub" style="font-size: 41px">back to green <span class="emo">🌿</span></div>
@@ -1004,6 +1009,7 @@
             let col = null;
             if (o.from != null) col = mix(o.accent || ACC, o.ink || INK, clamp((i - o.from) / 3, 0, 1));
             if (o.head) col = mix(o.accent || ACC, o.ink || INK, clamp((age - 1) / 3.5, 0, 1));
+            if (o.accFn) col = mix(o.ink || INK, o.accent || ACC, clamp(o.accFn(i), 0, 1));
             if (o.sweep != null) {
               // accent washes in from both ends toward the middle (reference 541→544)
               const mid = (chars.length - 1) / 2;
@@ -1130,19 +1136,19 @@
         const R_TOT = [[314, 0], [315, 2], [318, 18], [321, 25], [324, 35], [327, 39], [330, 41], [333, 41]];
 
         // Scene 6 — log text & chat camera: screen = (layout - A) * s + P, A = (679, 370)
-        const L_C = [[333, 1.2], [336, 3.4], [339, 3.4], [342, 4.6], [345, 5.6], [348, 6.6], [351, 8.6], [354, 12.6], [357, 15.6], [360, 18.6], [363, 22.6], [366, 25], [369, 31]];
-        const L_ACC = [[333, 4], [345, 3], [350, 1], [355, 0.3], [358, -3]];
-        const CH_S = [[333.5, 5.6], [334.5, 4.1], [336, 3.2], [349, 3.45], [350, 3.4], [351, 2.2, "o"], [352, 1.3], [353, 1.05], [354, 1], [355, 1], [365, 0.97], [372, 0.93], [376, 0.82, "io"], [383, 0.72, "o"], [390, 0.69], [393, 0.65], [394, 0.6], [395, 0.5], [396, 0.453], [470, 0.449], [495, 0.45]];
-        const CH_X = [[333, 372], [336, 368], [340, 364], [345, 358], [349, 352], [350, 350], [351, 450, "o"], [352, 620], [353, 670], [354, 679], [355, 679], [365, 668], [372, 672], [383, 698], [390, 700], [393, 690], [394, 640], [395, 470], [396, 360], [470, 357], [492, 350], [495, 349]];
-        const CH_Y = [[333, 403], [349, 403], [350, 402], [351, 390], [352, 375], [353, 371], [355, 370], [365, 369.5], [383, 370], [390, 368], [394, 360], [395, 345], [396, 332], [400, 330], [410, 329], [425, 308, "io"], [440, 307], [452, 298, "io"], [470, 287, "io"], [480, 285], [495, 285]];
-        const BUB_A = [[350, 0], [351, 0.3], [353, 1]];
-        const LP_A = [[350, 0], [351.5, 0.35], [353, 1]];
-        const SENT = [[368, 0], [370, 0.6, "i"], [372, 1, "o"]];
-        const LOGP = [[369, 0], [372, 0.7], [375, 1]];
-        const STEP_T = [399, 425, 450, 467];
+        const L_C = [[333, 1], [334.6, 3], [342, 4], [346, 5], [349, 6], [351, 7], [352, 8], [353, 10], [354, 11], [355, 12], [356, 13], [357, 14], [358, 15], [359, 16], [360, 17], [361, 18], [362, 19], [363, 20], [364, 21], [365, 22], [366, 23], [367, 24], [369, 25]];
+        const L_ACC = [[333, 0]];
+        const CH_S = [[333.5, 6.0], [334.5, 4.2], [335, 3.87], [336, 3.69], [337, 3.57], [338, 3.54], [339, 3.46], [340, 3.44], [342, 3.41], [344, 3.37], [348, 3.35], [350, 3.3], [351, 3.26], [351.55, 3.22], [351.9, 1.6], [352.15, 1.08], [352.5, 1.0], [355, 0.995], [358, 0.977], [364, 0.965], [366, 0.945], [367, 0.932], [368, 0.917], [369, 0.878], [370, 0.755], [371, 0.738], [373, 0.722], [376, 0.708], [384, 0.703], [386, 0.697], [388, 0.69], [390, 0.68], [391, 0.672], [392, 0.658], [393, 0.645], [394, 0.624], [395, 0.567], [396, 0.446], [399, 0.444], [402, 0.438], [495, 0.438]];
+        const CH_X = [[333.5, 420], [334.5, 405], [335, 402], [336, 381.9], [337, 371], [338, 363.1], [339, 358.8], [340, 354.8], [341, 352.2], [342, 350.3], [344, 347.8], [346, 346.4], [348, 345.8], [350, 344], [351, 341.4], [351.55, 340], [351.9, 560], [352.15, 700], [352.5, 722], [353, 698.5], [354, 690.8], [355, 682], [357, 681], [360, 677], [364, 675], [366, 678.5], [368, 680.3], [369, 688], [370, 712], [376, 710], [381, 708], [384, 703], [386, 700.4], [387, 699.7], [388, 694.7], [389, 688.4], [390, 684.4], [391, 678], [392, 672.9], [393, 659.5], [394, 647.3], [395, 634], [396, 384], [397, 375], [398, 371], [399, 369], [402, 368.6], [405, 366.6], [408, 365.6], [414, 364.6], [478, 364.2], [484, 362.6], [488, 360], [490, 357.6], [492, 354], [493, 351.4], [494, 347.6], [495, 342]];
+        const CH_Y = [[333.5, 402], [335, 399], [336, 396.8], [337, 395.9], [338, 395.5], [339, 394.9], [340, 394.3], [342, 394], [344, 393.7], [348, 393.1], [350, 392.3], [351, 391.4], [351.55, 391], [352.15, 381], [352.5, 379.5], [353, 376.2], [355, 375], [369, 375.9], [370, 378], [371, 375.4], [372, 374.7], [393, 376.7], [394, 378.5], [395, 382.7], [396, 347], [397, 338], [399, 334], [405, 330.7], [417, 328], [419, 325], [420, 321], [421, 314], [423, 309.6], [430, 307], [442, 305.5], [443, 305], [445, 300.4], [450, 299], [466, 296.4], [467, 295], [468, 292.8], [469, 288.6], [470, 287], [473, 285.5], [495, 284.5]];
+        const BUB_A = [[351.4, 0], [351.9, 0.6], [352.4, 1]];
+        const LP_A = [[351.4, 0], [351.9, 0.6], [352.4, 1]];
+        const SENT = [[368.5, 0], [369.5, 0.2, "i"], [370.5, 0.85], [371.2, 1, "o"]];
+        const LOGP = [[367.5, 118], [369, 104], [370, 60], [371, 10], [372, 0]];
+        const STEP_T = [395.4, 418.8, 442.5, 466.6];
 
         // Scene 7 — dashboard
-        const DK_E = [[394, 1276], [395, 1000], [396, 665], [398, 650], [400, 645], [405, 640], [410, 637], [470, 637], [490, 630], [495, 627]];
+        const DK_E = [[395.6, 1276], [396, 670], [397, 655], [398, 651], [399, 647], [400, 645], [401, 644], [405, 641], [410, 639], [420, 638.6], [475, 638.6], [480, 638], [485, 636], [490, 631.5], [492, 628], [493, 626], [494, 622], [495, 617]];
         const RING_N = [[421, 0], [421.55, 0], [422, 293], [423, 377], [424, 429], [427, 518], [430, 564], [433, 591], [436, 607], [439, 617], [442, 622], [445, 625]];
         const RING_ANG = [[421, 0], [424, 120, "o"], [428, 175], [432, 196], [440, 207], [445, 209]];
         const M_N = [[446, 0], [446.55, 0], [447, 13], [448, 17], [450, 19], [452, 20], [454, 21], [470, 21]];
@@ -1156,7 +1162,7 @@
 
         // ================= per-frame renderer =================
         const el = {};
-        ["phone", "ph-msgs", "b-blue", "b-blue-tail", "b-gray", "t-blue", "t-gray", "ph-input", "ph-kb", "camClip", "camPhoto", "camUI", "skinO", "skinY", "camDim", "camSpin", "shutter", "detPill", "flash", "pcard", "ptext", "psend", "arrow", "think", "thk-title", "ti1", "ti2", "ti3", "ti1t", "ti2t", "ti3t", "ti1spin", "ti1chk", "res", "thought", "rcard", "rline", "rtot", "rtotv", "chat", "lbub", "lbub-bg", "lbub-tx", "lpill", "logpill", "logspin", "dark", "dA", "dB", "dC", "dD", "todayT", "fc1", "fc2", "ringArc", "ringN", "ringS", "mIcon", "mLab", "mNum", "bar", "barFill", "mLeft", "gIcon", "gLab", "gNum", "gSub", "grid", "gv1", "gv2", "gh1", "gh2", "gd1", "gd2", "gd3", "gd4", "tag", "appIcon", "handle"].forEach((k) => (el[k] = $(k)));
+        ["phone", "ph-msgs", "b-blue", "b-blue-tail", "b-gray", "t-blue", "t-gray", "ph-input", "ph-kb", "camClip", "camPhoto", "camUI", "skinO", "skinY", "camDim", "camSpin", "shutter", "detPill", "flash", "pcard", "ptext", "psend", "arrow", "think", "thk-title", "ti1", "ti2", "ti3", "ti1t", "ti2t", "ti3t", "ti1spin", "ti1chk", "res", "thought", "rcard", "rline", "rtot", "rtotv", "chat", "lbub", "lbub-bg", "lbub-tx", "lpill", "logpill", "logtx", "logspin", "dark", "dA", "dB", "dC", "dD", "todayT", "fc1", "fc2", "ringArc", "ringN", "ringS", "mIcon", "mLab", "mNum", "bar", "barFill", "mLeft", "gIcon", "gLab", "gNum", "gSub", "grid", "gv1", "gv2", "gh1", "gh2", "gd1", "gd2", "gd3", "gd4", "tag", "appIcon", "handle"].forEach((k) => (el[k] = $(k)));
         const vbS = $("vbS"), hbS = $("hbS"), hb2S = $("hb2S");
         for (let i = 0; i < 6; i++) el["rr" + i] = $("rr" + i);
         for (let i = 0; i < 4; i++) {
@@ -1386,21 +1392,25 @@
             el.chat.style.opacity = 1;
             // bubble
             const sent = K(SENT, f);
-            el.lbub.style.top = 305 - 167 * sent + "px";
+            el.lbub.style.top = 305 - 167 * sent + K([[360, 0], [362, -4], [367, -20], [369, -28]], f) * (1 - sent) + "px";
             el.lbub.style.left = 664 + (1182 - el.lbub.offsetWidth - 664) * sent + "px";
             el["lbub-bg"].style.opacity = K(BUB_A, f);
-            const cc = K(L_C, f);
-            typed(el["lbub-tx"], T_LOG, cc, { lead: 1.6, from: K(L_ACC, f), caret: f < 368 && !(f >= 338.5 && f < 341.5), caretCol: "#111" });
-            el.lbub.style.filter = f >= 368 && f < 372 ? mbF(4 - Math.abs(f - 370) * 2) : "none";
+            const cc = Math.floor(K(L_C, f) + 1e-6);
+            // accent leaves "g" (340-342.5), then "o" (342-348), then "L" (350-356.5) — reference timing
+            const accA = [K([[350, 1], [356.5, 0]], f), K([[342, 1], [348, 0]], f), K([[340, 1], [342.5, 0]], f)];
+            typed(el["lbub-tx"], T_LOG, cc, { lead: 0.01, accFn: (i) => (i < 3 ? accA[i] : 0), key: accA.map((v) => v.toFixed(2)).join(","), caret: f < 368.5 && !(f >= 339 && f < 342), caretCol: "#111" });
+            el.lbub.style.filter = f >= 369 && f < 372 ? mbF(4 - Math.abs(f - 370) * 2) : "none";
             // input pill
-            const steps = STEP_T.reduce((acc, n0) => acc + clamp((f - n0) / 4, 0, 1), 0);
+            const steps = STEP_T.reduce((acc, n0) => acc + K([[n0, 0], [n0 + 3, 1, "o"]], f), 0);
             el.lpill.style.top = 426 + steps * 78 + "px";
             el.lpill.style.opacity = K(LP_A, f);
             // logging pill + steps
-            const lp = K(LOGP, f);
-            show(el.logpill, f >= 369);
-            el.logpill.style.opacity = lp.toFixed(3);
-            el.logpill.style.filter = blurF((1 - lp) * 6);
+            show(el.logpill, f >= 368);
+            el.logpill.style.opacity = 1;
+            el.logpill.style.filter = "none";
+            el.logpill.style.transform = `translateY(${K(LOGP, f).toFixed(1)}px)`;
+            typed(el.logtx, "Logging care", K([[369.5, 6], [370, 8], [371, 10], [372, 11], [375, 12]], f), { lead: 1.5 });
+            el.logspin.style.opacity = K([[374, 0], [377, 1]], f);
             el.logspin.style.transform = `rotate(${(f * 18).toFixed(0)}deg)`;
             for (let i = 0; i < 4; i++) {
               const n0 = STEP_T[i];
@@ -1408,8 +1418,9 @@
               show(st, f >= n0);
               if (f >= n0) {
                 st.style.top = 412 + i * 78 + "px";
-                st.style.opacity = clamp((f - n0) / 3, 0, 1);
-                typed(el["ls" + i + "t"], STEPS[i], (f - n0) * 1.6 + 1, { lead: 3 });
+                st.style.opacity = clamp((f - n0) / 2 + 0.35, 0, 1);
+                const STP = [[[0, 0.28], [1, 0.36], [3, 0.57], [5, 0.79], [7, 0.89], [11.5, 1.04]], [[0, 0.29], [1, 0.41], [2, 0.47], [3, 0.65], [4, 0.71], [5, 0.76], [9, 1.04]], [[0, 0.29], [1, 0.43], [3, 0.64], [4, 0.71], [5, 0.79], [8, 1.04]], [[0, 0.26], [1, 0.39], [2, 0.48], [3, 0.61], [4, 0.7], [5, 0.78], [9, 1.04]]][i];
+                typed(el["ls" + i + "t"], STEPS[i], K(STP, f - n0) * LEN(STEPS[i]) + 1.5, { lead: 2 });
               }
             }
           }
@@ -1429,9 +1440,10 @@
               const tx = K([[395, 830], [396, 806], [400, 785], [405, 778], [410, 775], [421, 773]], f);
               el.todayT.style.left = loc(tx) + "px";
               el.todayT.style.top = 80 + "px";
-              typed(el.todayT, "Today’s care", (f - 395) * 2.2 + 3, { lead: 3 });
+              typed(el.todayT, "Today’s care", K([[396, 6], [397, 7.3], [398, 9], [399, 10], [400, 10.6], [401, 11], [403, 11.6], [405, 12.3], [407, 13.5]], f), { lead: 1.6 });
               el.todayT.style.filter = f < 399 ? blurF((399 - f) * 2.4) : "none";
-              const c1 = fadeIn(f, 397, 12, 6, 0), c2 = fadeIn(f, 399, 12, 7, 0);
+              const cardA = (n0) => ({ op: K([[n0 - 0.4, 0], [n0, 0.25], [n0 + 4, 0.55], [n0 + 8, 0.85], [n0 + 10, 1]], f), blur: K([[n0, 5], [n0 + 1.5, 1.5], [n0 + 2.5, 0]], f) });
+              const c1 = cardA(397), c2 = cardA(398.5);
               const cx1 = K([[397, 830], [400, 790], [405, 780], [410, 777]], f);
               const cx2 = K([[399, 840], [402, 795], [407, 781], [412, 777]], f);
               Object.assign(el.fc1.style, { left: loc(cx1) + "px", top: 185 + "px", opacity: c1.op, filter: blurF(c1.blur) });
@@ -1455,9 +1467,9 @@
               el.ringN.textContent = String(val);
               el.ringN.style.filter = blurF(numBlur(f, 421));
               el.ringN.style.left = rcx - el.ringN.offsetWidth / 2 + "px";
-              el.ringN.style.top = 252 + "px";
+              el.ringN.style.top = 226 + "px";
               el.ringS.style.left = rcx - el.ringS.offsetWidth / 2 + "px";
-              el.ringS.style.top = 386 + "px";
+              el.ringS.style.top = 393 + "px";
             }
             // C: moisture
             const onC = f >= 446 && f < 471;
@@ -1469,19 +1481,19 @@
               el.mNum.style.filter = blurF(numBlur(f, 446));
               const x0 = loc(720);
               el.mIcon.style.left = x0 - 6 + "px";
-              el.mIcon.style.top = 135 + "px";
-              el.mLab.style.left = x0 + 92 + "px";
-              el.mLab.style.top = 142 + "px";
+              el.mIcon.style.top = 145 + "px";
+              el.mLab.style.left = x0 + 96 + "px";
+              el.mLab.style.top = 152 + "px";
               typed(el.mLab, "Moisture", (f - 446) * 1.4 + 2, { lead: 3 });
               const mv = Math.round((K(M_N, f) / 21) * 18);
               el.mNum.textContent = `${mv}/45%`;
-              el.mNum.style.left = x0 - 4 + "px";
-              el.mNum.style.top = 196 + "px";
+              el.mNum.style.left = x0 + 5 + "px";
+              el.mNum.style.top = 233 + "px";
               el.bar.style.left = x0 + "px";
               el.bar.style.top = 378 + "px";
               el.barFill.style.width = K([[447, 92], [452, 270, "o"], [458, 342]], f) + "px";
               el.mLeft.style.left = x0 + "px";
-              el.mLeft.style.top = 507 + "px";
+              el.mLeft.style.top = 521 + "px";
               el.mLeft.style.opacity = clamp((f - 449) / 4, 0, 1) * cf;
             }
             // D: recovery
@@ -1493,14 +1505,14 @@
               el.gIcon.style.opacity = el.gLab.style.opacity = cf;
               const x0 = loc(733);
               el.gIcon.style.left = x0 - 6 + "px";
-              el.gIcon.style.top = 168 + "px";
-              el.gLab.style.left = x0 + 95 + "px";
-              el.gLab.style.top = 180 + "px";
+              el.gIcon.style.top = 158 + "px";
+              el.gLab.style.left = x0 + 118 + "px";
+              el.gLab.style.top = 184 + "px";
               el.gLab.style.filter = "none";
               const gv = Math.round((K(G_N, f) / 149) * 68);
               el.gNum.textContent = gv + "%";
-              el.gNum.style.left = x0 - 8 + "px";
-              el.gNum.style.top = 250 + "px";
+              el.gNum.style.left = x0 + 5 + "px";
+              el.gNum.style.top = 264 + "px";
               el.gNum.style.filter = blurF(numBlur(f, 471));
               el.gSub.style.left = x0 + 8 + "px";
               el.gSub.style.top = 502 + "px";
