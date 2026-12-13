@@ -37,8 +37,17 @@ assets/audio.m4a          soundtrack taken from the reference video
 ```bash
 npx hyperframes preview --background
 npx hyperframes check
-npx hyperframes render -q high -o renders/plant-health.mp4
+./render-final.sh          # final: 240fps render + 180° sampled motion blur → renders/plant-health.mp4
 ```
+
+### Motion blur
+
+The reference was rendered with real shutter motion blur (ghosted sub-frame copies along the
+motion path, and counters that smear between digits). The composition has a `motionBlur`
+variable: `gaussian` (default, for preview) uses a cheap velocity-scaled blur; `sampled` turns
+it off. `render-final.sh` renders `sampled` at 240fps and averages the first 4 of every 8
+sub-frames into each 30fps frame, which reproduces that look. A plain 30fps
+`npx hyperframes render` still works but uses the gaussian stand-in.
 
 Texts live at the top of the script (`T_BLUE`, `T_GRAY`, `T_PROMPT`, `T_LOG`, `T_TAG1/2`,
 `T_HANDLE`), the diagnosis rows in `ROWS`, the log steps in `STEPS`.

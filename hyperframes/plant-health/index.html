@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-composition-variables='[{"id":"motionBlur","type":"string","label":"Motion blur (gaussian for preview, sampled for the final 240fps render)","default":"gaussian"}]'>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
@@ -973,6 +973,12 @@
         function blurF(px) {
           return px > 0.15 ? `blur(${px.toFixed(2)}px)` : "none";
         }
+        // Motion blur. "sampled" (used for the final render) turns off the cheap velocity blur below;
+        // the render is captured at 240fps and every 8 sub-frames are averaged into one 30fps frame,
+        // which gives the same ghosted shutter blur as the reference. Preview keeps the gaussian stand-in.
+        const HFV = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        const SAMPLED = HFV.motionBlur === "sampled" || location.hash.indexOf("sampled") >= 0;
+        const mbF = (px) => (SAMPLED ? "none" : blurF(px));
         const INK = [17, 17, 17];
         const ACC = [16, 160, 112]; // brand green (replaces the reference orange)
         const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
@@ -982,7 +988,7 @@
           o = o || {};
           const lead = o.lead || 5;
           const chars = Array.from(text);
-          const key = c.toFixed(2) + "|" + (o.from != null ? o.from.toFixed(2) : "") + "|" + (o.caret ? 1 : 0) + text.length;
+          const key = c.toFixed(2) + "|" + (o.from != null ? o.from.toFixed(2) : "") + "|" + (o.caret ? 1 : 0) + text.length + "|" + (o.key || "");
           if (el.__k === key) return;
           el.__k = key;
           let html = "";
@@ -998,6 +1004,13 @@
             let col = null;
             if (o.from != null) col = mix(o.accent || ACC, o.ink || INK, clamp((i - o.from) / 3, 0, 1));
             if (o.head) col = mix(o.accent || ACC, o.ink || INK, clamp((age - 1) / 3.5, 0, 1));
+            if (o.sweep != null) {
+              // accent washes in from both ends toward the middle (reference 541→544)
+              const mid = (chars.length - 1) / 2;
+              const d = Math.abs(i - mid) / mid; // 1 at the ends, 0 in the middle
+              const t = clamp((d - (1 - o.sweep * 1.25)) / 0.25, 0, 1);
+              col = mix(o.ink || INK, o.accent || ACC, t);
+            }
             const isEmo = /\p{Extended_Pictographic}/u.test(ch);
             html += `<span${isEmo ? ' class="emo"' : ""} style="opacity:${op.toFixed(3)}${col ? ";color:" + col : ""}">${ch === "<" ? "&lt;" : ch}</span>`;
           }
@@ -1069,8 +1082,8 @@
 
         // ================= measured tracks (reference frames, 30 fps) =================
         // Scene 1 — phone: input-row y, phone scale, message-stack bottom (rel. to input row)
-        const PH_Y = [[0, 780], [1, 745], [2, 708], [3, 677], [4, 650], [5, 631], [6, 614], [7, 602], [8, 592], [9, 582], [10, 574], [11, 567], [12, 560], [13, 555], [14, 551], [15, 546], [16, 543], [17, 541], [18, 537], [19, 536], [20, 533], [22, 530], [24, 527], [26, 524], [28, 520], [30, 516], [31, 511], [32, 504], [33, 489], [34, 484], [35, 480], [36, 479], [38, 476], [40, 474], [44, 471], [48, 468], [52, 465], [54, 463], [56, 460], [57, 458], [58, 455], [59, 453], [60, 449], [61, 445], [62, 439], [63, 432], [64, 419], [65, 395]];
-        const PH_S = [[0, 0.824], [1, 0.889], [2, 0.912], [3, 0.929], [4, 0.941], [5, 0.951], [6, 0.958], [7, 0.965], [8, 0.97], [9, 0.975], [10, 0.978], [11, 0.98], [12, 0.984], [13, 0.987], [15, 0.991], [18, 0.995], [20, 0.996], [22, 0.998], [25, 1]];
+        const PH_Y = [[0, 900], [0.5, 800], [1, 740], [2, 685], [3, 649], [4, 628], [5, 621], [6, 614], [7, 602], [8, 592], [9, 582], [10, 574], [11, 567], [12, 560], [13, 555], [14, 551], [15, 546], [16, 543], [17, 541], [18, 537], [19, 536], [20, 533], [22, 530], [24, 527], [26, 524], [28, 520], [30, 516], [31, 511], [32, 504], [33, 489], [34, 484], [35, 480], [36, 479], [38, 476], [40, 474], [44, 471], [48, 468], [52, 465], [54, 463], [56, 460], [57, 458], [58, 455], [59, 453], [60, 449], [61, 445], [62, 439], [63, 432], [64, 419], [65, 395]];
+        const PH_S = [[0, 0.8], [0.5, 0.86], [1, 0.889], [2, 0.93], [3, 0.945], [4, 0.952], [5, 0.951], [6, 0.958], [7, 0.965], [8, 0.97], [9, 0.975], [10, 0.978], [11, 0.98], [12, 0.984], [13, 0.987], [15, 0.991], [18, 0.995], [20, 0.996], [22, 0.998], [25, 1]];
         const MSG_B = [[0, -40], [2, -43], [6, -43], [8, -45], [10, -50], [14, -56], [20, -62], [26, -69], [30, -76], [40, -77], [64, -80]];
         const BLUE_H = [[0, 62], [2, 70], [4, 92], [6, 106], [8, 112]];
         const GRAY_H = [[30, 0], [31, 4], [32, 9], [33, 17], [34, 30], [35, 55], [36, 74], [37, 83], [38, 87], [40, 89]];
@@ -1119,7 +1132,7 @@
         // Scene 6 — log text & chat camera: screen = (layout - A) * s + P, A = (679, 370)
         const L_C = [[333, 1.2], [336, 3.4], [339, 3.4], [342, 4.6], [345, 5.6], [348, 6.6], [351, 8.6], [354, 12.6], [357, 15.6], [360, 18.6], [363, 22.6], [366, 25], [369, 31]];
         const L_ACC = [[333, 4], [345, 3], [350, 1], [355, 0.3], [358, -3]];
-        const CH_S = [[333, 4.4], [336, 3.2], [349, 3.45], [350, 3.4], [351, 2.2, "o"], [352, 1.3], [353, 1.05], [354, 1], [355, 1], [365, 0.97], [372, 0.93], [376, 0.82, "io"], [383, 0.72, "o"], [390, 0.69], [393, 0.65], [394, 0.6], [395, 0.5], [396, 0.453], [470, 0.449], [495, 0.45]];
+        const CH_S = [[333.5, 5.6], [334.5, 4.1], [336, 3.2], [349, 3.45], [350, 3.4], [351, 2.2, "o"], [352, 1.3], [353, 1.05], [354, 1], [355, 1], [365, 0.97], [372, 0.93], [376, 0.82, "io"], [383, 0.72, "o"], [390, 0.69], [393, 0.65], [394, 0.6], [395, 0.5], [396, 0.453], [470, 0.449], [495, 0.45]];
         const CH_X = [[333, 372], [336, 368], [340, 364], [345, 358], [349, 352], [350, 350], [351, 450, "o"], [352, 620], [353, 670], [354, 679], [355, 679], [365, 668], [372, 672], [383, 698], [390, 700], [393, 690], [394, 640], [395, 470], [396, 360], [470, 357], [492, 350], [495, 349]];
         const CH_Y = [[333, 403], [349, 403], [350, 402], [351, 390], [352, 375], [353, 371], [355, 370], [365, 369.5], [383, 370], [390, 368], [394, 360], [395, 345], [396, 332], [400, 330], [410, 329], [425, 308, "io"], [440, 307], [452, 298, "io"], [470, 287, "io"], [480, 285], [495, 285]];
         const BUB_A = [[350, 0], [351, 0.3], [353, 1]];
@@ -1130,10 +1143,10 @@
 
         // Scene 7 — dashboard
         const DK_E = [[394, 1276], [395, 1000], [396, 665], [398, 650], [400, 645], [405, 640], [410, 637], [470, 637], [490, 630], [495, 627]];
-        const RING_N = [[421, 0], [424, 429], [427, 518], [430, 564], [433, 591], [436, 607], [439, 617], [442, 622], [445, 625]];
+        const RING_N = [[421, 0], [422, 293], [423, 377], [424, 429], [427, 518], [430, 564], [433, 591], [436, 607], [439, 617], [442, 622], [445, 625]];
         const RING_ANG = [[421, 0], [424, 120, "o"], [428, 175], [432, 196], [440, 207], [445, 209]];
-        const M_N = [[446, 0], [449, 17], [452, 20], [455, 21], [470, 21]];
-        const G_N = [[471, 66], [474, 108], [477, 125], [480, 135], [483, 141], [486, 145], [489, 147], [492, 148], [495, 149]];
+        const M_N = [[446, 0], [447, 13], [448, 17], [450, 19], [452, 20], [454, 21], [470, 21]];
+        const G_N = [[471, 0], [472, 66], [473, 86], [474, 99], [475, 108], [476, 115], [477, 121], [478, 125], [477, 125], [480, 135], [483, 141], [486, 145], [489, 147], [492, 148], [495, 149]];
 
         // Scene 8-10 — grid cell (x1,x2,y1,y2), text
         const GX1 = [[496, 600], [498, 430], [500, 429], [510, 410], [515, 402], [520, 400], [523, 390], [525, 298, "o"], [528, 283], [537, 280], [540, 295], [542, 380, "i"], [544, 450], [546, 486], [549, 507], [552, 510], [560, 510], [575, 503], [586, 497]];
@@ -1151,6 +1164,10 @@
           el["ls" + i + "t"] = $("ls" + i + "t");
         }
 
+        // Dashboard cuts (reference): the number lands at full strength on the cut frame,
+        // everything else in the card comes up from ~35% over the next frames.
+        const cardFade = (f, n0) => K([[n0, 0], [n0 + 1, 0.35], [n0 + 3, 0.6], [n0 + 9, 0.9], [n0 + 15, 1]], f);
+        const numBlur = (f, n0) => (f < n0 + 1 ? 5 : f < n0 + 2 ? 1.5 : 0);
         function fadeIn(f, n0, len, blur0, dy0) {
           const t = clamp((f - n0) / len, 0, 1);
           const e = 1 - Math.pow(1 - t, 3);
@@ -1175,7 +1192,7 @@
             el.phone.style.transform = `translateY(${(y - 470).toFixed(2)}px) scale(${s.toFixed(4)})`;
             const v = V(PH_Y, f);
             vbS.setAttribute("stdDeviation", `0 ${(v * 0.42).toFixed(2)}`);
-            el.phone.style.filter = v > 1.2 ? blurF(v * 0.22) : "none";
+            el.phone.style.filter = v > 1.2 ? mbF(v * 0.22) : "none";
             // messages (screen-local: input row at y 870+36)
             const bottom = 896 + K(MSG_B, f);
             el["ph-msgs"].style.top = bottom + "px";
@@ -1221,7 +1238,7 @@
             el.camPhoto.style.transform = `translate(${(cw / 2 - 638 * cs).toFixed(2)}px, ${(chh / 2 - 359 * cs + dy).toFixed(2)}px) scale(${cs.toFixed(4)})`;
             const vb = f < 70 ? V(CAM_DY, f) : 0;
             vbS.setAttribute("stdDeviation", `0 ${(vb * 0.5).toFixed(2)}`);
-            el.camPhoto.style.filter = f < 69 ? blurF(vb * 0.25) : f >= 109 && f < 113 ? blurF((113 - f) * 1.2) : "none";
+            el.camPhoto.style.filter = f < 69 ? mbF(vb * 0.25) : f >= 109 && f < 113 ? blurF((113 - f) * 1.2) : "none";
             // skin scan sweep
             const sa = K(SKIN_A, f);
             const onSkin = sa > 0.01 && f < 80;
@@ -1267,7 +1284,7 @@
             el.pcard.style.transform = `translate(${P.L.toFixed(2)}px, ${P.T.toFixed(2)}px) scale(${P.s.toFixed(4)})`;
             const hv = f < 144 ? V(PC_L, f) : f < 150 ? V(PZ_R, f) * 1.5 + (f < 145 ? 6 : 0) : 0;
             hbS.setAttribute("stdDeviation", `${(hv * 0.4).toFixed(2)} 0`);
-            el.pcard.style.filter = hv > 1.5 ? blurF(Math.min(hv * 0.18, 5)) : "none";
+            el.pcard.style.filter = hv > 1.5 ? mbF(Math.min(hv * 0.18, 5)) : "none";
             el.pcard.style.opacity = f < 109 ? 0 : 1;
             const nP = LEN(T_PROMPT) + 5;
             typed(el.ptext, T_PROMPT, K(P_C, f) * nP, { lead: 5, from: K(P_ACC, f), caret: f < 150 });
@@ -1279,16 +1296,16 @@
               const press = 1 - (1 - K(BTN_S, f)) * 0.6;
               el.arrow.style.transform = `translate(${(K(ARW_X, f) - 73).toFixed(1)}px, ${(K(ARW_Y, f) - 8).toFixed(1)}px) scale(${press.toFixed(3)})`;
               el.arrow.style.opacity = clamp((f - 143) / 1.5, 0, 1);
-              el.arrow.style.filter = f < 146 ? blurF((146 - f) * 0.8) : "none";
+              el.arrow.style.filter = f < 146 ? mbF((146 - f) * 0.8) : "none";
             }
           }
 
           // ---------- Scene 4: thinking (180–290) ----------
-          const s4 = f >= 180 && f < 291;
+          const s4 = f >= 180 && f < 287.5; // reference cuts the list away on 287→288
           show(el.think, s4);
           if (s4) {
             el.think.style.top = K(TH_Y, f) + "px";
-            const out = clamp((f - 285) / 5, 0, 1);
+            const out = 0;
             el.think.style.opacity = (1 - out).toFixed(3);
             el.think.style.filter = blurF(out * 6);
             const ti = fadeIn(f, 180, 6, 5, 14);
@@ -1326,12 +1343,12 @@
           }
 
           // ---------- Scene 5: results (289–335) ----------
-          const s5 = f >= 289 && f < 336;
+          const s5 = f >= 289 && f < 333.5; // hard cut to the typed text (reference 333→334)
           show(el.res, s5);
           if (s5) {
             const top = K(RC_T, f), bot = K(RC_B, f);
             const a = fadeIn(f, 289, 5, 6, 0);
-            const out = clamp((f - 333) / 2.5, 0, 1);
+            const out = 0;
             el.res.style.opacity = (a.op * (1 - out)).toFixed(3);
             el.res.style.filter = blurF(a.blur + out * 8);
             el.thought.style.top = top - 36 + "px";
@@ -1355,7 +1372,7 @@
           }
 
           // ---------- Scene 6: Log + chat (333–495) ----------
-          const s6 = f >= 333 && f < 496;
+          const s6 = f >= 333.5 && f < 496;
           show(el.chat, s6);
           if (s6) {
             const s = K(CH_S, f), px = K(CH_X, f), py = K(CH_Y, f);
@@ -1365,8 +1382,8 @@
             if (f >= 350.5 && f < 353.5) bl = 4 - Math.abs(f - 351.8) * 2.5;
             if (f >= 394 && f < 397) bl = 3;
             hb2S.setAttribute("stdDeviation", `${Math.max(bl, 0).toFixed(2)} ${f >= 394 ? 0 : (Math.max(bl, 0) * 0.3).toFixed(2)}`);
-            el.chat.style.filter = bl > 0.2 ? blurF(bl * 0.6) : "none";
-            el.chat.style.opacity = f < 334 ? 0.5 : 1;
+            el.chat.style.filter = bl > 0.2 ? mbF(bl * 0.6) : "none";
+            el.chat.style.opacity = 1;
             // bubble
             const sent = K(SENT, f);
             el.lbub.style.top = 305 - 167 * sent + "px";
@@ -1374,7 +1391,7 @@
             el["lbub-bg"].style.opacity = K(BUB_A, f);
             const cc = K(L_C, f);
             typed(el["lbub-tx"], T_LOG, cc, { lead: 1.6, from: K(L_ACC, f), caret: f < 368 && !(f >= 338.5 && f < 341.5), caretCol: "#111" });
-            el.lbub.style.filter = f >= 368 && f < 372 ? blurF(4 - Math.abs(f - 370) * 2) : "none";
+            el.lbub.style.filter = f >= 368 && f < 372 ? mbF(4 - Math.abs(f - 370) * 2) : "none";
             // input pill
             const steps = STEP_T.reduce((acc, n0) => acc + clamp((f - n0) / 4, 0, 1), 0);
             el.lpill.style.top = 426 + steps * 78 + "px";
@@ -1424,8 +1441,10 @@
             const onB = f >= 421 && f < 446;
             show(el.dB, onB);
             if (onB) {
-              const a = fadeIn(f, 421, 6, 5, 0);
-              el.dB.style.opacity = a.op;
+              const cf = cardFade(f, 421);
+              el.dB.style.opacity = 1;
+              $("ringBox").style.opacity = cf;
+              el.ringS.style.opacity = cf;
               const rcx = loc(1090), rcy = 355;
               const sc = K([[421, 1.06], [428, 1.01], [445, 1]], f);
               el.dB.style.transformOrigin = `${rcx}px ${rcy}px`;
@@ -1434,7 +1453,7 @@
               el.ringArc.setAttribute("d", arcPath(rcx, rcy, 353, K(RING_ANG, f)));
               const val = Math.round((K(RING_N, f) / 625) * 58);
               el.ringN.textContent = String(val);
-              el.ringN.style.filter = f < 424 ? blurF((424 - f) * 2) : "none";
+              el.ringN.style.filter = blurF(numBlur(f, 421));
               el.ringN.style.left = rcx - el.ringN.offsetWidth / 2 + "px";
               el.ringN.style.top = 252 + "px";
               el.ringS.style.left = rcx - el.ringS.offsetWidth / 2 + "px";
@@ -1444,9 +1463,10 @@
             const onC = f >= 446 && f < 471;
             show(el.dC, onC);
             if (onC) {
-              const a = fadeIn(f, 446, 7, 6, 0);
-              el.dC.style.opacity = a.op;
-              el.dC.style.filter = blurF(a.blur);
+              const cf = cardFade(f, 446);
+              el.dC.style.opacity = 1;
+              el.mIcon.style.opacity = el.mLab.style.opacity = el.bar.style.opacity = cf;
+              el.mNum.style.filter = blurF(numBlur(f, 446));
               const x0 = loc(720);
               el.mIcon.style.left = x0 - 6 + "px";
               el.mIcon.style.top = 135 + "px";
@@ -1462,25 +1482,26 @@
               el.barFill.style.width = K([[447, 92], [452, 270, "o"], [458, 342]], f) + "px";
               el.mLeft.style.left = x0 + "px";
               el.mLeft.style.top = 507 + "px";
-              el.mLeft.style.opacity = clamp((f - 449) / 4, 0, 1);
+              el.mLeft.style.opacity = clamp((f - 449) / 4, 0, 1) * cf;
             }
             // D: recovery
             const onD = f >= 471;
             show(el.dD, onD);
             if (onD) {
-              const a = fadeIn(f, 471, 7, 7, 0);
-              el.dD.style.opacity = a.op;
+              const cf = cardFade(f, 471);
+              el.dD.style.opacity = 1;
+              el.gIcon.style.opacity = el.gLab.style.opacity = cf;
               const x0 = loc(733);
               el.gIcon.style.left = x0 - 6 + "px";
               el.gIcon.style.top = 168 + "px";
               el.gLab.style.left = x0 + 95 + "px";
               el.gLab.style.top = 180 + "px";
-              el.gLab.style.filter = blurF(a.blur);
-              const gv = Math.round(31 + ((K(G_N, f) - 66) / (149 - 66)) * 37);
+              el.gLab.style.filter = "none";
+              const gv = Math.round((K(G_N, f) / 149) * 68);
               el.gNum.textContent = gv + "%";
               el.gNum.style.left = x0 - 8 + "px";
               el.gNum.style.top = 250 + "px";
-              el.gNum.style.filter = blurF(Math.max(a.blur, f < 480 ? (480 - f) * 0.35 : 0));
+              el.gNum.style.filter = blurF(numBlur(f, 471));
               el.gSub.style.left = x0 + 8 + "px";
               el.gSub.style.top = 502 + "px";
               el.gSub.style.opacity = clamp((f - 473) / 5, 0, 1);
@@ -1490,7 +1511,7 @@
           }
 
           // ---------- Scene 8–9: tagline grid + icon (496–585) ----------
-          const s8 = f >= 496 && f < 586;
+          const s8 = f >= 496 && f < 578.5; // icon cuts out on 578→579
           show(el.grid, s8);
           if (s8) {
             const x1 = K(GX1, f), x2 = K(GX2, f), y1 = K(GY1, f), y2 = K(GY2, f);
@@ -1506,46 +1527,64 @@
               d.style.opacity = lineA;
             });
             // tagline
-            const onT = f < 546;
+            const onT = f < 550;
             show(el.tag, onT);
             if (onT) {
               const c1 = LEN(T_TAG1);
               const cc = f < 523 ? c1 + 3 : c1 + 3 + (f - 523) * 3.2;
-              typed(el.tag, f < 523 ? T_TAG1 : T_TAG1 + T_TAG2, f < 523 ? c1 + 4 : Math.min(cc, LEN(T_TAG1 + T_TAG2) + 6), { lead: 3.5, head: f >= 523 });
+              const sw = K([[540.5, 0], [543.5, 1]], f);
+              typed(el.tag, f < 523 ? T_TAG1 : T_TAG1 + T_TAG2, f < 523 ? c1 + 4 : Math.min(cc, LEN(T_TAG1 + T_TAG2) + 6), {
+                lead: 3.5,
+                head: f >= 523 && f < 540.5,
+                sweep: f >= 540.5 ? sw : null,
+                key: f >= 540.5 ? sw.toFixed(2) : "",
+              });
               const w = el.tag.offsetWidth;
-              let tx = f < 523 ? x1 + 34 : (x1 + x2) / 2 - w / 2;
+              let tx = f < 523 ? x1 + 34 : 638 - w / 2;
+              if (f < 523) tx = x1 + 34;
+              else tx = (K(GX1, Math.min(f, 540)) + K(GX2, Math.min(f, 540))) / 2 - w / 2;
               if (f < 500) tx += (500 - f) * 14;
-              if (f >= 540) tx -= Math.pow(f - 540, 2) * 14;
+              const top = (K(GY1, Math.min(f, 540)) + K(GY2, Math.min(f, 540))) / 2 - 38;
               el.tag.style.left = tx + "px";
-              el.tag.style.top = (y1 + y2) / 2 - 38 + "px";
-              const bl = f < 500 ? (500 - f) * 2.5 : f >= 540 ? (f - 540) * 2.2 : 0;
+              el.tag.style.top = top + "px";
+              // exit: text grows a little, drifts right and is clipped to the shrinking grid cell while the icon fades in over it
+              const gs = K([[543, 1], [545, 1.1, "o"], [549, 1.14]], f);
+              const gx = K([[543, 0], [545, 30, "o"], [549, 40]], f);
+              el.tag.style.transformOrigin = `${w / 2}px 38px`;
+              el.tag.style.transform = f >= 543 ? `translateX(${gx.toFixed(1)}px) scale(${gs.toFixed(4)})` : "none";
+              if (f >= 543.5) {
+                const ox = tx + w / 2 + gx, oy = top + 38; // transform origin in stage px
+                const L = (x1 - ox) / gs + w / 2, Rr = (x2 - ox) / gs + w / 2;
+                const T = (y1 - oy) / gs + 38, B = (y2 - oy) / gs + 38;
+                el.tag.style.clipPath = `inset(${Math.max(T, -40).toFixed(1)}px ${Math.max(w - Rr, -40).toFixed(1)}px ${Math.max(76 - B, -40).toFixed(1)}px ${Math.max(L, -40).toFixed(1)}px)`;
+              } else el.tag.style.clipPath = "none";
+              const bl = f < 500 ? (500 - f) * 2.5 : 0;
               el.tag.style.filter = blurF(bl);
-              el.tag.style.opacity = f >= 541 ? clamp(1 - (f - 541) / 5, 0, 1) : clamp((f - 495.5) / 2, 0, 1);
+              el.tag.style.opacity = f >= 545 ? K([[545, 0.85], [546, 0.6], [547, 0.4], [548, 0.2], [549, 0]], f) : clamp((f - 495.5) / 2, 0, 1);
             }
             // icon
-            const onI = f >= 544;
+            const onI = f >= 544.5;
             show(el.appIcon, onI);
             if (onI) {
-              const size = K([[544, 150], [549, 162], [552, 165], [575, 175], [586, 178]], f);
+              const size = K([[544.5, 136], [550, 160], [552, 165], [575, 175], [586, 178]], f);
               const cxI = (x1 + x2) / 2, cyI = (y1 + y2) / 2 - 3;
               el.appIcon.style.left = cxI - 85 + "px";
               el.appIcon.style.top = cyI - 85 + "px";
               el.appIcon.style.transform = `scale(${(size / 170).toFixed(4)})`;
-              const a = clamp((f - 544) / 5, 0, 1);
-              el.appIcon.style.opacity = a;
-              el.appIcon.style.filter = blurF((1 - a) * 6);
+              el.appIcon.style.opacity = K([[544.5, 0], [545, 0.3], [547, 0.55], [549, 0.85], [550, 1]], f);
+              el.appIcon.style.filter = "none";
             }
           }
 
           // ---------- Scene 10: handle (586–635) ----------
-          const s10 = f >= 586;
+          const s10 = f >= 579.5; // handle starts typing on 580 (reference)
           show(el.handle, s10);
           if (s10) {
-            const cc = K([[586, 2.4], [590, 4.2], [594, 5.2], [597, 6.2], [600, 7.2], [604, 8.2], [607, 9.2], [612, 11], [618, 14]], f);
+            const cc = K([[579.5, 1.5], [580, 2.6], [581, 3.5], [582, 3.8], [583, 4.0], [584, 4.6], [586, 5.4], [588, 6.0], [590, 6.4], [592, 6.6], [594, 7.2], [596, 7.8], [600, 8.5], [602, 9.2], [606, 10.5], [612, 13]], f);
             typed(el.handle, T_HANDLE, cc, { lead: 1.4, head: true, accent: [16, 160, 112] });
             const w = el.handle.offsetWidth;
             el.handle.style.left = 638 - K([[586, 0.86], [600, 0.97], [612, 1]], f) * 0 - w / 2 + "px";
-            el.handle.style.filter = f < 590 ? blurF((590 - f) * 1.5) : "none";
+            el.handle.style.filter = f < 582 ? blurF((582 - f) * 1.2) : "none";
           }
         }
 
