@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Plant Health</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/inter-latin-wght.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Noto Color Emoji";
+        src: url("assets/fonts/emoji-subset.ttf") format("truetype");
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f3f3fa;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f3f3fa;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif, "Noto Color Emoji";
+        color: #111;
+      }
+      /* Every coordinate below is in reference-video pixels (1276x718); the stage scales it to 1080p. */
+      #stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        transform: scale(1.5047);
+        transform-origin: 0 0;
+        overflow: hidden;
+      }
+      .a {
+        position: absolute;
+        display: block;
+      }
+      .off {
+        display: none !important;
+      }
+      .emo {
+        font-family: "Noto Color Emoji", sans-serif;
+      }
+      #bg {
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        background:
+          linear-gradient(128deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.55) 38%, rgba(255, 255, 255, 0) 46%),
+          linear-gradient(128deg, rgba(225, 225, 238, 0) 52%, rgba(226, 226, 238, 0.55) 60%, rgba(225, 225, 238, 0) 68%),
+          linear-gradient(128deg, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.6) 78%, rgba(255, 255, 255, 0) 86%),
+          linear-gradient(160deg, #eeeef6 0%, #f4f4fc 45%, #f2f2fa 100%);
+      }
+
+      /* ================= Scene 1: phone ================= */
+      #phone {
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        transform-origin: 637.5px 470px;
+      }
+      #ph-body {
+        left: 240px;
+        top: -452px;
+        width: 795px;
+        height: 1900px;
+        border-radius: 150px;
+        background: linear-gradient(90deg, #b9b7b5, #e8e6e3 3%, #c9c7c4 6%, #c9c7c4 94%, #ebe9e6 97%, #b5b3b0);
+      }
+      #ph-bezel {
+        left: 256px;
+        top: -440px;
+        width: 763px;
+        height: 1880px;
+        border-radius: 136px;
+        background: #050505;
+      }
+      #ph-screen {
+        left: 270px;
+        top: -426px;
+        width: 735px;
+        height: 1860px;
+        border-radius: 122px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .sbtn {
+        width: 7px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #a8a6a3, #dcdad7);
+      }
+      /* screen-local coordinates: stage x - 270, stage y + 426 */
+      #ph-status {
+        left: 128px;
+        top: 70px;
+        font-size: 31px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+      #ph-icons {
+        left: 545px;
+        top: 74px;
+        width: 140px;
+        height: 30px;
+      }
+      #ph-avatar {
+        left: 322px;
+        top: 135px;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background: linear-gradient(#a9adb6, #868a93);
+        color: #fff;
+        font-size: 40px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 92px;
+      }
+      #ph-name {
+        left: 0;
+        width: 735px;
+        top: 236px;
+        text-align: center;
+        font-size: 22px;
+        color: #222;
+      }
+      #ph-back {
+        left: 120px;
+        top: 160px;
+        width: 26px;
+        height: 44px;
+      }
+      #ph-video {
+        left: 580px;
+        top: 168px;
+        width: 46px;
+        height: 30px;
+      }
+      #ph-msgs {
+        left: 0;
+        width: 735px;
+        height: 0;
+      }
+      .bub {
+        position: absolute;
+        font-size: 28px;
+        line-height: 37px;
+        letter-spacing: -0.25px;
+        border-radius: 38px;
+        padding: 13px 26px 13px 26px;
+        white-space: pre;
+      }
+      #b-blue {
+        right: 16px;
+        bottom: 0;
+        width: 509px;
+        padding: 19px 26px;
+        background: #1a8cff;
+        color: #fff;
+        overflow: hidden;
+      }
+      #b-blue-tail {
+        right: 6px;
+        width: 30px;
+        height: 30px;
+      }
+      #b-gray {
+        left: 18px;
+        background: #eae6e7;
+        color: #111;
+        transform-origin: 0 100%;
+      }
+      #ph-input {
+        left: 0;
+        top: 860px;
+        width: 735px;
+        height: 72px;
+      }
+      #ph-kb {
+        left: 0;
+        top: 961px;
+        width: 735px;
+        height: 900px;
+        background: #ebe7e9;
+        border-radius: 30px 30px 0 0;
+      }
+      .sug {
+        position: absolute;
+        top: 22px;
+        font-size: 29px;
+        color: #222;
+        transform: translateX(-50%);
+      }
+      .sep {
+        position: absolute;
+        top: 20px;
+        width: 1.5px;
+        height: 46px;
+        background: #cfcbcd;
+      }
+      .key {
+        position: absolute;
+        width: 63px;
+        height: 72px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 0 #b9b5b8;
+        text-align: center;
+        line-height: 72px;
+        font-size: 33px;
+        color: #111;
+      }
+
+      /* ================= Scene 2: camera ================= */
+      #camClip {
+        z-index: 3;
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        overflow: hidden;
+      }
+      #camPhoto {
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        transform-origin: 0 0;
+        background:
+          radial-gradient(ellipse 330px 70px at 655px 690px, rgba(120, 115, 120, 0.35), rgba(120, 115, 120, 0) 70%),
+          radial-gradient(ellipse 900px 600px at 640px 360px, #e9e7e9 0%, #e1dfe2 70%, #d9d7da 100%);
+      }
+      #plantImg,
+      .skin {
+        left: 293px;
+        top: 5px;
+        width: 714px;
+        height: 690px;
+      }
+      #skinY {
+        mix-blend-mode: screen;
+      }
+      #camDim {
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        background: rgb(40, 38, 48);
+        opacity: 0;
+      }
+      .spin {
+        width: 78px;
+        height: 78px;
+      }
+      #camSpin {
+        left: 598px;
+        top: 313px;
+      }
+      #brk {
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+      }
+      #shutter {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        border: 5px solid #fff;
+      }
+      #shutter::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 7px;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      #detPill {
+        left: 926px;
+        top: 302px;
+        width: 296px;
+        height: 86px;
+        border-radius: 43px;
+        background: rgba(98, 96, 102, 0.58);
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        color: #fff;
+        font-size: 33px;
+        text-align: center;
+        line-height: 82px;
+        letter-spacing: -0.2px;
+      }
+      #flash {
+        z-index: 10;
+        left: 0;
+        top: 0;
+        width: 1276px;
+        height: 718px;
+        background: #fff;
+        opacity: 0;
+      }
+
+      /* ================= Scene 3: prompt card ================= */
+      #pcard {
+        z-index: 2;
+        left: 0;
+        top: 0;
+        width: 1072px;
+        height: 357px;
+        border-radius: 26px;
+        background: #fdfcff;
+        box-shadow: 0 1px 2px rgba(30, 30, 60, 0.04), 0 10px 40px rgba(60, 60, 110, 0.05);
+        transform-origin: 0 0;
+      }
+      #ptext {
+        left: 35px;
+        top: 152px;
+        font-size: 34px;
+        line-height: 46px;
+        letter-spacing: -0.3px;
+        white-space: pre;
+        color: #161616;
+      }
+      .caret {
+        display: inline-block;
+        width: 2.5px;
+        height: 0.95em;
+        background: #161616;
+        vertical-align: -0.12em;
+        margin-left: 1px;
+      }
+      .prow {
+        top: 300px;
+        transform: translateY(-50%);
+      }
+      #pmodel {
+        right: 367px;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      #pmed {
+        left: 748px;
+        font-size: 27px;
+        color: #a3a3a8;
+      }
+      #psend {
+        left: 969px;
+        top: 259px;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        background: #000;
+      }
+      #psend svg,
+      .sendb svg {
+        position: absolute;
+        left: 22%;
+        top: 22%;
+        width: 56%;
+        height: 56%;
+      }
+      #arrow {
+        z-index: 6;
+        left: 0;
+        top: 0;
+        width: 84px;
+        height: 95px;
+        transform-origin: 73px 8px;
+      }
+
+      /* ================= Scene 4: thinking ================= */
+      #think {
+        left: 478px;
+        top: 0;
+        width: 600px;
+        height: 0;
+      }
+      #thk-title {
+        left: 0;
+        top: -22px;
+        font-size: 36px;
+        font-weight: 500;
+        letter-spacing: -0.4px;
+        white-space: pre;
+      }
+      .titem {
+        position: absolute;
+        left: 0;
+        font-size: 27px;
+        line-height: 32px;
+        color: #6c6c72;
+        white-space: pre;
+        letter-spacing: -0.2px;
+      }
+      .titem .ic {
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 30px;
+        height: 30px;
+      }
+      .titem .tx {
+        position: absolute;
+        left: 46px;
+        top: 0;
+      }
+      .pc {
+        border-radius: 50%;
+        background-image: url("assets/plant.png");
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+
+      /* ================= Scene 5: results ================= */
+      #res {
+        left: 403px;
+        top: 0;
+        width: 469px;
+        height: 0;
+      }
+      #thought {
+        left: 0;
+        top: 0;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.6);
+        font-size: 15px;
+        line-height: 30px;
+        color: #9b9ba2;
+      }
+      #rcard {
+        left: 0;
+        top: 0;
+        width: 469px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(60, 60, 110, 0.05);
+        overflow: hidden;
+      }
+      .rrow {
+        position: absolute;
+        left: 0;
+        width: 469px;
+        height: 50px;
+        font-size: 20.5px;
+        letter-spacing: -0.2px;
+      }
+      .rrow .pc,
+      .rrow .ri {
+        position: absolute;
+        left: 19px;
+        top: 6px;
+        width: 38px;
+        height: 38px;
+      }
+      .rrow .rn {
+        position: absolute;
+        left: 75px;
+        top: 13px;
+      }
+      .rrow .rv {
+        position: absolute;
+        right: 31px;
+        top: 13px;
+        font-weight: 500;
+      }
+      #rline {
+        left: 30px;
+        width: 409px;
+        height: 2px;
+        background: #ececf0;
+      }
+
+      /* ================= Scene 6: log / chat ================= */
+      #chat {
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        transform-origin: 0 0;
+      }
+      #lbub {
+        left: 664px;
+        height: 106px;
+        border-radius: 32px;
+        white-space: pre;
+        font-size: 38px;
+        letter-spacing: -0.4px;
+        line-height: 106px;
+        padding: 0 30px 0 15px;
+        min-width: 460px;
+      }
+      #lbub-bg {
+        position: absolute;
+        inset: 0;
+        border-radius: 32px;
+        background: #dde3fc;
+      }
+      #lbub-tx {
+        position: relative;
+      }
+      #lpill {
+        left: 0;
+        width: 1187px;
+        height: 122px;
+        border-radius: 61px;
+        background: #faf9fc;
+        border: 2px solid #e2e1e8;
+      }
+      #lpill .ph {
+        position: absolute;
+        left: 87px;
+        top: 33px;
+        font-size: 44px;
+        color: #9c9ca4;
+        letter-spacing: -0.4px;
+      }
+      #logpill {
+        left: 4px;
+        top: 281px;
+        width: 478px;
+        height: 107px;
+        border-radius: 34px;
+        background: #e9e8ee;
+      }
+      .ball {
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #a6ef8f 0%, #4fbf54 45%, #22813a 100%);
+        box-shadow: inset 0 -4px 8px rgba(0, 60, 20, 0.25);
+      }
+      .lstep {
+        position: absolute;
+        left: 58px;
+        font-size: 37px;
+        color: #a2a2aa;
+        white-space: pre;
+        letter-spacing: -0.3px;
+      }
+      .lstep svg {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 34px;
+        height: 34px;
+      }
+      .lstep .tx {
+        position: absolute;
+        left: 52px;
+        top: 0;
+      }
+
+      /* ================= Scene 7: dashboard ================= */
+      #dark {
+        left: 1276px;
+        top: 0;
+        width: 900px;
+        height: 718px;
+        background: #110e11;
+        overflow: hidden;
+      }
+      .dk {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 900px;
+        height: 718px;
+      }
+      #todayT {
+        font-size: 47px;
+        color: #fff;
+        font-weight: 500;
+        letter-spacing: -0.6px;
+        white-space: pre;
+      }
+      .fcard {
+        position: absolute;
+        width: 700px;
+        border-radius: 32px;
+        background: #fbf9fb;
+        border-left: 14px solid #3fae55;
+      }
+      .fcard .lb {
+        position: absolute;
+        left: 30px;
+        top: 20px;
+        font-size: 31px;
+        color: #8c8c92;
+      }
+      .fcard .tt {
+        position: absolute;
+        left: 30px;
+        top: 60px;
+        font-size: 44px;
+        color: #111;
+        letter-spacing: -0.5px;
+        white-space: pre;
+      }
+      .chip {
+        position: absolute;
+        top: 128px;
+        height: 40px;
+        padding: 0 20px;
+        border-radius: 20px;
+        background: #e9e7ea;
+        color: #8d8d92;
+        font-size: 22px;
+        line-height: 40px;
+        font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+        white-space: pre;
+      }
+      #ringBox {
+        left: 0;
+        top: 0;
+        width: 900px;
+        height: 718px;
+      }
+      .bign {
+        position: absolute;
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: -2px;
+        white-space: pre;
+        font-variant-numeric: tabular-nums;
+      }
+      .dsub {
+        position: absolute;
+        color: #c9c7cc;
+        white-space: pre;
+        letter-spacing: -0.4px;
+      }
+      #bar {
+        height: 92px;
+        border-radius: 46px;
+        background: #bfe7c6;
+        overflow: hidden;
+        width: 700px;
+      }
+      #barFill {
+        left: 0;
+        top: 0;
+        height: 92px;
+        border-radius: 46px;
+        background: #3fae55;
+      }
+
+      /* ================= Scene 8-10: tagline, icon, handle ================= */
+      .gl {
+        position: absolute;
+        background: #d4d4db;
+      }
+      .gl.v {
+        top: -20px;
+        width: 2px;
+        height: 760px;
+      }
+      .gl.h {
+        left: -20px;
+        height: 2px;
+        width: 1320px;
+      }
+      .gd {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #3fae55;
+        transform: translate(-50%, -50%);
+      }
+      #tag {
+        left: 0;
+        top: 330px;
+        font-size: 62px;
+        font-weight: 500;
+        letter-spacing: -1px;
+        white-space: pre;
+        color: #111;
+      }
+      #appIcon {
+        width: 170px;
+        height: 170px;
+        border-radius: 42px;
+        background: linear-gradient(160deg, #a5e86b 0%, #4cc15a 45%, #16924a 100%);
+        box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.45), inset 0 -6px 12px rgba(0, 70, 30, 0.25), 0 8px 20px rgba(40, 130, 60, 0.18);
+        overflow: hidden;
+      }
+      #appIcon .disk {
+        position: absolute;
+        left: 28px;
+        top: 28px;
+        width: 114px;
+        height: 114px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12) 70%);
+        border: 3px solid rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 0 0 9px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 60, 20, 0.18);
+      }
+      #appIcon svg {
+        position: absolute;
+        left: 52px;
+        top: 50px;
+        width: 66px;
+        height: 70px;
+      }
+      #handle {
+        left: 0;
+        top: 320px;
+        font-size: 66px;
+        font-weight: 800;
+        letter-spacing: -1.6px;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.1667" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <filter id="vb" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur id="vbS" stdDeviation="0 0" /></filter>
+          <filter id="hb" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="hbS" stdDeviation="0 0" /></filter>
+          <filter id="hb2" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="hb2S" stdDeviation="0 0" /></filter>
+          <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+          <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+          <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+          <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 5" fill="none" stroke="#6c6c72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+          <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        </defs>
+      </svg>
+
+      <div id="stage">
+        <div id="bg" class="a"></div>
+
+        <!-- ============ Scene 1: phone / iMessage ============ -->
+        <div id="phone" class="a">
+          <div class="a sbtn" style="left: 236px; top: -120px; height: 70px"></div>
+          <div class="a sbtn" style="left: 236px; top: 0px; height: 130px"></div>
+          <div class="a sbtn" style="left: 236px; top: 160px; height: 130px"></div>
+          <div class="a sbtn" style="left: 1033px; top: 40px; height: 200px"></div>
+          <div id="ph-body" class="a"></div>
+          <div id="ph-bezel" class="a"></div>
+          <div id="ph-screen" class="a">
+            <div id="ph-status" class="a">9:41</div>
+            <svg id="ph-icons" class="a" viewBox="0 0 140 30">
+              <rect x="0" y="19" width="5" height="8" rx="1" fill="#111" /><rect x="8" y="14" width="5" height="13" rx="1" fill="#111" /><rect x="16" y="9" width="5" height="18" rx="1" fill="#111" /><rect x="24" y="4" width="5" height="23" rx="1" fill="#111" />
+              <path d="M44 12a16 16 0 0 1 22 0M48 17a10 10 0 0 1 14 0M52 22a4 4 0 0 1 6 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" />
+              <rect x="82" y="5" width="46" height="21" rx="6" fill="none" stroke="#999" stroke-width="2" /><rect x="85" y="8" width="38" height="15" rx="3.5" fill="#111" /><rect x="130" y="12" width="3" height="7" rx="1.5" fill="#999" />
+            </svg>
+            <svg id="ph-back" class="a" viewBox="0 0 26 44"><path d="M22 4 4 22l18 18" fill="none" stroke="#1a8cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div id="ph-avatar" class="a">B</div>
+            <div id="ph-name" class="a">bro ›</div>
+            <svg id="ph-video" class="a" viewBox="0 0 46 30"><rect x="1.5" y="3" width="30" height="24" rx="6" fill="none" stroke="#1a8cff" stroke-width="3" /><path d="M33 12l11-7v20l-11-7z" fill="none" stroke="#1a8cff" stroke-width="3" stroke-linejoin="round" /></svg>
+
+            <div id="ph-msgs" class="a">
+              <div id="b-blue" class="bub"><span id="t-blue"></span></div>
+              <svg id="b-blue-tail" class="a" viewBox="0 0 30 30"><path d="M0 0h18c0 12 4 20 12 26-10 1-20-3-28-10z" fill="#1a8cff" /></svg>
+              <div id="b-gray" class="bub"><span id="t-gray"></span><svg class="a" style="left: -8px; bottom: -8px; width: 30px; height: 30px" viewBox="0 0 30 30"><path d="M30 0H12C12 12 8 20 0 26c10 1 20-3 28-10z" fill="#eae6e7" /></svg></div>
+            </div>
+
+            <div id="ph-input" class="a">
+              <svg class="a" style="left: 36px; top: 18px; width: 34px; height: 34px; color: #222"><use href="#i-plus" /></svg>
+              <div class="a" style="left: 136px; top: 14px; width: 3px; height: 42px; background: #1a8cff; border-radius: 2px"></div>
+              <div class="a" style="left: 142px; top: 17px; font-size: 29px; color: #c3c3c8">iMessage</div>
+              <svg class="a" style="left: 664px; top: 18px; width: 34px; height: 36px; color: #b9b9be"><use href="#i-mic" /></svg>
+            </div>
+
+            <div id="ph-kb" class="a">
+              <div class="sug" style="left: 102px">I</div>
+              <div class="sep" style="left: 214px"></div>
+              <div class="sug" style="left: 327px">The</div>
+              <div class="sep" style="left: 437px"></div>
+              <div class="sug" style="left: 550px">I’m</div>
+              <div class="sep" style="left: 660px"></div>
+              <div class="sug" style="left: 702px">≡A</div>
+              <div id="kbkeys"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Scene 2: camera (photo + skin scan) ============ -->
+        <div id="camClip" class="a off">
+          <div id="camPhoto" class="a">
+            <img id="plantImg" class="a" src="assets/plant.png" alt="" />
+            <img id="skinO" class="a skin" src="assets/skin-orange.png" alt="" />
+            <img id="skinY" class="a skin" src="assets/skin-yellow.png" alt="" />
+            <div id="camDim" class="a"></div>
+            <svg id="camSpin" class="a spin" viewBox="0 0 78 78"><circle cx="39" cy="39" r="33" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="155 300" /></svg>
+          </div>
+        </div>
+        <div id="camUI" class="a off" style="z-index: 4; left: 0; top: 0; width: 1276px; height: 718px">
+          <svg id="brk" class="a" viewBox="0 0 100 100" preserveAspectRatio="none" style="overflow: visible"></svg>
+          <div id="shutter" class="a"></div>
+          <div id="detPill" class="a">Plant detected</div>
+        </div>
+
+        <!-- ============ Scene 3: prompt card ============ -->
+        <div id="pcard" class="a off">
+          <div id="ptext" class="a"></div>
+          <svg class="a" style="left: 36px; top: 284px; width: 34px; height: 34px; color: #1a1a1a"><use href="#i-plus" /></svg>
+          <div id="pmodel" class="a prow">Leafy 2.0</div>
+          <div id="pmed" class="a prow">Medium <svg style="width: 18px; height: 18px; vertical-align: -2px; color: #a3a3a8"><use href="#i-chev" /></svg></div>
+          <svg class="a" style="left: 896px; top: 281px; width: 34px; height: 38px; color: #a3a3a8"><use href="#i-mic" /></svg>
+          <div id="psend" class="a"><svg><use href="#i-up" /></svg></div>
+        </div>
+        <svg id="arrow" class="a off" viewBox="0 0 46 52" preserveAspectRatio="none"><path d="M42 3 4 20l18 5 6 22z" fill="#0b0b0b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" /></svg>
+
+        <!-- ============ Scene 4: thinking ============ -->
+        <div id="think" class="a off">
+          <div id="thk-title" class="a">Thinking...</div>
+          <div id="ti1" class="titem">
+            <svg class="ic" id="ti1spin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#7a7a80" stroke-width="2" stroke-dasharray="52 80" stroke-linecap="round" /></svg>
+            <svg class="ic" id="ti1chk"><use href="#i-check" /></svg>
+            <span class="tx" id="ti1t"></span>
+          </div>
+          <div id="ti2" class="titem">
+            <div class="ic pc" style="background-size: 260%; background-position: 92% 30%"></div>
+            <span class="tx" id="ti2t"></span>
+          </div>
+          <div id="ti3" class="titem">
+            <svg class="ic" viewBox="0 0 30 30"><g fill="#8a8a90"><rect x="5" y="6" width="7" height="2.4" rx="1" /><rect x="7.3" y="3.7" width="2.4" height="7" rx="1" /><rect x="17" y="6" width="8" height="2.4" rx="1" /><rect x="5" y="19" width="7" height="2.4" rx="1" /><rect x="17" y="17" width="8" height="2.4" rx="1" /><rect x="17" y="21.5" width="8" height="2.4" rx="1" /></g></svg>
+            <span class="tx" id="ti3t"></span>
+          </div>
+        </div>
+
+        <!-- ============ Scene 5: diagnosis results ============ -->
+        <div id="res" class="a off">
+          <div id="thought" class="a">Thought for 5s ›</div>
+          <div id="rcard" class="a">
+            <div id="rrows"></div>
+            <div id="rline" class="a"></div>
+            <div id="rtot" class="rrow" style="font-weight: 600"><span class="rn" style="left: 37px">Health score</span><span class="rv" id="rtotv">0</span></div>
+          </div>
+        </div>
+
+        <!-- ============ Scene 6: log / chat ============ -->
+        <div id="chat" class="a off">
+          <div id="lsteps"></div>
+          <div id="logpill" class="a">
+            <div class="a ball" style="left: 26px; top: 25px; width: 57px; height: 57px"></div>
+            <div class="a" style="left: 104px; top: 30px; font-size: 38px; letter-spacing: -0.4px">Logging care</div>
+            <svg id="logspin" class="a" style="left: 410px; top: 38px; width: 32px; height: 32px" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#333" stroke-width="2.4" stroke-dasharray="52 80" stroke-linecap="round" /></svg>
+          </div>
+          <div id="lpill" class="a">
+            <svg class="a" style="left: 26px; top: 40px; width: 40px; height: 40px; color: #1a1a1a"><use href="#i-plus" /></svg>
+            <div class="ph">Ask Leafy</div>
+            <div class="a" style="left: 860px; top: 44px; font-size: 27px; color: #a3a3a8">Medium <svg style="width: 18px; height: 18px; vertical-align: -2px"><use href="#i-chev" /></svg></div>
+            <svg class="a" style="left: 998px; top: 40px; width: 34px; height: 38px; color: #a3a3a8"><use href="#i-mic" /></svg>
+            <div class="a sendb" style="left: 1081px; top: 18px; width: 82px; height: 82px; border-radius: 50%; background: #000"><svg><use href="#i-up" /></svg></div>
+          </div>
+          <div id="lbub" class="a"><div id="lbub-bg"></div><span id="lbub-tx"></span></div>
+        </div>
+
+        <!-- ============ Scene 7: dashboard ============ -->
+        <div id="dark" class="a off">
+          <div id="dA" class="dk">
+            <div id="todayT" class="a"></div>
+            <div id="fc1" class="fcard" style="height: 184px">
+              <div class="lb">Morning</div>
+              <div class="tt">Water at the roots</div>
+              <div class="chip" style="left: 30px">💧 250ml</div>
+              <div class="chip" style="left: 190px">T 21°C</div>
+              <div class="chip" style="left: 336px">Drain</div>
+            </div>
+            <div id="fc2" class="fcard" style="height: 188px">
+              <div class="lb">Evening</div>
+              <div class="tt">Trim brown leaves</div>
+              <div class="chip" style="left: 30px">x 4</div>
+              <div class="chip" style="left: 138px">Clean cut</div>
+              <div class="chip" style="left: 318px">Mist</div>
+            </div>
+          </div>
+          <div id="dB" class="dk">
+            <svg id="ringBox" class="a" viewBox="0 0 900 718">
+              <circle id="ringTrack" cx="453" cy="355" r="353" fill="none" stroke="#bfe7c6" stroke-width="106" />
+              <path id="ringArc" d="" fill="none" stroke="#3fae55" stroke-width="106" stroke-linecap="round" />
+            </svg>
+            <div id="ringN" class="bign" style="font-size: 112px"></div>
+            <div id="ringS" class="dsub" style="font-size: 41px">health out of 100</div>
+          </div>
+          <div id="dC" class="dk">
+            <div id="mIcon" class="a emo" style="font-size: 50px">💧</div>
+            <div id="mLab" class="dsub" style="font-size: 47px; color: #bdbbc0"></div>
+            <div id="mNum" class="bign" style="font-size: 134px"></div>
+            <div id="bar" class="a"><div id="barFill" class="a"></div></div>
+            <div id="mLeft" class="dsub" style="font-size: 35px">27% to go</div>
+          </div>
+          <div id="dD" class="dk">
+            <div id="gIcon" class="a emo" style="font-size: 66px">🌱</div>
+            <div id="gLab" class="dsub" style="font-size: 56px; color: #bdbbc0">Recovery</div>
+            <div id="gNum" class="bign" style="font-size: 178px; letter-spacing: -4px"></div>
+            <div id="gSub" class="dsub" style="font-size: 41px">back to green <span class="emo">🌿</span></div>
+          </div>
+        </div>
+
+        <!-- ============ Scene 8-10: tagline / icon / handle ============ -->
+        <div id="grid" class="a off" style="left: 0; top: 0; width: 1276px; height: 718px">
+          <div id="gv1" class="gl v"></div>
+          <div id="gv2" class="gl v"></div>
+          <div id="gh1" class="gl h"></div>
+          <div id="gh2" class="gl h"></div>
+          <div id="gd1" class="gd"></div>
+          <div id="gd2" class="gd"></div>
+          <div id="gd3" class="gd"></div>
+          <div id="gd4" class="gd"></div>
+          <div id="tag" class="a"></div>
+          <div id="appIcon" class="a">
+            <div class="disk"></div>
+            <svg viewBox="0 0 66 70"><path d="M33 66C33 40 18 30 8 26c2-16 16-24 25-24s23 8 25 24c-10 4-25 14-25 40z" fill="rgba(255,255,255,0.9)" /><path d="M33 64V18" stroke="#4cc15a" stroke-width="3" stroke-linecap="round" /></svg>
+          </div>
+        </div>
+        <div id="handle" class="a off"></div>
+
+        <div id="flash" class="a"></div>
+      </div>
+
+      <audio id="soundtrack" src="assets/audio.m4a" data-start="0" data-duration="21.1667" data-track-index="0" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const FPS = 30;
+        const N_TOTAL = 635;
+        const DUR = N_TOTAL / FPS;
+        const $ = (s) => document.getElementById(s);
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        // Piecewise keys [[frame, value, ease?], ...]; ease applies to the segment ending at that key.
+        function K(keys, f) {
+          if (f <= keys[0][0]) return keys[0][1];
+          for (let i = 1; i < keys.length; i++) {
+            if (f <= keys[i][0]) {
+              const a = keys[i - 1], b = keys[i];
+              let t = (f - a[0]) / (b[0] - a[0]);
+              const e = b[2];
+              if (e === "io") t = t * t * (3 - 2 * t);
+              else if (e === "o") t = 1 - (1 - t) * (1 - t);
+              else if (e === "o3") t = 1 - Math.pow(1 - t, 3);
+              else if (e === "i") t = t * t;
+              else if (e === "h") t = 0; // hold
+              return a[1] + (b[1] - a[1]) * t;
+            }
+          }
+          return keys[keys.length - 1][1];
+        }
+        const V = (keys, f) => Math.abs(K(keys, f + 0.5) - K(keys, f - 0.5)); // per-frame speed
+
+        function show(el, on) {
+          const off = el.classList.contains("off");
+          if (on && off) el.classList.remove("off");
+          else if (!on && !off) el.classList.add("off");
+        }
+        function blurF(px) {
+          return px > 0.15 ? `blur(${px.toFixed(2)}px)` : "none";
+        }
+        const INK = [17, 17, 17];
+        const ACC = [46, 160, 72]; // brand green (replaces the reference orange)
+        const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+
+        // Typing renderer: c = fractional number of characters typed. The newest `lead` characters fade in.
+        function typed(el, text, c, o) {
+          o = o || {};
+          const lead = o.lead || 5;
+          const chars = Array.from(text);
+          const key = c.toFixed(2) + "|" + (o.from != null ? o.from.toFixed(2) : "") + "|" + (o.caret ? 1 : 0) + text.length;
+          if (el.__k === key) return;
+          el.__k = key;
+          let html = "";
+          for (let i = 0; i < chars.length; i++) {
+            const age = c - i;
+            if (age <= 0) break;
+            const ch = chars[i];
+            if (ch === "\n") {
+              html += "\n";
+              continue;
+            }
+            const op = clamp(age / lead, 0, 1);
+            let col = null;
+            if (o.from != null) col = mix(o.accent || ACC, o.ink || INK, clamp((i - o.from) / 3, 0, 1));
+            if (o.head) col = mix(o.accent || ACC, o.ink || INK, clamp((age - 1) / 3.5, 0, 1));
+            const isEmo = /\p{Extended_Pictographic}/u.test(ch);
+            html += `<span${isEmo ? ' class="emo"' : ""} style="opacity:${op.toFixed(3)}${col ? ";color:" + col : ""}">${ch === "<" ? "&lt;" : ch}</span>`;
+          }
+          if (o.caret) html += `<span class="caret" style="background:${o.caretCol || "#161616"}"></span>`;
+          el.innerHTML = html;
+        }
+
+        // ---------- static builds ----------
+        // keyboard keys (screen-local coords)
+        (function () {
+          const kb = $("kbkeys");
+          const r1 = "QWERTYUIOP", r2 = "ASDFGHJKL", r3 = "ZXCVBNM";
+          let h = "";
+          for (let i = 0; i < 10; i++) h += `<div class="key" style="left:${-2 + i * 75}px;top:93px">${r1[i]}</div>`;
+          for (let i = 0; i < 9; i++) h += `<div class="key" style="left:${35 + i * 75}px;top:185px">${r2[i]}</div>`;
+          h += `<div class="key" style="left:-2px;top:277px;width:90px;background:#d4d0d3">⇧</div>`;
+          for (let i = 0; i < 7; i++) h += `<div class="key" style="left:${110 + i * 75}px;top:277px">${r3[i]}</div>`;
+          h += `<div class="key" style="left:647px;top:277px;width:90px;background:#d4d0d3">⌫</div>`;
+          kb.innerHTML = h;
+        })();
+        // camera brackets (stage px, drawn into an SVG we resize per frame)
+        const brk = $("brk");
+        function drawBrackets(W) {
+          const L = 638 - W / 2, T = 110, a = W * 0.27, r = W * 0.09, sw = 7;
+          const p = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+          const R = L + W, B = T + W;
+          const d = [
+            `M${p(L, T + a)}V${(T + r).toFixed(1)}Q${p(L, T)} ${p(L + r, T)}H${(L + a).toFixed(1)}`,
+            `M${p(R - a, T)}H${(R - r).toFixed(1)}Q${p(R, T)} ${p(R, T + r)}V${(T + a).toFixed(1)}`,
+            `M${p(L, B - a)}V${(B - r).toFixed(1)}Q${p(L, B)} ${p(L + r, B)}H${(L + a).toFixed(1)}`,
+            `M${p(R - a, B)}H${(R - r).toFixed(1)}Q${p(R, B)} ${p(R, B - r)}V${(B - a).toFixed(1)}`,
+          ].join("");
+          brk.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="${sw}" stroke-linecap="round"/>`;
+        }
+        brk.setAttribute("viewBox", "0 0 1276 718");
+        brk.style.width = "1276px";
+        brk.style.height = "718px";
+
+        // results rows
+        const ROWS = [
+          ["Leaf scorch", "Severe", "background-size:330%;background-position:98% 18%"],
+          ["Yellowing leaves", "60%", "background-size:300%;background-position:4% 40%"],
+          ["Overwatering", "Likely", "background-size:420%;background-position:30% 80%"],
+          ["Root rot risk", "Medium", "background-size:600%;background-position:55% 70%"],
+          ["Low humidity", "32%", "background-size:280%;background-position:70% 8%"],
+          ["Sun stress", "Mild", "background-size:300%;background-position:96% 62%"],
+        ];
+        $("rrows").innerHTML = ROWS.map((r, i) => `<div class="rrow" id="rr${i}"><div class="pc" style="${r[2]}"></div><span class="rn">${r[0]}</span><span class="rv">${r[1]}</span></div>`).join("");
+
+        // log steps
+        const STEPS = ["Saving diagnosis", "Updating care plan", "Adding reminders", "Calculating what’s left"];
+        const STEP_IC = [
+          '<svg viewBox="0 0 24 24"><path d="M3 6.5h7l2 2h9v10H3z" fill="none" stroke="#a2a2aa" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+          '<svg viewBox="0 0 24 24"><path d="M19 9a7.5 7.5 0 0 0-13.5-2M5 15a7.5 7.5 0 0 0 13.5 2M5 3v4h4M19 21v-4h-4" fill="none" stroke="#a2a2aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+          '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#a2a2aa" stroke-width="1.6"/><path d="M12 8v8M8 12h8" stroke="#a2a2aa" stroke-width="1.6" stroke-linecap="round"/></svg>',
+          '<svg viewBox="0 0 24 24"><g fill="#a2a2aa"><rect x="4" y="5" width="6" height="2" rx="1"/><rect x="14" y="5" width="6" height="2" rx="1"/><rect x="4" y="16" width="6" height="2" rx="1"/><rect x="14" y="14" width="6" height="2" rx="1"/><rect x="14" y="18" width="6" height="2" rx="1"/></g></svg>',
+        ];
+        $("lsteps").innerHTML = STEPS.map((s, i) => `<div class="lstep" id="ls${i}">${STEP_IC[i]}<span class="tx" id="ls${i}t"></span></div>`).join("");
+
+        // ---------- texts ----------
+        const T_BLUE = "bro you said you watered it 🥀\nthe leaves are all crispy now";
+        const T_GRAY = "chill ima scan my plant on Leafy";
+        const T_PROMPT = "What’s wrong with my plant and why are the\nleaves turning brown?";
+        const T_LOG = "Log that for my plant now";
+        const T_TAG1 = "Your plants,";
+        const T_TAG2 = " in a snap.";
+        const T_HANDLE = "@getleafy";
+        const LEN = (s) => Array.from(s).length;
+
+        // ================= measured tracks (reference frames, 30 fps) =================
+        // Scene 1 — phone: input-row y, phone scale, message-stack bottom (rel. to input row)
+        const PH_Y = [[0, 780], [1, 745], [2, 708], [3, 677], [4, 650], [5, 631], [6, 614], [7, 602], [8, 592], [9, 582], [10, 574], [11, 567], [12, 560], [13, 555], [14, 551], [15, 546], [16, 543], [17, 541], [18, 537], [19, 536], [20, 533], [22, 530], [24, 527], [26, 524], [28, 520], [30, 516], [31, 511], [32, 504], [33, 489], [34, 484], [35, 480], [36, 479], [38, 476], [40, 474], [44, 471], [48, 468], [52, 465], [54, 463], [56, 460], [57, 458], [58, 455], [59, 453], [60, 449], [61, 445], [62, 439], [63, 432], [64, 419], [65, 395]];
+        const PH_S = [[0, 0.824], [1, 0.889], [2, 0.912], [3, 0.929], [4, 0.941], [5, 0.951], [6, 0.958], [7, 0.965], [8, 0.97], [9, 0.975], [10, 0.978], [11, 0.98], [12, 0.984], [13, 0.987], [15, 0.991], [18, 0.995], [20, 0.996], [22, 0.998], [25, 1]];
+        const MSG_B = [[0, -40], [2, -43], [6, -43], [8, -45], [10, -50], [14, -56], [20, -62], [26, -69], [30, -76], [40, -77], [64, -80]];
+        const BLUE_H = [[0, 62], [2, 70], [4, 92], [6, 106], [8, 112]];
+        const GRAY_H = [[30, 0], [31, 4], [32, 9], [33, 17], [34, 30], [35, 55], [36, 74], [37, 83], [38, 87], [40, 89]];
+        const BLUE_C = [[0, 0.22], [3, 0.4], [6, 0.45], [9, 0.5], [12, 0.56], [15, 0.64], [18, 0.78], [21, 0.87], [24, 0.93], [27, 1.0], [31, 1.12]];
+        const GRAY_C = [[31, 0], [33, 0.3], [36, 0.5], [40, 0.62], [43, 0.8], [45, 0.88], [48, 0.92], [51, 0.96], [56, 1.0], [60, 1.1]];
+
+        // Scene 2 — camera
+        const BRK_W = [[65, 766], [66, 594], [67, 549], [68, 524], [69, 508], [70, 495], [71, 487], [72, 480], [73, 475], [74, 471], [75, 467], [76, 464], [77, 462], [78, 460], [82, 459], [86, 456], [88, 453], [92, 451]];
+        const SHUT_Y = [[65, 770], [66, 716], [67, 692], [68, 681], [69, 676], [72, 672], [78, 662], [85, 655], [92, 652]];
+        const CAM_DY = [[65, 70], [66, 26], [67, 10], [68, 3], [69, 0]];
+        const SKIN_L = [[69, 262], [70, 410], [71, 440], [72, 520], [73, 703], [74, 830], [75, 880], [76, 1012], [77, 1043], [79, 1043]];
+        const SKIN_T = [[69, 262], [70, 262], [71, 268], [72, 266], [73, 281], [74, 300], [75, 330], [76, 590], [77, 760], [78, 900], [79, 1043]];
+        const SKIN_A = [[68.5, 0], [69.5, 0.9], [76, 0.9], [78, 0.55], [79.5, 0]];
+        const DIM = [[75, 0], [76, 0.06], [77, 0.12], [78, 0.15], [79, 0.16], [92, 0.16]];
+        const FLASH = [[90, 0], [91, 0.3], [92, 0.62], [93, 1], [94, 1], [95, 0.62], [96, 0.39], [97, 0.15], [98, 0]];
+        const PILL_A = [[72.5, 0], [73, 0.3], [74, 0.7], [75.5, 1], [92, 1]];
+        // photo → card → thumbnail (clip rect x,y,w,h, radius, content scale)
+        const CL_X = [[101, 0], [102, 102], [104, 102], [105, 330], [106, 330], [107, 513], [108, 513], [109, 440], [111, 307]];
+        const CL_Y = [[101, 0], [102, 57], [104, 57], [105, 125], [106, 125], [107, 183], [108, 183], [109, 222], [111, 207]];
+        const CL_W = [[101, 1276], [102, 1071], [104, 1071], [105, 620], [106, 620], [107, 253], [108, 253], [109, 150], [111, 118]];
+        const CL_H = [[101, 718], [102, 603], [104, 603], [105, 410], [106, 410], [107, 230], [108, 230], [109, 150], [111, 118]];
+        const CL_R = [[101, 0], [102, 24], [106, 28], [107, 30], [111, 22]];
+        const CL_S = [[101, 1], [102, 0.84], [104, 0.8], [105, 0.5], [106, 0.48], [107, 0.29], [108, 0.285], [109, 0.2], [111, 0.157]];
+
+        // Scene 3 — prompt card (left edge at 1x; then zoom to 1.37 anchored on right/bottom edges)
+        const PC_L = [[107, 1276], [108, 700], [109, 472], [111, 272], [113, 211], [115, 179], [117, 159], [119, 146], [121, 136], [123, 132], [125, 129], [127, 127], [129, 125], [131, 124], [133, 123], [135, 120], [137, 118], [139, 115], [141, 110], [143, 101]];
+        const PZ_R = [[144, 800], [145, 772], [147, 756], [149, 745], [151, 739], [153, 733], [155, 729], [157, 726], [159, 724], [161, 723], [179, 723]];
+        const PZ_B = [[144, 444], [145, 440], [167, 439], [169, 439], [171, 437], [173, 436], [175, 434], [177, 430], [179, 422]];
+        const PZ_S = [[144, 1.28], [145, 1.37], [179, 1.37]];
+        const P_C = [[110, 0], [111, 0.26], [114, 0.42], [117, 0.48], [120, 0.6], [123, 0.64], [126, 0.72], [129, 0.77], [132, 0.81], [135, 0.85], [138, 0.88], [141, 0.94], [144, 1.0], [150, 1.12]];
+        const P_ACC = [[110, 14], [114, 12], [120, 6], [126, 2], [131, -4]];
+        const ARW_X = [[143, 505], [144, 525], [147, 565], [150, 586], [155, 598], [160, 611], [165, 622], [170, 634], [175, 641], [179, 642]];
+        const ARW_Y = [[143, 445], [144, 433], [147, 413], [150, 399], [155, 387], [160, 383], [165, 370], [170, 357], [175, 349], [179, 346]];
+        const BTN_S = [[159, 1], [167, 1], [169, 0.96], [171, 0.87], [173, 0.84], [175, 0.84], [177, 0.9], [179, 0.96]];
+        const BTN_C = [[154, 0], [156, 0.15], [159, 0.4], [163, 0.75], [167, 1]];
+
+        // Scene 4 — thinking block (title centre y)
+        const TH_Y = [[180, 392], [183, 375], [190, 352], [200, 347], [205, 347], [212, 330, "io"], [220, 315, "o"], [234, 311], [240, 296, "io"], [245, 294], [252, 292], [258, 272, "io"], [262, 267, "o"], [288, 264]];
+
+        // Scene 5 — results card bounds + total counter
+        const RC_T = [[289, 300], [291, 300], [297, 280], [300, 268], [306, 262], [310, 230, "io"], [313, 190, "o"], [316, 183], [333, 183]];
+        const RC_B = [[289, 345], [291, 345], [297, 390], [300, 389], [306, 420], [310, 500, "io"], [313, 570, "o"], [316, 584], [324, 580], [333, 576]];
+        const R_IN = [292, 297, 306, 310, 311.5, 313];
+        const R_TOT = [[314, 0], [315, 2], [318, 18], [321, 25], [324, 35], [327, 39], [330, 41], [333, 41]];
+
+        // Scene 6 — log text & chat camera: screen = (layout - A) * s + P, A = (679, 370)
+        const L_C = [[333, 1.2], [336, 3.4], [339, 3.4], [342, 4.6], [345, 5.6], [348, 6.6], [351, 8.6], [354, 12.6], [357, 15.6], [360, 18.6], [363, 22.6], [366, 25], [369, 31]];
+        const L_ACC = [[333, 4], [345, 3], [350, 1], [355, 0.3], [358, -3]];
+        const CH_S = [[333, 4.4], [336, 3.2], [349, 3.45], [350, 3.4], [351, 2.2, "o"], [352, 1.3], [353, 1.05], [354, 1], [355, 1], [365, 0.97], [372, 0.93], [376, 0.82, "io"], [383, 0.72, "o"], [390, 0.69], [393, 0.65], [394, 0.6], [395, 0.5], [396, 0.453], [470, 0.449], [495, 0.45]];
+        const CH_X = [[333, 372], [336, 368], [340, 364], [345, 358], [349, 352], [350, 350], [351, 450, "o"], [352, 620], [353, 670], [354, 679], [355, 679], [365, 668], [372, 672], [383, 698], [390, 700], [393, 690], [394, 640], [395, 470], [396, 360], [470, 357], [492, 350], [495, 349]];
+        const CH_Y = [[333, 403], [349, 403], [350, 402], [351, 390], [352, 375], [353, 371], [355, 370], [365, 369.5], [383, 370], [390, 368], [394, 360], [395, 345], [396, 332], [400, 330], [410, 329], [425, 308, "io"], [440, 307], [452, 298, "io"], [470, 287, "io"], [480, 285], [495, 285]];
+        const BUB_A = [[350, 0], [351, 0.3], [353, 1]];
+        const LP_A = [[350, 0], [351.5, 0.35], [353, 1]];
+        const SENT = [[368, 0], [370, 0.6, "i"], [372, 1, "o"]];
+        const LOGP = [[369, 0], [372, 0.7], [375, 1]];
+        const STEP_T = [399, 425, 450, 467];
+
+        // Scene 7 — dashboard
+        const DK_E = [[394, 1276], [395, 1000], [396, 665], [398, 650], [400, 645], [405, 640], [410, 637], [470, 637], [490, 630], [495, 627]];
+        const RING_N = [[421, 0], [424, 429], [427, 518], [430, 564], [433, 591], [436, 607], [439, 617], [442, 622], [445, 625]];
+        const RING_ANG = [[421, 0], [424, 120, "o"], [428, 175], [432, 196], [440, 207], [445, 209]];
+        const M_N = [[446, 0], [449, 17], [452, 20], [455, 21], [470, 21]];
+        const G_N = [[471, 66], [474, 108], [477, 125], [480, 135], [483, 141], [486, 145], [489, 147], [492, 148], [495, 149]];
+
+        // Scene 8-10 — grid cell (x1,x2,y1,y2), text
+        const GX1 = [[496, 600], [498, 430], [500, 429], [510, 410], [515, 402], [520, 400], [523, 390], [525, 298, "o"], [528, 283], [537, 280], [540, 295], [542, 380, "i"], [544, 450], [546, 486], [549, 507], [552, 510], [560, 510], [575, 503], [586, 497]];
+        const GX2 = [[496, 680], [498, 812], [500, 811], [510, 835], [515, 841], [520, 843], [523, 860], [525, 972, "o"], [528, 990], [537, 996], [540, 981], [542, 900, "i"], [544, 830], [546, 790], [549, 775], [552, 769], [560, 769], [575, 778], [586, 784]];
+        const GY1 = [[496, 330], [500, 303], [515, 295], [540, 292], [544, 262], [546, 249], [549, 243], [552, 244], [560, 243], [575, 236], [586, 229]];
+        const GY2 = [[496, 380], [500, 406], [515, 413], [540, 420], [544, 455], [546, 478], [549, 480], [552, 483], [560, 483], [575, 491], [586, 498]];
+
+        // ================= per-frame renderer =================
+        const el = {};
+        ["phone", "ph-msgs", "b-blue", "b-blue-tail", "b-gray", "t-blue", "t-gray", "ph-input", "ph-kb", "camClip", "camPhoto", "camUI", "skinO", "skinY", "camDim", "camSpin", "shutter", "detPill", "flash", "pcard", "ptext", "psend", "arrow", "think", "thk-title", "ti1", "ti2", "ti3", "ti1t", "ti2t", "ti3t", "ti1spin", "ti1chk", "res", "thought", "rcard", "rline", "rtot", "rtotv", "chat", "lbub", "lbub-bg", "lbub-tx", "lpill", "logpill", "logspin", "dark", "dA", "dB", "dC", "dD", "todayT", "fc1", "fc2", "ringArc", "ringN", "ringS", "mIcon", "mLab", "mNum", "bar", "barFill", "mLeft", "gIcon", "gLab", "gNum", "gSub", "grid", "gv1", "gv2", "gh1", "gh2", "gd1", "gd2", "gd3", "gd4", "tag", "appIcon", "handle"].forEach((k) => (el[k] = $(k)));
+        const vbS = $("vbS"), hbS = $("hbS"), hb2S = $("hb2S");
+        for (let i = 0; i < 6; i++) el["rr" + i] = $("rr" + i);
+        for (let i = 0; i < 4; i++) {
+          el["ls" + i] = $("ls" + i);
+          el["ls" + i + "t"] = $("ls" + i + "t");
+        }
+
+        function fadeIn(f, n0, len, blur0, dy0) {
+          const t = clamp((f - n0) / len, 0, 1);
+          const e = 1 - Math.pow(1 - t, 3);
+          return { op: f < n0 ? 0 : 0.15 + 0.85 * e, blur: blur0 * (1 - e), dy: (dy0 || 0) * (1 - e) };
+        }
+        function arcPath(cx, cy, r, deg) {
+          // counter-clockwise from 12 o'clock
+          if (deg < 0.5) return "";
+          const a = (-90 - deg) * (Math.PI / 180);
+          const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+          return `M${cx} ${cy - r}A${r} ${r} 0 ${deg > 180 ? 1 : 0} 0 ${x.toFixed(2)} ${y.toFixed(2)}`;
+        }
+
+        function render(t) {
+          const f = Math.min(t * FPS + 1e-4, N_TOTAL - 0.001);
+
+          // ---------- Scene 1: phone (0–64) ----------
+          const s1 = f < 65;
+          show(el.phone, s1);
+          if (s1) {
+            const y = K(PH_Y, f), s = K(PH_S, f);
+            el.phone.style.transform = `translateY(${(y - 470).toFixed(2)}px) scale(${s.toFixed(4)})`;
+            const v = V(PH_Y, f);
+            vbS.setAttribute("stdDeviation", `0 ${(v * 0.42).toFixed(2)}`);
+            el.phone.style.filter = v > 1.2 ? blurF(v * 0.22) : "none";
+            // messages (screen-local: input row at y 870+36)
+            const bottom = 896 + K(MSG_B, f);
+            el["ph-msgs"].style.top = bottom + "px";
+            const gh = K(GRAY_H, f);
+            const bh = K(BLUE_H, f);
+            el["b-blue"].style.bottom = gh + "px";
+            el["b-blue"].style.height = bh + "px";
+            el["b-blue-tail"].style.top = -gh - 23 + "px";
+            typed(el["t-blue"], T_BLUE, K(BLUE_C, f) * (LEN(T_BLUE) + 5), { lead: 5 });
+            show(el["b-gray"], f >= 31);
+            if (f >= 31) {
+              const k = clamp(gh / 89, 0, 1);
+              el["b-gray"].style.top = gh - 63 - 26 * 0 + -0 + "px";
+              el["b-gray"].style.top = -63 + "px";
+              el["b-gray"].style.transform = `scale(${(0.7 + 0.3 * k).toFixed(3)})`;
+              el["b-gray"].style.opacity = k.toFixed(3);
+              typed(el["t-gray"], T_GRAY, K(GRAY_C, f) * (LEN(T_GRAY) + 5), { lead: 5 });
+            }
+          }
+
+          // ---------- Scene 2: camera (65–108) + thumbnail (109–179) ----------
+          const s2 = f >= 65 && f < 180;
+          show(el.camClip, s2);
+          show(el.camUI, f >= 65 && f < 93);
+          if (s2) {
+            // clip rect
+            let cx, cy, cw, chh, cr, cs;
+            if (f < 101) {
+              cx = 0; cy = 0; cw = 1276; chh = 718; cr = 0; cs = 1;
+            } else if (f < 111) {
+              cx = K(CL_X, f); cy = K(CL_Y, f); cw = K(CL_W, f); chh = K(CL_H, f); cr = K(CL_R, f); cs = K(CL_S, f);
+            } else {
+              const P = promptGeom(f);
+              cx = P.L + 35 * P.s; cy = P.T + 28 * P.s; cw = chh = 118 * P.s; cr = 22 * P.s; cs = 0.157 * P.s;
+            }
+            if (f >= 109 && f < 111) {
+              // blend toward the card while it slides in
+              const P = promptGeom(111);
+            }
+            const c = el.camClip.style;
+            c.left = cx + "px"; c.top = cy + "px"; c.width = cw + "px"; c.height = chh + "px"; c.borderRadius = cr + "px";
+            const dy = f < 70 ? K(CAM_DY, f) : 0;
+            el.camPhoto.style.transform = `translate(${(cw / 2 - 638 * cs).toFixed(2)}px, ${(chh / 2 - 359 * cs + dy).toFixed(2)}px) scale(${cs.toFixed(4)})`;
+            const vb = f < 70 ? V(CAM_DY, f) : 0;
+            vbS.setAttribute("stdDeviation", `0 ${(vb * 0.5).toFixed(2)}`);
+            el.camPhoto.style.filter = f < 69 ? blurF(vb * 0.25) : f >= 109 && f < 113 ? blurF((113 - f) * 1.2) : "none";
+            // skin scan sweep
+            const sa = K(SKIN_A, f);
+            const onSkin = sa > 0.01 && f < 80;
+            show(el.skinO, onSkin);
+            show(el.skinY, onSkin);
+            if (onSkin) {
+              const L = K(SKIN_L, f) - 293, T = K(SKIN_T, f) - 293;
+              const m = `linear-gradient(90deg, transparent ${(T - 26).toFixed(1)}px, #000 ${(T + 18).toFixed(1)}px, #000 ${(L - 6).toFixed(1)}px, transparent ${(L + 4).toFixed(1)}px)`;
+              const my = `linear-gradient(90deg, transparent ${(T - 30).toFixed(1)}px, #000 ${(T + 6).toFixed(1)}px, transparent ${(T + 120).toFixed(1)}px, transparent ${(L - 170).toFixed(1)}px, #000 ${(L - 20).toFixed(1)}px, transparent ${(L + 4).toFixed(1)}px)`;
+              el.skinO.style.webkitMaskImage = el.skinO.style.maskImage = m;
+              el.skinY.style.webkitMaskImage = el.skinY.style.maskImage = my;
+              el.skinO.style.opacity = sa.toFixed(3);
+              el.skinY.style.opacity = (sa * 0.85).toFixed(3);
+            }
+            el.camDim.style.opacity = f < 93 ? K(DIM, f) : 0;
+            // spinner: from f78, rotating, kept through the shrink
+            const spOn = f >= 77.5 && f < 111;
+            show(el.camSpin, spOn);
+            if (spOn) {
+              const grow = clamp((f - 77.5) / 6, 0, 1);
+              el.camSpin.style.transform = `rotate(${(f * 21).toFixed(1)}deg)`;
+              el.camSpin.querySelector("circle").setAttribute("stroke-dasharray", `${(40 + 115 * grow).toFixed(1)} 300`);
+            }
+            if (f >= 65 && f < 93) {
+              const W = K(BRK_W, f);
+              drawBrackets(W);
+              el.shutter.style.left = 637 - 46 + "px";
+              el.shutter.style.top = K(SHUT_Y, f) - 46 + "px";
+              const pa = K(PILL_A, f);
+              el.detPill.style.opacity = pa.toFixed(3);
+              el.detPill.style.filter = blurF((1 - pa) * 6);
+              el.detPill.style.display = pa > 0.01 ? "block" : "none";
+            }
+          }
+          el.flash.style.opacity = f >= 89 && f < 99 ? K(FLASH, f) : 0;
+
+          // ---------- Scene 3: prompt card (109–179) ----------
+          const s3 = f >= 108 && f < 180;
+          show(el.pcard, s3);
+          show(el.arrow, f >= 143 && f < 180);
+          if (s3) {
+            const P = promptGeom(f);
+            el.pcard.style.transform = `translate(${P.L.toFixed(2)}px, ${P.T.toFixed(2)}px) scale(${P.s.toFixed(4)})`;
+            const hv = f < 144 ? V(PC_L, f) : f < 150 ? V(PZ_R, f) * 1.5 + (f < 145 ? 6 : 0) : 0;
+            hbS.setAttribute("stdDeviation", `${(hv * 0.4).toFixed(2)} 0`);
+            el.pcard.style.filter = hv > 1.5 ? blurF(Math.min(hv * 0.18, 5)) : "none";
+            el.pcard.style.opacity = f < 109 ? 0 : 1;
+            const nP = LEN(T_PROMPT) + 5;
+            typed(el.ptext, T_PROMPT, K(P_C, f) * nP, { lead: 5, from: K(P_ACC, f), caret: f < 150 });
+            // send button colour + press
+            const bc = K(BTN_C, f);
+            el.psend.style.background = bc <= 0 ? "#000" : bc < 0.5 ? mix([0, 0, 0], [24, 70, 34], bc * 2) : mix([24, 70, 34], [63, 174, 85], (bc - 0.5) * 2);
+            el.psend.style.transform = `scale(${K(BTN_S, f).toFixed(3)})`;
+            if (f >= 143) {
+              const press = 1 - (1 - K(BTN_S, f)) * 0.6;
+              el.arrow.style.transform = `translate(${(K(ARW_X, f) - 73).toFixed(1)}px, ${(K(ARW_Y, f) - 8).toFixed(1)}px) scale(${press.toFixed(3)})`;
+              el.arrow.style.opacity = clamp((f - 143) / 1.5, 0, 1);
+              el.arrow.style.filter = f < 146 ? blurF((146 - f) * 0.8) : "none";
+            }
+          }
+
+          // ---------- Scene 4: thinking (180–290) ----------
+          const s4 = f >= 180 && f < 291;
+          show(el.think, s4);
+          if (s4) {
+            el.think.style.top = K(TH_Y, f) + "px";
+            const out = clamp((f - 285) / 5, 0, 1);
+            el.think.style.opacity = (1 - out).toFixed(3);
+            el.think.style.filter = blurF(out * 6);
+            const ti = fadeIn(f, 180, 6, 5, 14);
+            const tt = el["thk-title"];
+            tt.style.opacity = ti.op.toFixed(3);
+            tt.style.filter = blurF(ti.blur);
+            tt.style.transform = `translateY(${ti.dy.toFixed(2)}px)`;
+            // shimmer across "Thinking..."
+            const sh = ((f - 180) % 40) / 40;
+            tt.style.backgroundImage = `linear-gradient(90deg, #111 ${(sh * 160 - 40).toFixed(1)}%, #8a8a90 ${(sh * 160 - 20).toFixed(1)}%, #111 ${(sh * 160).toFixed(1)}%)`;
+            tt.style.webkitBackgroundClip = "text";
+            tt.style.backgroundClip = "text";
+            tt.style.color = "transparent";
+            const items = [
+              [el.ti1, el.ti1t, "Analyzing plant image", 206, 35],
+              [el.ti2, el.ti2t, "Identifying symptoms", 234, 84],
+              [el.ti3, el.ti3t, "Building care plan +\nwatering schedule", 254, 130],
+            ];
+            for (const [box, tx, str, n0, oy] of items) {
+              show(box, f >= n0);
+              if (f >= n0) {
+                const a = fadeIn(f, n0, 5, 4, 6);
+                box.style.top = oy + "px";
+                box.style.opacity = a.op.toFixed(3);
+                box.style.filter = blurF(a.blur);
+                box.style.transform = `translateY(${a.dy.toFixed(2)}px)`;
+                typed(tx, str, (f - n0) * 4 + 2, { lead: 6 });
+              }
+            }
+            const chk = f >= 216;
+            show(el.ti1spin, !chk);
+            show(el.ti1chk, chk);
+            el.ti1spin.style.transform = `rotate(${(f * 20).toFixed(0)}deg)`;
+            el.ti1chk.style.clipPath = `inset(0 ${(100 - clamp((f - 216) / 3, 0, 1) * 100).toFixed(1)}% 0 0)`;
+          }
+
+          // ---------- Scene 5: results (289–335) ----------
+          const s5 = f >= 289 && f < 336;
+          show(el.res, s5);
+          if (s5) {
+            const top = K(RC_T, f), bot = K(RC_B, f);
+            const a = fadeIn(f, 289, 5, 6, 0);
+            const out = clamp((f - 333) / 2.5, 0, 1);
+            el.res.style.opacity = (a.op * (1 - out)).toFixed(3);
+            el.res.style.filter = blurF(a.blur + out * 8);
+            el.thought.style.top = top - 36 + "px";
+            el.rcard.style.top = top + "px";
+            el.rcard.style.height = bot - top + "px";
+            for (let i = 0; i < 6; i++) {
+              const r = el["rr" + i];
+              const ri = fadeIn(f, R_IN[i], 5, 5, 8);
+              r.style.top = 19 + i * 50 + "px";
+              r.style.opacity = ri.op.toFixed(3);
+              r.style.filter = blurF(ri.blur);
+              r.style.transform = `translateY(${ri.dy.toFixed(2)}px)`;
+            }
+            const tin = fadeIn(f, 314, 4, 4, 6);
+            el.rline.style.top = 331 + "px";
+            el.rline.style.opacity = tin.op;
+            el.rtot.style.top = 335 + "px";
+            el.rtot.style.opacity = tin.op;
+            el.rtot.style.filter = blurF(tin.blur);
+            el.rtotv.textContent = Math.round(K(R_TOT, f)) + "/100";
+          }
+
+          // ---------- Scene 6: Log + chat (333–495) ----------
+          const s6 = f >= 333 && f < 496;
+          show(el.chat, s6);
+          if (s6) {
+            const s = K(CH_S, f), px = K(CH_X, f), py = K(CH_Y, f);
+            el.chat.style.transform = `translate(${(px - 679 * s).toFixed(2)}px, ${(py - 370 * s).toFixed(2)}px) scale(${s.toFixed(4)})`;
+            let bl = 0;
+            if (f < 336) bl = (336 - f) * 3;
+            if (f >= 350.5 && f < 353.5) bl = 4 - Math.abs(f - 351.8) * 2.5;
+            if (f >= 394 && f < 397) bl = 3;
+            hb2S.setAttribute("stdDeviation", `${Math.max(bl, 0).toFixed(2)} ${f >= 394 ? 0 : (Math.max(bl, 0) * 0.3).toFixed(2)}`);
+            el.chat.style.filter = bl > 0.2 ? blurF(bl * 0.6) : "none";
+            el.chat.style.opacity = f < 334 ? 0.5 : 1;
+            // bubble
+            const sent = K(SENT, f);
+            el.lbub.style.top = 305 - 167 * sent + "px";
+            el.lbub.style.left = 664 + (1182 - el.lbub.offsetWidth - 664) * sent + "px";
+            el["lbub-bg"].style.opacity = K(BUB_A, f);
+            const cc = K(L_C, f);
+            typed(el["lbub-tx"], T_LOG, cc, { lead: 1.6, from: K(L_ACC, f), caret: f < 368 && !(f >= 338.5 && f < 341.5), caretCol: "#111" });
+            el.lbub.style.filter = f >= 368 && f < 372 ? blurF(4 - Math.abs(f - 370) * 2) : "none";
+            // input pill
+            const steps = STEP_T.reduce((acc, n0) => acc + clamp((f - n0) / 4, 0, 1), 0);
+            el.lpill.style.top = 426 + steps * 78 + "px";
+            el.lpill.style.opacity = K(LP_A, f);
+            // logging pill + steps
+            const lp = K(LOGP, f);
+            show(el.logpill, f >= 369);
+            el.logpill.style.opacity = lp.toFixed(3);
+            el.logpill.style.filter = blurF((1 - lp) * 6);
+            el.logspin.style.transform = `rotate(${(f * 18).toFixed(0)}deg)`;
+            for (let i = 0; i < 4; i++) {
+              const n0 = STEP_T[i];
+              const st = el["ls" + i];
+              show(st, f >= n0);
+              if (f >= n0) {
+                st.style.top = 412 + i * 78 + "px";
+                st.style.opacity = clamp((f - n0) / 3, 0, 1);
+                typed(el["ls" + i + "t"], STEPS[i], (f - n0) * 1.6 + 1, { lead: 3 });
+              }
+            }
+          }
+
+          // ---------- Scene 7: dashboard (395–495) ----------
+          const s7 = f >= 394.5 && f < 496;
+          show(el.dark, s7);
+          if (s7) {
+            const E = K(DK_E, f);
+            el.dark.style.left = E + "px";
+            el.dark.style.filter = f < 397 ? blurF((397 - f) * 2.5) : "none";
+            const loc = (x) => x - E; // screen → panel-local
+            // A: today's care
+            const onA = f < 421;
+            show(el.dA, onA);
+            if (onA) {
+              const tx = K([[395, 830], [396, 806], [400, 785], [405, 778], [410, 775], [421, 773]], f);
+              el.todayT.style.left = loc(tx) + "px";
+              el.todayT.style.top = 80 + "px";
+              typed(el.todayT, "Today’s care", (f - 395) * 2.2 + 3, { lead: 3 });
+              el.todayT.style.filter = f < 399 ? blurF((399 - f) * 2.4) : "none";
+              const c1 = fadeIn(f, 397, 12, 6, 0), c2 = fadeIn(f, 399, 12, 7, 0);
+              const cx1 = K([[397, 830], [400, 790], [405, 780], [410, 777]], f);
+              const cx2 = K([[399, 840], [402, 795], [407, 781], [412, 777]], f);
+              Object.assign(el.fc1.style, { left: loc(cx1) + "px", top: 185 + "px", opacity: c1.op, filter: blurF(c1.blur) });
+              Object.assign(el.fc2.style, { left: loc(cx2) + "px", top: 433 + "px", opacity: c2.op, filter: blurF(c2.blur) });
+            }
+            // B: health ring
+            const onB = f >= 421 && f < 446;
+            show(el.dB, onB);
+            if (onB) {
+              const a = fadeIn(f, 421, 6, 5, 0);
+              el.dB.style.opacity = a.op;
+              const rcx = loc(1090), rcy = 355;
+              const sc = K([[421, 1.06], [428, 1.01], [445, 1]], f);
+              el.dB.style.transformOrigin = `${rcx}px ${rcy}px`;
+              el.dB.style.transform = `scale(${sc.toFixed(4)})`;
+              $("ringTrack").setAttribute("cx", rcx);
+              el.ringArc.setAttribute("d", arcPath(rcx, rcy, 353, K(RING_ANG, f)));
+              const val = Math.round((K(RING_N, f) / 625) * 58);
+              el.ringN.textContent = String(val);
+              el.ringN.style.filter = f < 424 ? blurF((424 - f) * 2) : "none";
+              el.ringN.style.left = rcx - el.ringN.offsetWidth / 2 + "px";
+              el.ringN.style.top = 252 + "px";
+              el.ringS.style.left = rcx - el.ringS.offsetWidth / 2 + "px";
+              el.ringS.style.top = 386 + "px";
+            }
+            // C: moisture
+            const onC = f >= 446 && f < 471;
+            show(el.dC, onC);
+            if (onC) {
+              const a = fadeIn(f, 446, 7, 6, 0);
+              el.dC.style.opacity = a.op;
+              el.dC.style.filter = blurF(a.blur);
+              const x0 = loc(720);
+              el.mIcon.style.left = x0 - 6 + "px";
+              el.mIcon.style.top = 135 + "px";
+              el.mLab.style.left = x0 + 92 + "px";
+              el.mLab.style.top = 142 + "px";
+              typed(el.mLab, "Moisture", (f - 446) * 1.4 + 2, { lead: 3 });
+              const mv = Math.round((K(M_N, f) / 21) * 18);
+              el.mNum.textContent = `${mv}/45%`;
+              el.mNum.style.left = x0 - 4 + "px";
+              el.mNum.style.top = 196 + "px";
+              el.bar.style.left = x0 + "px";
+              el.bar.style.top = 378 + "px";
+              el.barFill.style.width = K([[447, 92], [452, 270, "o"], [458, 342]], f) + "px";
+              el.mLeft.style.left = x0 + "px";
+              el.mLeft.style.top = 507 + "px";
+              el.mLeft.style.opacity = clamp((f - 449) / 4, 0, 1);
+            }
+            // D: recovery
+            const onD = f >= 471;
+            show(el.dD, onD);
+            if (onD) {
+              const a = fadeIn(f, 471, 7, 7, 0);
+              el.dD.style.opacity = a.op;
+              const x0 = loc(733);
+              el.gIcon.style.left = x0 - 6 + "px";
+              el.gIcon.style.top = 168 + "px";
+              el.gLab.style.left = x0 + 95 + "px";
+              el.gLab.style.top = 180 + "px";
+              el.gLab.style.filter = blurF(a.blur);
+              const gv = Math.round(31 + ((K(G_N, f) - 66) / (149 - 66)) * 37);
+              el.gNum.textContent = gv + "%";
+              el.gNum.style.left = x0 - 8 + "px";
+              el.gNum.style.top = 250 + "px";
+              el.gNum.style.filter = blurF(Math.max(a.blur, f < 480 ? (480 - f) * 0.35 : 0));
+              el.gSub.style.left = x0 + 8 + "px";
+              el.gSub.style.top = 502 + "px";
+              el.gSub.style.opacity = clamp((f - 473) / 5, 0, 1);
+              const subTxt = el.gSub;
+              subTxt.style.clipPath = `inset(0 ${(100 - clamp((f - 473) / 12, 0, 1) * 100).toFixed(1)}% 0 0)`;
+            }
+          }
+
+          // ---------- Scene 8–9: tagline grid + icon (496–585) ----------
+          const s8 = f >= 496 && f < 586;
+          show(el.grid, s8);
+          if (s8) {
+            const x1 = K(GX1, f), x2 = K(GX2, f), y1 = K(GY1, f), y2 = K(GY2, f);
+            el.gv1.style.left = x1 - 1 + "px";
+            el.gv2.style.left = x2 - 1 + "px";
+            el.gh1.style.top = y1 - 1 + "px";
+            el.gh2.style.top = y2 - 1 + "px";
+            const lineA = clamp((f - 496) / 3, 0, 1);
+            [el.gv1, el.gv2, el.gh1, el.gh2].forEach((g) => (g.style.opacity = lineA));
+            [[el.gd1, x1, y1], [el.gd2, x2, y1], [el.gd3, x1, y2], [el.gd4, x2, y2]].forEach(([d, x, y]) => {
+              d.style.left = x + "px";
+              d.style.top = y + "px";
+              d.style.opacity = lineA;
+            });
+            // tagline
+            const onT = f < 546;
+            show(el.tag, onT);
+            if (onT) {
+              const c1 = LEN(T_TAG1);
+              const cc = f < 523 ? c1 + 3 : c1 + 3 + (f - 523) * 3.2;
+              typed(el.tag, f < 523 ? T_TAG1 : T_TAG1 + T_TAG2, f < 523 ? c1 + 4 : Math.min(cc, LEN(T_TAG1 + T_TAG2) + 6), { lead: 3.5, head: f >= 523 });
+              const w = el.tag.offsetWidth;
+              let tx = f < 523 ? x1 + 34 : (x1 + x2) / 2 - w / 2;
+              if (f < 500) tx += (500 - f) * 14;
+              if (f >= 540) tx -= Math.pow(f - 540, 2) * 14;
+              el.tag.style.left = tx + "px";
+              el.tag.style.top = (y1 + y2) / 2 - 38 + "px";
+              const bl = f < 500 ? (500 - f) * 2.5 : f >= 540 ? (f - 540) * 2.2 : 0;
+              el.tag.style.filter = blurF(bl);
+              el.tag.style.opacity = f >= 541 ? clamp(1 - (f - 541) / 5, 0, 1) : clamp((f - 495.5) / 2, 0, 1);
+            }
+            // icon
+            const onI = f >= 544;
+            show(el.appIcon, onI);
+            if (onI) {
+              const size = K([[544, 150], [549, 162], [552, 165], [575, 175], [586, 178]], f);
+              const cxI = (x1 + x2) / 2, cyI = (y1 + y2) / 2 - 3;
+              el.appIcon.style.left = cxI - 85 + "px";
+              el.appIcon.style.top = cyI - 85 + "px";
+              el.appIcon.style.transform = `scale(${(size / 170).toFixed(4)})`;
+              const a = clamp((f - 544) / 5, 0, 1);
+              el.appIcon.style.opacity = a;
+              el.appIcon.style.filter = blurF((1 - a) * 6);
+            }
+          }
+
+          // ---------- Scene 10: handle (586–635) ----------
+          const s10 = f >= 586;
+          show(el.handle, s10);
+          if (s10) {
+            const cc = K([[586, 2.4], [590, 4.2], [594, 5.2], [597, 6.2], [600, 7.2], [604, 8.2], [607, 9.2], [612, 11], [618, 14]], f);
+            typed(el.handle, T_HANDLE, cc, { lead: 1.4, head: true, accent: [60, 150, 80] });
+            const w = el.handle.offsetWidth;
+            el.handle.style.left = 638 - K([[586, 0.86], [600, 0.97], [612, 1]], f) * 0 - w / 2 + "px";
+            el.handle.style.filter = f < 590 ? blurF((590 - f) * 1.5) : "none";
+          }
+        }
+
+        function promptGeom(f) {
+          if (f < 144) return { L: K(PC_L, f), T: 179, s: 1 };
+          const s = K(PZ_S, f);
+          return { L: K(PZ_R, f) - 1072 * s, T: K(PZ_B, f) - 357 * s, s };
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        // seek() suppresses callbacks, so the renderer is driven by a property setter GSAP writes every render.
+        let _t = 0;
+        const proxy = {
+          get t() {
+            return _t;
+          },
+          set t(v) {
+            _t = v;
+            render(v);
+          },
+        };
+        tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", immediateRender: false }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        render(0);
+        tl.seek(1 / FPS);
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
