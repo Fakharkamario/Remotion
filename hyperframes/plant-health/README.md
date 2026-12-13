@@ -3,12 +3,12 @@
 A frame-by-frame HyperFrames recreation of the 21.2 s "Plate" food-logging reference clip
 (1276x718 source → 1920x1080, 30 fps, 635 frames). The motion is the same; the story is now a
 plant-health check for an app called **Leafy**. The food photo is swapped for the plant photo, and
-the orange/yellow "skin" scan sweeps over the plant's leaves.
+the teal-to-lime pixel "skin" scan sweeps over the plant's leaves.
 
 ```
 0.00–2.17s   n0–64    iMessage: "bro you said you watered it 🥀 / the leaves are all crispy now"
                       → "chill ima scan my plant on Leafy"
-2.17–3.60s   n65–108  camera: brackets, orange→yellow pixel skin sweep, "Plant detected", spinner,
+2.17–3.60s   n65–108  camera: brackets, teal→lime pixel skin sweep, "Plant detected", spinner,
                       white flash, photo shrinks to a thumbnail
 3.63–6.00s   n109–179 prompt card types the question; zoom to the send button, cursor clicks (green)
 6.00–9.63s   n180–290 "Thinking..." with three steps
@@ -27,8 +27,8 @@ reference. A single GSAP tween drives `render(t)` through a property setter (see
 
 ```
 assets/plant.png          plant photo (fringe-cleaned)
-assets/skin-orange.png    pixelated orange skin layer (built from the plant's alpha)
-assets/skin-yellow.png    yellow glow layer
+assets/skin-scan.png      pixelated teal→lime skin layer (built from the plant alpha)
+assets/skin-glow.png      cyan/lime glow layer
 assets/audio.m4a          soundtrack taken from the reference video
 ```
 
