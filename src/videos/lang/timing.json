@@ -1,0 +1,7556 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "duration": 413.129,
+ "shots": [
+  {
+   "id": "hook",
+   "start": 0.6,
+   "lines": [
+    {
+     "id": "n0",
+     "who": "narr",
+     "text": "What if you woke up tomorrow... and understood every language on Earth?",
+     "en": "",
+     "start": 0.6,
+     "sentences": [
+      {
+       "text": "What if you woke up tomorrow...",
+       "start": 0.6,
+       "end": 2.081,
+       "words": [
+        {
+         "w": "What",
+         "start": 0.6,
+         "end": 0.855
+        },
+        {
+         "w": "if",
+         "start": 0.855,
+         "end": 1.017
+        },
+        {
+         "w": "you",
+         "start": 1.017,
+         "end": 1.225
+        },
+        {
+         "w": "woke",
+         "start": 1.225,
+         "end": 1.479
+        },
+        {
+         "w": "up",
+         "start": 1.479,
+         "end": 1.641
+        },
+        {
+         "w": "tomorrow...",
+         "start": 1.641,
+         "end": 2.081
+        }
+       ]
+      },
+      {
+       "text": "and understood every language on Earth?",
+       "start": 2.491,
+       "end": 4.542,
+       "words": [
+        {
+         "w": "and",
+         "start": 2.491,
+         "end": 2.711
+        },
+        {
+         "w": "understood",
+         "start": 2.711,
+         "end": 3.272
+        },
+        {
+         "w": "every",
+         "start": 3.272,
+         "end": 3.59
+        },
+        {
+         "w": "language",
+         "start": 3.59,
+         "end": 4.054
+        },
+        {
+         "w": "on",
+         "start": 4.054,
+         "end": 4.225
+        },
+        {
+         "w": "Earth?",
+         "start": 4.225,
+         "end": 4.542
+        }
+       ]
+      }
+     ],
+     "end": 4.542
+    },
+    {
+     "id": "n1",
+     "who": "narr",
+     "text": "Not just English. Not just Spanish. All of them. Every word, every whisper, from every corner of the planet.",
+     "en": "",
+     "start": 5.042,
+     "sentences": [
+      {
+       "text": "Not just English.",
+       "start": 5.042,
+       "end": 6.237,
+       "words": [
+        {
+         "w": "Not",
+         "start": 5.042,
+         "end": 5.333
+        },
+        {
+         "w": "just",
+         "start": 5.333,
+         "end": 5.688
+        },
+        {
+         "w": "English.",
+         "start": 5.688,
+         "end": 6.237
+        }
+       ]
+      },
+      {
+       "text": "Not just Spanish.",
+       "start": 6.497,
+       "end": 7.599,
+       "words": [
+        {
+         "w": "Not",
+         "start": 6.497,
+         "end": 6.765
+        },
+        {
+         "w": "just",
+         "start": 6.765,
+         "end": 7.093
+        },
+        {
+         "w": "Spanish.",
+         "start": 7.093,
+         "end": 7.599
+        }
+       ]
+      },
+      {
+       "text": "All of them.",
+       "start": 7.859,
+       "end": 8.599,
+       "words": [
+        {
+         "w": "All",
+         "start": 7.859,
+         "end": 8.106
+        },
+        {
+         "w": "of",
+         "start": 8.106,
+         "end": 8.298
+        },
+        {
+         "w": "them.",
+         "start": 8.298,
+         "end": 8.599
+        }
+       ]
+      },
+      {
+       "text": "Every word, every whisper, from every corner of the planet.",
+       "start": 8.859,
+       "end": 12.289,
+       "words": [
+        {
+         "w": "Every",
+         "start": 8.859,
+         "end": 9.219
+        },
+        {
+         "w": "word,",
+         "start": 9.219,
+         "end": 9.523
+        },
+        {
+         "w": "every",
+         "start": 9.523,
+         "end": 9.883
+        },
+        {
+         "w": "whisper,",
+         "start": 9.883,
+         "end": 10.353
+        },
+        {
+         "w": "from",
+         "start": 10.353,
+         "end": 10.657
+        },
+        {
+         "w": "every",
+         "start": 10.657,
+         "end": 11.017
+        },
+        {
+         "w": "corner",
+         "start": 11.017,
+         "end": 11.432
+        },
+        {
+         "w": "of",
+         "start": 11.432,
+         "end": 11.625
+        },
+        {
+         "w": "the",
+         "start": 11.625,
+         "end": 11.874
+        },
+        {
+         "w": "planet.",
+         "start": 11.874,
+         "end": 12.289
+        }
+       ]
+      }
+     ],
+     "end": 12.289
+    }
+   ],
+   "end": 12.289
+  },
+  {
+   "id": "hook2",
+   "start": 12.789,
+   "lines": [
+    {
+     "id": "n2",
+     "who": "narr",
+     "text": "Sounds amazing, right? Well... it's a lot more complicated than you think.",
+     "en": "",
+     "start": 12.789,
+     "sentences": [
+      {
+       "text": "Sounds amazing, right?",
+       "start": 12.789,
+       "end": 14.039,
+       "words": [
+        {
+         "w": "Sounds",
+         "start": 12.789,
+         "end": 13.206
+        },
+        {
+         "w": "amazing,",
+         "start": 13.206,
+         "end": 13.678
+        },
+        {
+         "w": "right?",
+         "start": 13.678,
+         "end": 14.039
+        }
+       ]
+      },
+      {
+       "text": "Well...",
+       "start": 14.299,
+       "end": 14.892,
+       "words": [
+        {
+         "w": "Well...",
+         "start": 14.299,
+         "end": 14.892
+        }
+       ]
+      },
+      {
+       "text": "it's a lot more complicated than you think.",
+       "start": 15.302,
+       "end": 17.408,
+       "words": [
+        {
+         "w": "it's",
+         "start": 15.302,
+         "end": 15.508
+        },
+        {
+         "w": "a",
+         "start": 15.508,
+         "end": 15.622
+        },
+        {
+         "w": "lot",
+         "start": 15.622,
+         "end": 15.828
+        },
+        {
+         "w": "more",
+         "start": 15.828,
+         "end": 16.08
+        },
+        {
+         "w": "complicated",
+         "start": 16.08,
+         "end": 16.653
+        },
+        {
+         "w": "than",
+         "start": 16.653,
+         "end": 16.905
+        },
+        {
+         "w": "you",
+         "start": 16.905,
+         "end": 17.111
+        },
+        {
+         "w": "think.",
+         "start": 17.111,
+         "end": 17.408
+        }
+       ]
+      }
+     ],
+     "end": 17.408
+    }
+   ],
+   "end": 17.408
+  },
+  {
+   "id": "bus1",
+   "start": 18.308,
+   "lines": [
+    {
+     "id": "n3",
+     "who": "narr",
+     "text": "It starts on a normal Tuesday. You wake up, brush your teeth, and catch the bus to school.",
+     "en": "",
+     "start": 18.308,
+     "sentences": [
+      {
+       "text": "It starts on a normal Tuesday.",
+       "start": 18.308,
+       "end": 19.999,
+       "words": [
+        {
+         "w": "It",
+         "start": 18.308,
+         "end": 18.488
+        },
+        {
+         "w": "starts",
+         "start": 18.488,
+         "end": 18.872
+        },
+        {
+         "w": "on",
+         "start": 18.872,
+         "end": 19.051
+        },
+        {
+         "w": "a",
+         "start": 19.051,
+         "end": 19.179
+        },
+        {
+         "w": "normal",
+         "start": 19.179,
+         "end": 19.563
+        },
+        {
+         "w": "Tuesday.",
+         "start": 19.563,
+         "end": 19.999
+        }
+       ]
+      },
+      {
+       "text": "You wake up, brush your teeth, and catch the bus to school.",
+       "start": 20.259,
+       "end": 23.255,
+       "words": [
+        {
+         "w": "You",
+         "start": 20.259,
+         "end": 20.473
+        },
+        {
+         "w": "wake",
+         "start": 20.473,
+         "end": 20.734
+        },
+        {
+         "w": "up,",
+         "start": 20.734,
+         "end": 20.901
+        },
+        {
+         "w": "brush",
+         "start": 20.901,
+         "end": 21.21
+        },
+        {
+         "w": "your",
+         "start": 21.21,
+         "end": 21.471
+        },
+        {
+         "w": "teeth,",
+         "start": 21.471,
+         "end": 21.781
+        },
+        {
+         "w": "and",
+         "start": 21.781,
+         "end": 21.995
+        },
+        {
+         "w": "catch",
+         "start": 21.995,
+         "end": 22.304
+        },
+        {
+         "w": "the",
+         "start": 22.304,
+         "end": 22.518
+        },
+        {
+         "w": "bus",
+         "start": 22.518,
+         "end": 22.732
+        },
+        {
+         "w": "to",
+         "start": 22.732,
+         "end": 22.898
+        },
+        {
+         "w": "school.",
+         "start": 22.898,
+         "end": 23.255
+        }
+       ]
+      }
+     ],
+     "end": 23.255
+    },
+    {
+     "id": "n4",
+     "who": "narr",
+     "text": "Two tourists sit down behind you. They're speaking Italian.",
+     "en": "",
+     "start": 23.655,
+     "sentences": [
+      {
+       "text": "Two tourists sit down behind you.",
+       "start": 23.655,
+       "end": 25.569,
+       "words": [
+        {
+         "w": "Two",
+         "start": 23.655,
+         "end": 23.894
+        },
+        {
+         "w": "tourists",
+         "start": 23.894,
+         "end": 24.399
+        },
+        {
+         "w": "sit",
+         "start": 24.399,
+         "end": 24.638
+        },
+        {
+         "w": "down",
+         "start": 24.638,
+         "end": 24.931
+        },
+        {
+         "w": "behind",
+         "start": 24.931,
+         "end": 25.33
+        },
+        {
+         "w": "you.",
+         "start": 25.33,
+         "end": 25.569
+        }
+       ]
+      },
+      {
+       "text": "They're speaking Italian.",
+       "start": 25.829,
+       "end": 27.23,
+       "words": [
+        {
+         "w": "They're",
+         "start": 25.829,
+         "end": 26.241
+        },
+        {
+         "w": "speaking",
+         "start": 26.241,
+         "end": 26.763
+        },
+        {
+         "w": "Italian.",
+         "start": 26.763,
+         "end": 27.23
+        }
+       ]
+      }
+     ],
+     "end": 27.23
+    }
+   ],
+   "end": 27.23
+  },
+  {
+   "id": "bus2",
+   "start": 27.63,
+   "lines": [
+    {
+     "id": "it1",
+     "who": "im_nicola",
+     "text": "Guarda quel ragazzo. Ha il dentifricio sulla faccia!",
+     "en": "Look at that kid. He has toothpaste on his face!",
+     "start": 27.63,
+     "sentences": [
+      {
+       "text": "Guarda quel ragazzo. Ha il dentifricio sulla faccia!",
+       "start": 27.63,
+       "end": 31.018,
+       "words": [
+        {
+         "w": "Guarda",
+         "start": 27.63,
+         "end": 28.092
+        },
+        {
+         "w": "quel",
+         "start": 28.092,
+         "end": 28.43
+        },
+        {
+         "w": "ragazzo.",
+         "start": 28.43,
+         "end": 28.954
+        },
+        {
+         "w": "Ha",
+         "start": 28.954,
+         "end": 29.17
+        },
+        {
+         "w": "il",
+         "start": 29.17,
+         "end": 29.385
+        },
+        {
+         "w": "dentifricio",
+         "start": 29.385,
+         "end": 30.155
+        },
+        {
+         "w": "sulla",
+         "start": 30.155,
+         "end": 30.556
+        },
+        {
+         "w": "faccia!",
+         "start": 30.556,
+         "end": 31.018
+        }
+       ]
+      }
+     ],
+     "end": 31.018
+    },
+    {
+     "id": "it2",
+     "who": "if_sara",
+     "text": "Shh! Magari ci sente.",
+     "en": "Shh! Maybe he can hear us.",
+     "start": 31.318,
+     "sentences": [
+      {
+       "text": "Shh! Magari ci sente.",
+       "start": 31.318,
+       "end": 32.879,
+       "words": [
+        {
+         "w": "Shh!",
+         "start": 31.318,
+         "end": 31.637
+        },
+        {
+         "w": "Magari",
+         "start": 31.637,
+         "end": 32.17
+        },
+        {
+         "w": "ci",
+         "start": 32.17,
+         "end": 32.418
+        },
+        {
+         "w": "sente.",
+         "start": 32.418,
+         "end": 32.879
+        }
+       ]
+      }
+     ],
+     "end": 32.879
+    },
+    {
+     "id": "n7",
+     "who": "narr",
+     "text": "And somehow... you understood every single word.",
+     "en": "",
+     "start": 33.279,
+     "sentences": [
+      {
+       "text": "And somehow...",
+       "start": 33.279,
+       "end": 34.141,
+       "words": [
+        {
+         "w": "And",
+         "start": 33.279,
+         "end": 33.578
+        },
+        {
+         "w": "somehow...",
+         "start": 33.578,
+         "end": 34.141
+        }
+       ]
+      },
+      {
+       "text": "you understood every single word.",
+       "start": 34.551,
+       "end": 36.35,
+       "words": [
+        {
+         "w": "you",
+         "start": 34.551,
+         "end": 34.779
+        },
+        {
+         "w": "understood",
+         "start": 34.779,
+         "end": 35.362
+        },
+        {
+         "w": "every",
+         "start": 35.362,
+         "end": 35.691
+        },
+        {
+         "w": "single",
+         "start": 35.691,
+         "end": 36.072
+        },
+        {
+         "w": "word.",
+         "start": 36.072,
+         "end": 36.35
+        }
+       ]
+      }
+     ],
+     "end": 36.35
+    }
+   ],
+   "end": 36.35
+  },
+  {
+   "id": "bus3",
+   "start": 36.85,
+   "lines": [
+    {
+     "id": "n8",
+     "who": "narr",
+     "text": "You wipe your face, turn around, and thank them. In perfect Italian. You have never taken a single Italian lesson in your life.",
+     "en": "",
+     "start": 36.85,
+     "sentences": [
+      {
+       "text": "You wipe your face, turn around, and thank them.",
+       "start": 36.85,
+       "end": 39.25,
+       "words": [
+        {
+         "w": "You",
+         "start": 36.85,
+         "end": 37.064
+        },
+        {
+         "w": "wipe",
+         "start": 37.064,
+         "end": 37.326
+        },
+        {
+         "w": "your",
+         "start": 37.326,
+         "end": 37.587
+        },
+        {
+         "w": "face,",
+         "start": 37.587,
+         "end": 37.848
+        },
+        {
+         "w": "turn",
+         "start": 37.848,
+         "end": 38.11
+        },
+        {
+         "w": "around,",
+         "start": 38.11,
+         "end": 38.466
+        },
+        {
+         "w": "and",
+         "start": 38.466,
+         "end": 38.68
+        },
+        {
+         "w": "thank",
+         "start": 38.68,
+         "end": 38.989
+        },
+        {
+         "w": "them.",
+         "start": 38.989,
+         "end": 39.25
+        }
+       ]
+      },
+      {
+       "text": "In perfect Italian.",
+       "start": 39.51,
+       "end": 40.779,
+       "words": [
+        {
+         "w": "In",
+         "start": 39.51,
+         "end": 39.727
+        },
+        {
+         "w": "perfect",
+         "start": 39.727,
+         "end": 40.253
+        },
+        {
+         "w": "Italian.",
+         "start": 40.253,
+         "end": 40.779
+        }
+       ]
+      },
+      {
+       "text": "You have never taken a single Italian lesson in your life.",
+       "start": 41.039,
+       "end": 44.319,
+       "words": [
+        {
+         "w": "You",
+         "start": 41.039,
+         "end": 41.271
+        },
+        {
+         "w": "have",
+         "start": 41.271,
+         "end": 41.555
+        },
+        {
+         "w": "never",
+         "start": 41.555,
+         "end": 41.891
+        },
+        {
+         "w": "taken",
+         "start": 41.891,
+         "end": 42.227
+        },
+        {
+         "w": "a",
+         "start": 42.227,
+         "end": 42.356
+        },
+        {
+         "w": "single",
+         "start": 42.356,
+         "end": 42.744
+        },
+        {
+         "w": "Italian",
+         "start": 42.744,
+         "end": 43.183
+        },
+        {
+         "w": "lesson",
+         "start": 43.183,
+         "end": 43.57
+        },
+        {
+         "w": "in",
+         "start": 43.57,
+         "end": 43.751
+        },
+        {
+         "w": "your",
+         "start": 43.751,
+         "end": 44.035
+        },
+        {
+         "w": "life.",
+         "start": 44.035,
+         "end": 44.319
+        }
+       ]
+      }
+     ],
+     "end": 44.319
+    },
+    {
+     "id": "it3",
+     "who": "im_nicola",
+     "text": "Mamma mia...",
+     "en": "Oh my goodness...",
+     "start": 44.619,
+     "sentences": [
+      {
+       "text": "Mamma mia...",
+       "start": 44.619,
+       "end": 45.685,
+       "words": [
+        {
+         "w": "Mamma",
+         "start": 44.619,
+         "end": 45.249
+        },
+        {
+         "w": "mia...",
+         "start": 45.249,
+         "end": 45.685
+        }
+       ]
+      }
+     ],
+     "end": 45.685
+    }
+   ],
+   "end": 45.685
+  },
+  {
+   "id": "walk1",
+   "start": 46.385,
+   "lines": [
+    {
+     "id": "n10",
+     "who": "narr",
+     "text": "On the walk to school, it keeps happening. A man on the phone, rushing past you, speaking Hindi.",
+     "en": "",
+     "start": 46.385,
+     "sentences": [
+      {
+       "text": "On the walk to school, it keeps happening.",
+       "start": 46.385,
+       "end": 48.609,
+       "words": [
+        {
+         "w": "On",
+         "start": 46.385,
+         "end": 46.558
+        },
+        {
+         "w": "the",
+         "start": 46.558,
+         "end": 46.781
+        },
+        {
+         "w": "walk",
+         "start": 46.781,
+         "end": 47.052
+        },
+        {
+         "w": "to",
+         "start": 47.052,
+         "end": 47.225
+        },
+        {
+         "w": "school,",
+         "start": 47.225,
+         "end": 47.596
+        },
+        {
+         "w": "it",
+         "start": 47.596,
+         "end": 47.769
+        },
+        {
+         "w": "keeps",
+         "start": 47.769,
+         "end": 48.09
+        },
+        {
+         "w": "happening.",
+         "start": 48.09,
+         "end": 48.609
+        }
+       ]
+      },
+      {
+       "text": "A man on the phone, rushing past you, speaking Hindi.",
+       "start": 48.869,
+       "end": 52.017,
+       "words": [
+        {
+         "w": "A",
+         "start": 48.869,
+         "end": 49.009
+        },
+        {
+         "w": "man",
+         "start": 49.009,
+         "end": 49.262
+        },
+        {
+         "w": "on",
+         "start": 49.262,
+         "end": 49.459
+        },
+        {
+         "w": "the",
+         "start": 49.459,
+         "end": 49.712
+        },
+        {
+         "w": "phone,",
+         "start": 49.712,
+         "end": 50.077
+        },
+        {
+         "w": "rushing",
+         "start": 50.077,
+         "end": 50.555
+        },
+        {
+         "w": "past",
+         "start": 50.555,
+         "end": 50.865
+        },
+        {
+         "w": "you,",
+         "start": 50.865,
+         "end": 51.118
+        },
+        {
+         "w": "speaking",
+         "start": 51.118,
+         "end": 51.652
+        },
+        {
+         "w": "Hindi.",
+         "start": 51.652,
+         "end": 52.017
+        }
+       ]
+      }
+     ],
+     "end": 52.017
+    },
+    {
+     "id": "hi1",
+     "who": "hm_omega",
+     "text": "हाँ हाँ, मैं पाँच मिनट में पहुँच रहा हूँ!",
+     "en": "Yes, yes, I'll be there in five minutes!",
+     "start": 52.317,
+     "sentences": [
+      {
+       "text": "हाँ हाँ, मैं पाँच मिनट में पहुँच रहा हूँ!",
+       "start": 52.317,
+       "end": 55.11,
+       "words": [
+        {
+         "w": "हाँ",
+         "start": 52.317,
+         "end": 52.562
+        },
+        {
+         "w": "हाँ,",
+         "start": 52.562,
+         "end": 52.807
+        },
+        {
+         "w": "मैं",
+         "start": 52.807,
+         "end": 53.052
+        },
+        {
+         "w": "पाँच",
+         "start": 53.052,
+         "end": 53.395
+        },
+        {
+         "w": "मिनट",
+         "start": 53.395,
+         "end": 53.836
+        },
+        {
+         "w": "में",
+         "start": 53.836,
+         "end": 54.081
+        },
+        {
+         "w": "पहुँच",
+         "start": 54.081,
+         "end": 54.522
+        },
+        {
+         "w": "रहा",
+         "start": 54.522,
+         "end": 54.865
+        },
+        {
+         "w": "हूँ!",
+         "start": 54.865,
+         "end": 55.11
+        }
+       ]
+      }
+     ],
+     "end": 55.11
+    },
+    {
+     "id": "n12",
+     "who": "narr",
+     "text": "He won't be. He's still wearing his pajamas.",
+     "en": "",
+     "start": 55.41,
+     "sentences": [
+      {
+       "text": "He won't be.",
+       "start": 55.41,
+       "end": 56.302,
+       "words": [
+        {
+         "w": "He",
+         "start": 55.41,
+         "end": 55.66
+        },
+        {
+         "w": "won't",
+         "start": 55.66,
+         "end": 56.052
+        },
+        {
+         "w": "be.",
+         "start": 56.052,
+         "end": 56.302
+        }
+       ]
+      },
+      {
+       "text": "He's still wearing his pajamas.",
+       "start": 56.562,
+       "end": 58.358,
+       "words": [
+        {
+         "w": "He's",
+         "start": 56.562,
+         "end": 56.81
+        },
+        {
+         "w": "still",
+         "start": 56.81,
+         "end": 57.17
+        },
+        {
+         "w": "wearing",
+         "start": 57.17,
+         "end": 57.64
+        },
+        {
+         "w": "his",
+         "start": 57.64,
+         "end": 57.888
+        },
+        {
+         "w": "pajamas.",
+         "start": 57.888,
+         "end": 58.358
+        }
+       ]
+      }
+     ],
+     "end": 58.358
+    }
+   ],
+   "end": 58.358
+  },
+  {
+   "id": "walk2",
+   "start": 58.858,
+   "lines": [
+    {
+     "id": "n13",
+     "who": "narr",
+     "text": "A shop sign in Korean. A newspaper in Arabic. A menu in Japanese. To you, it all just looks... like English.",
+     "en": "",
+     "start": 58.858,
+     "sentences": [
+      {
+       "text": "A shop sign in Korean.",
+       "start": 58.858,
+       "end": 60.275,
+       "words": [
+        {
+         "w": "A",
+         "start": 58.858,
+         "end": 59.003
+        },
+        {
+         "w": "shop",
+         "start": 59.003,
+         "end": 59.321
+        },
+        {
+         "w": "sign",
+         "start": 59.321,
+         "end": 59.639
+        },
+        {
+         "w": "in",
+         "start": 59.639,
+         "end": 59.842
+        },
+        {
+         "w": "Korean.",
+         "start": 59.842,
+         "end": 60.275
+        }
+       ]
+      },
+      {
+       "text": "A newspaper in Arabic.",
+       "start": 60.535,
+       "end": 61.989,
+       "words": [
+        {
+         "w": "A",
+         "start": 60.535,
+         "end": 60.687
+        },
+        {
+         "w": "newspaper",
+         "start": 60.687,
+         "end": 61.323
+        },
+        {
+         "w": "in",
+         "start": 61.323,
+         "end": 61.535
+        },
+        {
+         "w": "Arabic.",
+         "start": 61.535,
+         "end": 61.989
+        }
+       ]
+      },
+      {
+       "text": "A menu in Japanese.",
+       "start": 62.249,
+       "end": 63.595,
+       "words": [
+        {
+         "w": "A",
+         "start": 62.249,
+         "end": 62.409
+        },
+        {
+         "w": "menu",
+         "start": 62.409,
+         "end": 62.762
+        },
+        {
+         "w": "in",
+         "start": 62.762,
+         "end": 62.986
+        },
+        {
+         "w": "Japanese.",
+         "start": 62.986,
+         "end": 63.595
+        }
+       ]
+      },
+      {
+       "text": "To you, it all just looks...",
+       "start": 63.855,
+       "end": 65.495,
+       "words": [
+        {
+         "w": "To",
+         "start": 63.855,
+         "end": 64.06
+        },
+        {
+         "w": "you,",
+         "start": 64.06,
+         "end": 64.324
+        },
+        {
+         "w": "it",
+         "start": 64.324,
+         "end": 64.529
+        },
+        {
+         "w": "all",
+         "start": 64.529,
+         "end": 64.792
+        },
+        {
+         "w": "just",
+         "start": 64.792,
+         "end": 65.114
+        },
+        {
+         "w": "looks...",
+         "start": 65.114,
+         "end": 65.495
+        }
+       ]
+      },
+      {
+       "text": "like English.",
+       "start": 65.905,
+       "end": 66.798,
+       "words": [
+        {
+         "w": "like",
+         "start": 65.905,
+         "end": 66.256
+        },
+        {
+         "w": "English.",
+         "start": 66.256,
+         "end": 66.798
+        }
+       ]
+      }
+     ],
+     "end": 66.798
+    }
+   ],
+   "end": 66.798
+  },
+  {
+   "id": "fact1",
+   "start": 67.598,
+   "lines": [
+    {
+     "id": "n14",
+     "who": "narr",
+     "text": "And that's a lot of languages. Right now, people on Earth speak about seven thousand of them.",
+     "en": "",
+     "start": 67.598,
+     "sentences": [
+      {
+       "text": "And that's a lot of languages.",
+       "start": 67.598,
+       "end": 69.168,
+       "words": [
+        {
+         "w": "And",
+         "start": 67.598,
+         "end": 67.819
+        },
+        {
+         "w": "that's",
+         "start": 67.819,
+         "end": 68.138
+        },
+        {
+         "w": "a",
+         "start": 68.138,
+         "end": 68.26
+        },
+        {
+         "w": "lot",
+         "start": 68.26,
+         "end": 68.481
+        },
+        {
+         "w": "of",
+         "start": 68.481,
+         "end": 68.653
+        },
+        {
+         "w": "languages.",
+         "start": 68.653,
+         "end": 69.168
+        }
+       ]
+      },
+      {
+       "text": "Right now, people on Earth speak about seven thousand of them.",
+       "start": 69.428,
+       "end": 72.709,
+       "words": [
+        {
+         "w": "Right",
+         "start": 69.428,
+         "end": 69.748
+        },
+        {
+         "w": "now,",
+         "start": 69.748,
+         "end": 69.97
+        },
+        {
+         "w": "people",
+         "start": 69.97,
+         "end": 70.341
+        },
+        {
+         "w": "on",
+         "start": 70.341,
+         "end": 70.513
+        },
+        {
+         "w": "Earth",
+         "start": 70.513,
+         "end": 70.834
+        },
+        {
+         "w": "speak",
+         "start": 70.834,
+         "end": 71.155
+        },
+        {
+         "w": "about",
+         "start": 71.155,
+         "end": 71.476
+        },
+        {
+         "w": "seven",
+         "start": 71.476,
+         "end": 71.796
+        },
+        {
+         "w": "thousand",
+         "start": 71.796,
+         "end": 72.265
+        },
+        {
+         "w": "of",
+         "start": 72.265,
+         "end": 72.438
+        },
+        {
+         "w": "them.",
+         "start": 72.438,
+         "end": 72.709
+        }
+       ]
+      }
+     ],
+     "end": 72.709
+    }
+   ],
+   "end": 72.709
+  },
+  {
+   "id": "fact2",
+   "start": 73.109,
+   "lines": [
+    {
+     "id": "n15",
+     "who": "narr",
+     "text": "Papua New Guinea alone has more than eight hundred. That's more than any other country in the world.",
+     "en": "",
+     "start": 73.109,
+     "sentences": [
+      {
+       "text": "Papua New Guinea alone has more than eight hundred.",
+       "start": 73.109,
+       "end": 75.815,
+       "words": [
+        {
+         "w": "Papua",
+         "start": 73.109,
+         "end": 73.426
+        },
+        {
+         "w": "New",
+         "start": 73.426,
+         "end": 73.646
+        },
+        {
+         "w": "Guinea",
+         "start": 73.646,
+         "end": 74.011
+        },
+        {
+         "w": "alone",
+         "start": 74.011,
+         "end": 74.328
+        },
+        {
+         "w": "has",
+         "start": 74.328,
+         "end": 74.548
+        },
+        {
+         "w": "more",
+         "start": 74.548,
+         "end": 74.816
+        },
+        {
+         "w": "than",
+         "start": 74.816,
+         "end": 75.084
+        },
+        {
+         "w": "eight",
+         "start": 75.084,
+         "end": 75.401
+        },
+        {
+         "w": "hundred.",
+         "start": 75.401,
+         "end": 75.815
+        }
+       ]
+      },
+      {
+       "text": "That's more than any other country in the world.",
+       "start": 76.075,
+       "end": 78.09,
+       "words": [
+        {
+         "w": "That's",
+         "start": 76.075,
+         "end": 76.329
+        },
+        {
+         "w": "more",
+         "start": 76.329,
+         "end": 76.545
+        },
+        {
+         "w": "than",
+         "start": 76.545,
+         "end": 76.76
+        },
+        {
+         "w": "any",
+         "start": 76.76,
+         "end": 76.936
+        },
+        {
+         "w": "other",
+         "start": 76.936,
+         "end": 77.19
+        },
+        {
+         "w": "country",
+         "start": 77.19,
+         "end": 77.523
+        },
+        {
+         "w": "in",
+         "start": 77.523,
+         "end": 77.659
+        },
+        {
+         "w": "the",
+         "start": 77.659,
+         "end": 77.835
+        },
+        {
+         "w": "world.",
+         "start": 77.835,
+         "end": 78.09
+        }
+       ]
+      }
+     ],
+     "end": 78.09
+    }
+   ],
+   "end": 78.09
+  },
+  {
+   "id": "fact3",
+   "start": 78.49,
+   "lines": [
+    {
+     "id": "n16",
+     "who": "narr",
+     "text": "Mandarin Chinese has the most native speakers. But English has the most speakers overall, about one and a half billion people.",
+     "en": "",
+     "start": 78.49,
+     "sentences": [
+      {
+       "text": "Mandarin Chinese has the most native speakers.",
+       "start": 78.49,
+       "end": 81.388,
+       "words": [
+        {
+         "w": "Mandarin",
+         "start": 78.49,
+         "end": 79.046
+        },
+        {
+         "w": "Chinese",
+         "start": 79.046,
+         "end": 79.544
+        },
+        {
+         "w": "has",
+         "start": 79.544,
+         "end": 79.807
+        },
+        {
+         "w": "the",
+         "start": 79.807,
+         "end": 80.071
+        },
+        {
+         "w": "most",
+         "start": 80.071,
+         "end": 80.393
+        },
+        {
+         "w": "native",
+         "start": 80.393,
+         "end": 80.832
+        },
+        {
+         "w": "speakers.",
+         "start": 80.832,
+         "end": 81.388
+        }
+       ]
+      },
+      {
+       "text": "But English has the most speakers overall, about one and a half billion people.",
+       "start": 81.648,
+       "end": 86.037,
+       "words": [
+        {
+         "w": "But",
+         "start": 81.648,
+         "end": 81.88
+        },
+        {
+         "w": "English",
+         "start": 81.88,
+         "end": 82.319
+        },
+        {
+         "w": "has",
+         "start": 82.319,
+         "end": 82.552
+        },
+        {
+         "w": "the",
+         "start": 82.552,
+         "end": 82.784
+        },
+        {
+         "w": "most",
+         "start": 82.784,
+         "end": 83.068
+        },
+        {
+         "w": "speakers",
+         "start": 83.068,
+         "end": 83.558
+        },
+        {
+         "w": "overall,",
+         "start": 83.558,
+         "end": 83.997
+        },
+        {
+         "w": "about",
+         "start": 83.997,
+         "end": 84.333
+        },
+        {
+         "w": "one",
+         "start": 84.333,
+         "end": 84.565
+        },
+        {
+         "w": "and",
+         "start": 84.565,
+         "end": 84.798
+        },
+        {
+         "w": "a",
+         "start": 84.798,
+         "end": 84.927
+        },
+        {
+         "w": "half",
+         "start": 84.927,
+         "end": 85.211
+        },
+        {
+         "w": "billion",
+         "start": 85.211,
+         "end": 85.65
+        },
+        {
+         "w": "people.",
+         "start": 85.65,
+         "end": 86.037
+        }
+       ]
+      }
+     ],
+     "end": 86.037
+    }
+   ],
+   "end": 86.037
+  },
+  {
+   "id": "fr1",
+   "start": 86.837,
+   "lines": [
+    {
+     "id": "n17",
+     "who": "narr",
+     "text": "At school, it's French class. Madame Roux asks a question, and waits for the usual silence.",
+     "en": "",
+     "start": 86.837,
+     "sentences": [
+      {
+       "text": "At school, it's French class.",
+       "start": 86.837,
+       "end": 88.471,
+       "words": [
+        {
+         "w": "At",
+         "start": 86.837,
+         "end": 87.031
+        },
+        {
+         "w": "school,",
+         "start": 87.031,
+         "end": 87.446
+        },
+        {
+         "w": "it's",
+         "start": 87.446,
+         "end": 87.695
+        },
+        {
+         "w": "French",
+         "start": 87.695,
+         "end": 88.111
+        },
+        {
+         "w": "class.",
+         "start": 88.111,
+         "end": 88.471
+        }
+       ]
+      },
+      {
+       "text": "Madame Roux asks a question, and waits for the usual silence.",
+       "start": 88.731,
+       "end": 92.3,
+       "words": [
+        {
+         "w": "Madame",
+         "start": 88.731,
+         "end": 89.139
+        },
+        {
+         "w": "Roux",
+         "start": 89.139,
+         "end": 89.439
+        },
+        {
+         "w": "asks",
+         "start": 89.439,
+         "end": 89.739
+        },
+        {
+         "w": "a",
+         "start": 89.739,
+         "end": 89.875
+        },
+        {
+         "w": "question,",
+         "start": 89.875,
+         "end": 90.393
+        },
+        {
+         "w": "and",
+         "start": 90.393,
+         "end": 90.638
+        },
+        {
+         "w": "waits",
+         "start": 90.638,
+         "end": 90.992
+        },
+        {
+         "w": "for",
+         "start": 90.992,
+         "end": 91.237
+        },
+        {
+         "w": "the",
+         "start": 91.237,
+         "end": 91.482
+        },
+        {
+         "w": "usual",
+         "start": 91.482,
+         "end": 91.837
+        },
+        {
+         "w": "silence.",
+         "start": 91.837,
+         "end": 92.3
+        }
+       ]
+      }
+     ],
+     "end": 92.3
+    },
+    {
+     "id": "fr1",
+     "who": "ff_siwis",
+     "text": "Qui peut me dire ce que vous avez fait samedi?",
+     "en": "Who can tell me what you did on Saturday?",
+     "start": 92.6,
+     "sentences": [
+      {
+       "text": "Qui peut me dire ce que vous avez fait samedi?",
+       "start": 92.6,
+       "end": 94.644,
+       "words": [
+        {
+         "w": "Qui",
+         "start": 92.6,
+         "end": 92.78
+        },
+        {
+         "w": "peut",
+         "start": 92.78,
+         "end": 93.001
+        },
+        {
+         "w": "me",
+         "start": 93.001,
+         "end": 93.141
+        },
+        {
+         "w": "dire",
+         "start": 93.141,
+         "end": 93.361
+        },
+        {
+         "w": "ce",
+         "start": 93.361,
+         "end": 93.502
+        },
+        {
+         "w": "que",
+         "start": 93.502,
+         "end": 93.682
+        },
+        {
+         "w": "vous",
+         "start": 93.682,
+         "end": 93.902
+        },
+        {
+         "w": "avez",
+         "start": 93.902,
+         "end": 94.123
+        },
+        {
+         "w": "fait",
+         "start": 94.123,
+         "end": 94.343
+        },
+        {
+         "w": "samedi?",
+         "start": 94.343,
+         "end": 94.644
+        }
+       ]
+      }
+     ],
+     "end": 94.644
+    }
+   ],
+   "end": 94.644
+  },
+  {
+   "id": "fr2",
+   "start": 95.044,
+   "lines": [
+    {
+     "id": "n19",
+     "who": "narr",
+     "text": "You raise your hand, and answer for three straight minutes. Perfect grammar. Perfect accent. You even make a joke.",
+     "en": "",
+     "start": 95.044,
+     "sentences": [
+      {
+       "text": "You raise your hand, and answer for three straight minutes.",
+       "start": 95.044,
+       "end": 97.976,
+       "words": [
+        {
+         "w": "You",
+         "start": 95.044,
+         "end": 95.253
+        },
+        {
+         "w": "raise",
+         "start": 95.253,
+         "end": 95.556
+        },
+        {
+         "w": "your",
+         "start": 95.556,
+         "end": 95.812
+        },
+        {
+         "w": "hand,",
+         "start": 95.812,
+         "end": 96.068
+        },
+        {
+         "w": "and",
+         "start": 96.068,
+         "end": 96.277
+        },
+        {
+         "w": "answer",
+         "start": 96.277,
+         "end": 96.626
+        },
+        {
+         "w": "for",
+         "start": 96.626,
+         "end": 96.836
+        },
+        {
+         "w": "three",
+         "start": 96.836,
+         "end": 97.138
+        },
+        {
+         "w": "straight",
+         "start": 97.138,
+         "end": 97.58
+        },
+        {
+         "w": "minutes.",
+         "start": 97.58,
+         "end": 97.976
+        }
+       ]
+      },
+      {
+       "text": "Perfect grammar.",
+       "start": 98.236,
+       "end": 99.244,
+       "words": [
+        {
+         "w": "Perfect",
+         "start": 98.236,
+         "end": 98.74
+        },
+        {
+         "w": "grammar.",
+         "start": 98.74,
+         "end": 99.244
+        }
+       ]
+      },
+      {
+       "text": "Perfect accent.",
+       "start": 99.504,
+       "end": 100.602,
+       "words": [
+        {
+         "w": "Perfect",
+         "start": 99.504,
+         "end": 100.087
+        },
+        {
+         "w": "accent.",
+         "start": 100.087,
+         "end": 100.602
+        }
+       ]
+      },
+      {
+       "text": "You even make a joke.",
+       "start": 100.862,
+       "end": 102.212,
+       "words": [
+        {
+         "w": "You",
+         "start": 100.862,
+         "end": 101.121
+        },
+        {
+         "w": "even",
+         "start": 101.121,
+         "end": 101.436
+        },
+        {
+         "w": "make",
+         "start": 101.436,
+         "end": 101.752
+        },
+        {
+         "w": "a",
+         "start": 101.752,
+         "end": 101.896
+        },
+        {
+         "w": "joke.",
+         "start": 101.896,
+         "end": 102.212
+        }
+       ]
+      }
+     ],
+     "end": 102.212
+    },
+    {
+     "id": "fr2",
+     "who": "ff_siwis",
+     "text": "Mais c'est impossible!",
+     "en": "But that's impossible!",
+     "start": 102.512,
+     "sentences": [
+      {
+       "text": "Mais c'est impossible!",
+       "start": 102.512,
+       "end": 103.725,
+       "words": [
+        {
+         "w": "Mais",
+         "start": 102.512,
+         "end": 102.808
+        },
+        {
+         "w": "c'est",
+         "start": 102.808,
+         "end": 103.105
+        },
+        {
+         "w": "impossible!",
+         "start": 103.105,
+         "end": 103.725
+        }
+       ]
+      }
+     ],
+     "end": 103.725
+    },
+    {
+     "id": "n21",
+     "who": "narr",
+     "text": "Madame Roux has to sit down.",
+     "en": "",
+     "start": 104.025,
+     "sentences": [
+      {
+       "text": "Madame Roux has to sit down.",
+       "start": 104.025,
+       "end": 105.692,
+       "words": [
+        {
+         "w": "Madame",
+         "start": 104.025,
+         "end": 104.428
+        },
+        {
+         "w": "Roux",
+         "start": 104.428,
+         "end": 104.724
+        },
+        {
+         "w": "has",
+         "start": 104.724,
+         "end": 104.966
+        },
+        {
+         "w": "to",
+         "start": 104.966,
+         "end": 105.154
+        },
+        {
+         "w": "sit",
+         "start": 105.154,
+         "end": 105.396
+        },
+        {
+         "w": "down.",
+         "start": 105.396,
+         "end": 105.692
+        }
+       ]
+      }
+     ],
+     "end": 105.692
+    }
+   ],
+   "end": 105.692
+  },
+  {
+   "id": "lucia1",
+   "start": 106.492,
+   "lines": [
+    {
+     "id": "n22",
+     "who": "narr",
+     "text": "But then you notice someone at the back of the class. Lucía. She moved here from Mexico last week, and she hasn't said a word since.",
+     "en": "",
+     "start": 106.492,
+     "sentences": [
+      {
+       "text": "But then you notice someone at the back of the class.",
+       "start": 106.492,
+       "end": 109.015,
+       "words": [
+        {
+         "w": "But",
+         "start": 106.492,
+         "end": 106.686
+        },
+        {
+         "w": "then",
+         "start": 106.686,
+         "end": 106.923
+        },
+        {
+         "w": "you",
+         "start": 106.923,
+         "end": 107.117
+        },
+        {
+         "w": "notice",
+         "start": 107.117,
+         "end": 107.441
+        },
+        {
+         "w": "someone",
+         "start": 107.441,
+         "end": 107.807
+        },
+        {
+         "w": "at",
+         "start": 107.807,
+         "end": 107.958
+        },
+        {
+         "w": "the",
+         "start": 107.958,
+         "end": 108.152
+        },
+        {
+         "w": "back",
+         "start": 108.152,
+         "end": 108.39
+        },
+        {
+         "w": "of",
+         "start": 108.39,
+         "end": 108.54
+        },
+        {
+         "w": "the",
+         "start": 108.54,
+         "end": 108.735
+        },
+        {
+         "w": "class.",
+         "start": 108.735,
+         "end": 109.015
+        }
+       ]
+      },
+      {
+       "text": "Lucía.",
+       "start": 109.275,
+       "end": 109.973,
+       "words": [
+        {
+         "w": "Lucía.",
+         "start": 109.275,
+         "end": 109.973
+        }
+       ]
+      },
+      {
+       "text": "She moved here from Mexico last week, and she hasn't said a word since.",
+       "start": 110.233,
+       "end": 114.163,
+       "words": [
+        {
+         "w": "She",
+         "start": 110.233,
+         "end": 110.466
+        },
+        {
+         "w": "moved",
+         "start": 110.466,
+         "end": 110.802
+        },
+        {
+         "w": "here",
+         "start": 110.802,
+         "end": 111.086
+        },
+        {
+         "w": "from",
+         "start": 111.086,
+         "end": 111.371
+        },
+        {
+         "w": "Mexico",
+         "start": 111.371,
+         "end": 111.758
+        },
+        {
+         "w": "last",
+         "start": 111.758,
+         "end": 112.043
+        },
+        {
+         "w": "week,",
+         "start": 112.043,
+         "end": 112.327
+        },
+        {
+         "w": "and",
+         "start": 112.327,
+         "end": 112.56
+        },
+        {
+         "w": "she",
+         "start": 112.56,
+         "end": 112.793
+        },
+        {
+         "w": "hasn't",
+         "start": 112.793,
+         "end": 113.129
+        },
+        {
+         "w": "said",
+         "start": 113.129,
+         "end": 113.413
+        },
+        {
+         "w": "a",
+         "start": 113.413,
+         "end": 113.543
+        },
+        {
+         "w": "word",
+         "start": 113.543,
+         "end": 113.827
+        },
+        {
+         "w": "since.",
+         "start": 113.827,
+         "end": 114.163
+        }
+       ]
+      }
+     ],
+     "end": 114.163
+    }
+   ],
+   "end": 114.163
+  },
+  {
+   "id": "lucia2",
+   "start": 114.563,
+   "lines": [
+    {
+     "id": "n23",
+     "who": "narr",
+     "text": "At lunch, she sits alone. So you sit down next to her, and say hello in Spanish.",
+     "en": "",
+     "start": 114.563,
+     "sentences": [
+      {
+       "text": "At lunch, she sits alone.",
+       "start": 114.563,
+       "end": 116.052,
+       "words": [
+        {
+         "w": "At",
+         "start": 114.563,
+         "end": 114.76
+        },
+        {
+         "w": "lunch,",
+         "start": 114.76,
+         "end": 115.125
+        },
+        {
+         "w": "she",
+         "start": 115.125,
+         "end": 115.378
+        },
+        {
+         "w": "sits",
+         "start": 115.378,
+         "end": 115.687
+        },
+        {
+         "w": "alone.",
+         "start": 115.687,
+         "end": 116.052
+        }
+       ]
+      },
+      {
+       "text": "So you sit down next to her, and say hello in Spanish.",
+       "start": 116.312,
+       "end": 119.434,
+       "words": [
+        {
+         "w": "So",
+         "start": 116.312,
+         "end": 116.497
+        },
+        {
+         "w": "you",
+         "start": 116.497,
+         "end": 116.735
+        },
+        {
+         "w": "sit",
+         "start": 116.735,
+         "end": 116.973
+        },
+        {
+         "w": "down",
+         "start": 116.973,
+         "end": 117.264
+        },
+        {
+         "w": "next",
+         "start": 117.264,
+         "end": 117.556
+        },
+        {
+         "w": "to",
+         "start": 117.556,
+         "end": 117.741
+        },
+        {
+         "w": "her,",
+         "start": 117.741,
+         "end": 117.979
+        },
+        {
+         "w": "and",
+         "start": 117.979,
+         "end": 118.217
+        },
+        {
+         "w": "say",
+         "start": 118.217,
+         "end": 118.455
+        },
+        {
+         "w": "hello",
+         "start": 118.455,
+         "end": 118.799
+        },
+        {
+         "w": "in",
+         "start": 118.799,
+         "end": 118.984
+        },
+        {
+         "w": "Spanish.",
+         "start": 118.984,
+         "end": 119.434
+        }
+       ]
+      }
+     ],
+     "end": 119.434
+    },
+    {
+     "id": "es1",
+     "who": "ef_dora",
+     "text": "¿Hablas español? ¡Por fin! Pensé que nadie me entendía aquí.",
+     "en": "You speak Spanish? Finally! I thought nobody here understood me.",
+     "start": 119.734,
+     "sentences": [
+      {
+       "text": "¿Hablas español? ¡Por fin! Pensé que nadie me entendía aquí.",
+       "start": 119.734,
+       "end": 123.019,
+       "words": [
+        {
+         "w": "¿Hablas",
+         "start": 119.734,
+         "end": 120.138
+        },
+        {
+         "w": "español?",
+         "start": 120.138,
+         "end": 120.596
+        },
+        {
+         "w": "¡Por",
+         "start": 120.596,
+         "end": 120.838
+        },
+        {
+         "w": "fin!",
+         "start": 120.838,
+         "end": 121.08
+        },
+        {
+         "w": "Pensé",
+         "start": 121.08,
+         "end": 121.431
+        },
+        {
+         "w": "que",
+         "start": 121.431,
+         "end": 121.673
+        },
+        {
+         "w": "nadie",
+         "start": 121.673,
+         "end": 122.023
+        },
+        {
+         "w": "me",
+         "start": 122.023,
+         "end": 122.211
+        },
+        {
+         "w": "entendía",
+         "start": 122.211,
+         "end": 122.723
+        },
+        {
+         "w": "aquí.",
+         "start": 122.723,
+         "end": 123.019
+        }
+       ]
+      }
+     ],
+     "end": 123.019
+    }
+   ],
+   "end": 123.019
+  },
+  {
+   "id": "lucia3",
+   "start": 123.419,
+   "lines": [
+    {
+     "id": "n25",
+     "who": "narr",
+     "text": "For the first time all week, she smiles. And just like that, you've made a new best friend.",
+     "en": "",
+     "start": 123.419,
+     "sentences": [
+      {
+       "text": "For the first time all week, she smiles.",
+       "start": 123.419,
+       "end": 125.67,
+       "words": [
+        {
+         "w": "For",
+         "start": 123.419,
+         "end": 123.655
+        },
+        {
+         "w": "the",
+         "start": 123.655,
+         "end": 123.89
+        },
+        {
+         "w": "first",
+         "start": 123.89,
+         "end": 124.231
+        },
+        {
+         "w": "time",
+         "start": 124.231,
+         "end": 124.518
+        },
+        {
+         "w": "all",
+         "start": 124.518,
+         "end": 124.754
+        },
+        {
+         "w": "week,",
+         "start": 124.754,
+         "end": 125.042
+        },
+        {
+         "w": "she",
+         "start": 125.042,
+         "end": 125.277
+        },
+        {
+         "w": "smiles.",
+         "start": 125.277,
+         "end": 125.67
+        }
+       ]
+      },
+      {
+       "text": "And just like that, you've made a new best friend.",
+       "start": 125.93,
+       "end": 128.354,
+       "words": [
+        {
+         "w": "And",
+         "start": 125.93,
+         "end": 126.136
+        },
+        {
+         "w": "just",
+         "start": 126.136,
+         "end": 126.387
+        },
+        {
+         "w": "like",
+         "start": 126.387,
+         "end": 126.639
+        },
+        {
+         "w": "that,",
+         "start": 126.639,
+         "end": 126.89
+        },
+        {
+         "w": "you've",
+         "start": 126.89,
+         "end": 127.188
+        },
+        {
+         "w": "made",
+         "start": 127.188,
+         "end": 127.439
+        },
+        {
+         "w": "a",
+         "start": 127.439,
+         "end": 127.554
+        },
+        {
+         "w": "new",
+         "start": 127.554,
+         "end": 127.759
+        },
+        {
+         "w": "best",
+         "start": 127.759,
+         "end": 128.011
+        },
+        {
+         "w": "friend.",
+         "start": 128.011,
+         "end": 128.354
+        }
+       ]
+      }
+     ],
+     "end": 128.354
+    }
+   ],
+   "end": 128.354
+  },
+  {
+   "id": "words1",
+   "start": 129.254,
+   "lines": [
+    {
+     "id": "n26",
+     "who": "narr",
+     "text": "The more you listen, the more you discover. Some languages have words that English doesn't even have.",
+     "en": "",
+     "start": 129.254,
+     "sentences": [
+      {
+       "text": "The more you listen, the more you discover.",
+       "start": 129.254,
+       "end": 131.395,
+       "words": [
+        {
+         "w": "The",
+         "start": 129.254,
+         "end": 129.464
+        },
+        {
+         "w": "more",
+         "start": 129.464,
+         "end": 129.72
+        },
+        {
+         "w": "you",
+         "start": 129.72,
+         "end": 129.929
+        },
+        {
+         "w": "listen,",
+         "start": 129.929,
+         "end": 130.278
+        },
+        {
+         "w": "the",
+         "start": 130.278,
+         "end": 130.488
+        },
+        {
+         "w": "more",
+         "start": 130.488,
+         "end": 130.744
+        },
+        {
+         "w": "you",
+         "start": 130.744,
+         "end": 130.953
+        },
+        {
+         "w": "discover.",
+         "start": 130.953,
+         "end": 131.395
+        }
+       ]
+      },
+      {
+       "text": "Some languages have words that English doesn't even have.",
+       "start": 131.655,
+       "end": 135.025,
+       "words": [
+        {
+         "w": "Some",
+         "start": 131.655,
+         "end": 131.962
+        },
+        {
+         "w": "languages",
+         "start": 131.962,
+         "end": 132.546
+        },
+        {
+         "w": "have",
+         "start": 132.546,
+         "end": 132.853
+        },
+        {
+         "w": "words",
+         "start": 132.853,
+         "end": 133.215
+        },
+        {
+         "w": "that",
+         "start": 133.215,
+         "end": 133.521
+        },
+        {
+         "w": "English",
+         "start": 133.521,
+         "end": 133.995
+        },
+        {
+         "w": "doesn't",
+         "start": 133.995,
+         "end": 134.412
+        },
+        {
+         "w": "even",
+         "start": 134.412,
+         "end": 134.719
+        },
+        {
+         "w": "have.",
+         "start": 134.719,
+         "end": 135.025
+        }
+       ]
+      }
+     ],
+     "end": 135.025
+    }
+   ],
+   "end": 135.025
+  },
+  {
+   "id": "words2",
+   "start": 135.425,
+   "lines": [
+    {
+     "id": "n27",
+     "who": "narr",
+     "text": "In Japanese, tsundoku means buying books... and never reading them.",
+     "en": "",
+     "start": 135.425,
+     "sentences": [
+      {
+       "text": "In Japanese, tsundoku means buying books...",
+       "start": 135.425,
+       "end": 138.176,
+       "words": [
+        {
+         "w": "In",
+         "start": 135.425,
+         "end": 135.649
+        },
+        {
+         "w": "Japanese,",
+         "start": 135.649,
+         "end": 136.257
+        },
+        {
+         "w": "tsundoku",
+         "start": 136.257,
+         "end": 136.865
+        },
+        {
+         "w": "means",
+         "start": 136.865,
+         "end": 137.28
+        },
+        {
+         "w": "buying",
+         "start": 137.28,
+         "end": 137.76
+        },
+        {
+         "w": "books...",
+         "start": 137.76,
+         "end": 138.176
+        }
+       ]
+      },
+      {
+       "text": "and never reading them.",
+       "start": 138.586,
+       "end": 139.81,
+       "words": [
+        {
+         "w": "and",
+         "start": 138.586,
+         "end": 138.806
+        },
+        {
+         "w": "never",
+         "start": 138.806,
+         "end": 139.125
+        },
+        {
+         "w": "reading",
+         "start": 139.125,
+         "end": 139.54
+        },
+        {
+         "w": "them.",
+         "start": 139.54,
+         "end": 139.81
+        }
+       ]
+      }
+     ],
+     "end": 139.81
+    }
+   ],
+   "end": 139.81
+  },
+  {
+   "id": "words3",
+   "start": 140.21,
+   "lines": [
+    {
+     "id": "n28",
+     "who": "narr",
+     "text": "In German, Kummerspeck, which literally means grief bacon, is the weight you gain from eating when you're sad.",
+     "en": "",
+     "start": 140.21,
+     "sentences": [
+      {
+       "text": "In German, Kummerspeck, which literally means grief bacon, is the weight you gain from eating when you're sad.",
+       "start": 140.21,
+       "end": 147.059,
+       "words": [
+        {
+         "w": "In",
+         "start": 140.21,
+         "end": 140.418
+        },
+        {
+         "w": "German,",
+         "start": 140.418,
+         "end": 140.865
+        },
+        {
+         "w": "Kummerspeck,",
+         "start": 140.865,
+         "end": 141.609
+        },
+        {
+         "w": "which",
+         "start": 141.609,
+         "end": 141.996
+        },
+        {
+         "w": "literally",
+         "start": 141.996,
+         "end": 142.622
+        },
+        {
+         "w": "means",
+         "start": 142.622,
+         "end": 143.009
+        },
+        {
+         "w": "grief",
+         "start": 143.009,
+         "end": 143.396
+        },
+        {
+         "w": "bacon,",
+         "start": 143.396,
+         "end": 143.783
+        },
+        {
+         "w": "is",
+         "start": 143.783,
+         "end": 143.992
+        },
+        {
+         "w": "the",
+         "start": 143.992,
+         "end": 144.26
+        },
+        {
+         "w": "weight",
+         "start": 144.26,
+         "end": 144.706
+        },
+        {
+         "w": "you",
+         "start": 144.706,
+         "end": 144.974
+        },
+        {
+         "w": "gain",
+         "start": 144.974,
+         "end": 145.302
+        },
+        {
+         "w": "from",
+         "start": 145.302,
+         "end": 145.629
+        },
+        {
+         "w": "eating",
+         "start": 145.629,
+         "end": 146.076
+        },
+        {
+         "w": "when",
+         "start": 146.076,
+         "end": 146.404
+        },
+        {
+         "w": "you're",
+         "start": 146.404,
+         "end": 146.791
+        },
+        {
+         "w": "sad.",
+         "start": 146.791,
+         "end": 147.059
+        }
+       ]
+      }
+     ],
+     "end": 147.059
+    }
+   ],
+   "end": 147.059
+  },
+  {
+   "id": "words4",
+   "start": 147.459,
+   "lines": [
+    {
+     "id": "n29",
+     "who": "narr",
+     "text": "And in Danish, hygge is that cozy feeling of candles, blankets, and hot chocolate on a cold night.",
+     "en": "",
+     "start": 147.459,
+     "sentences": [
+      {
+       "text": "And in Danish, hygge is that cozy feeling of candles, blankets, and hot chocolate on a cold night.",
+       "start": 147.459,
+       "end": 153.516,
+       "words": [
+        {
+         "w": "And",
+         "start": 147.459,
+         "end": 147.721
+        },
+        {
+         "w": "in",
+         "start": 147.721,
+         "end": 147.925
+        },
+        {
+         "w": "Danish,",
+         "start": 147.925,
+         "end": 148.362
+        },
+        {
+         "w": "hygge",
+         "start": 148.362,
+         "end": 148.74
+        },
+        {
+         "w": "is",
+         "start": 148.74,
+         "end": 148.944
+        },
+        {
+         "w": "that",
+         "start": 148.944,
+         "end": 149.264
+        },
+        {
+         "w": "cozy",
+         "start": 149.264,
+         "end": 149.585
+        },
+        {
+         "w": "feeling",
+         "start": 149.585,
+         "end": 150.08
+        },
+        {
+         "w": "of",
+         "start": 150.08,
+         "end": 150.284
+        },
+        {
+         "w": "candles,",
+         "start": 150.284,
+         "end": 150.779
+        },
+        {
+         "w": "blankets,",
+         "start": 150.779,
+         "end": 151.332
+        },
+        {
+         "w": "and",
+         "start": 151.332,
+         "end": 151.594
+        },
+        {
+         "w": "hot",
+         "start": 151.594,
+         "end": 151.856
+        },
+        {
+         "w": "chocolate",
+         "start": 151.856,
+         "end": 152.468
+        },
+        {
+         "w": "on",
+         "start": 152.468,
+         "end": 152.671
+        },
+        {
+         "w": "a",
+         "start": 152.671,
+         "end": 152.817
+        },
+        {
+         "w": "cold",
+         "start": 152.817,
+         "end": 153.137
+        },
+        {
+         "w": "night.",
+         "start": 153.137,
+         "end": 153.516
+        }
+       ]
+      }
+     ],
+     "end": 153.516
+    }
+   ],
+   "end": 153.516
+  },
+  {
+   "id": "words5",
+   "start": 153.916,
+   "lines": [
+    {
+     "id": "n30",
+     "who": "narr",
+     "text": "You start using all three. Your friends think you've lost it.",
+     "en": "",
+     "start": 153.916,
+     "sentences": [
+      {
+       "text": "You start using all three.",
+       "start": 153.916,
+       "end": 155.315,
+       "words": [
+        {
+         "w": "You",
+         "start": 153.916,
+         "end": 154.137
+        },
+        {
+         "w": "start",
+         "start": 154.137,
+         "end": 154.456
+        },
+        {
+         "w": "using",
+         "start": 154.456,
+         "end": 154.775
+        },
+        {
+         "w": "all",
+         "start": 154.775,
+         "end": 154.996
+        },
+        {
+         "w": "three.",
+         "start": 154.996,
+         "end": 155.315
+        }
+       ]
+      },
+      {
+       "text": "Your friends think you've lost it.",
+       "start": 155.575,
+       "end": 157.293,
+       "words": [
+        {
+         "w": "Your",
+         "start": 155.575,
+         "end": 155.837
+        },
+        {
+         "w": "friends",
+         "start": 155.837,
+         "end": 156.243
+        },
+        {
+         "w": "think",
+         "start": 156.243,
+         "end": 156.553
+        },
+        {
+         "w": "you've",
+         "start": 156.553,
+         "end": 156.864
+        },
+        {
+         "w": "lost",
+         "start": 156.864,
+         "end": 157.126
+        },
+        {
+         "w": "it.",
+         "start": 157.126,
+         "end": 157.293
+        }
+       ]
+      }
+     ],
+     "end": 157.293
+    }
+   ],
+   "end": 157.293
+  },
+  {
+   "id": "dir1",
+   "start": 158.093,
+   "lines": [
+    {
+     "id": "n31",
+     "who": "narr",
+     "text": "Then you learn about the Kuuk Thaayorre people of northern Australia. Their language has no words for left or right. They use north, south, east and west, for everything.",
+     "en": "",
+     "start": 158.093,
+     "sentences": [
+      {
+       "text": "Then you learn about the Kuuk Thaayorre people of northern Australia.",
+       "start": 158.093,
+       "end": 161.852,
+       "words": [
+        {
+         "w": "Then",
+         "start": 158.093,
+         "end": 158.371
+        },
+        {
+         "w": "you",
+         "start": 158.371,
+         "end": 158.598
+        },
+        {
+         "w": "learn",
+         "start": 158.598,
+         "end": 158.926
+        },
+        {
+         "w": "about",
+         "start": 158.926,
+         "end": 159.254
+        },
+        {
+         "w": "the",
+         "start": 159.254,
+         "end": 159.481
+        },
+        {
+         "w": "Kuuk",
+         "start": 159.481,
+         "end": 159.758
+        },
+        {
+         "w": "Thaayorre",
+         "start": 159.758,
+         "end": 160.288
+        },
+        {
+         "w": "people",
+         "start": 160.288,
+         "end": 160.667
+        },
+        {
+         "w": "of",
+         "start": 160.667,
+         "end": 160.843
+        },
+        {
+         "w": "northern",
+         "start": 160.843,
+         "end": 161.323
+        },
+        {
+         "w": "Australia.",
+         "start": 161.323,
+         "end": 161.852
+        }
+       ]
+      },
+      {
+       "text": "Their language has no words for left or right.",
+       "start": 162.112,
+       "end": 164.777,
+       "words": [
+        {
+         "w": "Their",
+         "start": 162.112,
+         "end": 162.455
+        },
+        {
+         "w": "language",
+         "start": 162.455,
+         "end": 162.957
+        },
+        {
+         "w": "has",
+         "start": 162.957,
+         "end": 163.194
+        },
+        {
+         "w": "no",
+         "start": 163.194,
+         "end": 163.379
+        },
+        {
+         "w": "words",
+         "start": 163.379,
+         "end": 163.722
+        },
+        {
+         "w": "for",
+         "start": 163.722,
+         "end": 163.959
+        },
+        {
+         "w": "left",
+         "start": 163.959,
+         "end": 164.249
+        },
+        {
+         "w": "or",
+         "start": 164.249,
+         "end": 164.434
+        },
+        {
+         "w": "right.",
+         "start": 164.434,
+         "end": 164.777
+        }
+       ]
+      },
+      {
+       "text": "They use north, south, east and west, for everything.",
+       "start": 165.037,
+       "end": 168.256,
+       "words": [
+        {
+         "w": "They",
+         "start": 165.037,
+         "end": 165.362
+        },
+        {
+         "w": "use",
+         "start": 165.362,
+         "end": 165.628
+        },
+        {
+         "w": "north,",
+         "start": 165.628,
+         "end": 166.012
+        },
+        {
+         "w": "south,",
+         "start": 166.012,
+         "end": 166.395
+        },
+        {
+         "w": "east",
+         "start": 166.395,
+         "end": 166.72
+        },
+        {
+         "w": "and",
+         "start": 166.72,
+         "end": 166.986
+        },
+        {
+         "w": "west,",
+         "start": 166.986,
+         "end": 167.311
+        },
+        {
+         "w": "for",
+         "start": 167.311,
+         "end": 167.577
+        },
+        {
+         "w": "everything.",
+         "start": 167.577,
+         "end": 168.256
+        }
+       ]
+      }
+     ],
+     "end": 168.256
+    }
+   ],
+   "end": 168.256
+  },
+  {
+   "id": "dir2",
+   "start": 168.656,
+   "lines": [
+    {
+     "id": "n32",
+     "who": "narr",
+     "text": "So instead of, there's an ant on your left leg, they'd say, there's an ant on your south-west leg.",
+     "en": "",
+     "start": 168.656,
+     "sentences": [
+      {
+       "text": "So instead of, there's an ant on your left leg, they'd say, there's an ant on your south-west leg.",
+       "start": 168.656,
+       "end": 173.935,
+       "words": [
+        {
+         "w": "So",
+         "start": 168.656,
+         "end": 168.84
+        },
+        {
+         "w": "instead",
+         "start": 168.84,
+         "end": 169.286
+        },
+        {
+         "w": "of,",
+         "start": 169.286,
+         "end": 169.47
+        },
+        {
+         "w": "there's",
+         "start": 169.47,
+         "end": 169.864
+        },
+        {
+         "w": "an",
+         "start": 169.864,
+         "end": 170.048
+        },
+        {
+         "w": "ant",
+         "start": 170.048,
+         "end": 170.284
+        },
+        {
+         "w": "on",
+         "start": 170.284,
+         "end": 170.468
+        },
+        {
+         "w": "your",
+         "start": 170.468,
+         "end": 170.757
+        },
+        {
+         "w": "left",
+         "start": 170.757,
+         "end": 171.046
+        },
+        {
+         "w": "leg,",
+         "start": 171.046,
+         "end": 171.282
+        },
+        {
+         "w": "they'd",
+         "start": 171.282,
+         "end": 171.624
+        },
+        {
+         "w": "say,",
+         "start": 171.624,
+         "end": 171.86
+        },
+        {
+         "w": "there's",
+         "start": 171.86,
+         "end": 172.254
+        },
+        {
+         "w": "an",
+         "start": 172.254,
+         "end": 172.438
+        },
+        {
+         "w": "ant",
+         "start": 172.438,
+         "end": 172.674
+        },
+        {
+         "w": "on",
+         "start": 172.674,
+         "end": 172.858
+        },
+        {
+         "w": "your",
+         "start": 172.858,
+         "end": 173.147
+        },
+        {
+         "w": "south-west",
+         "start": 173.147,
+         "end": 173.698
+        },
+        {
+         "w": "leg.",
+         "start": 173.698,
+         "end": 173.935
+        }
+       ]
+      }
+     ],
+     "end": 173.935
+    }
+   ],
+   "end": 173.935
+  },
+  {
+   "id": "dir3",
+   "start": 174.335,
+   "lines": [
+    {
+     "id": "n33",
+     "who": "narr",
+     "text": "Which is great... until you try it in P.E., and the whole class runs in different directions.",
+     "en": "",
+     "start": 174.335,
+     "sentences": [
+      {
+       "text": "Which is great...",
+       "start": 174.335,
+       "end": 175.392,
+       "words": [
+        {
+         "w": "Which",
+         "start": 174.335,
+         "end": 174.751
+        },
+        {
+         "w": "is",
+         "start": 174.751,
+         "end": 174.976
+        },
+        {
+         "w": "great...",
+         "start": 174.976,
+         "end": 175.392
+        }
+       ]
+      },
+      {
+       "text": "until you try it in P. E.",
+       "start": 175.802,
+       "end": 177.629,
+       "words": [
+        {
+         "w": "until",
+         "start": 175.802,
+         "end": 176.234
+        },
+        {
+         "w": "you",
+         "start": 176.234,
+         "end": 176.533
+        },
+        {
+         "w": "try",
+         "start": 176.533,
+         "end": 176.832
+        },
+        {
+         "w": "it",
+         "start": 176.832,
+         "end": 177.064
+        },
+        {
+         "w": "in",
+         "start": 177.064,
+         "end": 177.297
+        },
+        {
+         "w": "P.",
+         "start": 177.297,
+         "end": 177.463
+        },
+        {
+         "w": "E.",
+         "start": 177.463,
+         "end": 177.629
+        }
+       ]
+      },
+      {
+       "text": ", and the whole class runs in different directions.",
+       "start": 177.889,
+       "end": 180.439,
+       "words": [
+        {
+         "w": ",",
+         "start": 177.889,
+         "end": 178.003
+        },
+        {
+         "w": "and",
+         "start": 178.003,
+         "end": 178.21
+        },
+        {
+         "w": "the",
+         "start": 178.21,
+         "end": 178.417
+        },
+        {
+         "w": "whole",
+         "start": 178.417,
+         "end": 178.716
+        },
+        {
+         "w": "class",
+         "start": 178.716,
+         "end": 179.014
+        },
+        {
+         "w": "runs",
+         "start": 179.014,
+         "end": 179.267
+        },
+        {
+         "w": "in",
+         "start": 179.267,
+         "end": 179.428
+        },
+        {
+         "w": "different",
+         "start": 179.428,
+         "end": 179.91
+        },
+        {
+         "w": "directions.",
+         "start": 179.91,
+         "end": 180.439
+        }
+       ]
+      }
+     ],
+     "end": 180.439
+    }
+   ],
+   "end": 180.439
+  },
+  {
+   "id": "rest1",
+   "start": 181.339,
+   "lines": [
+    {
+     "id": "n34",
+     "who": "narr",
+     "text": "That evening, your family goes out for dinner at an Indian restaurant. Two waiters are chatting in Hindi by the kitchen.",
+     "en": "",
+     "start": 181.339,
+     "sentences": [
+      {
+       "text": "That evening, your family goes out for dinner at an Indian restaurant.",
+       "start": 181.339,
+       "end": 185.139,
+       "words": [
+        {
+         "w": "That",
+         "start": 181.339,
+         "end": 181.617
+        },
+        {
+         "w": "evening,",
+         "start": 181.617,
+         "end": 182.048
+        },
+        {
+         "w": "your",
+         "start": 182.048,
+         "end": 182.327
+        },
+        {
+         "w": "family",
+         "start": 182.327,
+         "end": 182.707
+        },
+        {
+         "w": "goes",
+         "start": 182.707,
+         "end": 182.985
+        },
+        {
+         "w": "out",
+         "start": 182.985,
+         "end": 183.213
+        },
+        {
+         "w": "for",
+         "start": 183.213,
+         "end": 183.442
+        },
+        {
+         "w": "dinner",
+         "start": 183.442,
+         "end": 183.822
+        },
+        {
+         "w": "at",
+         "start": 183.822,
+         "end": 183.999
+        },
+        {
+         "w": "an",
+         "start": 183.999,
+         "end": 184.176
+        },
+        {
+         "w": "Indian",
+         "start": 184.176,
+         "end": 184.556
+        },
+        {
+         "w": "restaurant.",
+         "start": 184.556,
+         "end": 185.139
+        }
+       ]
+      },
+      {
+       "text": "Two waiters are chatting in Hindi by the kitchen.",
+       "start": 185.399,
+       "end": 188.032,
+       "words": [
+        {
+         "w": "Two",
+         "start": 185.399,
+         "end": 185.621
+        },
+        {
+         "w": "waiters",
+         "start": 185.621,
+         "end": 186.039
+        },
+        {
+         "w": "are",
+         "start": 186.039,
+         "end": 186.26
+        },
+        {
+         "w": "chatting",
+         "start": 186.26,
+         "end": 186.728
+        },
+        {
+         "w": "in",
+         "start": 186.728,
+         "end": 186.9
+        },
+        {
+         "w": "Hindi",
+         "start": 186.9,
+         "end": 187.22
+        },
+        {
+         "w": "by",
+         "start": 187.22,
+         "end": 187.392
+        },
+        {
+         "w": "the",
+         "start": 187.392,
+         "end": 187.614
+        },
+        {
+         "w": "kitchen.",
+         "start": 187.614,
+         "end": 188.032
+        }
+       ]
+      }
+     ],
+     "end": 188.032
+    },
+    {
+     "id": "hi2",
+     "who": "hf_alpha",
+     "text": "टेबल पाँच वाला बच्चा तीसरी बार नान मँगा रहा है!",
+     "en": "The kid at table five is ordering naan for the third time!",
+     "start": 188.332,
+     "sentences": [
+      {
+       "text": "टेबल पाँच वाला बच्चा तीसरी बार नान मँगा रहा है!",
+       "start": 188.332,
+       "end": 191.984,
+       "words": [
+        {
+         "w": "टेबल",
+         "start": 188.332,
+         "end": 188.776
+        },
+        {
+         "w": "पाँच",
+         "start": 188.776,
+         "end": 189.122
+        },
+        {
+         "w": "वाला",
+         "start": 189.122,
+         "end": 189.467
+        },
+        {
+         "w": "बच्चा",
+         "start": 189.467,
+         "end": 189.911
+        },
+        {
+         "w": "तीसरी",
+         "start": 189.911,
+         "end": 190.355
+        },
+        {
+         "w": "बार",
+         "start": 190.355,
+         "end": 190.701
+        },
+        {
+         "w": "नान",
+         "start": 190.701,
+         "end": 191.046
+        },
+        {
+         "w": "मँगा",
+         "start": 191.046,
+         "end": 191.392
+        },
+        {
+         "w": "रहा",
+         "start": 191.392,
+         "end": 191.737
+        },
+        {
+         "w": "है!",
+         "start": 191.737,
+         "end": 191.984
+        }
+       ]
+      }
+     ],
+     "end": 191.984
+    },
+    {
+     "id": "hi3",
+     "who": "hm_omega",
+     "text": "उसे और दे दो, बहुत भूखा लगता है।",
+     "en": "Give him more, he looks really hungry.",
+     "start": 192.184,
+     "sentences": [
+      {
+       "text": "उसे और दे दो, बहुत भूखा लगता है।",
+       "start": 192.184,
+       "end": 195.082,
+       "words": [
+        {
+         "w": "उसे",
+         "start": 192.184,
+         "end": 192.559
+        },
+        {
+         "w": "और",
+         "start": 192.559,
+         "end": 192.935
+        },
+        {
+         "w": "दे",
+         "start": 192.935,
+         "end": 193.204
+        },
+        {
+         "w": "दो,",
+         "start": 193.204,
+         "end": 193.472
+        },
+        {
+         "w": "बहुत",
+         "start": 193.472,
+         "end": 193.955
+        },
+        {
+         "w": "भूखा",
+         "start": 193.955,
+         "end": 194.331
+        },
+        {
+         "w": "लगता",
+         "start": 194.331,
+         "end": 194.814
+        },
+        {
+         "w": "है।",
+         "start": 194.814,
+         "end": 195.082
+        }
+       ]
+      }
+     ],
+     "end": 195.082
+    }
+   ],
+   "end": 195.082
+  },
+  {
+   "id": "rest2",
+   "start": 195.482,
+   "lines": [
+    {
+     "id": "n37",
+     "who": "narr",
+     "text": "You turn around and thank them, in Hindi. The waiters freeze. Then they bring you free dessert.",
+     "en": "",
+     "start": 195.482,
+     "sentences": [
+      {
+       "text": "You turn around and thank them, in Hindi.",
+       "start": 195.482,
+       "end": 197.6,
+       "words": [
+        {
+         "w": "You",
+         "start": 195.482,
+         "end": 195.699
+        },
+        {
+         "w": "turn",
+         "start": 195.699,
+         "end": 195.964
+        },
+        {
+         "w": "around",
+         "start": 195.964,
+         "end": 196.324
+        },
+        {
+         "w": "and",
+         "start": 196.324,
+         "end": 196.541
+        },
+        {
+         "w": "thank",
+         "start": 196.541,
+         "end": 196.854
+        },
+        {
+         "w": "them,",
+         "start": 196.854,
+         "end": 197.119
+        },
+        {
+         "w": "in",
+         "start": 197.119,
+         "end": 197.287
+        },
+        {
+         "w": "Hindi.",
+         "start": 197.287,
+         "end": 197.6
+        }
+       ]
+      },
+      {
+       "text": "The waiters freeze.",
+       "start": 197.86,
+       "end": 198.94,
+       "words": [
+        {
+         "w": "The",
+         "start": 197.86,
+         "end": 198.097
+        },
+        {
+         "w": "waiters",
+         "start": 198.097,
+         "end": 198.545
+        },
+        {
+         "w": "freeze.",
+         "start": 198.545,
+         "end": 198.94
+        }
+       ]
+      },
+      {
+       "text": "Then they bring you free dessert.",
+       "start": 199.2,
+       "end": 200.822,
+       "words": [
+        {
+         "w": "Then",
+         "start": 199.2,
+         "end": 199.448
+        },
+        {
+         "w": "they",
+         "start": 199.448,
+         "end": 199.696
+        },
+        {
+         "w": "bring",
+         "start": 199.696,
+         "end": 199.988
+        },
+        {
+         "w": "you",
+         "start": 199.988,
+         "end": 200.191
+        },
+        {
+         "w": "free",
+         "start": 200.191,
+         "end": 200.439
+        },
+        {
+         "w": "dessert.",
+         "start": 200.439,
+         "end": 200.822
+        }
+       ]
+      }
+     ],
+     "end": 200.822
+    }
+   ],
+   "end": 200.822
+  },
+  {
+   "id": "fame1",
+   "start": 201.722,
+   "lines": [
+    {
+     "id": "n38",
+     "who": "narr",
+     "text": "Your little brother films the whole thing. By morning, the video has twenty million views.",
+     "en": "",
+     "start": 201.722,
+     "sentences": [
+      {
+       "text": "Your little brother films the whole thing.",
+       "start": 201.722,
+       "end": 203.671,
+       "words": [
+        {
+         "w": "Your",
+         "start": 201.722,
+         "end": 201.957
+        },
+        {
+         "w": "little",
+         "start": 201.957,
+         "end": 202.279
+        },
+        {
+         "w": "brother",
+         "start": 202.279,
+         "end": 202.643
+        },
+        {
+         "w": "films",
+         "start": 202.643,
+         "end": 202.921
+        },
+        {
+         "w": "the",
+         "start": 202.921,
+         "end": 203.114
+        },
+        {
+         "w": "whole",
+         "start": 203.114,
+         "end": 203.392
+        },
+        {
+         "w": "thing.",
+         "start": 203.392,
+         "end": 203.671
+        }
+       ]
+      },
+      {
+       "text": "By morning, the video has twenty million views.",
+       "start": 203.931,
+       "end": 206.556,
+       "words": [
+        {
+         "w": "By",
+         "start": 203.931,
+         "end": 204.115
+        },
+        {
+         "w": "morning,",
+         "start": 204.115,
+         "end": 204.561
+        },
+        {
+         "w": "the",
+         "start": 204.561,
+         "end": 204.797
+        },
+        {
+         "w": "video",
+         "start": 204.797,
+         "end": 205.138
+        },
+        {
+         "w": "has",
+         "start": 205.138,
+         "end": 205.374
+        },
+        {
+         "w": "twenty",
+         "start": 205.374,
+         "end": 205.768
+        },
+        {
+         "w": "million",
+         "start": 205.768,
+         "end": 206.214
+        },
+        {
+         "w": "views.",
+         "start": 206.214,
+         "end": 206.556
+        }
+       ]
+      }
+     ],
+     "end": 206.556
+    }
+   ],
+   "end": 206.556
+  },
+  {
+   "id": "fame2",
+   "start": 206.956,
+   "lines": [
+    {
+     "id": "n39",
+     "who": "narr",
+     "text": "TV channels from Brazil, Japan and Egypt want interviews, and you do every single one in their own language.",
+     "en": "",
+     "start": 206.956,
+     "sentences": [
+      {
+       "text": "TV channels from Brazil, Japan and Egypt want interviews, and you do every single one in their own language.",
+       "start": 206.956,
+       "end": 213.903,
+       "words": [
+        {
+         "w": "TV",
+         "start": 206.956,
+         "end": 207.166
+        },
+        {
+         "w": "channels",
+         "start": 207.166,
+         "end": 207.738
+        },
+        {
+         "w": "from",
+         "start": 207.738,
+         "end": 208.068
+        },
+        {
+         "w": "Brazil,",
+         "start": 208.068,
+         "end": 208.519
+        },
+        {
+         "w": "Japan",
+         "start": 208.519,
+         "end": 208.91
+        },
+        {
+         "w": "and",
+         "start": 208.91,
+         "end": 209.181
+        },
+        {
+         "w": "Egypt",
+         "start": 209.181,
+         "end": 209.572
+        },
+        {
+         "w": "want",
+         "start": 209.572,
+         "end": 209.903
+        },
+        {
+         "w": "interviews,",
+         "start": 209.903,
+         "end": 210.594
+        },
+        {
+         "w": "and",
+         "start": 210.594,
+         "end": 210.865
+        },
+        {
+         "w": "you",
+         "start": 210.865,
+         "end": 211.136
+        },
+        {
+         "w": "do",
+         "start": 211.136,
+         "end": 211.346
+        },
+        {
+         "w": "every",
+         "start": 211.346,
+         "end": 211.737
+        },
+        {
+         "w": "single",
+         "start": 211.737,
+         "end": 212.188
+        },
+        {
+         "w": "one",
+         "start": 212.188,
+         "end": 212.459
+        },
+        {
+         "w": "in",
+         "start": 212.459,
+         "end": 212.67
+        },
+        {
+         "w": "their",
+         "start": 212.67,
+         "end": 213.06
+        },
+        {
+         "w": "own",
+         "start": 213.06,
+         "end": 213.331
+        },
+        {
+         "w": "language.",
+         "start": 213.331,
+         "end": 213.903
+        }
+       ]
+      }
+     ],
+     "end": 213.903
+    }
+   ],
+   "end": 213.903
+  },
+  {
+   "id": "fame3",
+   "start": 214.303,
+   "lines": [
+    {
+     "id": "n40",
+     "who": "narr",
+     "text": "A translation company offers you a job. A world famous chef asks you to read his great-grandmother's secret recipes.",
+     "en": "",
+     "start": 214.303,
+     "sentences": [
+      {
+       "text": "A translation company offers you a job.",
+       "start": 214.303,
+       "end": 216.86,
+       "words": [
+        {
+         "w": "A",
+         "start": 214.303,
+         "end": 214.453
+        },
+        {
+         "w": "translation",
+         "start": 214.453,
+         "end": 215.205
+        },
+        {
+         "w": "company",
+         "start": 215.205,
+         "end": 215.717
+        },
+        {
+         "w": "offers",
+         "start": 215.717,
+         "end": 216.168
+        },
+        {
+         "w": "you",
+         "start": 216.168,
+         "end": 216.439
+        },
+        {
+         "w": "a",
+         "start": 216.439,
+         "end": 216.59
+        },
+        {
+         "w": "job.",
+         "start": 216.59,
+         "end": 216.86
+        }
+       ]
+      },
+      {
+       "text": "A world famous chef asks you to read his great-grandmother's secret recipes.",
+       "start": 217.12,
+       "end": 221.824,
+       "words": [
+        {
+         "w": "A",
+         "start": 217.12,
+         "end": 217.267
+        },
+        {
+         "w": "world",
+         "start": 217.267,
+         "end": 217.65
+        },
+        {
+         "w": "famous",
+         "start": 217.65,
+         "end": 218.091
+        },
+        {
+         "w": "chef",
+         "start": 218.091,
+         "end": 218.414
+        },
+        {
+         "w": "asks",
+         "start": 218.414,
+         "end": 218.737
+        },
+        {
+         "w": "you",
+         "start": 218.737,
+         "end": 219.002
+        },
+        {
+         "w": "to",
+         "start": 219.002,
+         "end": 219.208
+        },
+        {
+         "w": "read",
+         "start": 219.208,
+         "end": 219.531
+        },
+        {
+         "w": "his",
+         "start": 219.531,
+         "end": 219.796
+        },
+        {
+         "w": "great-grandmother's",
+         "start": 219.796,
+         "end": 220.883
+        },
+        {
+         "w": "secret",
+         "start": 220.883,
+         "end": 221.324
+        },
+        {
+         "w": "recipes.",
+         "start": 221.324,
+         "end": 221.824
+        }
+       ]
+      }
+     ],
+     "end": 221.824
+    }
+   ],
+   "end": 221.824
+  },
+  {
+   "id": "over1",
+   "start": 222.724,
+   "lines": [
+    {
+     "id": "n41",
+     "who": "narr",
+     "text": "But then... things start to go wrong.",
+     "en": "",
+     "start": 222.724,
+     "sentences": [
+      {
+       "text": "But then...",
+       "start": 222.724,
+       "end": 223.472,
+       "words": [
+        {
+         "w": "But",
+         "start": 222.724,
+         "end": 223.061
+        },
+        {
+         "w": "then...",
+         "start": 223.061,
+         "end": 223.472
+        }
+       ]
+      },
+      {
+       "text": "things start to go wrong.",
+       "start": 223.882,
+       "end": 225.258,
+       "words": [
+        {
+         "w": "things",
+         "start": 223.882,
+         "end": 224.257
+        },
+        {
+         "w": "start",
+         "start": 224.257,
+         "end": 224.582
+        },
+        {
+         "w": "to",
+         "start": 224.582,
+         "end": 224.758
+        },
+        {
+         "w": "go",
+         "start": 224.758,
+         "end": 224.933
+        },
+        {
+         "w": "wrong.",
+         "start": 224.933,
+         "end": 225.258
+        }
+       ]
+      }
+     ],
+     "end": 225.258
+    }
+   ],
+   "end": 225.258
+  },
+  {
+   "id": "over2",
+   "start": 225.658,
+   "lines": [
+    {
+     "id": "n42",
+     "who": "narr",
+     "text": "Walk through a busy city, and you don't just hear noise anymore. You hear everything. Every argument. Every secret. Every complaint.",
+     "en": "",
+     "start": 225.658,
+     "sentences": [
+      {
+       "text": "Walk through a busy city, and you don't just hear noise anymore.",
+       "start": 225.658,
+       "end": 228.976,
+       "words": [
+        {
+         "w": "Walk",
+         "start": 225.658,
+         "end": 225.926
+        },
+        {
+         "w": "through",
+         "start": 225.926,
+         "end": 226.341
+        },
+        {
+         "w": "a",
+         "start": 226.341,
+         "end": 226.463
+        },
+        {
+         "w": "busy",
+         "start": 226.463,
+         "end": 226.731
+        },
+        {
+         "w": "city,",
+         "start": 226.731,
+         "end": 227.0
+        },
+        {
+         "w": "and",
+         "start": 227.0,
+         "end": 227.219
+        },
+        {
+         "w": "you",
+         "start": 227.219,
+         "end": 227.439
+        },
+        {
+         "w": "don't",
+         "start": 227.439,
+         "end": 227.707
+        },
+        {
+         "w": "just",
+         "start": 227.707,
+         "end": 227.975
+        },
+        {
+         "w": "hear",
+         "start": 227.975,
+         "end": 228.244
+        },
+        {
+         "w": "noise",
+         "start": 228.244,
+         "end": 228.561
+        },
+        {
+         "w": "anymore.",
+         "start": 228.561,
+         "end": 228.976
+        }
+       ]
+      },
+      {
+       "text": "You hear everything.",
+       "start": 229.236,
+       "end": 230.343,
+       "words": [
+        {
+         "w": "You",
+         "start": 229.236,
+         "end": 229.467
+        },
+        {
+         "w": "hear",
+         "start": 229.467,
+         "end": 229.751
+        },
+        {
+         "w": "everything.",
+         "start": 229.751,
+         "end": 230.343
+        }
+       ]
+      },
+      {
+       "text": "Every argument.",
+       "start": 230.603,
+       "end": 231.603,
+       "words": [
+        {
+         "w": "Every",
+         "start": 230.603,
+         "end": 231.009
+        },
+        {
+         "w": "argument.",
+         "start": 231.009,
+         "end": 231.603
+        }
+       ]
+      },
+      {
+       "text": "Every secret.",
+       "start": 231.863,
+       "end": 232.823,
+       "words": [
+        {
+         "w": "Every",
+         "start": 231.863,
+         "end": 232.308
+        },
+        {
+         "w": "secret.",
+         "start": 232.308,
+         "end": 232.823
+        }
+       ]
+      },
+      {
+       "text": "Every complaint.",
+       "start": 233.083,
+       "end": 234.099,
+       "words": [
+        {
+         "w": "Every",
+         "start": 233.083,
+         "end": 233.471
+        },
+        {
+         "w": "complaint.",
+         "start": 233.471,
+         "end": 234.099
+        }
+       ]
+      }
+     ],
+     "end": 234.099
+    },
+    {
+     "id": "n43",
+     "who": "narr",
+     "text": "That couple is breaking up. That man forgot his wife's birthday. That lady thinks your shoes are ugly.",
+     "en": "",
+     "start": 234.399,
+     "sentences": [
+      {
+       "text": "That couple is breaking up.",
+       "start": 234.399,
+       "end": 235.889,
+       "words": [
+        {
+         "w": "That",
+         "start": 234.399,
+         "end": 234.676
+        },
+        {
+         "w": "couple",
+         "start": 234.676,
+         "end": 235.055
+        },
+        {
+         "w": "is",
+         "start": 235.055,
+         "end": 235.232
+        },
+        {
+         "w": "breaking",
+         "start": 235.232,
+         "end": 235.712
+        },
+        {
+         "w": "up.",
+         "start": 235.712,
+         "end": 235.889
+        }
+       ]
+      },
+      {
+       "text": "That man forgot his wife's birthday.",
+       "start": 236.149,
+       "end": 238.142,
+       "words": [
+        {
+         "w": "That",
+         "start": 236.149,
+         "end": 236.437
+        },
+        {
+         "w": "man",
+         "start": 236.437,
+         "end": 236.673
+        },
+        {
+         "w": "forgot",
+         "start": 236.673,
+         "end": 237.067
+        },
+        {
+         "w": "his",
+         "start": 237.067,
+         "end": 237.303
+        },
+        {
+         "w": "wife's",
+         "start": 237.303,
+         "end": 237.644
+        },
+        {
+         "w": "birthday.",
+         "start": 237.644,
+         "end": 238.142
+        }
+       ]
+      },
+      {
+       "text": "That lady thinks your shoes are ugly.",
+       "start": 238.402,
+       "end": 240.255,
+       "words": [
+        {
+         "w": "That",
+         "start": 238.402,
+         "end": 238.654
+        },
+        {
+         "w": "lady",
+         "start": 238.654,
+         "end": 238.905
+        },
+        {
+         "w": "thinks",
+         "start": 238.905,
+         "end": 239.248
+        },
+        {
+         "w": "your",
+         "start": 239.248,
+         "end": 239.5
+        },
+        {
+         "w": "shoes",
+         "start": 239.5,
+         "end": 239.797
+        },
+        {
+         "w": "are",
+         "start": 239.797,
+         "end": 240.003
+        },
+        {
+         "w": "ugly.",
+         "start": 240.003,
+         "end": 240.255
+        }
+       ]
+      }
+     ],
+     "end": 240.255
+    }
+   ],
+   "end": 240.255
+  },
+  {
+   "id": "over3",
+   "start": 240.655,
+   "lines": [
+    {
+     "id": "n44",
+     "who": "narr",
+     "text": "And there's no off switch. You can't stop understanding. Your brain feels like a radio, playing seven thousand stations at once.",
+     "en": "",
+     "start": 240.655,
+     "sentences": [
+      {
+       "text": "And there's no off switch.",
+       "start": 240.655,
+       "end": 241.988,
+       "words": [
+        {
+         "w": "And",
+         "start": 240.655,
+         "end": 240.873
+        },
+        {
+         "w": "there's",
+         "start": 240.873,
+         "end": 241.237
+        },
+        {
+         "w": "no",
+         "start": 241.237,
+         "end": 241.406
+        },
+        {
+         "w": "off",
+         "start": 241.406,
+         "end": 241.624
+        },
+        {
+         "w": "switch.",
+         "start": 241.624,
+         "end": 241.988
+        }
+       ]
+      },
+      {
+       "text": "You can't stop understanding.",
+       "start": 242.248,
+       "end": 243.843,
+       "words": [
+        {
+         "w": "You",
+         "start": 242.248,
+         "end": 242.487
+        },
+        {
+         "w": "can't",
+         "start": 242.487,
+         "end": 242.779
+        },
+        {
+         "w": "stop",
+         "start": 242.779,
+         "end": 243.072
+        },
+        {
+         "w": "understanding.",
+         "start": 243.072,
+         "end": 243.843
+        }
+       ]
+      },
+      {
+       "text": "Your brain feels like a radio, playing seven thousand stations at once.",
+       "start": 244.103,
+       "end": 248.422,
+       "words": [
+        {
+         "w": "Your",
+         "start": 244.103,
+         "end": 244.415
+        },
+        {
+         "w": "brain",
+         "start": 244.415,
+         "end": 244.785
+        },
+        {
+         "w": "feels",
+         "start": 244.785,
+         "end": 245.154
+        },
+        {
+         "w": "like",
+         "start": 245.154,
+         "end": 245.467
+        },
+        {
+         "w": "a",
+         "start": 245.467,
+         "end": 245.609
+        },
+        {
+         "w": "radio,",
+         "start": 245.609,
+         "end": 245.978
+        },
+        {
+         "w": "playing",
+         "start": 245.978,
+         "end": 246.461
+        },
+        {
+         "w": "seven",
+         "start": 246.461,
+         "end": 246.831
+        },
+        {
+         "w": "thousand",
+         "start": 246.831,
+         "end": 247.371
+        },
+        {
+         "w": "stations",
+         "start": 247.371,
+         "end": 247.911
+        },
+        {
+         "w": "at",
+         "start": 247.911,
+         "end": 248.11
+        },
+        {
+         "w": "once.",
+         "start": 248.11,
+         "end": 248.422
+        }
+       ]
+      }
+     ],
+     "end": 248.422
+    }
+   ],
+   "end": 248.422
+  },
+  {
+   "id": "gom1",
+   "start": 249.422,
+   "lines": [
+    {
+     "id": "n45",
+     "who": "narr",
+     "text": "So you need a break. Your family flies to La Gomera, a quiet island in Spain's Canary Islands, off the coast of Africa.",
+     "en": "",
+     "start": 249.422,
+     "sentences": [
+      {
+       "text": "So you need a break.",
+       "start": 249.422,
+       "end": 250.555,
+       "words": [
+        {
+         "w": "So",
+         "start": 249.422,
+         "end": 249.599
+        },
+        {
+         "w": "you",
+         "start": 249.599,
+         "end": 249.825
+        },
+        {
+         "w": "need",
+         "start": 249.825,
+         "end": 250.102
+        },
+        {
+         "w": "a",
+         "start": 250.102,
+         "end": 250.228
+        },
+        {
+         "w": "break.",
+         "start": 250.228,
+         "end": 250.555
+        }
+       ]
+      },
+      {
+       "text": "Your family flies to La Gomera, a quiet island in Spain's Canary Islands, off the coast of Africa.",
+       "start": 250.815,
+       "end": 257.539,
+       "words": [
+        {
+         "w": "Your",
+         "start": 250.815,
+         "end": 251.17
+        },
+        {
+         "w": "family",
+         "start": 251.17,
+         "end": 251.655
+        },
+        {
+         "w": "flies",
+         "start": 251.655,
+         "end": 252.075
+        },
+        {
+         "w": "to",
+         "start": 252.075,
+         "end": 252.302
+        },
+        {
+         "w": "La",
+         "start": 252.302,
+         "end": 252.528
+        },
+        {
+         "w": "Gomera,",
+         "start": 252.528,
+         "end": 253.013
+        },
+        {
+         "w": "a",
+         "start": 253.013,
+         "end": 253.175
+        },
+        {
+         "w": "quiet",
+         "start": 253.175,
+         "end": 253.595
+        },
+        {
+         "w": "island",
+         "start": 253.595,
+         "end": 254.08
+        },
+        {
+         "w": "in",
+         "start": 254.08,
+         "end": 254.306
+        },
+        {
+         "w": "Spain's",
+         "start": 254.306,
+         "end": 254.791
+        },
+        {
+         "w": "Canary",
+         "start": 254.791,
+         "end": 255.276
+        },
+        {
+         "w": "Islands,",
+         "start": 255.276,
+         "end": 255.825
+        },
+        {
+         "w": "off",
+         "start": 255.825,
+         "end": 256.116
+        },
+        {
+         "w": "the",
+         "start": 256.116,
+         "end": 256.407
+        },
+        {
+         "w": "coast",
+         "start": 256.407,
+         "end": 256.827
+        },
+        {
+         "w": "of",
+         "start": 256.827,
+         "end": 257.054
+        },
+        {
+         "w": "Africa.",
+         "start": 257.054,
+         "end": 257.539
+        }
+       ]
+      }
+     ],
+     "end": 257.539
+    }
+   ],
+   "end": 257.539
+  },
+  {
+   "id": "gom2",
+   "start": 257.939,
+   "lines": [
+    {
+     "id": "n46",
+     "who": "narr",
+     "text": "On a mountain path, you hear something strange. Two shepherds, whistling to each other across a deep valley.",
+     "en": "",
+     "start": 257.939,
+     "sentences": [
+      {
+       "text": "On a mountain path, you hear something strange.",
+       "start": 257.939,
+       "end": 260.455,
+       "words": [
+        {
+         "w": "On",
+         "start": 257.939,
+         "end": 258.115
+        },
+        {
+         "w": "a",
+         "start": 258.115,
+         "end": 258.241
+        },
+        {
+         "w": "mountain",
+         "start": 258.241,
+         "end": 258.719
+        },
+        {
+         "w": "path,",
+         "start": 258.719,
+         "end": 258.996
+        },
+        {
+         "w": "you",
+         "start": 258.996,
+         "end": 259.222
+        },
+        {
+         "w": "hear",
+         "start": 259.222,
+         "end": 259.499
+        },
+        {
+         "w": "something",
+         "start": 259.499,
+         "end": 260.028
+        },
+        {
+         "w": "strange.",
+         "start": 260.028,
+         "end": 260.455
+        }
+       ]
+      },
+      {
+       "text": "Two shepherds, whistling to each other across a deep valley.",
+       "start": 260.715,
+       "end": 264.054,
+       "words": [
+        {
+         "w": "Two",
+         "start": 260.715,
+         "end": 260.95
+        },
+        {
+         "w": "shepherds,",
+         "start": 260.95,
+         "end": 261.498
+        },
+        {
+         "w": "whistling",
+         "start": 261.498,
+         "end": 262.046
+        },
+        {
+         "w": "to",
+         "start": 262.046,
+         "end": 262.228
+        },
+        {
+         "w": "each",
+         "start": 262.228,
+         "end": 262.515
+        },
+        {
+         "w": "other",
+         "start": 262.515,
+         "end": 262.854
+        },
+        {
+         "w": "across",
+         "start": 262.854,
+         "end": 263.245
+        },
+        {
+         "w": "a",
+         "start": 263.245,
+         "end": 263.376
+        },
+        {
+         "w": "deep",
+         "start": 263.376,
+         "end": 263.663
+        },
+        {
+         "w": "valley.",
+         "start": 263.663,
+         "end": 264.054
+        }
+       ]
+      }
+     ],
+     "end": 264.054
+    }
+   ],
+   "end": 264.054
+  },
+  {
+   "id": "gom3",
+   "start": 265.654,
+   "lines": [
+    {
+     "id": "n47",
+     "who": "narr",
+     "text": "And you understand them. This is Silbo Gomero, a real whistled language, used to send messages across the island's valleys. It's even protected by UNESCO.",
+     "en": "",
+     "start": 265.654,
+     "sentences": [
+      {
+       "text": "And you understand them.",
+       "start": 265.654,
+       "end": 266.834,
+       "words": [
+        {
+         "w": "And",
+         "start": 265.654,
+         "end": 265.858
+        },
+        {
+         "w": "you",
+         "start": 265.858,
+         "end": 266.063
+        },
+        {
+         "w": "understand",
+         "start": 266.063,
+         "end": 266.585
+        },
+        {
+         "w": "them.",
+         "start": 266.585,
+         "end": 266.834
+        }
+       ]
+      },
+      {
+       "text": "This is Silbo Gomero, a real whistled language, used to send messages across the island's valleys.",
+       "start": 267.094,
+       "end": 273.547,
+       "words": [
+        {
+         "w": "This",
+         "start": 267.094,
+         "end": 267.439
+        },
+        {
+         "w": "is",
+         "start": 267.439,
+         "end": 267.658
+        },
+        {
+         "w": "Silbo",
+         "start": 267.658,
+         "end": 268.065
+        },
+        {
+         "w": "Gomero,",
+         "start": 268.065,
+         "end": 268.535
+        },
+        {
+         "w": "a",
+         "start": 268.535,
+         "end": 268.692
+        },
+        {
+         "w": "real",
+         "start": 268.692,
+         "end": 269.037
+        },
+        {
+         "w": "whistled",
+         "start": 269.037,
+         "end": 269.632
+        },
+        {
+         "w": "language,",
+         "start": 269.632,
+         "end": 270.227
+        },
+        {
+         "w": "used",
+         "start": 270.227,
+         "end": 270.571
+        },
+        {
+         "w": "to",
+         "start": 270.571,
+         "end": 270.791
+        },
+        {
+         "w": "send",
+         "start": 270.791,
+         "end": 271.135
+        },
+        {
+         "w": "messages",
+         "start": 271.135,
+         "end": 271.731
+        },
+        {
+         "w": "across",
+         "start": 271.731,
+         "end": 272.2
+        },
+        {
+         "w": "the",
+         "start": 272.2,
+         "end": 272.482
+        },
+        {
+         "w": "island's",
+         "start": 272.482,
+         "end": 273.015
+        },
+        {
+         "w": "valleys.",
+         "start": 273.015,
+         "end": 273.547
+        }
+       ]
+      },
+      {
+       "text": "It's even protected by UNESCO.",
+       "start": 273.807,
+       "end": 275.661,
+       "words": [
+        {
+         "w": "It's",
+         "start": 273.807,
+         "end": 274.072
+        },
+        {
+         "w": "even",
+         "start": 274.072,
+         "end": 274.396
+        },
+        {
+         "w": "protected",
+         "start": 274.396,
+         "end": 275.014
+        },
+        {
+         "w": "by",
+         "start": 275.014,
+         "end": 275.22
+        },
+        {
+         "w": "UNESCO.",
+         "start": 275.22,
+         "end": 275.661
+        }
+       ]
+      }
+     ],
+     "end": 275.661
+    }
+   ],
+   "end": 275.661
+  },
+  {
+   "id": "gom4",
+   "start": 276.061,
+   "lines": [
+    {
+     "id": "n48",
+     "who": "narr",
+     "text": "One shepherd whistles, dinner's ready! The other whistles back, coming!",
+     "en": "",
+     "start": 276.061,
+     "sentences": [
+      {
+       "text": "One shepherd whistles, dinner's ready!",
+       "start": 276.061,
+       "end": 278.17,
+       "words": [
+        {
+         "w": "One",
+         "start": 276.061,
+         "end": 276.308
+        },
+        {
+         "w": "shepherd",
+         "start": 276.308,
+         "end": 276.828
+        },
+        {
+         "w": "whistles,",
+         "start": 276.828,
+         "end": 277.349
+        },
+        {
+         "w": "dinner's",
+         "start": 277.349,
+         "end": 277.814
+        },
+        {
+         "w": "ready!",
+         "start": 277.814,
+         "end": 278.17
+        }
+       ]
+      },
+      {
+       "text": "The other whistles back, coming!",
+       "start": 278.43,
+       "end": 280.012,
+       "words": [
+        {
+         "w": "The",
+         "start": 278.43,
+         "end": 278.643
+        },
+        {
+         "w": "other",
+         "start": 278.643,
+         "end": 278.95
+        },
+        {
+         "w": "whistles",
+         "start": 278.95,
+         "end": 279.398
+        },
+        {
+         "w": "back,",
+         "start": 279.398,
+         "end": 279.658
+        },
+        {
+         "w": "coming!",
+         "start": 279.658,
+         "end": 280.012
+        }
+       ]
+      }
+     ],
+     "end": 280.012
+    }
+   ],
+   "end": 280.012
+  },
+  {
+   "id": "eld1",
+   "start": 281.012,
+   "lines": [
+    {
+     "id": "n49",
+     "who": "narr",
+     "text": "Back home, your teacher tells you something that stops you in your tracks. Around forty percent of the world's languages are endangered. Many have fewer than a thousand speakers left.",
+     "en": "",
+     "start": 281.012,
+     "sentences": [
+      {
+       "text": "Back home, your teacher tells you something that stops you in your tracks.",
+       "start": 281.012,
+       "end": 284.58,
+       "words": [
+        {
+         "w": "Back",
+         "start": 281.012,
+         "end": 281.259
+        },
+        {
+         "w": "home,",
+         "start": 281.259,
+         "end": 281.506
+        },
+        {
+         "w": "your",
+         "start": 281.506,
+         "end": 281.753
+        },
+        {
+         "w": "teacher",
+         "start": 281.753,
+         "end": 282.134
+        },
+        {
+         "w": "tells",
+         "start": 282.134,
+         "end": 282.426
+        },
+        {
+         "w": "you",
+         "start": 282.426,
+         "end": 282.628
+        },
+        {
+         "w": "something",
+         "start": 282.628,
+         "end": 283.099
+        },
+        {
+         "w": "that",
+         "start": 283.099,
+         "end": 283.346
+        },
+        {
+         "w": "stops",
+         "start": 283.346,
+         "end": 283.637
+        },
+        {
+         "w": "you",
+         "start": 283.637,
+         "end": 283.839
+        },
+        {
+         "w": "in",
+         "start": 283.839,
+         "end": 283.996
+        },
+        {
+         "w": "your",
+         "start": 283.996,
+         "end": 284.243
+        },
+        {
+         "w": "tracks.",
+         "start": 284.243,
+         "end": 284.58
+        }
+       ]
+      },
+      {
+       "text": "Around forty percent of the world's languages are endangered.",
+       "start": 284.84,
+       "end": 288.383,
+       "words": [
+        {
+         "w": "Around",
+         "start": 284.84,
+         "end": 285.252
+        },
+        {
+         "w": "forty",
+         "start": 285.252,
+         "end": 285.609
+        },
+        {
+         "w": "percent",
+         "start": 285.609,
+         "end": 286.076
+        },
+        {
+         "w": "of",
+         "start": 286.076,
+         "end": 286.268
+        },
+        {
+         "w": "the",
+         "start": 286.268,
+         "end": 286.515
+        },
+        {
+         "w": "world's",
+         "start": 286.515,
+         "end": 286.927
+        },
+        {
+         "w": "languages",
+         "start": 286.927,
+         "end": 287.504
+        },
+        {
+         "w": "are",
+         "start": 287.504,
+         "end": 287.751
+        },
+        {
+         "w": "endangered.",
+         "start": 287.751,
+         "end": 288.383
+        }
+       ]
+      },
+      {
+       "text": "Many have fewer than a thousand speakers left.",
+       "start": 288.643,
+       "end": 291.272,
+       "words": [
+        {
+         "w": "Many",
+         "start": 288.643,
+         "end": 288.932
+        },
+        {
+         "w": "have",
+         "start": 288.932,
+         "end": 289.222
+        },
+        {
+         "w": "fewer",
+         "start": 289.222,
+         "end": 289.563
+        },
+        {
+         "w": "than",
+         "start": 289.563,
+         "end": 289.853
+        },
+        {
+         "w": "a",
+         "start": 289.853,
+         "end": 289.984
+        },
+        {
+         "w": "thousand",
+         "start": 289.984,
+         "end": 290.483
+        },
+        {
+         "w": "speakers",
+         "start": 290.483,
+         "end": 290.983
+        },
+        {
+         "w": "left.",
+         "start": 290.983,
+         "end": 291.272
+        }
+       ]
+      }
+     ],
+     "end": 291.272
+    }
+   ],
+   "end": 291.272
+  },
+  {
+   "id": "eld2",
+   "start": 291.772,
+   "lines": [
+    {
+     "id": "n50",
+     "who": "narr",
+     "text": "That weekend, you visit Grandma Ana, who lives down your street. She's one of the last people who still speaks the language of her childhood.",
+     "en": "",
+     "start": 291.772,
+     "sentences": [
+      {
+       "text": "That weekend, you visit Grandma Ana, who lives down your street.",
+       "start": 291.772,
+       "end": 295.371,
+       "words": [
+        {
+         "w": "That",
+         "start": 291.772,
+         "end": 292.065
+        },
+        {
+         "w": "weekend,",
+         "start": 292.065,
+         "end": 292.518
+        },
+        {
+         "w": "you",
+         "start": 292.518,
+         "end": 292.758
+        },
+        {
+         "w": "visit",
+         "start": 292.758,
+         "end": 293.105
+        },
+        {
+         "w": "Grandma",
+         "start": 293.105,
+         "end": 293.558
+        },
+        {
+         "w": "Ana,",
+         "start": 293.558,
+         "end": 293.798
+        },
+        {
+         "w": "who",
+         "start": 293.798,
+         "end": 294.038
+        },
+        {
+         "w": "lives",
+         "start": 294.038,
+         "end": 294.384
+        },
+        {
+         "w": "down",
+         "start": 294.384,
+         "end": 294.678
+        },
+        {
+         "w": "your",
+         "start": 294.678,
+         "end": 294.971
+        },
+        {
+         "w": "street.",
+         "start": 294.971,
+         "end": 295.371
+        }
+       ]
+      },
+      {
+       "text": "She's one of the last people who still speaks the language of her childhood.",
+       "start": 295.631,
+       "end": 299.384,
+       "words": [
+        {
+         "w": "She's",
+         "start": 295.631,
+         "end": 295.882
+        },
+        {
+         "w": "one",
+         "start": 295.882,
+         "end": 296.088
+        },
+        {
+         "w": "of",
+         "start": 296.088,
+         "end": 296.249
+        },
+        {
+         "w": "the",
+         "start": 296.249,
+         "end": 296.455
+        },
+        {
+         "w": "last",
+         "start": 296.455,
+         "end": 296.706
+        },
+        {
+         "w": "people",
+         "start": 296.706,
+         "end": 297.05
+        },
+        {
+         "w": "who",
+         "start": 297.05,
+         "end": 297.256
+        },
+        {
+         "w": "still",
+         "start": 297.256,
+         "end": 297.553
+        },
+        {
+         "w": "speaks",
+         "start": 297.553,
+         "end": 297.896
+        },
+        {
+         "w": "the",
+         "start": 297.896,
+         "end": 298.102
+        },
+        {
+         "w": "language",
+         "start": 298.102,
+         "end": 298.537
+        },
+        {
+         "w": "of",
+         "start": 298.537,
+         "end": 298.697
+        },
+        {
+         "w": "her",
+         "start": 298.697,
+         "end": 298.903
+        },
+        {
+         "w": "childhood.",
+         "start": 298.903,
+         "end": 299.384
+        }
+       ]
+      }
+     ],
+     "end": 299.384
+    },
+    {
+     "id": "n51",
+     "who": "narr",
+     "text": "Nobody has spoken it with her in years. Not even her own grandchildren.",
+     "en": "",
+     "start": 299.684,
+     "sentences": [
+      {
+       "text": "Nobody has spoken it with her in years.",
+       "start": 299.684,
+       "end": 301.819,
+       "words": [
+        {
+         "w": "Nobody",
+         "start": 299.684,
+         "end": 300.056
+        },
+        {
+         "w": "has",
+         "start": 300.056,
+         "end": 300.28
+        },
+        {
+         "w": "spoken",
+         "start": 300.28,
+         "end": 300.652
+        },
+        {
+         "w": "it",
+         "start": 300.652,
+         "end": 300.826
+        },
+        {
+         "w": "with",
+         "start": 300.826,
+         "end": 301.099
+        },
+        {
+         "w": "her",
+         "start": 301.099,
+         "end": 301.323
+        },
+        {
+         "w": "in",
+         "start": 301.323,
+         "end": 301.497
+        },
+        {
+         "w": "years.",
+         "start": 301.497,
+         "end": 301.819
+        }
+       ]
+      },
+      {
+       "text": "Not even her own grandchildren.",
+       "start": 302.079,
+       "end": 303.839,
+       "words": [
+        {
+         "w": "Not",
+         "start": 302.079,
+         "end": 302.316
+        },
+        {
+         "w": "even",
+         "start": 302.316,
+         "end": 302.605
+        },
+        {
+         "w": "her",
+         "start": 302.605,
+         "end": 302.841
+        },
+        {
+         "w": "own",
+         "start": 302.841,
+         "end": 303.077
+        },
+        {
+         "w": "grandchildren.",
+         "start": 303.077,
+         "end": 303.839
+        }
+       ]
+      }
+     ],
+     "end": 303.839
+    }
+   ],
+   "end": 303.839
+  },
+  {
+   "id": "eld3",
+   "start": 304.339,
+   "lines": [
+    {
+     "id": "n52",
+     "who": "narr",
+     "text": "So you sit down, and you listen. She shares songs, stories, and jokes she hasn't told in decades.",
+     "en": "",
+     "start": 304.339,
+     "sentences": [
+      {
+       "text": "So you sit down, and you listen.",
+       "start": 304.339,
+       "end": 306.09,
+       "words": [
+        {
+         "w": "So",
+         "start": 304.339,
+         "end": 304.516
+        },
+        {
+         "w": "you",
+         "start": 304.516,
+         "end": 304.745
+        },
+        {
+         "w": "sit",
+         "start": 304.745,
+         "end": 304.973
+        },
+        {
+         "w": "down,",
+         "start": 304.973,
+         "end": 305.252
+        },
+        {
+         "w": "and",
+         "start": 305.252,
+         "end": 305.481
+        },
+        {
+         "w": "you",
+         "start": 305.481,
+         "end": 305.709
+        },
+        {
+         "w": "listen.",
+         "start": 305.709,
+         "end": 306.09
+        }
+       ]
+      },
+      {
+       "text": "She shares songs, stories, and jokes she hasn't told in decades.",
+       "start": 306.35,
+       "end": 310.153,
+       "words": [
+        {
+         "w": "She",
+         "start": 306.35,
+         "end": 306.607
+        },
+        {
+         "w": "shares",
+         "start": 306.607,
+         "end": 307.036
+        },
+        {
+         "w": "songs,",
+         "start": 307.036,
+         "end": 307.408
+        },
+        {
+         "w": "stories,",
+         "start": 307.408,
+         "end": 307.894
+        },
+        {
+         "w": "and",
+         "start": 307.894,
+         "end": 308.151
+        },
+        {
+         "w": "jokes",
+         "start": 308.151,
+         "end": 308.523
+        },
+        {
+         "w": "she",
+         "start": 308.523,
+         "end": 308.78
+        },
+        {
+         "w": "hasn't",
+         "start": 308.78,
+         "end": 309.152
+        },
+        {
+         "w": "told",
+         "start": 309.152,
+         "end": 309.466
+        },
+        {
+         "w": "in",
+         "start": 309.466,
+         "end": 309.667
+        },
+        {
+         "w": "decades.",
+         "start": 309.667,
+         "end": 310.153
+        }
+       ]
+      }
+     ],
+     "end": 310.153
+    }
+   ],
+   "end": 310.153
+  },
+  {
+   "id": "eld4",
+   "start": 310.553,
+   "lines": [
+    {
+     "id": "n53",
+     "who": "narr",
+     "text": "You translate everything for her grandchildren, and record it all, so it will never be forgotten.",
+     "en": "",
+     "start": 310.553,
+     "sentences": [
+      {
+       "text": "You translate everything for her grandchildren, and record it all, so it will never be forgotten.",
+       "start": 310.553,
+       "end": 315.946,
+       "words": [
+        {
+         "w": "You",
+         "start": 310.553,
+         "end": 310.788
+        },
+        {
+         "w": "translate",
+         "start": 310.788,
+         "end": 311.338
+        },
+        {
+         "w": "everything",
+         "start": 311.338,
+         "end": 311.94
+        },
+        {
+         "w": "for",
+         "start": 311.94,
+         "end": 312.176
+        },
+        {
+         "w": "her",
+         "start": 312.176,
+         "end": 312.412
+        },
+        {
+         "w": "grandchildren,",
+         "start": 312.412,
+         "end": 313.171
+        },
+        {
+         "w": "and",
+         "start": 313.171,
+         "end": 313.406
+        },
+        {
+         "w": "record",
+         "start": 313.406,
+         "end": 313.799
+        },
+        {
+         "w": "it",
+         "start": 313.799,
+         "end": 313.982
+        },
+        {
+         "w": "all,",
+         "start": 313.982,
+         "end": 314.218
+        },
+        {
+         "w": "so",
+         "start": 314.218,
+         "end": 314.401
+        },
+        {
+         "w": "it",
+         "start": 314.401,
+         "end": 314.585
+        },
+        {
+         "w": "will",
+         "start": 314.585,
+         "end": 314.872
+        },
+        {
+         "w": "never",
+         "start": 314.872,
+         "end": 315.213
+        },
+        {
+         "w": "be",
+         "start": 315.213,
+         "end": 315.396
+        },
+        {
+         "w": "forgotten.",
+         "start": 315.396,
+         "end": 315.946
+        }
+       ]
+      }
+     ],
+     "end": 315.946
+    },
+    {
+     "id": "n54",
+     "who": "narr",
+     "text": "And for the first time, your power doesn't feel weird. It feels important.",
+     "en": "",
+     "start": 316.346,
+     "sentences": [
+      {
+       "text": "And for the first time, your power doesn't feel weird.",
+       "start": 316.346,
+       "end": 319.198,
+       "words": [
+        {
+         "w": "And",
+         "start": 316.346,
+         "end": 316.571
+        },
+        {
+         "w": "for",
+         "start": 316.571,
+         "end": 316.796
+        },
+        {
+         "w": "the",
+         "start": 316.796,
+         "end": 317.021
+        },
+        {
+         "w": "first",
+         "start": 317.021,
+         "end": 317.347
+        },
+        {
+         "w": "time,",
+         "start": 317.347,
+         "end": 317.622
+        },
+        {
+         "w": "your",
+         "start": 317.622,
+         "end": 317.897
+        },
+        {
+         "w": "power",
+         "start": 317.897,
+         "end": 318.222
+        },
+        {
+         "w": "doesn't",
+         "start": 318.222,
+         "end": 318.598
+        },
+        {
+         "w": "feel",
+         "start": 318.598,
+         "end": 318.873
+        },
+        {
+         "w": "weird.",
+         "start": 318.873,
+         "end": 319.198
+        }
+       ]
+      },
+      {
+       "text": "It feels important.",
+       "start": 319.458,
+       "end": 320.723,
+       "words": [
+        {
+         "w": "It",
+         "start": 319.458,
+         "end": 319.674
+        },
+        {
+         "w": "feels",
+         "start": 319.674,
+         "end": 320.075
+        },
+        {
+         "w": "important.",
+         "start": 320.075,
+         "end": 320.723
+        }
+       ]
+      }
+     ],
+     "end": 320.723
+    }
+   ],
+   "end": 320.723
+  },
+  {
+   "id": "mus1",
+   "start": 321.723,
+   "lines": [
+    {
+     "id": "n55",
+     "who": "narr",
+     "text": "Then comes the strangest test of all. A museum asks you to look at an ancient clay tablet from Crete, written in Linear A, a script nobody has ever been able to read.",
+     "en": "",
+     "start": 321.723,
+     "sentences": [
+      {
+       "text": "Then comes the strangest test of all.",
+       "start": 321.723,
+       "end": 323.898,
+       "words": [
+        {
+         "w": "Then",
+         "start": 321.723,
+         "end": 322.018
+        },
+        {
+         "w": "comes",
+         "start": 322.018,
+         "end": 322.367
+        },
+        {
+         "w": "the",
+         "start": 322.367,
+         "end": 322.609
+        },
+        {
+         "w": "strangest",
+         "start": 322.609,
+         "end": 323.173
+        },
+        {
+         "w": "test",
+         "start": 323.173,
+         "end": 323.468
+        },
+        {
+         "w": "of",
+         "start": 323.468,
+         "end": 323.656
+        },
+        {
+         "w": "all.",
+         "start": 323.656,
+         "end": 323.898
+        }
+       ]
+      },
+      {
+       "text": "A museum asks you to look at an ancient clay tablet from Crete, written in Linear A, a script nobody has ever been able to read.",
+       "start": 324.158,
+       "end": 331.912,
+       "words": [
+        {
+         "w": "A",
+         "start": 324.158,
+         "end": 324.297
+        },
+        {
+         "w": "museum",
+         "start": 324.297,
+         "end": 324.716
+        },
+        {
+         "w": "asks",
+         "start": 324.716,
+         "end": 325.023
+        },
+        {
+         "w": "you",
+         "start": 325.023,
+         "end": 325.274
+        },
+        {
+         "w": "to",
+         "start": 325.274,
+         "end": 325.469
+        },
+        {
+         "w": "look",
+         "start": 325.469,
+         "end": 325.776
+        },
+        {
+         "w": "at",
+         "start": 325.776,
+         "end": 325.971
+        },
+        {
+         "w": "an",
+         "start": 325.971,
+         "end": 326.166
+        },
+        {
+         "w": "ancient",
+         "start": 326.166,
+         "end": 326.64
+        },
+        {
+         "w": "clay",
+         "start": 326.64,
+         "end": 326.947
+        },
+        {
+         "w": "tablet",
+         "start": 326.947,
+         "end": 327.365
+        },
+        {
+         "w": "from",
+         "start": 327.365,
+         "end": 327.672
+        },
+        {
+         "w": "Crete,",
+         "start": 327.672,
+         "end": 328.035
+        },
+        {
+         "w": "written",
+         "start": 328.035,
+         "end": 328.509
+        },
+        {
+         "w": "in",
+         "start": 328.509,
+         "end": 328.704
+        },
+        {
+         "w": "Linear",
+         "start": 328.704,
+         "end": 329.123
+        },
+        {
+         "w": "A,",
+         "start": 329.123,
+         "end": 329.262
+        },
+        {
+         "w": "a",
+         "start": 329.262,
+         "end": 329.402
+        },
+        {
+         "w": "script",
+         "start": 329.402,
+         "end": 329.82
+        },
+        {
+         "w": "nobody",
+         "start": 329.82,
+         "end": 330.238
+        },
+        {
+         "w": "has",
+         "start": 330.238,
+         "end": 330.489
+        },
+        {
+         "w": "ever",
+         "start": 330.489,
+         "end": 330.796
+        },
+        {
+         "w": "been",
+         "start": 330.796,
+         "end": 331.103
+        },
+        {
+         "w": "able",
+         "start": 331.103,
+         "end": 331.41
+        },
+        {
+         "w": "to",
+         "start": 331.41,
+         "end": 331.605
+        },
+        {
+         "w": "read.",
+         "start": 331.605,
+         "end": 331.912
+        }
+       ]
+      }
+     ],
+     "end": 331.912
+    }
+   ],
+   "end": 331.912
+  },
+  {
+   "id": "mus2",
+   "start": 332.312,
+   "lines": [
+    {
+     "id": "n56",
+     "who": "narr",
+     "text": "The room goes silent. Scientists hold their breath. Cameras are rolling. You lean in, and read it out loud.",
+     "en": "",
+     "start": 332.312,
+     "sentences": [
+      {
+       "text": "The room goes silent.",
+       "start": 332.312,
+       "end": 333.575,
+       "words": [
+        {
+         "w": "The",
+         "start": 332.312,
+         "end": 332.559
+        },
+        {
+         "w": "room",
+         "start": 332.559,
+         "end": 332.861
+        },
+        {
+         "w": "goes",
+         "start": 332.861,
+         "end": 333.163
+        },
+        {
+         "w": "silent.",
+         "start": 333.163,
+         "end": 333.575
+        }
+       ]
+      },
+      {
+       "text": "Scientists hold their breath.",
+       "start": 333.835,
+       "end": 335.335,
+       "words": [
+        {
+         "w": "Scientists",
+         "start": 333.835,
+         "end": 334.392
+        },
+        {
+         "w": "hold",
+         "start": 334.392,
+         "end": 334.658
+        },
+        {
+         "w": "their",
+         "start": 334.658,
+         "end": 334.972
+        },
+        {
+         "w": "breath.",
+         "start": 334.972,
+         "end": 335.335
+        }
+       ]
+      },
+      {
+       "text": "Cameras are rolling.",
+       "start": 335.595,
+       "end": 336.735,
+       "words": [
+        {
+         "w": "Cameras",
+         "start": 335.595,
+         "end": 336.046
+        },
+        {
+         "w": "are",
+         "start": 336.046,
+         "end": 336.285
+        },
+        {
+         "w": "rolling.",
+         "start": 336.285,
+         "end": 336.735
+        }
+       ]
+      },
+      {
+       "text": "You lean in, and read it out loud.",
+       "start": 336.995,
+       "end": 338.981,
+       "words": [
+        {
+         "w": "You",
+         "start": 336.995,
+         "end": 337.237
+        },
+        {
+         "w": "lean",
+         "start": 337.237,
+         "end": 337.532
+        },
+        {
+         "w": "in,",
+         "start": 337.532,
+         "end": 337.72
+        },
+        {
+         "w": "and",
+         "start": 337.72,
+         "end": 337.962
+        },
+        {
+         "w": "read",
+         "start": 337.962,
+         "end": 338.257
+        },
+        {
+         "w": "it",
+         "start": 338.257,
+         "end": 338.445
+        },
+        {
+         "w": "out",
+         "start": 338.445,
+         "end": 338.686
+        },
+        {
+         "w": "loud.",
+         "start": 338.686,
+         "end": 338.981
+        }
+       ]
+      }
+     ],
+     "end": 338.981
+    }
+   ],
+   "end": 338.981
+  },
+  {
+   "id": "mus3",
+   "start": 339.681,
+   "lines": [
+    {
+     "id": "n57",
+     "who": "narr",
+     "text": "It's... a shopping list. Twelve jars of olive oil. Six sheep. And a reminder to pay back someone called, possibly, Gerald.",
+     "en": "",
+     "start": 339.681,
+     "sentences": [
+      {
+       "text": "It's...",
+       "start": 339.681,
+       "end": 340.186,
+       "words": [
+        {
+         "w": "It's...",
+         "start": 339.681,
+         "end": 340.186
+        }
+       ]
+      },
+      {
+       "text": "a shopping list.",
+       "start": 340.596,
+       "end": 341.649,
+       "words": [
+        {
+         "w": "a",
+         "start": 340.596,
+         "end": 340.747
+        },
+        {
+         "w": "shopping",
+         "start": 340.747,
+         "end": 341.318
+        },
+        {
+         "w": "list.",
+         "start": 341.318,
+         "end": 341.649
+        }
+       ]
+      },
+      {
+       "text": "Twelve jars of olive oil.",
+       "start": 341.909,
+       "end": 343.599,
+       "words": [
+        {
+         "w": "Twelve",
+         "start": 341.909,
+         "end": 342.37
+        },
+        {
+         "w": "jars",
+         "start": 342.37,
+         "end": 342.708
+        },
+        {
+         "w": "of",
+         "start": 342.708,
+         "end": 342.923
+        },
+        {
+         "w": "olive",
+         "start": 342.923,
+         "end": 343.323
+        },
+        {
+         "w": "oil.",
+         "start": 343.323,
+         "end": 343.599
+        }
+       ]
+      },
+      {
+       "text": "Six sheep.",
+       "start": 343.859,
+       "end": 344.685,
+       "words": [
+        {
+         "w": "Six",
+         "start": 343.859,
+         "end": 344.197
+        },
+        {
+         "w": "sheep.",
+         "start": 344.197,
+         "end": 344.685
+        }
+       ]
+      },
+      {
+       "text": "And a reminder to pay back someone called, possibly, Gerald.",
+       "start": 344.945,
+       "end": 348.551,
+       "words": [
+        {
+         "w": "And",
+         "start": 344.945,
+         "end": 345.203
+        },
+        {
+         "w": "a",
+         "start": 345.203,
+         "end": 345.346
+        },
+        {
+         "w": "reminder",
+         "start": 345.346,
+         "end": 345.89
+        },
+        {
+         "w": "to",
+         "start": 345.89,
+         "end": 346.09
+        },
+        {
+         "w": "pay",
+         "start": 346.09,
+         "end": 346.347
+        },
+        {
+         "w": "back",
+         "start": 346.347,
+         "end": 346.662
+        },
+        {
+         "w": "someone",
+         "start": 346.662,
+         "end": 347.149
+        },
+        {
+         "w": "called,",
+         "start": 347.149,
+         "end": 347.578
+        },
+        {
+         "w": "possibly,",
+         "start": 347.578,
+         "end": 348.122
+        },
+        {
+         "w": "Gerald.",
+         "start": 348.122,
+         "end": 348.551
+        }
+       ]
+      }
+     ],
+     "end": 348.551
+    },
+    {
+     "id": "n58",
+     "who": "narr",
+     "text": "Almost four thousand years of mystery, and it's somebody's groceries.",
+     "en": "",
+     "start": 348.951,
+     "sentences": [
+      {
+       "text": "Almost four thousand years of mystery, and it's somebody's groceries.",
+       "start": 348.951,
+       "end": 352.868,
+       "words": [
+        {
+         "w": "Almost",
+         "start": 348.951,
+         "end": 349.365
+        },
+        {
+         "w": "four",
+         "start": 349.365,
+         "end": 349.668
+        },
+        {
+         "w": "thousand",
+         "start": 349.668,
+         "end": 350.192
+        },
+        {
+         "w": "years",
+         "start": 350.192,
+         "end": 350.551
+        },
+        {
+         "w": "of",
+         "start": 350.551,
+         "end": 350.744
+        },
+        {
+         "w": "mystery,",
+         "start": 350.744,
+         "end": 351.213
+        },
+        {
+         "w": "and",
+         "start": 351.213,
+         "end": 351.461
+        },
+        {
+         "w": "it's",
+         "start": 351.461,
+         "end": 351.709
+        },
+        {
+         "w": "somebody's",
+         "start": 351.709,
+         "end": 352.289
+        },
+        {
+         "w": "groceries.",
+         "start": 352.289,
+         "end": 352.868
+        }
+       ]
+      }
+     ],
+     "end": 352.868
+    }
+   ],
+   "end": 352.868
+  },
+  {
+   "id": "baby1",
+   "start": 353.868,
+   "lines": [
+    {
+     "id": "n59",
+     "who": "narr",
+     "text": "That weekend, your baby cousin comes to visit. And here's a real fact: babies can hear the difference between the sounds of every language in the world. But by around their first birthday, they start to lose that, and tune in to the languages they hear at home.",
+     "en": "",
+     "start": 353.868,
+     "sentences": [
+      {
+       "text": "That weekend, your baby cousin comes to visit.",
+       "start": 353.868,
+       "end": 356.603,
+       "words": [
+        {
+         "w": "That",
+         "start": 353.868,
+         "end": 354.175
+        },
+        {
+         "w": "weekend,",
+         "start": 354.175,
+         "end": 354.649
+        },
+        {
+         "w": "your",
+         "start": 354.649,
+         "end": 354.956
+        },
+        {
+         "w": "baby",
+         "start": 354.956,
+         "end": 355.263
+        },
+        {
+         "w": "cousin",
+         "start": 355.263,
+         "end": 355.682
+        },
+        {
+         "w": "comes",
+         "start": 355.682,
+         "end": 356.044
+        },
+        {
+         "w": "to",
+         "start": 356.044,
+         "end": 356.24
+        },
+        {
+         "w": "visit.",
+         "start": 356.24,
+         "end": 356.603
+        }
+       ]
+      },
+      {
+       "text": "And here's a real fact: babies can hear the difference between the sounds of every language in the world.",
+       "start": 356.863,
+       "end": 362.586,
+       "words": [
+        {
+         "w": "And",
+         "start": 356.863,
+         "end": 357.091
+        },
+        {
+         "w": "here's",
+         "start": 357.091,
+         "end": 357.422
+        },
+        {
+         "w": "a",
+         "start": 357.422,
+         "end": 357.549
+        },
+        {
+         "w": "real",
+         "start": 357.549,
+         "end": 357.829
+        },
+        {
+         "w": "fact:",
+         "start": 357.829,
+         "end": 358.109
+        },
+        {
+         "w": "babies",
+         "start": 358.109,
+         "end": 358.491
+        },
+        {
+         "w": "can",
+         "start": 358.491,
+         "end": 358.72
+        },
+        {
+         "w": "hear",
+         "start": 358.72,
+         "end": 358.999
+        },
+        {
+         "w": "the",
+         "start": 358.999,
+         "end": 359.228
+        },
+        {
+         "w": "difference",
+         "start": 359.228,
+         "end": 359.813
+        },
+        {
+         "w": "between",
+         "start": 359.813,
+         "end": 360.246
+        },
+        {
+         "w": "the",
+         "start": 360.246,
+         "end": 360.475
+        },
+        {
+         "w": "sounds",
+         "start": 360.475,
+         "end": 360.856
+        },
+        {
+         "w": "of",
+         "start": 360.856,
+         "end": 361.034
+        },
+        {
+         "w": "every",
+         "start": 361.034,
+         "end": 361.365
+        },
+        {
+         "w": "language",
+         "start": 361.365,
+         "end": 361.848
+        },
+        {
+         "w": "in",
+         "start": 361.848,
+         "end": 362.026
+        },
+        {
+         "w": "the",
+         "start": 362.026,
+         "end": 362.255
+        },
+        {
+         "w": "world.",
+         "start": 362.255,
+         "end": 362.586
+        }
+       ]
+      },
+      {
+       "text": "But by around their first birthday, they start to lose that, and tune in to the languages they hear at home.",
+       "start": 362.846,
+       "end": 368.861,
+       "words": [
+        {
+         "w": "But",
+         "start": 362.846,
+         "end": 363.078
+        },
+        {
+         "w": "by",
+         "start": 363.078,
+         "end": 363.259
+        },
+        {
+         "w": "around",
+         "start": 363.259,
+         "end": 363.646
+        },
+        {
+         "w": "their",
+         "start": 363.646,
+         "end": 363.982
+        },
+        {
+         "w": "first",
+         "start": 363.982,
+         "end": 364.318
+        },
+        {
+         "w": "birthday,",
+         "start": 364.318,
+         "end": 364.808
+        },
+        {
+         "w": "they",
+         "start": 364.808,
+         "end": 365.092
+        },
+        {
+         "w": "start",
+         "start": 365.092,
+         "end": 365.428
+        },
+        {
+         "w": "to",
+         "start": 365.428,
+         "end": 365.608
+        },
+        {
+         "w": "lose",
+         "start": 365.608,
+         "end": 365.892
+        },
+        {
+         "w": "that,",
+         "start": 365.892,
+         "end": 366.176
+        },
+        {
+         "w": "and",
+         "start": 366.176,
+         "end": 366.409
+        },
+        {
+         "w": "tune",
+         "start": 366.409,
+         "end": 366.693
+        },
+        {
+         "w": "in",
+         "start": 366.693,
+         "end": 366.873
+        },
+        {
+         "w": "to",
+         "start": 366.873,
+         "end": 367.054
+        },
+        {
+         "w": "the",
+         "start": 367.054,
+         "end": 367.286
+        },
+        {
+         "w": "languages",
+         "start": 367.286,
+         "end": 367.828
+        },
+        {
+         "w": "they",
+         "start": 367.828,
+         "end": 368.112
+        },
+        {
+         "w": "hear",
+         "start": 368.112,
+         "end": 368.396
+        },
+        {
+         "w": "at",
+         "start": 368.396,
+         "end": 368.577
+        },
+        {
+         "w": "home.",
+         "start": 368.577,
+         "end": 368.861
+        }
+       ]
+      }
+     ],
+     "end": 368.861
+    }
+   ],
+   "end": 368.861
+  },
+  {
+   "id": "baby2",
+   "start": 369.261,
+   "lines": [
+    {
+     "id": "n60",
+     "who": "narr",
+     "text": "So for once, you and the baby have something in common. And you finally understand what he's been trying to say all along.",
+     "en": "",
+     "start": 369.261,
+     "sentences": [
+      {
+       "text": "So for once, you and the baby have something in common.",
+       "start": 369.261,
+       "end": 372.315,
+       "words": [
+        {
+         "w": "So",
+         "start": 369.261,
+         "end": 369.441
+        },
+        {
+         "w": "for",
+         "start": 369.441,
+         "end": 369.672
+        },
+        {
+         "w": "once,",
+         "start": 369.672,
+         "end": 369.954
+        },
+        {
+         "w": "you",
+         "start": 369.954,
+         "end": 370.185
+        },
+        {
+         "w": "and",
+         "start": 370.185,
+         "end": 370.416
+        },
+        {
+         "w": "the",
+         "start": 370.416,
+         "end": 370.647
+        },
+        {
+         "w": "baby",
+         "start": 370.647,
+         "end": 370.929
+        },
+        {
+         "w": "have",
+         "start": 370.929,
+         "end": 371.211
+        },
+        {
+         "w": "something",
+         "start": 371.211,
+         "end": 371.75
+        },
+        {
+         "w": "in",
+         "start": 371.75,
+         "end": 371.93
+        },
+        {
+         "w": "common.",
+         "start": 371.93,
+         "end": 372.315
+        }
+       ]
+      },
+      {
+       "text": "And you finally understand what he's been trying to say all along.",
+       "start": 372.575,
+       "end": 376.099,
+       "words": [
+        {
+         "w": "And",
+         "start": 372.575,
+         "end": 372.798
+        },
+        {
+         "w": "you",
+         "start": 372.798,
+         "end": 373.022
+        },
+        {
+         "w": "finally",
+         "start": 373.022,
+         "end": 373.444
+        },
+        {
+         "w": "understand",
+         "start": 373.444,
+         "end": 374.014
+        },
+        {
+         "w": "what",
+         "start": 374.014,
+         "end": 374.288
+        },
+        {
+         "w": "he's",
+         "start": 374.288,
+         "end": 374.511
+        },
+        {
+         "w": "been",
+         "start": 374.511,
+         "end": 374.784
+        },
+        {
+         "w": "trying",
+         "start": 374.784,
+         "end": 375.156
+        },
+        {
+         "w": "to",
+         "start": 375.156,
+         "end": 375.33
+        },
+        {
+         "w": "say",
+         "start": 375.33,
+         "end": 375.553
+        },
+        {
+         "w": "all",
+         "start": 375.553,
+         "end": 375.777
+        },
+        {
+         "w": "along.",
+         "start": 375.777,
+         "end": 376.099
+        }
+       ]
+      }
+     ],
+     "end": 376.099
+    },
+    {
+     "id": "n61",
+     "who": "narr",
+     "text": "The cat. Watch the cat.",
+     "en": "",
+     "start": 376.399,
+     "sentences": [
+      {
+       "text": "The cat.",
+       "start": 376.399,
+       "end": 377.11,
+       "words": [
+        {
+         "w": "The",
+         "start": 376.399,
+         "end": 376.755
+        },
+        {
+         "w": "cat.",
+         "start": 376.755,
+         "end": 377.11
+        }
+       ]
+      },
+      {
+       "text": "Watch the cat.",
+       "start": 377.37,
+       "end": 378.322,
+       "words": [
+        {
+         "w": "Watch",
+         "start": 377.37,
+         "end": 377.769
+        },
+        {
+         "w": "the",
+         "start": 377.769,
+         "end": 378.046
+        },
+        {
+         "w": "cat.",
+         "start": 378.046,
+         "end": 378.322
+        }
+       ]
+      }
+     ],
+     "end": 378.322
+    }
+   ],
+   "end": 378.322
+  },
+  {
+   "id": "baby3",
+   "start": 378.822,
+   "lines": [
+    {
+     "id": "n62",
+     "who": "narr",
+     "text": "Wait... the cat?",
+     "en": "",
+     "start": 378.822,
+     "sentences": [
+      {
+       "text": "Wait...",
+       "start": 378.822,
+       "end": 379.47,
+       "words": [
+        {
+         "w": "Wait...",
+         "start": 378.822,
+         "end": 379.47
+        }
+       ]
+      },
+      {
+       "text": "the cat?",
+       "start": 379.88,
+       "end": 380.607,
+       "words": [
+        {
+         "w": "the",
+         "start": 379.88,
+         "end": 380.243
+        },
+        {
+         "w": "cat?",
+         "start": 380.243,
+         "end": 380.607
+        }
+       ]
+      }
+     ],
+     "end": 380.607
+    }
+   ],
+   "end": 380.607
+  },
+  {
+   "id": "night1",
+   "start": 381.607,
+   "lines": [
+    {
+     "id": "n63",
+     "who": "narr",
+     "text": "That night, you lie in bed thinking about everything that happened. Then you hear a voice from the end of your bed. Calm. Deep. Very serious.",
+     "en": "",
+     "start": 381.607,
+     "sentences": [
+      {
+       "text": "That night, you lie in bed thinking about everything that happened.",
+       "start": 381.607,
+       "end": 384.895,
+       "words": [
+        {
+         "w": "That",
+         "start": 381.607,
+         "end": 381.86
+        },
+        {
+         "w": "night,",
+         "start": 381.86,
+         "end": 382.158
+        },
+        {
+         "w": "you",
+         "start": 382.158,
+         "end": 382.365
+        },
+        {
+         "w": "lie",
+         "start": 382.365,
+         "end": 382.572
+        },
+        {
+         "w": "in",
+         "start": 382.572,
+         "end": 382.733
+        },
+        {
+         "w": "bed",
+         "start": 382.733,
+         "end": 382.94
+        },
+        {
+         "w": "thinking",
+         "start": 382.94,
+         "end": 383.377
+        },
+        {
+         "w": "about",
+         "start": 383.377,
+         "end": 383.676
+        },
+        {
+         "w": "everything",
+         "start": 383.676,
+         "end": 384.205
+        },
+        {
+         "w": "that",
+         "start": 384.205,
+         "end": 384.458
+        },
+        {
+         "w": "happened.",
+         "start": 384.458,
+         "end": 384.895
+        }
+       ]
+      },
+      {
+       "text": "Then you hear a voice from the end of your bed.",
+       "start": 385.155,
+       "end": 387.292,
+       "words": [
+        {
+         "w": "Then",
+         "start": 385.155,
+         "end": 385.379
+        },
+        {
+         "w": "you",
+         "start": 385.379,
+         "end": 385.562
+        },
+        {
+         "w": "hear",
+         "start": 385.562,
+         "end": 385.786
+        },
+        {
+         "w": "a",
+         "start": 385.786,
+         "end": 385.888
+        },
+        {
+         "w": "voice",
+         "start": 385.888,
+         "end": 386.152
+        },
+        {
+         "w": "from",
+         "start": 386.152,
+         "end": 386.376
+        },
+        {
+         "w": "the",
+         "start": 386.376,
+         "end": 386.559
+        },
+        {
+         "w": "end",
+         "start": 386.559,
+         "end": 386.743
+        },
+        {
+         "w": "of",
+         "start": 386.743,
+         "end": 386.885
+        },
+        {
+         "w": "your",
+         "start": 386.885,
+         "end": 387.109
+        },
+        {
+         "w": "bed.",
+         "start": 387.109,
+         "end": 387.292
+        }
+       ]
+      },
+      {
+       "text": "Calm.",
+       "start": 387.552,
+       "end": 388.127,
+       "words": [
+        {
+         "w": "Calm.",
+         "start": 387.552,
+         "end": 388.127
+        }
+       ]
+      },
+      {
+       "text": "Deep.",
+       "start": 388.387,
+       "end": 388.972,
+       "words": [
+        {
+         "w": "Deep.",
+         "start": 388.387,
+         "end": 388.972
+        }
+       ]
+      },
+      {
+       "text": "Very serious.",
+       "start": 389.232,
+       "end": 390.206,
+       "words": [
+        {
+         "w": "Very",
+         "start": 389.232,
+         "end": 389.615
+        },
+        {
+         "w": "serious.",
+         "start": 389.615,
+         "end": 390.206
+        }
+       ]
+      }
+     ],
+     "end": 390.206
+    }
+   ],
+   "end": 390.206
+  },
+  {
+   "id": "cat1",
+   "start": 390.706,
+   "lines": [
+    {
+     "id": "cat",
+     "who": "bm_george",
+     "text": "Finally. Someone who understands me. We need to talk about my dinner.",
+     "en": "",
+     "start": 390.706,
+     "sentences": [
+      {
+       "text": "Finally. Someone who understands me. We need to talk about my dinner.",
+       "start": 390.706,
+       "end": 395.93,
+       "words": [
+        {
+         "w": "Finally.",
+         "start": 390.706,
+         "end": 391.314
+        },
+        {
+         "w": "Someone",
+         "start": 391.314,
+         "end": 391.922
+        },
+        {
+         "w": "who",
+         "start": 391.922,
+         "end": 392.244
+        },
+        {
+         "w": "understands",
+         "start": 392.244,
+         "end": 393.139
+        },
+        {
+         "w": "me.",
+         "start": 393.139,
+         "end": 393.39
+        },
+        {
+         "w": "We",
+         "start": 393.39,
+         "end": 393.64
+        },
+        {
+         "w": "need",
+         "start": 393.64,
+         "end": 394.034
+        },
+        {
+         "w": "to",
+         "start": 394.034,
+         "end": 394.284
+        },
+        {
+         "w": "talk",
+         "start": 394.284,
+         "end": 394.678
+        },
+        {
+         "w": "about",
+         "start": 394.678,
+         "end": 395.143
+        },
+        {
+         "w": "my",
+         "start": 395.143,
+         "end": 395.393
+        },
+        {
+         "w": "dinner.",
+         "start": 395.393,
+         "end": 395.93
+        }
+       ]
+      }
+     ],
+     "end": 395.93
+    }
+   ],
+   "end": 395.93
+  },
+  {
+   "id": "cat2",
+   "start": 396.53,
+   "lines": [
+    {
+     "id": "n65",
+     "who": "narr",
+     "text": "Your cat. Turns out, every language really means every language. And the cat has a lot of complaints.",
+     "en": "",
+     "start": 396.53,
+     "sentences": [
+      {
+       "text": "Your cat.",
+       "start": 396.53,
+       "end": 397.299,
+       "words": [
+        {
+         "w": "Your",
+         "start": 396.53,
+         "end": 396.953
+        },
+        {
+         "w": "cat.",
+         "start": 396.953,
+         "end": 397.299
+        }
+       ]
+      },
+      {
+       "text": "Turns out, every language really means every language.",
+       "start": 397.559,
+       "end": 400.834,
+       "words": [
+        {
+         "w": "Turns",
+         "start": 397.559,
+         "end": 397.933
+        },
+        {
+         "w": "out,",
+         "start": 397.933,
+         "end": 398.191
+        },
+        {
+         "w": "every",
+         "start": 398.191,
+         "end": 398.565
+        },
+        {
+         "w": "language",
+         "start": 398.565,
+         "end": 399.111
+        },
+        {
+         "w": "really",
+         "start": 399.111,
+         "end": 399.541
+        },
+        {
+         "w": "means",
+         "start": 399.541,
+         "end": 399.915
+        },
+        {
+         "w": "every",
+         "start": 399.915,
+         "end": 400.288
+        },
+        {
+         "w": "language.",
+         "start": 400.288,
+         "end": 400.834
+        }
+       ]
+      },
+      {
+       "text": "And the cat has a lot of complaints.",
+       "start": 401.094,
+       "end": 403.006,
+       "words": [
+        {
+         "w": "And",
+         "start": 401.094,
+         "end": 401.309
+        },
+        {
+         "w": "the",
+         "start": 401.309,
+         "end": 401.524
+        },
+        {
+         "w": "cat",
+         "start": 401.524,
+         "end": 401.739
+        },
+        {
+         "w": "has",
+         "start": 401.739,
+         "end": 401.954
+        },
+        {
+         "w": "a",
+         "start": 401.954,
+         "end": 402.074
+        },
+        {
+         "w": "lot",
+         "start": 402.074,
+         "end": 402.289
+        },
+        {
+         "w": "of",
+         "start": 402.289,
+         "end": 402.456
+        },
+        {
+         "w": "complaints.",
+         "start": 402.456,
+         "end": 403.006
+        }
+       ]
+      }
+     ],
+     "end": 403.006
+    }
+   ],
+   "end": 403.006
+  },
+  {
+   "id": "outro",
+   "start": 404.006,
+   "lines": [
+    {
+     "id": "n66",
+     "who": "narr",
+     "text": "So... if you could understand every language in the world, which one would you want to speak first? Tell us in the comments.",
+     "en": "",
+     "start": 404.006,
+     "sentences": [
+      {
+       "text": "So...",
+       "start": 404.006,
+       "end": 404.611,
+       "words": [
+        {
+         "w": "So...",
+         "start": 404.006,
+         "end": 404.611
+        }
+       ]
+      },
+      {
+       "text": "if you could understand every language in the world, which one would you want to speak first?",
+       "start": 405.021,
+       "end": 409.662,
+       "words": [
+        {
+         "w": "if",
+         "start": 405.021,
+         "end": 405.183
+        },
+        {
+         "w": "you",
+         "start": 405.183,
+         "end": 405.39
+        },
+        {
+         "w": "could",
+         "start": 405.39,
+         "end": 405.691
+        },
+        {
+         "w": "understand",
+         "start": 405.691,
+         "end": 406.222
+        },
+        {
+         "w": "every",
+         "start": 406.222,
+         "end": 406.522
+        },
+        {
+         "w": "language",
+         "start": 406.522,
+         "end": 406.961
+        },
+        {
+         "w": "in",
+         "start": 406.961,
+         "end": 407.122
+        },
+        {
+         "w": "the",
+         "start": 407.122,
+         "end": 407.33
+        },
+        {
+         "w": "world,",
+         "start": 407.33,
+         "end": 407.63
+        },
+        {
+         "w": "which",
+         "start": 407.63,
+         "end": 407.93
+        },
+        {
+         "w": "one",
+         "start": 407.93,
+         "end": 408.138
+        },
+        {
+         "w": "would",
+         "start": 408.138,
+         "end": 408.439
+        },
+        {
+         "w": "you",
+         "start": 408.439,
+         "end": 408.646
+        },
+        {
+         "w": "want",
+         "start": 408.646,
+         "end": 408.9
+        },
+        {
+         "w": "to",
+         "start": 408.9,
+         "end": 409.062
+        },
+        {
+         "w": "speak",
+         "start": 409.062,
+         "end": 409.362
+        },
+        {
+         "w": "first?",
+         "start": 409.362,
+         "end": 409.662
+        }
+       ]
+      },
+      {
+       "text": "Tell us in the comments.",
+       "start": 409.922,
+       "end": 411.129,
+       "words": [
+        {
+         "w": "Tell",
+         "start": 409.922,
+         "end": 410.173
+        },
+        {
+         "w": "us",
+         "start": 410.173,
+         "end": 410.332
+        },
+        {
+         "w": "in",
+         "start": 410.332,
+         "end": 410.492
+        },
+        {
+         "w": "the",
+         "start": 410.492,
+         "end": 410.697
+        },
+        {
+         "w": "comments.",
+         "start": 410.697,
+         "end": 411.129
+        }
+       ]
+      }
+     ],
+     "end": 411.129
+    }
+   ],
+   "end": 411.129
+  }
+ ]
+}

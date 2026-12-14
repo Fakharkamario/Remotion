@@ -1,0 +1,334 @@
+# SFX cues (seconds)
+
+-    1.47  sparkle wake
+-    2.04  whoosh to planet
+-    5.04  pop hello
+-    6.50  pop hola
+-    7.76  shimmer all
+-    7.86  pop swarm
+-    7.93  pop swarm
+-    8.01  pop swarm
+-    8.08  pop swarm
+-    8.15  pop swarm
+-    8.23  pop swarm
+-    8.30  pop swarm
+-    8.37  pop swarm
+-    8.45  pop swarm
+-    8.52  pop swarm
+-    8.59  pop swarm
+-    8.67  pop swarm
+-    8.74  pop swarm
+-    8.81  pop swarm
+-    8.86  boom title
+-    8.89  pop swarm
+-    8.96  pop swarm
+-    9.03  pop swarm
+-    9.11  pop swarm
+-    9.18  pop swarm
+-    9.25  pop swarm
+-   12.77  sparkles
+-   14.25  record scratch
+-   15.30  pop tangle
+-   15.30  sting
+-   15.40  pop tangle
+-   15.50  pop tangle
+-   15.60  pop tangle
+-   15.70  pop tangle
+-   15.80  pop tangle
+-   18.32  pop tuesday
+-   18.67  brushing
+-   19.83  splat paste
+-   21.80  whoosh to bus
+-   22.00  bus engine
+-   23.66  steps tourists
+-   25.83  pop italian
+-   29.11  shimmer it1
+-   31.93  shimmer it2
+-   32.74  sparkle understand
+-   33.03  whoosh close
+-   34.75  boom word
+-   37.00  wipe
+-   38.00  whoosh turn
+-   39.07  shimmer grazie
+-   39.51  ding perfect
+-   41.04  pop zero
+-   42.37  boing zero
+-   45.17  shimmer it3
+-   46.27  city
+-   48.87  steps run
+-   53.60  shimmer hi1
+-   56.90  pop pajamas
+-   58.63  whoosh insert
+-   59.20  shimmer sign
+-   60.30  whoosh insert
+-   60.87  shimmer sign
+-   62.02  whoosh insert
+-   62.58  shimmer sign
+-   65.70  flip signs
+-   66.11  pop english
+-   67.27  whoosh space
+-   71.48  counter
+-   72.78  ding 7000
+-   72.82  whoosh png
+-   73.63  pop dots
+-   73.77  pop dots
+-   73.90  pop dots
+-   74.03  pop dots
+-   74.17  pop dots
+-   74.30  pop dots
+-   74.43  pop dots
+-   74.57  pop dots
+-   74.70  pop dots
+-   74.83  pop dots
+-   74.97  pop dots
+-   75.10  pop dots
+-   76.08  ding crown
+-   78.22  whoosh bars
+-   81.95  rise bar
+-   85.21  ding billion
+-   90.33  crickets
+-   93.55  shimmer fr1
+-   95.03  pop hand
+-   95.90  clock
+-   98.24  ding grammar
+-   99.50  ding accent
+-  101.36  laugh
+-  103.06  shimmer fr2
+-  104.23  chair creak
+-  104.62  thud sit
+-  109.28  pop lucia
+-  110.53  plane small
+-  114.43  cafeteria
+-  116.31  steps you
+-  121.02  shimmer es1
+-  123.70  sparkle smile
+-  126.93  pop friend
+-  129.43  book open
+-  130.13  pop word
+-  130.43  pop word
+-  130.73  pop word
+-  131.03  pop word
+-  131.33  pop word
+-  131.63  pop word
+-  131.93  pop word
+-  132.23  pop word
+-  132.53  pop word
+-  132.83  pop word
+-  135.30  book thud
+-  135.50  book thud
+-  135.70  book thud
+-  135.90  book thud
+-  136.10  book thud
+-  136.30  book thud
+-  136.50  book thud
+-  136.70  book thud
+-  138.85  stamp
+-  140.57  chomp
+-  141.27  chomp
+-  141.97  chomp
+-  142.67  chomp
+-  143.30  pop bacon
+-  144.26  scale
+-  147.33  fire crackle
+-  147.48  ding hygge
+-  153.92  pop babble
+-  155.77  boing confused
+-  157.82  whoosh map
+-  158.97  pin
+-  162.81  buzz no
+-  164.94  compass spin
+-  168.53  ant steps
+-  173.15  ding sw
+-  176.20  whistle pe
+-  177.79  stampede
+-  177.89  screams
+-  181.20  restaurant
+-  189.95  shimmer hi2
+-  193.47  shimmer hi3
+-  196.20  shimmer thanks
+-  197.86  freeze
+-  199.20  steps waiters
+-  200.20  ding dessert
+-  202.00  shutter
+-  202.50  shutter
+-  202.90  shutter
+-  204.13  ping view
+-  204.26  ping view
+-  204.39  ping view
+-  204.52  ping view
+-  204.65  ping view
+-  204.78  ping view
+-  204.91  ping view
+-  205.04  ping view
+-  205.17  ping view
+-  205.30  ping view
+-  205.43  ping view
+-  205.56  ping view
+-  205.69  ping view
+-  205.77  sparkle viral
+-  205.82  ping view
+-  205.95  ping view
+-  206.08  ping view
+-  207.87  tv on brazil
+-  208.02  pop tv
+-  208.32  tv on japan
+-  208.47  pop tv
+-  208.98  tv on egypt
+-  209.13  pop tv
+-  214.77  paper
+-  215.83  stamp offer
+-  221.32  shimmer recipe
+-  224.03  boom wrong
+-  224.03  thunder
+-  225.53  city crowd
+-  228.24  pop gossip
+-  228.70  pop gossip
+-  229.17  pop gossip
+-  229.64  pop gossip
+-  230.10  pop gossip
+-  230.57  pop gossip
+-  231.04  pop gossip
+-  231.50  pop gossip
+-  231.97  pop gossip
+-  232.44  pop gossip
+-  235.10  heart break
+-  236.45  gasp bday
+-  239.40  womp shoes
+-  240.53  overload babble
+-  242.35  switch broken
+-  244.10  static
+-  250.81  plane
+-  250.81  waves
+-  252.53  pop gomera
+-  257.80  wind hills
+-  258.00  steps family
+-  260.81  silbo A
+-  262.15  silbo A
+-  263.48  silbo B
+-  264.81  silbo B
+-  265.53  sparkle silbo
+-  266.15  silbo A
+-  267.29  silbo long
+-  273.81  ding unesco
+-  276.03  silbo dinner
+-  276.80  shimmer dinner
+-  278.43  silbo coming
+-  278.96  shimmer coming
+-  281.07  chalk
+-  284.84  pop dots
+-  284.89  pop dots
+-  284.95  pop dots
+-  285.00  pop dots
+-  285.05  pop dots
+-  285.11  pop dots
+-  285.16  pop dots
+-  285.21  pop dots
+-  285.27  pop dots
+-  285.32  pop dots
+-  285.37  pop dots
+-  285.43  pop dots
+-  285.48  pop dots
+-  285.53  pop dots
+-  285.59  pop dots
+-  285.64  pop dots
+-  285.69  pop dots
+-  285.75  pop dots
+-  285.80  pop dots
+-  285.84  sting endangered
+-  285.85  pop dots
+-  285.91  pop dots
+-  285.96  pop dots
+-  286.01  pop dots
+-  286.07  pop dots
+-  286.12  pop dots
+-  286.17  pop dots
+-  286.23  pop dots
+-  286.28  pop dots
+-  286.33  pop dots
+-  286.39  pop dots
+-  293.13  knock
+-  302.08  sad note
+-  310.73  record click
+-  319.46  sparkle important
+-  321.80  hall reverb steps
+-  321.93  spotlight
+-  327.67  pop crete
+-  328.70  pop linear
+-  329.82  pop nobody
+-  332.17  hush
+-  337.00  drumroll
+-  337.69  shimmer read
+-  340.55  record scratch
+-  340.60  pop list
+-  342.21  clink jar
+-  342.31  clink jar
+-  342.41  clink jar
+-  342.51  clink jar
+-  342.61  clink jar
+-  342.71  clink jar
+-  342.81  clink jar
+-  342.91  clink jar
+-  343.01  clink jar
+-  343.11  clink jar
+-  343.21  clink jar
+-  343.31  clink jar
+-  343.86  baa
+-  343.96  baa
+-  344.06  baa
+-  344.16  baa
+-  344.26  baa
+-  344.36  baa
+-  345.94  pop gerald
+-  348.95  crickets deadpan
+-  354.93  giggle
+-  356.61  whoosh space
+-  357.36  shimmer sounds
+-  364.15  fade sounds
+-  369.53  babble baby
+-  372.88  sparkle understand
+-  375.80  baby ga
+-  376.40  shimmer cat
+-  379.30  purr
+-  379.78  sting cat
+-  381.47  crickets night
+-  382.13  pop memory
+-  382.80  pop memory
+-  383.47  pop memory
+-  385.75  sting voice
+-  387.55  boom word
+-  388.39  boom word
+-  389.23  boom word
+-  390.67  meow intro
+-  391.24  shimmer cat
+-  396.50  pop your cat
+-  397.79  animal pop
+-  398.06  animal pop
+-  398.33  animal pop
+-  398.59  animal pop
+-  398.86  animal pop
+-  399.13  animal pop
+-  401.09  scroll unroll
+-  401.99  meow grumpy
+-  403.67  whoosh outro
+-  405.02  pop outro
+-  405.12  pop outro
+-  405.22  pop outro
+-  405.32  pop outro
+-  405.42  pop outro
+-  405.52  pop outro
+-  405.62  pop outro
+-  405.72  pop outro
+-  405.82  pop outro
+-  405.92  pop outro
+-  406.02  pop outro
+-  406.12  pop outro
+-  406.22  pop outro
+-  406.32  pop outro
+-  406.42  pop outro
+-  406.52  pop outro
+-  406.62  pop outro
+-  406.72  pop outro
+-  406.82  pop outro
+-  406.92  pop outro
+-  409.26  ding question
+-  409.92  pop comments
