@@ -1,0 +1,127 @@
+[
+ {
+  "id": "hook",
+  "text": "What if, one morning, you woke up... and could run faster than a car?",
+  "pause": 0.9
+ },
+ {
+  "id": "alarm",
+  "text": "It starts like any other Monday. Your alarm goes off. You hit snooze. Then you hit it again. Then you see the time.",
+  "pause": 0.5
+ },
+ {
+  "id": "late",
+  "text": "School starts in eight minutes. And the bus just left without you.",
+  "pause": 0.5
+ },
+ {
+  "id": "run",
+  "text": "So you do the only thing you can. You run. And something feels... different.",
+  "pause": 0.6
+ },
+ {
+  "id": "bike",
+  "text": "First, you pass a cyclist. Fine. You've done that before.",
+  "pause": 0.4
+ },
+ {
+  "id": "bus",
+  "text": "Then you pass the bus. The driver checks his mirrors. Twice.",
+  "pause": 0.4
+ },
+ {
+  "id": "car",
+  "text": "Then a red sports car pulls up next to you. The driver smiles, and hits the gas. Sixty. Eighty. A hundred miles an hour. And you're still right next to him. Waving.",
+  "pause": 0.6
+ },
+ {
+  "id": "facts",
+  "text": "For comparison, the fastest human ever, Usain Bolt, topped out at around twenty-seven miles an hour. A cheetah hits about seventy. You just beat a sports car, in a hoodie, with your backpack on.",
+  "pause": 0.6
+ },
+ {
+  "id": "brake",
+  "text": "Turns out, stopping is harder than starting. You slide right past the school gate, through a hedge, and into the principal's flower bed.",
+  "pause": 0.5
+ },
+ {
+  "id": "arrive",
+  "text": "Still, you're three minutes early. There's just one problem. Your shoes are smoking.",
+  "pause": 0.4
+ },
+ {
+  "id": "wind",
+  "text": "Your soles are gone. There are bugs in your teeth. At that speed, the wind hitting your face is stronger than a real hurricane.",
+  "pause": 0.6
+ },
+ {
+  "id": "lunch",
+  "text": "By lunch, you're starving. Here's a real fact: running a marathon burns about three thousand calories, no matter how fast you run it. And you've been running everywhere all morning. So you eat six burgers. The lunch lady is concerned.",
+  "pause": 0.6
+ },
+ {
+  "id": "pe",
+  "text": "Then comes P.E. Coach Barry wants to time the hundred metres. Max, the fastest kid in school, stretches like he's at the Olympics.",
+  "pause": 0.4
+ },
+ {
+  "id": "ready",
+  "text": "Ready. Set...",
+  "pause": 0.35
+ },
+ {
+  "id": "go",
+  "text": "You try to go slow. You really do. But you cross the finish line before Max takes his second step.",
+  "pause": 0.5
+ },
+ {
+  "id": "coach",
+  "text": "Coach looks at his stopwatch. Then he shakes it. Then he looks at you.",
+  "pause": 0.6
+ },
+ {
+  "id": "viral",
+  "text": "By dinner, a video of your race has ten million views.",
+  "pause": 0.4
+ },
+ {
+  "id": "fame",
+  "text": "Reporters camp outside your house. A football club offers you a contract. A space agency sends you an email. Your mom makes you finish your homework first.",
+  "pause": 0.6
+ },
+ {
+  "id": "police",
+  "text": "The next morning, you get your first speeding ticket. You're on foot. The officer doesn't know what to write either.",
+  "pause": 0.7
+ },
+ {
+  "id": "dog",
+  "text": "Then, on the way home, you hear a scream. Biscuit, your neighbour's puppy, has slipped his leash. And he's running straight toward the busy road.",
+  "pause": 0.5
+ },
+ {
+  "id": "save",
+  "text": "Everything slows down. For you, it's just a jog. You slip between two trucks, scoop up Biscuit, and you're back on the sidewalk before the light even changes.",
+  "pause": 0.6
+ },
+ {
+  "id": "cheer",
+  "text": "The whole street cheers. Biscuit licks your face. And for the first time, being this fast feels like a real superpower.",
+  "pause": 0.8
+ },
+ {
+  "id": "night",
+  "text": "That night, you lie in bed and think. Maybe tomorrow you'll race a train. Maybe you'll run around the whole city before breakfast.",
+  "pause": 0.6
+ },
+ {
+  "id": "twist",
+  "text": "Then something zooms past your window. It's your little sister. And she's even faster than you. Looks like it runs in the family.",
+  "pause": 0.8
+ },
+ {
+  "id": "outro",
+  "text": "So... what would you do if you could run faster than a car?",
+  "pause": 1.5
+ }
+]

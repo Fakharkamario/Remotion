@@ -3,3 +3,5 @@ out
 .DS_Store
 renders
 out/
+shorts/run-faster/audio/stems/
+public/runfast/mix_raw.wav

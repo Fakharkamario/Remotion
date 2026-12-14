@@ -1,0 +1,125 @@
+# SFX cues (seconds)
+
+-    1.92  sparkle wake
+-    2.44  whoosh cut
+-    2.69  boom title
+-    2.69  wind
+-    3.21  pop
+-    4.15  pop
+-    6.38  pop monday
+-    6.99  ring
+-    8.75  slam
+-    9.18  ring2
+-   10.25  slam2
+-   11.42  sting late
+-   12.87  door
+-   12.97  steps
+-   14.59  bus leaves
+-   16.02  pop nooo
+-   19.22  steps
+-   21.30  whoosh
+-   21.70  boom
+-   21.80  sparkle
+-   23.27  bell
+-   24.27  whoosh pass
+-   25.01  pop fine
+-   27.40  bus engine
+-   28.20  whoosh pass
+-   30.23  tick eyes
+-   30.94  boing twice
+-   32.01  engine idle
+-   36.33  rev
+-   36.85  whoosh 60
+-   37.05  pop 60
+-   37.05  wind
+-   38.09  pop 80
+-   38.98  pop 100
+-   42.65  sparkle wave
+-   46.85  pop
+-   46.85  sweep
+-   50.60  pop
+-   50.60  sweep
+-   52.57  whoosh you
+-   54.40  pop hoodie
+-   55.34  pop backpack
+-   56.47  whoosh in
+-   57.00  screech
+-   62.14  crash hedge
+-   63.87  boom bed
+-   63.87  splat bed
+-   65.61  ding early
+-   66.88  sting problem
+-   68.54  sizzle
+-   70.55  boing toes
+-   71.80  buzz bugs
+-   73.37  wind roar
+-   78.47  rumble
+-   80.07  ding fact
+-   83.15  pop calories
+-   89.27  chomp
+-   89.57  chomp
+-   89.87  chomp
+-   90.17  chomp
+-   90.47  chomp
+-   90.77  chomp
+-   91.29  boing concerned
+-   93.23  pop pe
+-   94.82  whistle
+-   97.54  sparkle max
+-  101.77  drumroll
+-  103.58  whistle go
+-  103.97  tiptoe
+-  106.56  whoosh zip
+-  106.74  boom zip
+-  110.34  ticks
+-  112.29  rattle
+-  113.64  slide look
+-  115.20  ping
+-  115.50  ping
+-  115.80  ping
+-  116.10  ping
+-  116.40  ping
+-  116.70  ping
+-  117.00  ping
+-  117.30  ping
+-  117.72  sparkle viral
+-  118.70  shutter
+-  119.10  shutter
+-  119.47  shutter
+-  119.93  shutter
+-  120.17  shutter
+-  121.29  scribble
+-  123.27  ding email
+-  127.32  womp
+-  128.53  siren
+-  130.96  pop ticket
+-  131.59  boing foot
+-  132.96  pop ?
+-  133.23  pop ?
+-  133.50  pop ?
+-  135.57  steps walk
+-  137.49  sting scream
+-  137.64  scream
+-  138.50  patter
+-  141.23  truck
+-  141.63  horn
+-  143.80  slowdown
+-  144.22  heartbeat
+-  149.26  sparkle scoop
+-  153.14  speedup
+-  154.37  cheer
+-  156.38  slurp
+-  157.87  sparkle hero
+-  162.47  crickets
+-  164.53  pop bubble
+-  164.83  train
+-  166.68  pop bubble2
+-  170.95  zoom
+-  172.69  pop sister
+-  173.99  whoosh kaboom
+-  174.04  kaboom
+-  176.38  sparkle family
+-  178.27  whoosh outro
+-  178.37  wind outro
+-  179.52  pop q1
+-  179.79  pop q2

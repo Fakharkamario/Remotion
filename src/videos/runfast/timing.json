@@ -1,0 +1,3240 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "duration": 183.548,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.5,
+   "end": 4.363,
+   "sentences": [
+    {
+     "text": "What if, one morning, you woke up...",
+     "start": 0.5,
+     "end": 2.261,
+     "words": [
+      {
+       "w": "What",
+       "start": 0.5,
+       "end": 0.773
+      },
+      {
+       "w": "if,",
+       "start": 0.773,
+       "end": 0.946
+      },
+      {
+       "w": "one",
+       "start": 0.946,
+       "end": 1.17
+      },
+      {
+       "w": "morning,",
+       "start": 1.17,
+       "end": 1.591
+      },
+      {
+       "w": "you",
+       "start": 1.591,
+       "end": 1.815
+      },
+      {
+       "w": "woke",
+       "start": 1.815,
+       "end": 2.087
+      },
+      {
+       "w": "up...",
+       "start": 2.087,
+       "end": 2.261
+      }
+     ]
+    },
+    {
+     "text": "and could run faster than a car?",
+     "start": 2.691,
+     "end": 4.363,
+     "words": [
+      {
+       "w": "and",
+       "start": 2.691,
+       "end": 2.903
+      },
+      {
+       "w": "could",
+       "start": 2.903,
+       "end": 3.209
+      },
+      {
+       "w": "run",
+       "start": 3.209,
+       "end": 3.421
+      },
+      {
+       "w": "faster",
+       "start": 3.421,
+       "end": 3.774
+      },
+      {
+       "w": "than",
+       "start": 3.774,
+       "end": 4.033
+      },
+      {
+       "w": "a",
+       "start": 4.033,
+       "end": 4.151
+      },
+      {
+       "w": "car?",
+       "start": 4.151,
+       "end": 4.363
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alarm",
+   "start": 5.263,
+   "end": 12.515,
+   "sentences": [
+    {
+     "text": "It starts like any other Monday.",
+     "start": 5.263,
+     "end": 6.811,
+     "words": [
+      {
+       "w": "It",
+       "start": 5.263,
+       "end": 5.418
+      },
+      {
+       "w": "starts",
+       "start": 5.418,
+       "end": 5.749
+      },
+      {
+       "w": "like",
+       "start": 5.749,
+       "end": 5.993
+      },
+      {
+       "w": "any",
+       "start": 5.993,
+       "end": 6.192
+      },
+      {
+       "w": "other",
+       "start": 6.192,
+       "end": 6.479
+      },
+      {
+       "w": "Monday.",
+       "start": 6.479,
+       "end": 6.811
+      }
+     ]
+    },
+    {
+     "text": "Your alarm goes off.",
+     "start": 7.091,
+     "end": 8.3,
+     "words": [
+      {
+       "w": "Your",
+       "start": 7.091,
+       "end": 7.393
+      },
+      {
+       "w": "alarm",
+       "start": 7.393,
+       "end": 7.751
+      },
+      {
+       "w": "goes",
+       "start": 7.751,
+       "end": 8.053
+      },
+      {
+       "w": "off.",
+       "start": 8.053,
+       "end": 8.3
+      }
+     ]
+    },
+    {
+     "text": "You hit snooze.",
+     "start": 8.58,
+     "end": 9.601,
+     "words": [
+      {
+       "w": "You",
+       "start": 8.58,
+       "end": 8.859
+      },
+      {
+       "w": "hit",
+       "start": 8.859,
+       "end": 9.137
+      },
+      {
+       "w": "snooze.",
+       "start": 9.137,
+       "end": 9.6
+      }
+     ]
+    },
+    {
+     "text": "Then you hit it again.",
+     "start": 9.88,
+     "end": 11.046,
+     "words": [
+      {
+       "w": "Then",
+       "start": 9.88,
+       "end": 10.142
+      },
+      {
+       "w": "you",
+       "start": 10.142,
+       "end": 10.356
+      },
+      {
+       "w": "hit",
+       "start": 10.356,
+       "end": 10.57
+      },
+      {
+       "w": "it",
+       "start": 10.57,
+       "end": 10.736
+      },
+      {
+       "w": "again.",
+       "start": 10.736,
+       "end": 11.046
+      }
+     ]
+    },
+    {
+     "text": "Then you see the time.",
+     "start": 11.325,
+     "end": 12.515,
+     "words": [
+      {
+       "w": "Then",
+       "start": 11.325,
+       "end": 11.593
+      },
+      {
+       "w": "you",
+       "start": 11.593,
+       "end": 11.811
+      },
+      {
+       "w": "see",
+       "start": 11.811,
+       "end": 12.03
+      },
+      {
+       "w": "the",
+       "start": 12.03,
+       "end": 12.248
+      },
+      {
+       "w": "time.",
+       "start": 12.248,
+       "end": 12.515
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "start": 13.015,
+   "end": 16.615,
+   "sentences": [
+    {
+     "text": "School starts in eight minutes.",
+     "start": 13.015,
+     "end": 14.613,
+     "words": [
+      {
+       "w": "School",
+       "start": 13.015,
+       "end": 13.373
+      },
+      {
+       "w": "starts",
+       "start": 13.373,
+       "end": 13.731
+      },
+      {
+       "w": "in",
+       "start": 13.731,
+       "end": 13.897
+      },
+      {
+       "w": "eight",
+       "start": 13.897,
+       "end": 14.208
+      },
+      {
+       "w": "minutes.",
+       "start": 14.208,
+       "end": 14.613
+      }
+     ]
+    },
+    {
+     "text": "And the bus just left without you.",
+     "start": 14.893,
+     "end": 16.615,
+     "words": [
+      {
+       "w": "And",
+       "start": 14.893,
+       "end": 15.1
+      },
+      {
+       "w": "the",
+       "start": 15.1,
+       "end": 15.306
+      },
+      {
+       "w": "bus",
+       "start": 15.306,
+       "end": 15.513
+      },
+      {
+       "w": "just",
+       "start": 15.513,
+       "end": 15.765
+      },
+      {
+       "w": "left",
+       "start": 15.765,
+       "end": 16.018
+      },
+      {
+       "w": "without",
+       "start": 16.018,
+       "end": 16.408
+      },
+      {
+       "w": "you.",
+       "start": 16.408,
+       "end": 16.615
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "start": 17.115,
+   "end": 22.403,
+   "sentences": [
+    {
+     "text": "So you do the only thing you can.",
+     "start": 17.115,
+     "end": 18.84,
+     "words": [
+      {
+       "w": "So",
+       "start": 17.115,
+       "end": 17.278
+      },
+      {
+       "w": "you",
+       "start": 17.278,
+       "end": 17.488
+      },
+      {
+       "w": "do",
+       "start": 17.488,
+       "end": 17.651
+      },
+      {
+       "w": "the",
+       "start": 17.651,
+       "end": 17.861
+      },
+      {
+       "w": "only",
+       "start": 17.861,
+       "end": 18.118
+      },
+      {
+       "w": "thing",
+       "start": 18.118,
+       "end": 18.421
+      },
+      {
+       "w": "you",
+       "start": 18.421,
+       "end": 18.631
+      },
+      {
+       "w": "can.",
+       "start": 18.631,
+       "end": 18.84
+      }
+     ]
+    },
+    {
+     "text": "You run.",
+     "start": 19.12,
+     "end": 19.791,
+     "words": [
+      {
+       "w": "You",
+       "start": 19.12,
+       "end": 19.456
+      },
+      {
+       "w": "run.",
+       "start": 19.456,
+       "end": 19.791
+      }
+     ]
+    },
+    {
+     "text": "And something feels...",
+     "start": 20.071,
+     "end": 21.27,
+     "words": [
+      {
+       "w": "And",
+       "start": 20.071,
+       "end": 20.322
+      },
+      {
+       "w": "something",
+       "start": 20.322,
+       "end": 20.908
+      },
+      {
+       "w": "feels...",
+       "start": 20.908,
+       "end": 21.27
+      }
+     ]
+    },
+    {
+     "text": "different.",
+     "start": 21.7,
+     "end": 22.403,
+     "words": [
+      {
+       "w": "different.",
+       "start": 21.7,
+       "end": 22.403
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "start": 23.003,
+   "end": 27.142,
+   "sentences": [
+    {
+     "text": "First, you pass a cyclist.",
+     "start": 23.003,
+     "end": 24.728,
+     "words": [
+      {
+       "w": "First,",
+       "start": 23.003,
+       "end": 23.41
+      },
+      {
+       "w": "you",
+       "start": 23.41,
+       "end": 23.693
+      },
+      {
+       "w": "pass",
+       "start": 23.693,
+       "end": 24.038
+      },
+      {
+       "w": "a",
+       "start": 24.038,
+       "end": 24.195
+      },
+      {
+       "w": "cyclist.",
+       "start": 24.195,
+       "end": 24.728
+      }
+     ]
+    },
+    {
+     "text": "Fine.",
+     "start": 25.008,
+     "end": 25.632,
+     "words": [
+      {
+       "w": "Fine.",
+       "start": 25.008,
+       "end": 25.632
+      }
+     ]
+    },
+    {
+     "text": "You've done that before.",
+     "start": 25.912,
+     "end": 27.142,
+     "words": [
+      {
+       "w": "You've",
+       "start": 25.912,
+       "end": 26.232
+      },
+      {
+       "w": "done",
+       "start": 26.232,
+       "end": 26.502
+      },
+      {
+       "w": "that",
+       "start": 26.502,
+       "end": 26.773
+      },
+      {
+       "w": "before.",
+       "start": 26.773,
+       "end": 27.142
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "start": 27.542,
+   "end": 31.614,
+   "sentences": [
+    {
+     "text": "Then you pass the bus.",
+     "start": 27.542,
+     "end": 28.763,
+     "words": [
+      {
+       "w": "Then",
+       "start": 27.542,
+       "end": 27.816
+      },
+      {
+       "w": "you",
+       "start": 27.816,
+       "end": 28.04
+      },
+      {
+       "w": "pass",
+       "start": 28.04,
+       "end": 28.314
+      },
+      {
+       "w": "the",
+       "start": 28.314,
+       "end": 28.539
+      },
+      {
+       "w": "bus.",
+       "start": 28.539,
+       "end": 28.763
+      }
+     ]
+    },
+    {
+     "text": "The driver checks his mirrors.",
+     "start": 29.043,
+     "end": 30.658,
+     "words": [
+      {
+       "w": "The",
+       "start": 29.043,
+       "end": 29.267
+      },
+      {
+       "w": "driver",
+       "start": 29.267,
+       "end": 29.639
+      },
+      {
+       "w": "checks",
+       "start": 29.639,
+       "end": 30.012
+      },
+      {
+       "w": "his",
+       "start": 30.012,
+       "end": 30.235
+      },
+      {
+       "w": "mirrors.",
+       "start": 30.235,
+       "end": 30.658
+      }
+     ]
+    },
+    {
+     "text": "Twice.",
+     "start": 30.938,
+     "end": 31.614,
+     "words": [
+      {
+       "w": "Twice.",
+       "start": 30.938,
+       "end": 31.614
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "start": 32.014,
+   "end": 43.324,
+   "sentences": [
+    {
+     "text": "Then a red sports car pulls up next to you.",
+     "start": 32.014,
+     "end": 34.388,
+     "words": [
+      {
+       "w": "Then",
+       "start": 32.014,
+       "end": 32.286
+      },
+      {
+       "w": "a",
+       "start": 32.286,
+       "end": 32.41
+      },
+      {
+       "w": "red",
+       "start": 32.41,
+       "end": 32.632
+      },
+      {
+       "w": "sports",
+       "start": 32.632,
+       "end": 33.003
+      },
+      {
+       "w": "car",
+       "start": 33.003,
+       "end": 33.226
+      },
+      {
+       "w": "pulls",
+       "start": 33.226,
+       "end": 33.547
+      },
+      {
+       "w": "up",
+       "start": 33.547,
+       "end": 33.72
+      },
+      {
+       "w": "next",
+       "start": 33.72,
+       "end": 33.993
+      },
+      {
+       "w": "to",
+       "start": 33.993,
+       "end": 34.166
+      },
+      {
+       "w": "you.",
+       "start": 34.166,
+       "end": 34.388
+      }
+     ]
+    },
+    {
+     "text": "The driver smiles, and hits the gas.",
+     "start": 34.668,
+     "end": 36.772,
+     "words": [
+      {
+       "w": "The",
+       "start": 34.668,
+       "end": 34.914
+      },
+      {
+       "w": "driver",
+       "start": 34.914,
+       "end": 35.324
+      },
+      {
+       "w": "smiles,",
+       "start": 35.324,
+       "end": 35.734
+      },
+      {
+       "w": "and",
+       "start": 35.734,
+       "end": 35.98
+      },
+      {
+       "w": "hits",
+       "start": 35.98,
+       "end": 36.28
+      },
+      {
+       "w": "the",
+       "start": 36.28,
+       "end": 36.526
+      },
+      {
+       "w": "gas.",
+       "start": 36.526,
+       "end": 36.772
+      }
+     ]
+    },
+    {
+     "text": "Sixty.",
+     "start": 37.052,
+     "end": 37.806,
+     "words": [
+      {
+       "w": "Sixty.",
+       "start": 37.052,
+       "end": 37.806
+      }
+     ]
+    },
+    {
+     "text": "Eighty.",
+     "start": 38.086,
+     "end": 38.697,
+     "words": [
+      {
+       "w": "Eighty.",
+       "start": 38.086,
+       "end": 38.697
+      }
+     ]
+    },
+    {
+     "text": "A hundred miles an hour.",
+     "start": 38.977,
+     "end": 40.484,
+     "words": [
+      {
+       "w": "A",
+       "start": 38.977,
+       "end": 39.119
+      },
+      {
+       "w": "hundred",
+       "start": 39.119,
+       "end": 39.602
+      },
+      {
+       "w": "miles",
+       "start": 39.602,
+       "end": 39.972
+      },
+      {
+       "w": "an",
+       "start": 39.972,
+       "end": 40.171
+      },
+      {
+       "w": "hour.",
+       "start": 40.171,
+       "end": 40.484
+      }
+     ]
+    },
+    {
+     "text": "And you're still right next to him.",
+     "start": 40.764,
+     "end": 42.367,
+     "words": [
+      {
+       "w": "And",
+       "start": 40.764,
+       "end": 40.956
+      },
+      {
+       "w": "you're",
+       "start": 40.956,
+       "end": 41.234
+      },
+      {
+       "w": "still",
+       "start": 41.234,
+       "end": 41.512
+      },
+      {
+       "w": "right",
+       "start": 41.512,
+       "end": 41.79
+      },
+      {
+       "w": "next",
+       "start": 41.79,
+       "end": 42.025
+      },
+      {
+       "w": "to",
+       "start": 42.025,
+       "end": 42.175
+      },
+      {
+       "w": "him.",
+       "start": 42.175,
+       "end": 42.367
+      }
+     ]
+    },
+    {
+     "text": "Waving.",
+     "start": 42.647,
+     "end": 43.324,
+     "words": [
+      {
+       "w": "Waving.",
+       "start": 42.647,
+       "end": 43.324
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "facts",
+   "start": 43.924,
+   "end": 56.006,
+   "sentences": [
+    {
+     "text": "For comparison, the fastest human ever, Usain Bolt, topped out at around twenty-seven miles an hour.",
+     "start": 43.924,
+     "end": 50.325,
+     "words": [
+      {
+       "w": "For",
+       "start": 43.924,
+       "end": 44.201
+      },
+      {
+       "w": "comparison,",
+       "start": 44.201,
+       "end": 44.909
+      },
+      {
+       "w": "the",
+       "start": 44.909,
+       "end": 45.186
+      },
+      {
+       "w": "fastest",
+       "start": 45.186,
+       "end": 45.709
+      },
+      {
+       "w": "human",
+       "start": 45.709,
+       "end": 46.109
+      },
+      {
+       "w": "ever,",
+       "start": 46.109,
+       "end": 46.447
+      },
+      {
+       "w": "Usain",
+       "start": 46.447,
+       "end": 46.847
+      },
+      {
+       "w": "Bolt,",
+       "start": 46.847,
+       "end": 47.186
+      },
+      {
+       "w": "topped",
+       "start": 47.186,
+       "end": 47.647
+      },
+      {
+       "w": "out",
+       "start": 47.647,
+       "end": 47.924
+      },
+      {
+       "w": "at",
+       "start": 47.924,
+       "end": 48.14
+      },
+      {
+       "w": "around",
+       "start": 48.14,
+       "end": 48.601
+      },
+      {
+       "w": "twenty-seven",
+       "start": 48.601,
+       "end": 49.371
+      },
+      {
+       "w": "miles",
+       "start": 49.371,
+       "end": 49.771
+      },
+      {
+       "w": "an",
+       "start": 49.771,
+       "end": 49.986
+      },
+      {
+       "w": "hour.",
+       "start": 49.986,
+       "end": 50.325
+      }
+     ]
+    },
+    {
+     "text": "A cheetah hits about seventy.",
+     "start": 50.605,
+     "end": 52.293,
+     "words": [
+      {
+       "w": "A",
+       "start": 50.605,
+       "end": 50.739
+      },
+      {
+       "w": "cheetah",
+       "start": 50.739,
+       "end": 51.194
+      },
+      {
+       "w": "hits",
+       "start": 51.194,
+       "end": 51.489
+      },
+      {
+       "w": "about",
+       "start": 51.489,
+       "end": 51.838
+      },
+      {
+       "w": "seventy.",
+       "start": 51.838,
+       "end": 52.293
+      }
+     ]
+    },
+    {
+     "text": "You just beat a sports car, in a hoodie, with your backpack on.",
+     "start": 52.573,
+     "end": 56.006,
+     "words": [
+      {
+       "w": "You",
+       "start": 52.573,
+       "end": 52.802
+      },
+      {
+       "w": "just",
+       "start": 52.802,
+       "end": 53.082
+      },
+      {
+       "w": "beat",
+       "start": 53.082,
+       "end": 53.362
+      },
+      {
+       "w": "a",
+       "start": 53.362,
+       "end": 53.489
+      },
+      {
+       "w": "sports",
+       "start": 53.489,
+       "end": 53.87
+      },
+      {
+       "w": "car,",
+       "start": 53.87,
+       "end": 54.099
+      },
+      {
+       "w": "in",
+       "start": 54.099,
+       "end": 54.277
+      },
+      {
+       "w": "a",
+       "start": 54.277,
+       "end": 54.404
+      },
+      {
+       "w": "hoodie,",
+       "start": 54.404,
+       "end": 54.786
+      },
+      {
+       "w": "with",
+       "start": 54.786,
+       "end": 55.065
+      },
+      {
+       "w": "your",
+       "start": 55.065,
+       "end": 55.345
+      },
+      {
+       "w": "backpack",
+       "start": 55.345,
+       "end": 55.828
+      },
+      {
+       "w": "on.",
+       "start": 55.828,
+       "end": 56.006
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "start": 56.606,
+   "end": 64.509,
+   "sentences": [
+    {
+     "text": "Turns out, stopping is harder than starting.",
+     "start": 56.606,
+     "end": 59.118,
+     "words": [
+      {
+       "w": "Turns",
+       "start": 56.606,
+       "end": 56.957
+      },
+      {
+       "w": "out,",
+       "start": 56.957,
+       "end": 57.2
+      },
+      {
+       "w": "stopping",
+       "start": 57.2,
+       "end": 57.713
+      },
+      {
+       "w": "is",
+       "start": 57.713,
+       "end": 57.902
+      },
+      {
+       "w": "harder",
+       "start": 57.902,
+       "end": 58.308
+      },
+      {
+       "w": "than",
+       "start": 58.308,
+       "end": 58.605
+      },
+      {
+       "w": "starting.",
+       "start": 58.605,
+       "end": 59.118
+      }
+     ]
+    },
+    {
+     "text": "You slide right past the school gate, through a hedge, and into the principal's flower bed.",
+     "start": 59.398,
+     "end": 64.509,
+     "words": [
+      {
+       "w": "You",
+       "start": 59.398,
+       "end": 59.637
+      },
+      {
+       "w": "slide",
+       "start": 59.637,
+       "end": 59.983
+      },
+      {
+       "w": "right",
+       "start": 59.983,
+       "end": 60.33
+      },
+      {
+       "w": "past",
+       "start": 60.33,
+       "end": 60.622
+      },
+      {
+       "w": "the",
+       "start": 60.622,
+       "end": 60.862
+      },
+      {
+       "w": "school",
+       "start": 60.862,
+       "end": 61.261
+      },
+      {
+       "w": "gate,",
+       "start": 61.261,
+       "end": 61.554
+      },
+      {
+       "w": "through",
+       "start": 61.554,
+       "end": 62.007
+      },
+      {
+       "w": "a",
+       "start": 62.007,
+       "end": 62.14
+      },
+      {
+       "w": "hedge,",
+       "start": 62.14,
+       "end": 62.486
+      },
+      {
+       "w": "and",
+       "start": 62.486,
+       "end": 62.726
+      },
+      {
+       "w": "into",
+       "start": 62.726,
+       "end": 63.018
+      },
+      {
+       "w": "the",
+       "start": 63.018,
+       "end": 63.258
+      },
+      {
+       "w": "principal's",
+       "start": 63.258,
+       "end": 63.87
+      },
+      {
+       "w": "flower",
+       "start": 63.87,
+       "end": 64.27
+      },
+      {
+       "w": "bed.",
+       "start": 64.27,
+       "end": 64.509
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arrive",
+   "start": 65.009,
+   "end": 69.947,
+   "sentences": [
+    {
+     "text": "Still, you're three minutes early.",
+     "start": 65.009,
+     "end": 66.604,
+     "words": [
+      {
+       "w": "Still,",
+       "start": 65.009,
+       "end": 65.31
+      },
+      {
+       "w": "you're",
+       "start": 65.31,
+       "end": 65.61
+      },
+      {
+       "w": "three",
+       "start": 65.61,
+       "end": 65.911
+      },
+      {
+       "w": "minutes",
+       "start": 65.911,
+       "end": 66.304
+      },
+      {
+       "w": "early.",
+       "start": 66.304,
+       "end": 66.604
+      }
+     ]
+    },
+    {
+     "text": "There's just one problem.",
+     "start": 66.884,
+     "end": 68.313,
+     "words": [
+      {
+       "w": "There's",
+       "start": 66.884,
+       "end": 67.296
+      },
+      {
+       "w": "just",
+       "start": 67.296,
+       "end": 67.598
+      },
+      {
+       "w": "one",
+       "start": 67.598,
+       "end": 67.846
+      },
+      {
+       "w": "problem.",
+       "start": 67.846,
+       "end": 68.313
+      }
+     ]
+    },
+    {
+     "text": "Your shoes are smoking.",
+     "start": 68.593,
+     "end": 69.947,
+     "words": [
+      {
+       "w": "Your",
+       "start": 68.593,
+       "end": 68.891
+      },
+      {
+       "w": "shoes",
+       "start": 68.891,
+       "end": 69.243
+      },
+      {
+       "w": "are",
+       "start": 69.243,
+       "end": 69.487
+      },
+      {
+       "w": "smoking.",
+       "start": 69.487,
+       "end": 69.947
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "start": 70.347,
+   "end": 77.885,
+   "sentences": [
+    {
+     "text": "Your soles are gone.",
+     "start": 70.347,
+     "end": 71.518,
+     "words": [
+      {
+       "w": "Your",
+       "start": 70.347,
+       "end": 70.64
+      },
+      {
+       "w": "soles",
+       "start": 70.64,
+       "end": 70.986
+      },
+      {
+       "w": "are",
+       "start": 70.986,
+       "end": 71.225
+      },
+      {
+       "w": "gone.",
+       "start": 71.225,
+       "end": 71.518
+      }
+     ]
+    },
+    {
+     "text": "There are bugs in your teeth.",
+     "start": 71.798,
+     "end": 73.192,
+     "words": [
+      {
+       "w": "There",
+       "start": 71.798,
+       "end": 72.081
+      },
+      {
+       "w": "are",
+       "start": 72.081,
+       "end": 72.277
+      },
+      {
+       "w": "bugs",
+       "start": 72.277,
+       "end": 72.517
+      },
+      {
+       "w": "in",
+       "start": 72.517,
+       "end": 72.67
+      },
+      {
+       "w": "your",
+       "start": 72.67,
+       "end": 72.909
+      },
+      {
+       "w": "teeth.",
+       "start": 72.909,
+       "end": 73.192
+      }
+     ]
+    },
+    {
+     "text": "At that speed, the wind hitting your face is stronger than a real hurricane.",
+     "start": 73.472,
+     "end": 77.885,
+     "words": [
+      {
+       "w": "At",
+       "start": 73.472,
+       "end": 73.661
+      },
+      {
+       "w": "that",
+       "start": 73.661,
+       "end": 73.957
+      },
+      {
+       "w": "speed,",
+       "start": 73.957,
+       "end": 74.306
+      },
+      {
+       "w": "the",
+       "start": 74.306,
+       "end": 74.549
+      },
+      {
+       "w": "wind",
+       "start": 74.549,
+       "end": 74.844
+      },
+      {
+       "w": "hitting",
+       "start": 74.844,
+       "end": 75.302
+      },
+      {
+       "w": "your",
+       "start": 75.302,
+       "end": 75.598
+      },
+      {
+       "w": "face",
+       "start": 75.598,
+       "end": 75.894
+      },
+      {
+       "w": "is",
+       "start": 75.894,
+       "end": 76.082
+      },
+      {
+       "w": "stronger",
+       "start": 76.082,
+       "end": 76.593
+      },
+      {
+       "w": "than",
+       "start": 76.593,
+       "end": 76.889
+      },
+      {
+       "w": "a",
+       "start": 76.889,
+       "end": 77.024
+      },
+      {
+       "w": "real",
+       "start": 77.024,
+       "end": 77.32
+      },
+      {
+       "w": "hurricane.",
+       "start": 77.32,
+       "end": 77.885
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "start": 78.485,
+   "end": 92.585,
+   "sentences": [
+    {
+     "text": "By lunch, you're starving.",
+     "start": 78.485,
+     "end": 79.787,
+     "words": [
+      {
+       "w": "By",
+       "start": 78.485,
+       "end": 78.66
+      },
+      {
+       "w": "lunch,",
+       "start": 78.66,
+       "end": 78.985
+      },
+      {
+       "w": "you're",
+       "start": 78.985,
+       "end": 79.311
+      },
+      {
+       "w": "starving.",
+       "start": 79.311,
+       "end": 79.787
+      }
+     ]
+    },
+    {
+     "text": "Here's a real fact: running a marathon burns about three thousand calories, no matter how fast you run it.",
+     "start": 80.067,
+     "end": 86.549,
+     "words": [
+      {
+       "w": "Here's",
+       "start": 80.067,
+       "end": 80.441
+      },
+      {
+       "w": "a",
+       "start": 80.441,
+       "end": 80.585
+      },
+      {
+       "w": "real",
+       "start": 80.585,
+       "end": 80.902
+      },
+      {
+       "w": "fact:",
+       "start": 80.902,
+       "end": 81.219
+      },
+      {
+       "w": "running",
+       "start": 81.219,
+       "end": 81.709
+      },
+      {
+       "w": "a",
+       "start": 81.709,
+       "end": 81.853
+      },
+      {
+       "w": "marathon",
+       "start": 81.853,
+       "end": 82.4
+      },
+      {
+       "w": "burns",
+       "start": 82.4,
+       "end": 82.775
+      },
+      {
+       "w": "about",
+       "start": 82.775,
+       "end": 83.149
+      },
+      {
+       "w": "three",
+       "start": 83.149,
+       "end": 83.524
+      },
+      {
+       "w": "thousand",
+       "start": 83.524,
+       "end": 84.071
+      },
+      {
+       "w": "calories,",
+       "start": 84.071,
+       "end": 84.618
+      },
+      {
+       "w": "no",
+       "start": 84.618,
+       "end": 84.82
+      },
+      {
+       "w": "matter",
+       "start": 84.82,
+       "end": 85.252
+      },
+      {
+       "w": "how",
+       "start": 85.252,
+       "end": 85.512
+      },
+      {
+       "w": "fast",
+       "start": 85.512,
+       "end": 85.828
+      },
+      {
+       "w": "you",
+       "start": 85.828,
+       "end": 86.088
+      },
+      {
+       "w": "run",
+       "start": 86.088,
+       "end": 86.347
+      },
+      {
+       "w": "it.",
+       "start": 86.347,
+       "end": 86.549
+      }
+     ]
+    },
+    {
+     "text": "And you've been running everywhere all morning.",
+     "start": 86.829,
+     "end": 88.974,
+     "words": [
+      {
+       "w": "And",
+       "start": 86.829,
+       "end": 87.024
+      },
+      {
+       "w": "you've",
+       "start": 87.024,
+       "end": 87.305
+      },
+      {
+       "w": "been",
+       "start": 87.305,
+       "end": 87.544
+      },
+      {
+       "w": "running",
+       "start": 87.544,
+       "end": 87.912
+      },
+      {
+       "w": "everywhere",
+       "start": 87.912,
+       "end": 88.41
+      },
+      {
+       "w": "all",
+       "start": 88.41,
+       "end": 88.605
+      },
+      {
+       "w": "morning.",
+       "start": 88.605,
+       "end": 88.974
+      }
+     ]
+    },
+    {
+     "text": "So you eat six burgers.",
+     "start": 89.254,
+     "end": 90.714,
+     "words": [
+      {
+       "w": "So",
+       "start": 89.254,
+       "end": 89.454
+      },
+      {
+       "w": "you",
+       "start": 89.454,
+       "end": 89.712
+      },
+      {
+       "w": "eat",
+       "start": 89.712,
+       "end": 89.97
+      },
+      {
+       "w": "six",
+       "start": 89.97,
+       "end": 90.227
+      },
+      {
+       "w": "burgers.",
+       "start": 90.227,
+       "end": 90.714
+      }
+     ]
+    },
+    {
+     "text": "The lunch lady is concerned.",
+     "start": 90.994,
+     "end": 92.585,
+     "words": [
+      {
+       "w": "The",
+       "start": 90.994,
+       "end": 91.229
+      },
+      {
+       "w": "lunch",
+       "start": 91.229,
+       "end": 91.568
+      },
+      {
+       "w": "lady",
+       "start": 91.568,
+       "end": 91.855
+      },
+      {
+       "w": "is",
+       "start": 91.855,
+       "end": 92.038
+      },
+      {
+       "w": "concerned.",
+       "start": 92.038,
+       "end": 92.585
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "start": 93.185,
+   "end": 101.365,
+   "sentences": [
+    {
+     "text": "Then comes P. E.",
+     "start": 93.185,
+     "end": 94.341,
+     "words": [
+      {
+       "w": "Then",
+       "start": 93.185,
+       "end": 93.559
+      },
+      {
+       "w": "comes",
+       "start": 93.559,
+       "end": 94.001
+      },
+      {
+       "w": "P.",
+       "start": 94.001,
+       "end": 94.171
+      },
+      {
+       "w": "E.",
+       "start": 94.171,
+       "end": 94.341
+      }
+     ]
+    },
+    {
+     "text": "Coach Barry wants to time the hundred metres.",
+     "start": 94.621,
+     "end": 97.061,
+     "words": [
+      {
+       "w": "Coach",
+       "start": 94.621,
+       "end": 94.945
+      },
+      {
+       "w": "Barry",
+       "start": 94.945,
+       "end": 95.268
+      },
+      {
+       "w": "wants",
+       "start": 95.268,
+       "end": 95.592
+      },
+      {
+       "w": "to",
+       "start": 95.592,
+       "end": 95.767
+      },
+      {
+       "w": "time",
+       "start": 95.767,
+       "end": 96.04
+      },
+      {
+       "w": "the",
+       "start": 96.04,
+       "end": 96.265
+      },
+      {
+       "w": "hundred",
+       "start": 96.265,
+       "end": 96.688
+      },
+      {
+       "w": "metres.",
+       "start": 96.688,
+       "end": 97.061
+      }
+     ]
+    },
+    {
+     "text": "Max, the fastest kid in school, stretches like he's at the Olympics.",
+     "start": 97.341,
+     "end": 101.365,
+     "words": [
+      {
+       "w": "Max,",
+       "start": 97.341,
+       "end": 97.596
+      },
+      {
+       "w": "the",
+       "start": 97.596,
+       "end": 97.851
+      },
+      {
+       "w": "fastest",
+       "start": 97.851,
+       "end": 98.333
+      },
+      {
+       "w": "kid",
+       "start": 98.333,
+       "end": 98.588
+      },
+      {
+       "w": "in",
+       "start": 98.588,
+       "end": 98.786
+      },
+      {
+       "w": "school,",
+       "start": 98.786,
+       "end": 99.211
+      },
+      {
+       "w": "stretches",
+       "start": 99.211,
+       "end": 99.806
+      },
+      {
+       "w": "like",
+       "start": 99.806,
+       "end": 100.118
+      },
+      {
+       "w": "he's",
+       "start": 100.118,
+       "end": 100.373
+      },
+      {
+       "w": "at",
+       "start": 100.373,
+       "end": 100.571
+      },
+      {
+       "w": "the",
+       "start": 100.571,
+       "end": 100.826
+      },
+      {
+       "w": "Olympics.",
+       "start": 100.826,
+       "end": 101.365
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ready",
+   "start": 101.765,
+   "end": 103.32,
+   "sentences": [
+    {
+     "text": "Ready.",
+     "start": 101.765,
+     "end": 102.429,
+     "words": [
+      {
+       "w": "Ready.",
+       "start": 101.765,
+       "end": 102.429
+      }
+     ]
+    },
+    {
+     "text": "Set...",
+     "start": 102.709,
+     "end": 103.32,
+     "words": [
+      {
+       "w": "Set...",
+       "start": 102.709,
+       "end": 103.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go",
+   "start": 103.67,
+   "end": 109.836,
+   "sentences": [
+    {
+     "text": "You try to go slow.",
+     "start": 103.67,
+     "end": 104.874,
+     "words": [
+      {
+       "w": "You",
+       "start": 103.67,
+       "end": 103.922
+      },
+      {
+       "w": "try",
+       "start": 103.922,
+       "end": 104.174
+      },
+      {
+       "w": "to",
+       "start": 104.174,
+       "end": 104.37
+      },
+      {
+       "w": "go",
+       "start": 104.37,
+       "end": 104.566
+      },
+      {
+       "w": "slow.",
+       "start": 104.566,
+       "end": 104.874
+      }
+     ]
+    },
+    {
+     "text": "You really do.",
+     "start": 105.154,
+     "end": 106.073,
+     "words": [
+      {
+       "w": "You",
+       "start": 105.154,
+       "end": 105.421
+      },
+      {
+       "w": "really",
+       "start": 105.421,
+       "end": 105.865
+      },
+      {
+       "w": "do.",
+       "start": 105.865,
+       "end": 106.073
+      }
+     ]
+    },
+    {
+     "text": "But you cross the finish line before Max takes his second step.",
+     "start": 106.353,
+     "end": 109.836,
+     "words": [
+      {
+       "w": "But",
+       "start": 106.353,
+       "end": 106.58
+      },
+      {
+       "w": "you",
+       "start": 106.58,
+       "end": 106.807
+      },
+      {
+       "w": "cross",
+       "start": 106.807,
+       "end": 107.136
+      },
+      {
+       "w": "the",
+       "start": 107.136,
+       "end": 107.363
+      },
+      {
+       "w": "finish",
+       "start": 107.363,
+       "end": 107.741
+      },
+      {
+       "w": "line",
+       "start": 107.741,
+       "end": 108.019
+      },
+      {
+       "w": "before",
+       "start": 108.019,
+       "end": 108.398
+      },
+      {
+       "w": "Max",
+       "start": 108.398,
+       "end": 108.625
+      },
+      {
+       "w": "takes",
+       "start": 108.625,
+       "end": 108.953
+      },
+      {
+       "w": "his",
+       "start": 108.953,
+       "end": 109.18
+      },
+      {
+       "w": "second",
+       "start": 109.18,
+       "end": 109.559
+      },
+      {
+       "w": "step.",
+       "start": 109.559,
+       "end": 109.836
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coach",
+   "start": 110.336,
+   "end": 114.534,
+   "sentences": [
+    {
+     "text": "Coach looks at his stopwatch.",
+     "start": 110.336,
+     "end": 111.91,
+     "words": [
+      {
+       "w": "Coach",
+       "start": 110.336,
+       "end": 110.661
+      },
+      {
+       "w": "looks",
+       "start": 110.661,
+       "end": 110.986
+      },
+      {
+       "w": "at",
+       "start": 110.986,
+       "end": 111.161
+      },
+      {
+       "w": "his",
+       "start": 111.161,
+       "end": 111.386
+      },
+      {
+       "w": "stopwatch.",
+       "start": 111.386,
+       "end": 111.91
+      }
+     ]
+    },
+    {
+     "text": "Then he shakes it.",
+     "start": 112.19,
+     "end": 113.208,
+     "words": [
+      {
+       "w": "Then",
+       "start": 112.19,
+       "end": 112.47
+      },
+      {
+       "w": "he",
+       "start": 112.47,
+       "end": 112.648
+      },
+      {
+       "w": "shakes",
+       "start": 112.648,
+       "end": 113.03
+      },
+      {
+       "w": "it.",
+       "start": 113.03,
+       "end": 113.208
+      }
+     ]
+    },
+    {
+     "text": "Then he looks at you.",
+     "start": 113.488,
+     "end": 114.534,
+     "words": [
+      {
+       "w": "Then",
+       "start": 113.488,
+       "end": 113.733
+      },
+      {
+       "w": "he",
+       "start": 113.733,
+       "end": 113.889
+      },
+      {
+       "w": "looks",
+       "start": 113.889,
+       "end": 114.178
+      },
+      {
+       "w": "at",
+       "start": 114.178,
+       "end": 114.334
+      },
+      {
+       "w": "you.",
+       "start": 114.334,
+       "end": 114.534
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viral",
+   "start": 115.134,
+   "end": 118.156,
+   "sentences": [
+    {
+     "text": "By dinner, a video of your race has ten million views.",
+     "start": 115.134,
+     "end": 118.156,
+     "words": [
+      {
+       "w": "By",
+       "start": 115.134,
+       "end": 115.315
+      },
+      {
+       "w": "dinner,",
+       "start": 115.315,
+       "end": 115.703
+      },
+      {
+       "w": "a",
+       "start": 115.703,
+       "end": 115.832
+      },
+      {
+       "w": "video",
+       "start": 115.832,
+       "end": 116.167
+      },
+      {
+       "w": "of",
+       "start": 116.167,
+       "end": 116.348
+      },
+      {
+       "w": "your",
+       "start": 116.348,
+       "end": 116.632
+      },
+      {
+       "w": "race",
+       "start": 116.632,
+       "end": 116.916
+      },
+      {
+       "w": "has",
+       "start": 116.916,
+       "end": 117.149
+      },
+      {
+       "w": "ten",
+       "start": 117.149,
+       "end": 117.381
+      },
+      {
+       "w": "million",
+       "start": 117.381,
+       "end": 117.82
+      },
+      {
+       "w": "views.",
+       "start": 117.82,
+       "end": 118.156
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fame",
+   "start": 118.556,
+   "end": 128.059,
+   "sentences": [
+    {
+     "text": "Reporters camp outside your house.",
+     "start": 118.556,
+     "end": 120.414,
+     "words": [
+      {
+       "w": "Reporters",
+       "start": 118.556,
+       "end": 119.09
+      },
+      {
+       "w": "camp",
+       "start": 119.09,
+       "end": 119.37
+      },
+      {
+       "w": "outside",
+       "start": 119.37,
+       "end": 119.803
+      },
+      {
+       "w": "your",
+       "start": 119.803,
+       "end": 120.083
+      },
+      {
+       "w": "house.",
+       "start": 120.083,
+       "end": 120.414
+      }
+     ]
+    },
+    {
+     "text": "A football club offers you a contract.",
+     "start": 120.694,
+     "end": 122.887,
+     "words": [
+      {
+       "w": "A",
+       "start": 120.694,
+       "end": 120.826
+      },
+      {
+       "w": "football",
+       "start": 120.826,
+       "end": 121.328
+      },
+      {
+       "w": "club",
+       "start": 121.328,
+       "end": 121.618
+      },
+      {
+       "w": "offers",
+       "start": 121.618,
+       "end": 122.015
+      },
+      {
+       "w": "you",
+       "start": 122.015,
+       "end": 122.253
+      },
+      {
+       "w": "a",
+       "start": 122.253,
+       "end": 122.385
+      },
+      {
+       "w": "contract.",
+       "start": 122.385,
+       "end": 122.887
+      }
+     ]
+    },
+    {
+     "text": "A space agency sends you an email.",
+     "start": 123.167,
+     "end": 125.459,
+     "words": [
+      {
+       "w": "A",
+       "start": 123.167,
+       "end": 123.32
+      },
+      {
+       "w": "space",
+       "start": 123.32,
+       "end": 123.717
+      },
+      {
+       "w": "agency",
+       "start": 123.717,
+       "end": 124.176
+      },
+      {
+       "w": "sends",
+       "start": 124.176,
+       "end": 124.573
+      },
+      {
+       "w": "you",
+       "start": 124.573,
+       "end": 124.848
+      },
+      {
+       "w": "an",
+       "start": 124.848,
+       "end": 125.062
+      },
+      {
+       "w": "email.",
+       "start": 125.062,
+       "end": 125.459
+      }
+     ]
+    },
+    {
+     "text": "Your mom makes you finish your homework first.",
+     "start": 125.739,
+     "end": 128.059,
+     "words": [
+      {
+       "w": "Your",
+       "start": 125.739,
+       "end": 125.995
+      },
+      {
+       "w": "mom",
+       "start": 125.995,
+       "end": 126.203
+      },
+      {
+       "w": "makes",
+       "start": 126.203,
+       "end": 126.505
+      },
+      {
+       "w": "you",
+       "start": 126.505,
+       "end": 126.714
+      },
+      {
+       "w": "finish",
+       "start": 126.714,
+       "end": 127.062
+      },
+      {
+       "w": "your",
+       "start": 127.062,
+       "end": 127.317
+      },
+      {
+       "w": "homework",
+       "start": 127.317,
+       "end": 127.758
+      },
+      {
+       "w": "first.",
+       "start": 127.758,
+       "end": 128.059
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "police",
+   "start": 128.659,
+   "end": 135.001,
+   "sentences": [
+    {
+     "text": "The next morning, you get your first speeding ticket.",
+     "start": 128.659,
+     "end": 131.315,
+     "words": [
+      {
+       "w": "The",
+       "start": 128.659,
+       "end": 128.871
+      },
+      {
+       "w": "next",
+       "start": 128.871,
+       "end": 129.129
+      },
+      {
+       "w": "morning,",
+       "start": 129.129,
+       "end": 129.529
+      },
+      {
+       "w": "you",
+       "start": 129.529,
+       "end": 129.74
+      },
+      {
+       "w": "get",
+       "start": 129.74,
+       "end": 129.952
+      },
+      {
+       "w": "your",
+       "start": 129.952,
+       "end": 130.21
+      },
+      {
+       "w": "first",
+       "start": 130.21,
+       "end": 130.516
+      },
+      {
+       "w": "speeding",
+       "start": 130.516,
+       "end": 130.962
+      },
+      {
+       "w": "ticket.",
+       "start": 130.962,
+       "end": 131.315
+      }
+     ]
+    },
+    {
+     "text": "You're on foot.",
+     "start": 131.595,
+     "end": 132.482,
+     "words": [
+      {
+       "w": "You're",
+       "start": 131.595,
+       "end": 131.967
+      },
+      {
+       "w": "on",
+       "start": 131.967,
+       "end": 132.167
+      },
+      {
+       "w": "foot.",
+       "start": 132.167,
+       "end": 132.482
+      }
+     ]
+    },
+    {
+     "text": "The officer doesn't know what to write either.",
+     "start": 132.762,
+     "end": 135.001,
+     "words": [
+      {
+       "w": "The",
+       "start": 132.762,
+       "end": 132.967
+      },
+      {
+       "w": "officer",
+       "start": 132.967,
+       "end": 133.356
+      },
+      {
+       "w": "doesn't",
+       "start": 133.356,
+       "end": 133.698
+      },
+      {
+       "w": "know",
+       "start": 133.698,
+       "end": 133.95
+      },
+      {
+       "w": "what",
+       "start": 133.95,
+       "end": 134.201
+      },
+      {
+       "w": "to",
+       "start": 134.201,
+       "end": 134.361
+      },
+      {
+       "w": "write",
+       "start": 134.361,
+       "end": 134.658
+      },
+      {
+       "w": "either.",
+       "start": 134.658,
+       "end": 135.001
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dog",
+   "start": 135.701,
+   "end": 143.417,
+   "sentences": [
+    {
+     "text": "Then, on the way home, you hear a scream.",
+     "start": 135.701,
+     "end": 137.918,
+     "words": [
+      {
+       "w": "Then,",
+       "start": 135.701,
+       "end": 135.981
+      },
+      {
+       "w": "on",
+       "start": 135.981,
+       "end": 136.16
+      },
+      {
+       "w": "the",
+       "start": 136.16,
+       "end": 136.389
+      },
+      {
+       "w": "way",
+       "start": 136.389,
+       "end": 136.618
+      },
+      {
+       "w": "home,",
+       "start": 136.618,
+       "end": 136.899
+      },
+      {
+       "w": "you",
+       "start": 136.899,
+       "end": 137.128
+      },
+      {
+       "w": "hear",
+       "start": 137.128,
+       "end": 137.409
+      },
+      {
+       "w": "a",
+       "start": 137.409,
+       "end": 137.536
+      },
+      {
+       "w": "scream.",
+       "start": 137.536,
+       "end": 137.918
+      }
+     ]
+    },
+    {
+     "text": "Biscuit, your neighbour's puppy, has slipped his leash.",
+     "start": 138.198,
+     "end": 140.953,
+     "words": [
+      {
+       "w": "Biscuit,",
+       "start": 138.198,
+       "end": 138.617
+      },
+      {
+       "w": "your",
+       "start": 138.617,
+       "end": 138.887
+      },
+      {
+       "w": "neighbour's",
+       "start": 138.887,
+       "end": 139.453
+      },
+      {
+       "w": "puppy,",
+       "start": 139.453,
+       "end": 139.773
+      },
+      {
+       "w": "has",
+       "start": 139.773,
+       "end": 139.994
+      },
+      {
+       "w": "slipped",
+       "start": 139.994,
+       "end": 140.412
+      },
+      {
+       "w": "his",
+       "start": 140.412,
+       "end": 140.634
+      },
+      {
+       "w": "leash.",
+       "start": 140.634,
+       "end": 140.953
+      }
+     ]
+    },
+    {
+     "text": "And he's running straight toward the busy road.",
+     "start": 141.233,
+     "end": 143.417,
+     "words": [
+      {
+       "w": "And",
+       "start": 141.233,
+       "end": 141.43
+      },
+      {
+       "w": "he's",
+       "start": 141.43,
+       "end": 141.626
+      },
+      {
+       "w": "running",
+       "start": 141.626,
+       "end": 141.998
+      },
+      {
+       "w": "straight",
+       "start": 141.998,
+       "end": 142.413
+      },
+      {
+       "w": "toward",
+       "start": 142.413,
+       "end": 142.74
+      },
+      {
+       "w": "the",
+       "start": 142.74,
+       "end": 142.937
+      },
+      {
+       "w": "busy",
+       "start": 142.937,
+       "end": 143.177
+      },
+      {
+       "w": "road.",
+       "start": 143.177,
+       "end": 143.417
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "start": 143.917,
+   "end": 153.906,
+   "sentences": [
+    {
+     "text": "Everything slows down.",
+     "start": 143.917,
+     "end": 145.321,
+     "words": [
+      {
+       "w": "Everything",
+       "start": 143.917,
+       "end": 144.604
+      },
+      {
+       "w": "slows",
+       "start": 144.604,
+       "end": 144.992
+      },
+      {
+       "w": "down.",
+       "start": 144.992,
+       "end": 145.321
+      }
+     ]
+    },
+    {
+     "text": "For you, it's just a jog.",
+     "start": 145.601,
+     "end": 147.316,
+     "words": [
+      {
+       "w": "For",
+       "start": 145.601,
+       "end": 145.898
+      },
+      {
+       "w": "you,",
+       "start": 145.898,
+       "end": 146.195
+      },
+      {
+       "w": "it's",
+       "start": 146.195,
+       "end": 146.491
+      },
+      {
+       "w": "just",
+       "start": 146.491,
+       "end": 146.854
+      },
+      {
+       "w": "a",
+       "start": 146.854,
+       "end": 147.019
+      },
+      {
+       "w": "jog.",
+       "start": 147.019,
+       "end": 147.316
+      }
+     ]
+    },
+    {
+     "text": "You slip between two trucks, scoop up Biscuit, and you're back on the sidewalk before the light even changes.",
+     "start": 147.596,
+     "end": 153.906,
+     "words": [
+      {
+       "w": "You",
+       "start": 147.596,
+       "end": 147.842
+      },
+      {
+       "w": "slip",
+       "start": 147.842,
+       "end": 148.142
+      },
+      {
+       "w": "between",
+       "start": 148.142,
+       "end": 148.606
+      },
+      {
+       "w": "two",
+       "start": 148.606,
+       "end": 148.852
+      },
+      {
+       "w": "trucks,",
+       "start": 148.852,
+       "end": 149.262
+      },
+      {
+       "w": "scoop",
+       "start": 149.262,
+       "end": 149.617
+      },
+      {
+       "w": "up",
+       "start": 149.617,
+       "end": 149.808
+      },
+      {
+       "w": "Biscuit,",
+       "start": 149.808,
+       "end": 150.273
+      },
+      {
+       "w": "and",
+       "start": 150.273,
+       "end": 150.518
+      },
+      {
+       "w": "you're",
+       "start": 150.518,
+       "end": 150.874
+      },
+      {
+       "w": "back",
+       "start": 150.874,
+       "end": 151.174
+      },
+      {
+       "w": "on",
+       "start": 151.174,
+       "end": 151.365
+      },
+      {
+       "w": "the",
+       "start": 151.365,
+       "end": 151.611
+      },
+      {
+       "w": "sidewalk",
+       "start": 151.611,
+       "end": 152.13
+      },
+      {
+       "w": "before",
+       "start": 152.13,
+       "end": 152.54
+      },
+      {
+       "w": "the",
+       "start": 152.54,
+       "end": 152.786
+      },
+      {
+       "w": "light",
+       "start": 152.786,
+       "end": 153.141
+      },
+      {
+       "w": "even",
+       "start": 153.141,
+       "end": 153.441
+      },
+      {
+       "w": "changes.",
+       "start": 153.441,
+       "end": 153.906
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cheer",
+   "start": 154.506,
+   "end": 161.668,
+   "sentences": [
+    {
+     "text": "The whole street cheers.",
+     "start": 154.506,
+     "end": 155.795,
+     "words": [
+      {
+       "w": "The",
+       "start": 154.506,
+       "end": 154.729
+      },
+      {
+       "w": "whole",
+       "start": 154.729,
+       "end": 155.051
+      },
+      {
+       "w": "street",
+       "start": 155.051,
+       "end": 155.423
+      },
+      {
+       "w": "cheers.",
+       "start": 155.423,
+       "end": 155.795
+      }
+     ]
+    },
+    {
+     "text": "Biscuit licks your face.",
+     "start": 156.075,
+     "end": 157.392,
+     "words": [
+      {
+       "w": "Biscuit",
+       "start": 156.075,
+       "end": 156.506
+      },
+      {
+       "w": "licks",
+       "start": 156.506,
+       "end": 156.835
+      },
+      {
+       "w": "your",
+       "start": 156.835,
+       "end": 157.113
+      },
+      {
+       "w": "face.",
+       "start": 157.113,
+       "end": 157.392
+      }
+     ]
+    },
+    {
+     "text": "And for the first time, being this fast feels like a real superpower.",
+     "start": 157.672,
+     "end": 161.668,
+     "words": [
+      {
+       "w": "And",
+       "start": 157.672,
+       "end": 157.913
+      },
+      {
+       "w": "for",
+       "start": 157.913,
+       "end": 158.155
+      },
+      {
+       "w": "the",
+       "start": 158.155,
+       "end": 158.396
+      },
+      {
+       "w": "first",
+       "start": 158.396,
+       "end": 158.745
+      },
+      {
+       "w": "time,",
+       "start": 158.745,
+       "end": 159.04
+      },
+      {
+       "w": "being",
+       "start": 159.04,
+       "end": 159.388
+      },
+      {
+       "w": "this",
+       "start": 159.388,
+       "end": 159.683
+      },
+      {
+       "w": "fast",
+       "start": 159.683,
+       "end": 159.978
+      },
+      {
+       "w": "feels",
+       "start": 159.978,
+       "end": 160.327
+      },
+      {
+       "w": "like",
+       "start": 160.327,
+       "end": 160.622
+      },
+      {
+       "w": "a",
+       "start": 160.622,
+       "end": 160.756
+      },
+      {
+       "w": "real",
+       "start": 160.756,
+       "end": 161.051
+      },
+      {
+       "w": "superpower.",
+       "start": 161.051,
+       "end": 161.668
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "start": 162.468,
+   "end": 169.731,
+   "sentences": [
+    {
+     "text": "That night, you lie in bed and think.",
+     "start": 162.468,
+     "end": 164.35,
+     "words": [
+      {
+       "w": "That",
+       "start": 162.468,
+       "end": 162.726
+      },
+      {
+       "w": "night,",
+       "start": 162.726,
+       "end": 163.032
+      },
+      {
+       "w": "you",
+       "start": 163.032,
+       "end": 163.244
+      },
+      {
+       "w": "lie",
+       "start": 163.244,
+       "end": 163.456
+      },
+      {
+       "w": "in",
+       "start": 163.456,
+       "end": 163.62
+      },
+      {
+       "w": "bed",
+       "start": 163.62,
+       "end": 163.832
+      },
+      {
+       "w": "and",
+       "start": 163.832,
+       "end": 164.044
+      },
+      {
+       "w": "think.",
+       "start": 164.044,
+       "end": 164.35
+      }
+     ]
+    },
+    {
+     "text": "Maybe tomorrow you'll race a train.",
+     "start": 164.63,
+     "end": 166.503,
+     "words": [
+      {
+       "w": "Maybe",
+       "start": 164.63,
+       "end": 164.959
+      },
+      {
+       "w": "tomorrow",
+       "start": 164.959,
+       "end": 165.439
+      },
+      {
+       "w": "you'll",
+       "start": 165.439,
+       "end": 165.768
+      },
+      {
+       "w": "race",
+       "start": 165.768,
+       "end": 166.047
+      },
+      {
+       "w": "a",
+       "start": 166.047,
+       "end": 166.173
+      },
+      {
+       "w": "train.",
+       "start": 166.173,
+       "end": 166.503
+      }
+     ]
+    },
+    {
+     "text": "Maybe you'll run around the whole city before breakfast.",
+     "start": 166.783,
+     "end": 169.731,
+     "words": [
+      {
+       "w": "Maybe",
+       "start": 166.783,
+       "end": 167.105
+      },
+      {
+       "w": "you'll",
+       "start": 167.105,
+       "end": 167.427
+      },
+      {
+       "w": "run",
+       "start": 167.427,
+       "end": 167.65
+      },
+      {
+       "w": "around",
+       "start": 167.65,
+       "end": 168.021
+      },
+      {
+       "w": "the",
+       "start": 168.021,
+       "end": 168.244
+      },
+      {
+       "w": "whole",
+       "start": 168.244,
+       "end": 168.567
+      },
+      {
+       "w": "city",
+       "start": 168.567,
+       "end": 168.839
+      },
+      {
+       "w": "before",
+       "start": 168.839,
+       "end": 169.211
+      },
+      {
+       "w": "breakfast.",
+       "start": 169.211,
+       "end": 169.731
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "start": 170.331,
+   "end": 177.687,
+   "sentences": [
+    {
+     "text": "Then something zooms past your window.",
+     "start": 170.331,
+     "end": 172.305,
+     "words": [
+      {
+       "w": "Then",
+       "start": 170.331,
+       "end": 170.596
+      },
+      {
+       "w": "something",
+       "start": 170.596,
+       "end": 171.102
+      },
+      {
+       "w": "zooms",
+       "start": 171.102,
+       "end": 171.414
+      },
+      {
+       "w": "past",
+       "start": 171.414,
+       "end": 171.679
+      },
+      {
+       "w": "your",
+       "start": 171.679,
+       "end": 171.944
+      },
+      {
+       "w": "window.",
+       "start": 171.944,
+       "end": 172.305
+      }
+     ]
+    },
+    {
+     "text": "It's your little sister.",
+     "start": 172.585,
+     "end": 173.811,
+     "words": [
+      {
+       "w": "It's",
+       "start": 172.585,
+       "end": 172.806
+      },
+      {
+       "w": "your",
+       "start": 172.806,
+       "end": 173.076
+      },
+      {
+       "w": "little",
+       "start": 173.076,
+       "end": 173.444
+      },
+      {
+       "w": "sister.",
+       "start": 173.444,
+       "end": 173.811
+      }
+     ]
+    },
+    {
+     "text": "And she's even faster than you.",
+     "start": 174.091,
+     "end": 175.699,
+     "words": [
+      {
+       "w": "And",
+       "start": 174.091,
+       "end": 174.311
+      },
+      {
+       "w": "she's",
+       "start": 174.311,
+       "end": 174.579
+      },
+      {
+       "w": "even",
+       "start": 174.579,
+       "end": 174.847
+      },
+      {
+       "w": "faster",
+       "start": 174.847,
+       "end": 175.212
+      },
+      {
+       "w": "than",
+       "start": 175.212,
+       "end": 175.48
+      },
+      {
+       "w": "you.",
+       "start": 175.48,
+       "end": 175.699
+      }
+     ]
+    },
+    {
+     "text": "Looks like it runs in the family.",
+     "start": 175.979,
+     "end": 177.687,
+     "words": [
+      {
+       "w": "Looks",
+       "start": 175.979,
+       "end": 176.284
+      },
+      {
+       "w": "like",
+       "start": 176.284,
+       "end": 176.541
+      },
+      {
+       "w": "it",
+       "start": 176.541,
+       "end": 176.705
+      },
+      {
+       "w": "runs",
+       "start": 176.705,
+       "end": 176.962
+      },
+      {
+       "w": "in",
+       "start": 176.962,
+       "end": 177.126
+      },
+      {
+       "w": "the",
+       "start": 177.126,
+       "end": 177.336
+      },
+      {
+       "w": "family.",
+       "start": 177.336,
+       "end": 177.687
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 178.487,
+   "end": 182.048,
+   "sentences": [
+    {
+     "text": "So...",
+     "start": 178.487,
+     "end": 179.093,
+     "words": [
+      {
+       "w": "So...",
+       "start": 178.487,
+       "end": 179.093
+      }
+     ]
+    },
+    {
+     "text": "what would you do if you could run faster than a car?",
+     "start": 179.523,
+     "end": 182.048,
+     "words": [
+      {
+       "w": "what",
+       "start": 179.523,
+       "end": 179.758
+      },
+      {
+       "w": "would",
+       "start": 179.758,
+       "end": 180.036
+      },
+      {
+       "w": "you",
+       "start": 180.036,
+       "end": 180.229
+      },
+      {
+       "w": "do",
+       "start": 180.229,
+       "end": 180.379
+      },
+      {
+       "w": "if",
+       "start": 180.379,
+       "end": 180.529
+      },
+      {
+       "w": "you",
+       "start": 180.529,
+       "end": 180.721
+      },
+      {
+       "w": "could",
+       "start": 180.721,
+       "end": 180.999
+      },
+      {
+       "w": "run",
+       "start": 180.999,
+       "end": 181.192
+      },
+      {
+       "w": "faster",
+       "start": 181.192,
+       "end": 181.513
+      },
+      {
+       "w": "than",
+       "start": 181.513,
+       "end": 181.749
+      },
+      {
+       "w": "a",
+       "start": 181.749,
+       "end": 181.856
+      },
+      {
+       "w": "car?",
+       "start": 181.856,
+       "end": 182.048
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
