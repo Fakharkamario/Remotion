@@ -7,8 +7,8 @@ export type Expr =
 	| 'neutral' | 'smile' | 'grin' | 'shock' | 'smug' | 'worried' | 'sleep' | 'determined'
 	| 'happy' | 'angry' | 'sad' | 'think' | 'scream' | 'dizzy' | 'soft' | 'tearful';
 export type Hair =
-	| 'none' | 'tuft' | 'bob' | 'long' | 'bun' | 'braid' | 'spiky' | 'short' | 'curly' | 'cap' | 'sunhat' | 'bald' | 'slick' | 'ponytail' | 'shepherd' | 'baby';
-export type Acc = 'backpack' | 'glasses' | 'shades' | 'mustache' | 'beard' | 'scarf' | 'apron' | 'vest' | 'tie' | 'labcoat' | 'shawl' | 'camera' | 'earring' | 'blush' | 'bow' | 'lashes';
+	| 'none' | 'tuft' | 'bob' | 'long' | 'bun' | 'braid' | 'spiky' | 'short' | 'curly' | 'cap' | 'sunhat' | 'bald' | 'slick' | 'ponytail' | 'shepherd' | 'baby' | 'wild';
+export type Acc = 'backpack' | 'glasses' | 'shades' | 'mustache' | 'beard' | 'scarf' | 'apron' | 'vest' | 'tie' | 'labcoat' | 'shawl' | 'camera' | 'earring' | 'blush' | 'bow' | 'lashes' | 'tigerpaint' | 'smudge';
 
 export type Look = {
 	skin: string;
@@ -16,7 +16,7 @@ export type Look = {
 	hairColor?: string;
 	eye?: string; // iris colour
 	top: string;
-	topStyle?: 'hoodie' | 'shirt' | 'tee' | 'jacket' | 'dress' | 'cardigan' | 'pajamas' | 'coat';
+	topStyle?: 'hoodie' | 'shirt' | 'tee' | 'jacket' | 'dress' | 'cardigan' | 'pajamas' | 'coat' | 'leaf';
 	top2?: string; // secondary (cardigan inner, vest, collar)
 	pants: string;
 	legs?: 'pants' | 'shorts' | 'skirt';
@@ -146,7 +146,10 @@ const Torso: React.FC<{look: Look}> = ({look}) => {
 	const top = SH_Y - 4;
 	const bot = HIP_Y + 12;
 	const fl = st === 'dress' ? 26 : st === 'coat' ? 10 : 0;
-	const d = `M-38,${top + 20} Q-40,${top} -18,${top} L18,${top} Q40,${top} 38,${top + 20} L${40 + fl},${bot - 8} Q${40 + fl},${bot} ${30 + fl},${bot} L${-30 - fl},${bot} Q${-40 - fl},${bot} ${-40 - fl},${bot - 8} Z`;
+	const d =
+		st === 'leaf'
+			? `M-34,${top + 22} Q-36,${top + 4} -18,${top + 2} L18,${top + 2} Q36,${top + 4} 34,${top + 22} L42,${bot + 6} L30,${bot - 6} L22,${bot + 12} L10,${bot - 4} L0,${bot + 14} L-10,${bot - 4} L-22,${bot + 12} L-30,${bot - 6} L-42,${bot + 6} Z`
+			: `M-38,${top + 20} Q-40,${top} -18,${top} L18,${top} Q40,${top} 38,${top + 20} L${40 + fl},${bot - 8} Q${40 + fl},${bot} ${30 + fl},${bot} L${-30 - fl},${bot} Q${-40 - fl},${bot} ${-40 - fl},${bot - 8} Z`;
 	const ol = line(look.top);
 	return (
 		<g>
@@ -169,6 +172,15 @@ const Torso: React.FC<{look: Look}> = ({look}) => {
 					<circle cx={0} cy={top + 34} r={3.5} fill={ol} />
 					<circle cx={2} cy={top + 58} r={3.5} fill={ol} />
 				</>
+			) : null}
+			{st === 'leaf' ? (
+				<g stroke={shade(look.top, 0.2)} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.8}>
+					<path d={`M-18,${top + 10} L-20,${bot}`} />
+					<path d={`M-19,${top + 30} l-12,-8 M-19,${top + 50} l-12,-8 M-19,${top + 30} l10,-8 M-19,${top + 50} l10,-8`} />
+					<path d={`M16,${top + 14} L20,${bot}`} />
+					<path d={`M17,${top + 36} l-10,-8 M18,${top + 58} l-10,-8 M17,${top + 36} l12,-8 M18,${top + 58} l12,-8`} />
+					<path d={`M-34,${top + 24} Q0,${top + 36} 34,${top + 24}`} stroke="#8a5a2b" strokeWidth={5} />
+				</g>
 			) : null}
 			{st === 'shirt' ? <path d={`M-6,${top + 2} L8,${top + 22} L22,${top + 2}`} fill={lit(look.top2 ?? light(look.top, 0.2))} stroke={ol} strokeWidth={3} strokeLinejoin="round" /> : null}
 			{st === 'pajamas' ? [0, 1, 2, 3].map((i) => <circle key={i} cx={-20 + (i % 2) * 30} cy={top + 20 + i * 16} r={5} fill={light(look.top, 0.25)} />) : null}
@@ -208,6 +220,23 @@ const HairBack: React.FC<{look: Look; R: number}> = ({look, R}) => {
 			return <circle cx={-R + 2} cy={-R + 2} r={25} fill={ball(c)} stroke={ol} strokeWidth={OLW} />;
 		case 'ponytail':
 			return <path d={`M${-R + 4},-20 Q${-R - 50},0 ${-R - 30},${R + 30} Q${-R - 10},${R - 10} ${-R + 14},0 Z`} fill={lit(c)} stroke={ol} strokeWidth={OLW} />;
+		case 'wild':
+			return (
+				<path
+					d={Array.from({length: 15})
+						.map((_, i) => {
+							const a = Math.PI * (0.62 + (i / 14) * 1.5);
+							const r = R * (1.28 + 0.16 * Math.sin(i * 2.7));
+							const a2 = a + 0.11;
+							return `${i === 0 ? 'M' : 'L'}${Math.cos(a) * r * 0.82},${Math.sin(a) * r * 0.82 + 6} L${Math.cos(a2) * r},${Math.sin(a2) * r + 6}`;
+						})
+						.join(' ') + ' Z'}
+					fill={lit(look.hairColor ?? '#3a2a1e')}
+					stroke={line(look.hairColor ?? '#3a2a1e')}
+					strokeWidth={OLW}
+					strokeLinejoin="round"
+				/>
+			);
 		case 'sunhat':
 			return <ellipse cx={4} cy={-R * 0.55} rx={R * 1.75} ry={R * 0.42} fill={lit(look.accColor ?? '#f2d27a')} stroke={line(look.accColor ?? '#f2d27a')} strokeWidth={OLW} />;
 		default:
@@ -282,6 +311,14 @@ const HairFront: React.FC<{look: Look; R: number}> = ({look, R}) => {
 		}
 		case 'bald':
 			return <path d={`M${-R + 4},-4 Q${-R - 8},-30 ${-R + 14},-36`} stroke={lit(c)} strokeWidth={12} strokeLinecap="round" fill="none" />;
+		case 'wild':
+			return (
+				<g>
+					<path d={`M${-R - 6},14 L${-R - 14},${-R * 0.3} L${-R + 6},${-R * 0.55} L${-R * 0.5},${-R - 22} L${-R * 0.15},${-R + 2} L${R * 0.1},${-R - 26} L${R * 0.3},${-R + 8} L${R * 0.62},${-R - 14} L${R * 0.6},${-R + 22} L${R + 14},${-R * 0.45} L${R - 2},-4 Q${R - 14},${-R + 24} ${R * 0.35},${-R + 26} L${R * 0.12},${-R + 40} L0,${-R + 24} L${-R * 0.28},${-R + 38} L${-R * 0.42},${-R + 22} Q${-R + 14},${-R + 34} ${-R + 10},16 Z`} fill={lit(c)} stroke={ol} strokeWidth={OLW} strokeLinejoin="round" />
+					{sheen(`M${-R * 0.55},${-R * 0.62} Q${-R * 0.1},${-R * 0.95} ${R * 0.35},${-R * 0.85}`)}
+					<path d={`M${R * 0.3},${-R - 4} l10,-10 l4,8 Z`} fill="#4f9a3a" stroke="#1e3d16" strokeWidth={2.5} />
+				</g>
+			);
 		case 'baby':
 			return <path d={`M-6,${-R + 2} Q2,${-R - 22} 14,${-R - 14} Q4,${-R - 10} 6,${-R + 2}`} fill={lit(c)} stroke={ol} strokeWidth={3.5} />;
 		default:
@@ -409,6 +446,13 @@ const Face: React.FC<{expr: Expr; look: Look; blink: boolean; eyeX: number; eyeY
 					<ellipse cx={ex2 + 8} cy={ey + 22} rx={12} ry={6.5} fill="#ff6f91" opacity={0.42} />
 				</>
 			) : null}
+			{look.acc?.includes('tigerpaint') ? (
+				<g stroke="#3a2418" strokeWidth={4.5} strokeLinecap="round" opacity={0.8}>
+					<path d={`M${ex1 - 26},${ey + 12} l14,4 M${ex1 - 27},${ey + 22} l14,1 M${ex1 - 24},${ey + 32} l13,-3`} />
+					<path d={`M${ex2 + 26},${ey + 12} l-12,4 M${ex2 + 27},${ey + 22} l-12,1`} />
+				</g>
+			) : null}
+			{look.acc?.includes('smudge') ? <ellipse cx={ex2 + 12} cy={ey + 30} rx={9} ry={5} fill="#7a5233" opacity={0.45} /> : null}
 			{eyes()}
 			{brows()}
 			<path d={`M${mx + 4},${my - 16} q5,5 -1,8`} stroke={shade(look.skin, 0.16)} strokeWidth={3.5} fill="none" strokeLinecap="round" />

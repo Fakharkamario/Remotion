@@ -6,6 +6,9 @@ import {RunFast, RUNFAST_FRAMES} from './videos/runfast/RunFast';
 import {Thumbnail} from './videos/runfast/Thumbnail';
 import {Lang, LANG_FRAMES} from './videos/lang/Lang';
 import {LangThumb} from './videos/lang/Thumbnail';
+import {TigerLab} from './videos/tiger/Lab';
+import {Tigers, TIGER_FRAMES} from './videos/tiger/Tigers';
+import {TigerThumb} from './videos/tiger/Thumbnail';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -23,6 +26,9 @@ export const RemotionRoot: React.FC = () => {
 		<Composition id="RunFasterThumb" component={Thumbnail} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="EveryLanguage" component={Lang} durationInFrames={LANG_FRAMES} fps={30} width={1920} height={1080} defaultProps={{mix: false}} />
 		<Composition id="EveryLanguageThumb" component={LangThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="RaisedByTigers" component={Tigers} durationInFrames={TIGER_FRAMES} fps={30} width={1920} height={1080} defaultProps={{mix: false}} />
+		<Composition id="RaisedByTigersThumb" component={TigerThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="TigerLab" component={TigerLab} durationInFrames={1000} fps={30} width={1920} height={1080} />
 		</>
 	);
 };
