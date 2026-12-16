@@ -1,0 +1,38 @@
+# Sound cues (s, frame @30)
+
+-   0.00 s (f    0): canyon wind bed + hawk cries
+-   2.60 s (f   78): tape measure zip
+-   3.77 s (f  113): flash whoosh
+-   4.13 s (f  124): boss: 'oh?!'
+-   7.07 s (f  212): construction: hammering + crane motor
+-  32.87 s (f  986): comb plate clank
+-  33.80 s (f 1014): comb plate clank
+-  35.73 s (f 1072): teeth sliding
+-  38.67 s (f 1160): newspaper spin + flap
+-  40.17 s (f 1205): opening day: applause, hurrahs, cars
+-  44.03 s (f 1321): KA (front wheels on the joint)
+-  44.37 s (f 1331): THUNK (rear wheels)
+-  45.33 s (f 1360): rival: smooth silent cars
+-  48.73 s (f 1462): trophy: poppers + applause
+-  52.83 s (f 1585): cicadas (summer heat)
+-  56.53 s (f 1696): calendar page
+-  58.90 s (f 1767): calendar page
+-  60.67 s (f 1820): calendar page
+-  65.03 s (f 1951): boss laugh
+-  70.40 s (f 2112): metal creak
+-  73.30 s (f 2199): bolt pings
+-  76.53 s (f 2296): rock crack + dust
+-  80.67 s (f 2420): barrow squeak + steps
+-  86.00 s (f 2580): boss: 'oh!'
+-  86.80 s (f 2604): fingers meet: tink
+-  96.13 s (f 2884): bolt snap
+-  96.43 s (f 2893): bolt snap
+-  96.67 s (f 2900): bolt snap
+-  96.87 s (f 2906): bolt snap
+-  97.93 s (f 2938): BUCKLE crash
+-  99.23 s (f 2977): TWIST crash + groan
+- 102.33 s (f 3070): dazed tweets
+- 103.20 s (f 3096): cars brake at the barrier
+- 104.67 s (f 3140): golden: crickets, birds, traffic
+- 112.97 s (f 3389): KA (front wheels on the joint)
+- 113.30 s (f 3399): THUNK (rear wheels)
