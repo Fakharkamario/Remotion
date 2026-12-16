@@ -157,7 +157,7 @@ const DRIVES: Record<number, Drive[]> = {
   // last ka-thunk: front axle @3389, rear @3399
   37: [{ f0: 3389, x0: JX - WB, v: 8.1, z: LANE_E, dir: 1, col: 3, bridge: "ours" }, { f0: 3389, x0: 60, v: 8, z: LANE_W, dir: -1, col: 1, bridge: "ours" }],
 };
-DRIVES[35] = DRIVES[36].map((d) => ({ ...d, f0: d.f0 - 145 }));
+DRIVES[35] = DRIVES[36].filter((d) => d.dir < 0).map((d) => ({ ...d, f0: d.f0 - 145 })); // westbound only: the eastbound lane runs through this lens
 export const carsAt = (id: number, f: number): Car[] => (DRIVES[id] ?? []).map((d) => carAt(d, f)).filter((c): c is Car => !!c);
 
 // ---------------- camera ----------------
