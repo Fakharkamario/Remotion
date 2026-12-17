@@ -1,0 +1,238 @@
+# SFX cues (seconds)
+
+-    0.00  jungle hook
+-    0.20  chuff hook open
+-    6.03  boom real tiger
+-    6.62  growl mom
+-   12.73  rustle crouch
+-   13.73  deer steps
+-   17.95  heartbeat
+-   22.12  sneeze
+-   22.92  deer bolt
+-   24.05  whoosh title
+-   24.40  roar title
+-   24.70  boom title
+-   30.40  rain storm
+-   30.80  thunder
+-   33.09  thunder
+-   36.60  river flood
+-   37.85  thunder
+-   38.15  whoosh basket
+-   41.49  baby cry
+-   42.80  jungle dawn
+-   42.80  river dawn
+-   47.53  croc bubbles
+-   48.93  croc snap
+-   51.40  basket bump
+-   53.74  heavy steps
+-   54.64  growl huge
+-   55.80  sting tigress
+-   57.14  measure
+-   62.77  pop name
+-   64.30  sniff
+-   73.45  baby cry find
+-   76.44  heart melt
+-   81.50  pop thailand
+-   82.70  oink
+-   83.00  oink
+-   83.30  oink
+-   83.60  oink
+-   86.87  boing costume
+-   90.65  lift whoosh
+-   91.25  steps carry
+-   97.90  den room
+-  104.17  mew cubs
+-  104.67  mew cubs 2
+-  106.11  pop thunder
+-  108.63  pop pebble
+-  114.97  ding weight
+-  119.76  whoosh fast
+-  131.12  lick
+-  131.27  bonk ouch
+-  131.98  lick
+-  132.13  bonk ouch
+-  132.85  lick
+-  133.00  bonk ouch
+-  134.90  steps leave
+-  138.23  shh
+-  145.37  baby wail
+-  147.03  rustle pile
+-  150.46  purr pile
+-  153.77  jungle day 2
+-  155.30  bonk tumble
+-  158.12  pounce
+-  161.80  crawl steps
+-  169.38  sparkle stand
+-  171.07  ding two legs
+-  177.13  thud thunder
+-  177.23  boing thunder
+-  181.47  record scratch
+-  183.12  chuff first word
+-  189.39  chuff explain
+-  194.53  chuff hello
+-  196.73  yawn
+-  199.01  ding 18
+-  205.73  night 1
+-  208.01  sting night
+-  209.81  shimmer eyes
+-  217.81  lights out
+-  219.89  bonk tree
+-  220.73  bonk tree
+-  221.89  bonk tree
+-  222.39  growl thunder
+-  223.17  river swim
+-  223.80  splash in
+-  224.80  hiss cat
+-  225.99  splash tiger
+-  231.02  paddle
+-  231.37  paddle
+-  231.72  paddle
+-  232.07  paddle
+-  232.42  paddle
+-  233.46  ding champion
+-  235.07  jungle hunt
+-  237.92  whoosh lesson
+-  239.99  rustle low
+-  241.05  wind downwind
+-  242.32  heartbeat close
+-  243.47  explode
+-  243.47  explode boom
+-  249.00  deer vision
+-  254.87  ding green
+-  261.16  speed whoosh
+-  264.46  sad trombone
+-  270.90  fail steps
+-  273.86  pop 1 in 10
+-  278.42  deadpan crickets
+-  284.77  rock pickup
+-  286.15  throw whoosh
+-  289.39  bonk mango
+-  289.99  thud mango
+-  291.36  sting stare
+-  295.14  ding unique
+-  302.63  pant
+-  305.71  steps keep going
+-  307.93  scribble cave
+-  318.53  chase steps
+-  320.10  chase steps
+-  321.43  chase steps
+-  323.56  ambush roar
+-  324.68  ding team
+-  326.69  chomp
+-  326.99  chomp 2
+-  330.59  burger pop
+-  335.03  chomp mango
+-  336.62  bees
+-  342.87  sizzle acid
+-  347.53  night 2
+-  350.08  sniff rival
+-  350.48  sting new smell
+-  362.87  shimmer rice
+-  366.24  boom stranger
+-  368.07  heavy steps notch
+-  368.11  boom huge
+-  369.85  growl notch
+-  372.73  sting danger
+-  378.88  ROAR
+-  380.12  rumble 3km
+-  384.89  heartbeat freeze
+-  389.91  whoosh up
+-  391.08  ding tall
+-  393.11  branch grab
+-  397.09  SCREAM
+-  398.57  mangrove
+-  398.70  whoosh behind
+-  402.25  pop masks
+-  409.90  night 3
+-  413.05  growl confused
+-  415.64  scramble away
+-  417.46  crash bushes
+-  417.86  amba roar
+-  419.63  notch runs
+-  424.24  lick happy
+-  425.42  bonk ouch soft
+-  426.58  sparkle happy
+-  432.00  tick years
+-  433.94  tick 18
+-  440.30  jungle morning
+-  445.09  steps away thunder
+-  447.82  steps away pebble
+-  453.21  chuff pebble look back
+-  460.08  mew new cubs
+-  461.91  pop sibling
+-  465.05  splash teach
+-  466.00  ding quiet
+-  468.44  boing quieter
+-  470.13  whoosh years
+-  476.46  sniff cam
+-  478.32  beep blink
+-  479.27  CLICK
+-  485.36  pop stripes
+-  485.76  pop stripes 2
+-  490.89  click photo
+-  492.40  click photo
+-  493.76  click photo
+-  496.74  shimmer hi1
+-  498.43  zoom
+-  500.07  sting human child
+-  501.97  jungle search
+-  505.76  jeep
+-  508.83  river found
+-  508.93  steps researchers
+-  511.16  chuff you
+-  512.21  crickets rude
+-  513.22  boing rude
+-  514.53  rustle amba
+-  526.95  sparkle hand
+-  529.03  chuff goodbye
+-  532.42  chuff amba back
+-  534.03  village
+-  534.33  paper poster
+-  537.15  steps return
+-  541.66  run mom
+-  541.91  shimmer hi2
+-  545.46  rub
+-  548.12  sniffle
+-  550.25  pop words
+-  552.58  bar fill
+-  556.96  sad note missed
+-  559.12  snail
+-  560.30  calendar flip
+-  560.57  calendar flip
+-  560.84  calendar flip
+-  561.10  calendar flip
+-  561.37  calendar flip
+-  561.64  calendar flip
+-  563.67  MANGO ding
+-  564.02  cheer mango
+-  567.86  thud floor
+-  570.09  clock spin
+-  572.14  buzzer shoes
+-  573.35  vacuum
+-  574.63  HISS
+-  579.55  bath splash
+-  580.51  bath splash 2
+-  581.32  counting
+-  582.53  ding undefeated
+-  583.66  whistle pe
+-  585.40  rope climb
+-  587.93  pounce teacher
+-  588.13  boing teacher
+-  590.35  meow 1
+-  590.85  meow 2
+-  593.94  sparkle bow
+-  595.13  whoosh 20 years
+-  595.33  jungle ranger
+-  600.40  counter tigers
+-  604.94  ding india
+-  609.87  rustle old
+-  615.08  slow steps
+-  616.53  sniff old
+-  621.87  chuff AMBA
+-  624.00  chuff YOU
+-  628.13  sparkle both
+-  629.90  whoosh outro
+-  630.23  pop A
+-  630.57  pop B
+-  633.46  pop comments
+-  637.60  chuff outro

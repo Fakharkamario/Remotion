@@ -1,0 +1,377 @@
+[
+ {
+  "shot": "hook",
+  "text": "What if you woke up tomorrow... and understood every language on Earth?",
+  "pause": 0.5
+ },
+ {
+  "shot": "hook",
+  "text": "Not just English. Not just Spanish. All of them. Every word, every whisper, from every corner of the planet.",
+  "pause": 0.5
+ },
+ {
+  "shot": "hook2",
+  "text": "Sounds amazing, right? Well... it's a lot more complicated than you think.",
+  "pause": 0.9
+ },
+ {
+  "shot": "bus1",
+  "text": "It starts on a normal Tuesday. You wake up, brush your teeth, and catch the bus to school.",
+  "pause": 0.4
+ },
+ {
+  "shot": "bus1",
+  "text": "Two tourists sit down behind you. They're speaking Italian.",
+  "pause": 0.4
+ },
+ {
+  "shot": "bus2",
+  "id": "it1",
+  "voice": "im_nicola",
+  "lang": "it",
+  "text": "Guarda quel ragazzo. Ha il dentifricio sulla faccia!",
+  "en": "Look at that kid. He has toothpaste on his face!",
+  "pause": 0.3
+ },
+ {
+  "shot": "bus2",
+  "id": "it2",
+  "voice": "if_sara",
+  "lang": "it",
+  "text": "Shh! Magari ci sente.",
+  "en": "Shh! Maybe he can hear us.",
+  "pause": 0.4
+ },
+ {
+  "shot": "bus2",
+  "text": "And somehow... you understood every single word.",
+  "pause": 0.5
+ },
+ {
+  "shot": "bus3",
+  "text": "You wipe your face, turn around, and thank them. In perfect Italian. You have never taken a single Italian lesson in your life.",
+  "pause": 0.3
+ },
+ {
+  "shot": "bus3",
+  "id": "it3",
+  "voice": "im_nicola",
+  "lang": "it",
+  "text": "Mamma mia...",
+  "en": "Oh my goodness...",
+  "pause": 0.7
+ },
+ {
+  "shot": "walk1",
+  "text": "On the walk to school, it keeps happening. A man on the phone, rushing past you, speaking Hindi.",
+  "pause": 0.3
+ },
+ {
+  "shot": "walk1",
+  "id": "hi1",
+  "voice": "hm_omega",
+  "lang": "hi",
+  "text": "हाँ हाँ, मैं पाँच मिनट में पहुँच रहा हूँ!",
+  "en": "Yes, yes, I'll be there in five minutes!",
+  "pause": 0.3
+ },
+ {
+  "shot": "walk1",
+  "text": "He won't be. He's still wearing his pajamas.",
+  "pause": 0.5
+ },
+ {
+  "shot": "walk2",
+  "text": "A shop sign in Korean. A newspaper in Arabic. A menu in Japanese. To you, it all just looks... like English.",
+  "pause": 0.8
+ },
+ {
+  "shot": "fact1",
+  "text": "And that's a lot of languages. Right now, people on Earth speak about seven thousand of them.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fact2",
+  "text": "Papua New Guinea alone has more than eight hundred. That's more than any other country in the world.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fact3",
+  "text": "Mandarin Chinese has the most native speakers. But English has the most speakers overall, about one and a half billion people.",
+  "pause": 0.8
+ },
+ {
+  "shot": "fr1",
+  "text": "At school, it's French class. Madame Roux asks a question, and waits for the usual silence.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fr1",
+  "id": "fr1",
+  "voice": "ff_siwis",
+  "lang": "fr-fr",
+  "text": "Qui peut me dire ce que vous avez fait samedi?",
+  "en": "Who can tell me what you did on Saturday?",
+  "pause": 0.4
+ },
+ {
+  "shot": "fr2",
+  "text": "You raise your hand, and answer for three straight minutes. Perfect grammar. Perfect accent. You even make a joke.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fr2",
+  "id": "fr2",
+  "voice": "ff_siwis",
+  "lang": "fr-fr",
+  "text": "Mais c'est impossible!",
+  "en": "But that's impossible!",
+  "pause": 0.3
+ },
+ {
+  "shot": "fr2",
+  "text": "Madame Roux has to sit down.",
+  "pause": 0.8
+ },
+ {
+  "shot": "lucia1",
+  "text": "But then you notice someone at the back of the class. Lucía. She moved here from Mexico last week, and she hasn't said a word since.",
+  "pause": 0.4
+ },
+ {
+  "shot": "lucia2",
+  "text": "At lunch, she sits alone. So you sit down next to her, and say hello in Spanish.",
+  "pause": 0.3
+ },
+ {
+  "shot": "lucia2",
+  "id": "es1",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Hablas español? ¡Por fin! Pensé que nadie me entendía aquí.",
+  "en": "You speak Spanish? Finally! I thought nobody here understood me.",
+  "pause": 0.4
+ },
+ {
+  "shot": "lucia3",
+  "text": "For the first time all week, she smiles. And just like that, you've made a new best friend.",
+  "pause": 0.9
+ },
+ {
+  "shot": "words1",
+  "text": "The more you listen, the more you discover. Some languages have words that English doesn't even have.",
+  "pause": 0.4
+ },
+ {
+  "shot": "words2",
+  "text": "In Japanese, tsundoku means buying books... and never reading them.",
+  "pause": 0.4
+ },
+ {
+  "shot": "words3",
+  "text": "In German, Kummerspeck, which literally means grief bacon, is the weight you gain from eating when you're sad.",
+  "pause": 0.4
+ },
+ {
+  "shot": "words4",
+  "text": "And in Danish, hygge is that cozy feeling of candles, blankets, and hot chocolate on a cold night.",
+  "pause": 0.4
+ },
+ {
+  "shot": "words5",
+  "text": "You start using all three. Your friends think you've lost it.",
+  "pause": 0.8
+ },
+ {
+  "shot": "dir1",
+  "text": "Then you learn about the Kuuk Thaayorre people of northern Australia. Their language has no words for left or right. They use north, south, east and west, for everything.",
+  "pause": 0.4
+ },
+ {
+  "shot": "dir2",
+  "text": "So instead of, there's an ant on your left leg, they'd say, there's an ant on your south-west leg.",
+  "pause": 0.4
+ },
+ {
+  "shot": "dir3",
+  "text": "Which is great... until you try it in P.E., and the whole class runs in different directions.",
+  "pause": 0.9
+ },
+ {
+  "shot": "rest1",
+  "text": "That evening, your family goes out for dinner at an Indian restaurant. Two waiters are chatting in Hindi by the kitchen.",
+  "pause": 0.3
+ },
+ {
+  "shot": "rest1",
+  "id": "hi2",
+  "voice": "hf_alpha",
+  "lang": "hi",
+  "text": "टेबल पाँच वाला बच्चा तीसरी बार नान मँगा रहा है!",
+  "en": "The kid at table five is ordering naan for the third time!",
+  "pause": 0.2
+ },
+ {
+  "shot": "rest1",
+  "id": "hi3",
+  "voice": "hm_omega",
+  "lang": "hi",
+  "text": "उसे और दे दो, बहुत भूखा लगता है।",
+  "en": "Give him more, he looks really hungry.",
+  "pause": 0.4
+ },
+ {
+  "shot": "rest2",
+  "text": "You turn around and thank them, in Hindi. The waiters freeze. Then they bring you free dessert.",
+  "pause": 0.9
+ },
+ {
+  "shot": "fame1",
+  "text": "Your little brother films the whole thing. By morning, the video has twenty million views.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fame2",
+  "text": "TV channels from Brazil, Japan and Egypt want interviews, and you do every single one in their own language.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fame3",
+  "text": "A translation company offers you a job. A world famous chef asks you to read his great-grandmother's secret recipes.",
+  "pause": 0.9
+ },
+ {
+  "shot": "over1",
+  "text": "But then... things start to go wrong.",
+  "pause": 0.4
+ },
+ {
+  "shot": "over2",
+  "text": "Walk through a busy city, and you don't just hear noise anymore. You hear everything. Every argument. Every secret. Every complaint.",
+  "pause": 0.3
+ },
+ {
+  "shot": "over2",
+  "text": "That couple is breaking up. That man forgot his wife's birthday. That lady thinks your shoes are ugly.",
+  "pause": 0.4
+ },
+ {
+  "shot": "over3",
+  "text": "And there's no off switch. You can't stop understanding. Your brain feels like a radio, playing seven thousand stations at once.",
+  "pause": 1.0
+ },
+ {
+  "shot": "gom1",
+  "text": "So you need a break. Your family flies to La Gomera, a quiet island in Spain's Canary Islands, off the coast of Africa.",
+  "pause": 0.4
+ },
+ {
+  "shot": "gom2",
+  "text": "On a mountain path, you hear something strange. Two shepherds, whistling to each other across a deep valley.",
+  "pause": 1.6
+ },
+ {
+  "shot": "gom3",
+  "text": "And you understand them. This is Silbo Gomero, a real whistled language, used to send messages across the island's valleys. It's even protected by UNESCO.",
+  "pause": 0.4
+ },
+ {
+  "shot": "gom4",
+  "text": "One shepherd whistles, dinner's ready! The other whistles back, coming!",
+  "pause": 1.0
+ },
+ {
+  "shot": "eld1",
+  "text": "Back home, your teacher tells you something that stops you in your tracks. Around forty percent of the world's languages are endangered. Many have fewer than a thousand speakers left.",
+  "pause": 0.5
+ },
+ {
+  "shot": "eld2",
+  "text": "That weekend, you visit Grandma Ana, who lives down your street. She's one of the last people who still speaks the language of her childhood.",
+  "pause": 0.3
+ },
+ {
+  "shot": "eld2",
+  "text": "Nobody has spoken it with her in years. Not even her own grandchildren.",
+  "pause": 0.5
+ },
+ {
+  "shot": "eld3",
+  "text": "So you sit down, and you listen. She shares songs, stories, and jokes she hasn't told in decades.",
+  "pause": 0.4
+ },
+ {
+  "shot": "eld4",
+  "text": "You translate everything for her grandchildren, and record it all, so it will never be forgotten.",
+  "pause": 0.4
+ },
+ {
+  "shot": "eld4",
+  "text": "And for the first time, your power doesn't feel weird. It feels important.",
+  "pause": 1.0
+ },
+ {
+  "shot": "mus1",
+  "text": "Then comes the strangest test of all. A museum asks you to look at an ancient clay tablet from Crete, written in Linear A, a script nobody has ever been able to read.",
+  "pause": 0.4
+ },
+ {
+  "shot": "mus2",
+  "text": "The room goes silent. Scientists hold their breath. Cameras are rolling. You lean in, and read it out loud.",
+  "pause": 0.7
+ },
+ {
+  "shot": "mus3",
+  "text": "It's... a shopping list. Twelve jars of olive oil. Six sheep. And a reminder to pay back someone called, possibly, Gerald.",
+  "pause": 0.4
+ },
+ {
+  "shot": "mus3",
+  "text": "Almost four thousand years of mystery, and it's somebody's groceries.",
+  "pause": 1.0
+ },
+ {
+  "shot": "baby1",
+  "text": "That weekend, your baby cousin comes to visit. And here's a real fact: babies can hear the difference between the sounds of every language in the world. But by around their first birthday, they start to lose that, and tune in to the languages they hear at home.",
+  "pause": 0.4
+ },
+ {
+  "shot": "baby2",
+  "text": "So for once, you and the baby have something in common. And you finally understand what he's been trying to say all along.",
+  "pause": 0.3
+ },
+ {
+  "shot": "baby2",
+  "text": "The cat. Watch the cat.",
+  "pause": 0.5
+ },
+ {
+  "shot": "baby3",
+  "text": "Wait... the cat?",
+  "pause": 1.0
+ },
+ {
+  "shot": "night1",
+  "text": "That night, you lie in bed thinking about everything that happened. Then you hear a voice from the end of your bed. Calm. Deep. Very serious.",
+  "pause": 0.5
+ },
+ {
+  "shot": "cat1",
+  "id": "cat",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Finally. Someone who understands me. We need to talk about my dinner.",
+  "en": "",
+  "pause": 0.6
+ },
+ {
+  "shot": "cat2",
+  "text": "Your cat. Turns out, every language really means every language. And the cat has a lot of complaints.",
+  "pause": 1.0
+ },
+ {
+  "shot": "outro",
+  "text": "So... if you could understand every language in the world, which one would you want to speak first? Tell us in the comments.",
+  "pause": 2.0
+ }
+]

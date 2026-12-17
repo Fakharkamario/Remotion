@@ -1,0 +1,424 @@
+[
+ {
+  "shot": "hook",
+  "text": "What if you were raised by tigers?",
+  "pause": 0.35
+ },
+ {
+  "shot": "hook",
+  "text": "Not in a zoo. Not as a pet. Raised. By a real tiger mom, in a real jungle, with two stripy, bitey little siblings.",
+  "pause": 0.6
+ },
+ {
+  "shot": "hook2",
+  "text": "Picture it. You're ten years old, crouching in the tall grass, right next to a full-grown tigress. You're both hunting. You're both perfectly silent...",
+  "pause": 0.5
+ },
+ {
+  "shot": "hook3",
+  "text": "And then... you sneeze.",
+  "pause": 1.1
+ },
+ {
+  "shot": "title",
+  "text": "This is the story of the wildest childhood on Earth. And it gets a lot stranger than you think.",
+  "pause": 0.9
+ },
+ {
+  "shot": "storm1",
+  "text": "It begins with a storm. Monsoon rain, hammering a little village at the edge of a forest in India.",
+  "pause": 0.35
+ },
+ {
+  "shot": "storm2",
+  "text": "The river rises. A basket floats away. And inside that basket... is you.",
+  "pause": 0.6
+ },
+ {
+  "shot": "drift",
+  "text": "You're three months old. You drift for hours. Past giant trees. Past sleepy crocodiles who, luckily, just ate. Until the basket bumps into a muddy bank.",
+  "pause": 0.6
+ },
+ {
+  "shot": "find1",
+  "text": "And something huge steps out of the trees. A tigress. Almost three meters long, from her nose to the tip of her tail.",
+  "pause": 0.35
+ },
+ {
+  "shot": "find1",
+  "text": "Tigers don't have names. But you'll call her Amba.",
+  "pause": 0.6
+ },
+ {
+  "shot": "find2",
+  "text": "She sniffs you. By all the rules of the jungle, you should be dinner.",
+  "pause": 0.3
+ },
+ {
+  "shot": "find2",
+  "text": "But Amba just had cubs of her own, and her body is flooded with mom hormones. She hears a tiny, helpless baby crying... and something deep in her brain says: mine.",
+  "pause": 0.6
+ },
+ {
+  "shot": "piglets",
+  "text": "And this isn't as crazy as it sounds. In a zoo in Thailand, a tiger mom once nursed a litter of baby piglets. The keepers even dressed them in tiny tiger-striped vests.",
+  "pause": 0.7
+ },
+ {
+  "shot": "carry",
+  "text": "So she picks you up, gently, by your onesie, the way she'd carry a cub by the scruff of its neck. And she takes you home.",
+  "pause": 0.5
+ },
+ {
+  "shot": "den1",
+  "text": "Home is a hidden den, under the roots of a giant fig tree. And inside, waiting for you... are your new siblings.",
+  "pause": 0.3
+ },
+ {
+  "shot": "den2",
+  "text": "A big, clumsy boy you'll call Thunder. And a tiny, fierce girl you'll call Pebble.",
+  "pause": 0.6
+ },
+ {
+  "shot": "den3",
+  "text": "Tiger cubs are born blind, and they weigh about one kilogram. That's lighter than you were at birth. But don't get comfortable. Because tigers grow... fast.",
+  "pause": 0.6
+ },
+ {
+  "shot": "lick",
+  "text": "Then comes bath time. A tiger's tongue is covered in hundreds of tiny, sharp hooks, made for scraping meat off bones. Amba licks you clean. All of you. Ouch. Ouch. OUCH!",
+  "pause": 0.7
+ },
+ {
+  "shot": "alone1",
+  "text": "Then Amba leaves to hunt, sometimes for a whole day. The cubs know the rule: stay quiet, stay hidden.",
+  "pause": 0.3
+ },
+ {
+  "shot": "alone2",
+  "text": "You do not know the rule. You are a human baby. And human babies... are not quiet.",
+  "pause": 0.4
+ },
+ {
+  "shot": "alone3",
+  "text": "So Thunder and Pebble pile on top of you until you stop. It's the warmest, stripiest blanket in the world.",
+  "pause": 0.8
+ },
+ {
+  "shot": "grow1",
+  "text": "Six months later, Thunder is the size of a big dog. Pebble is already practicing ambushes on butterflies. And you... have figured out how to roll over.",
+  "pause": 0.3
+ },
+ {
+  "shot": "grow1",
+  "text": "Amba looks at you like you might be broken.",
+  "pause": 0.7
+ },
+ {
+  "shot": "grow2",
+  "text": "At one year old, the cubs are learning to stalk. And you finally stand up. On two legs. Your tiger family has never seen anything like it.",
+  "pause": 0.3
+ },
+ {
+  "shot": "grow3",
+  "text": "Thunder tries it too. He falls flat on his face.",
+  "pause": 0.8
+ },
+ {
+  "shot": "chuff1",
+  "text": "Then you learn your very first word. It isn't mama. It's this.",
+  "pause": 1.5
+ },
+ {
+  "shot": "chuff2",
+  "text": "That's called a chuff. Big tigers can't purr like house cats. Instead, they puff air through their nose to say: hey, friend, I'm happy to see you. It's the tiger version of a hug.",
+  "pause": 0.7
+ },
+ {
+  "shot": "sleep",
+  "text": "You also learn the tiger schedule. Tigers sleep up to eighteen hours a day. Which, for a kid who never has to go to school... is honestly perfect.",
+  "pause": 0.7
+ },
+ {
+  "shot": "night1",
+  "text": "But at night, your family wakes up. And that's a problem. Tigers see about six times better in the dark than you do. To them, the jungle at midnight is clear and bright.",
+  "pause": 0.3
+ },
+ {
+  "shot": "night2",
+  "text": "To you, it looks like... this.",
+  "pause": 1.6
+ },
+ {
+  "shot": "night2",
+  "text": "Tree. Another tree. Thunder.",
+  "pause": 0.7
+ },
+ {
+  "shot": "swim",
+  "text": "Then there's water. Most cats hate it. Tigers love it. They swim across rivers, cool off in lakes, and nap in ponds. So before you can count to ten... you're a champion swimmer.",
+  "pause": 0.7
+ },
+ {
+  "shot": "hunt1",
+  "text": "By the time you're four, it's time for hunting school. Lesson one: the ambush. Stay low. Stay downwind. Get close...",
+  "pause": 0.3
+ },
+ {
+  "shot": "hunt1",
+  "text": "Then explode.",
+  "pause": 0.8
+ },
+ {
+  "shot": "hunt2",
+  "text": "Ever wonder why tigers are bright orange, in a green jungle? Because deer can't see orange. Their eyes only pick up a few colors. So to a deer... a tiger looks green.",
+  "pause": 0.7
+ },
+ {
+  "shot": "hunt3",
+  "text": "You, on the other hand, are pink. You have no claws. No fangs. Thunder can sprint at sixty kilometers an hour. You can do about fifteen. If you're scared.",
+  "pause": 0.6
+ },
+ {
+  "shot": "hunt4",
+  "text": "But here's the secret: even tigers fail. A lot. Most hunts end with the deer escaping. A tiger might succeed only about one time in ten.",
+  "pause": 0.3
+ },
+ {
+  "shot": "hunt4",
+  "text": "So you're not a bad hunter. You're just... a bad tiger.",
+  "pause": 0.8
+ },
+ {
+  "shot": "throw1",
+  "text": "And then, one day, you discover your superpower. You pick up a rock. And you throw it. Hard. Straight. It knocks a mango right off a branch.",
+  "pause": 0.4
+ },
+ {
+  "shot": "throw2",
+  "text": "Thunder stares at you. No tiger can do that. In fact, no animal on Earth can throw like a human.",
+  "pause": 0.7
+ },
+ {
+  "shot": "sweat1",
+  "text": "And you have a second secret weapon: sweat. Tigers are sprinters. They overheat fast, then have to stop and pant. But you can keep going for hours.",
+  "pause": 0.3
+ },
+ {
+  "shot": "sweat2",
+  "text": "Ancient humans hunted this way. They didn't outrun animals. They out-walked them, until the animals were too tired to run.",
+  "pause": 0.6
+ },
+ {
+  "shot": "team",
+  "text": "So you invent a brand new tiger strategy. You chase the deer... and chase it... and chase it... straight into Amba's ambush. Teamwork.",
+  "pause": 0.7
+ },
+ {
+  "shot": "eat1",
+  "text": "A tiger can eat up to thirty-five kilograms of meat in one meal. For you, that's like eating a hundred and fifty burgers. In one sitting.",
+  "pause": 0.3
+ },
+ {
+  "shot": "eat2",
+  "text": "You stick to mangoes, mostly. And honey, if the bees aren't home. But when you do try the raw meat, your stomach can kind of handle it. Human stomach acid is incredibly strong. Close to a vulture's.",
+  "pause": 0.8
+ },
+ {
+  "shot": "rival1",
+  "text": "Then one night, everything changes. You smell something new.",
+  "pause": 0.3
+ },
+ {
+  "shot": "rival2",
+  "text": "Tigers mark their territory with a special spray. And scientists found it contains the same chemical that gives basmati rice its smell. So the whole jungle suddenly smells like... a rice restaurant.",
+  "pause": 0.3
+ },
+ {
+  "shot": "rival2",
+  "text": "And that can only mean one thing. A stranger is here.",
+  "pause": 0.6
+ },
+ {
+  "shot": "notch",
+  "text": "He's huge. An old male, with a torn ear. You'll call him Notch. Male tigers can be dangerous to cubs that aren't their own. And Amba is away, hunting.",
+  "pause": 0.6
+ },
+ {
+  "shot": "roar",
+  "text": "Notch roars. A tiger's roar can be heard up to three kilometers away. You feel it in your ribs. Thunder and Pebble freeze.",
+  "pause": 0.7
+ },
+ {
+  "shot": "stand1",
+  "text": "So you do the one thing no tiger would ever do. You stand up. Tall. On two legs. You raise a huge branch over your head, look him straight in the eyes...",
+  "pause": 0.3
+ },
+ {
+  "shot": "stand1",
+  "text": "And scream.",
+  "pause": 0.8
+ },
+ {
+  "shot": "masks",
+  "text": "Tigers prefer to attack from behind. In the Sundarbans, a giant mangrove forest, people once wore face masks on the backs of their heads, so a tiger would always feel watched.",
+  "pause": 0.3
+ },
+ {
+  "shot": "masks2",
+  "text": "A tall, screaming creature, staring right at him? Notch has no idea what you are. And he does not want to find out.",
+  "pause": 0.6
+ },
+ {
+  "shot": "amba",
+  "text": "Amba comes crashing through the trees. Notch runs. That night, the whole family sleeps in a pile around you. Amba licks your face. Ouch. But a happy ouch.",
+  "pause": 0.9
+ },
+ {
+  "shot": "leave1",
+  "text": "But here's the hard part about being raised by tigers. Tiger cubs grow up in about two years. Humans take about eighteen.",
+  "pause": 0.3
+ },
+ {
+  "shot": "leave1",
+  "text": "By the time you can climb a tree, Thunder and Pebble are already moving out.",
+  "pause": 0.5
+ },
+ {
+  "shot": "leave2",
+  "text": "Tigers live alone. Each one needs its own huge territory. So one morning, Thunder just... walks away. Pebble follows a week later. Tigers don't say goodbye.",
+  "pause": 0.4
+ },
+ {
+  "shot": "leave3",
+  "text": "But Pebble looks back. Just once.",
+  "pause": 1.1
+ },
+ {
+  "shot": "big",
+  "text": "Amba should push you out too. But you're still so small. So she lets you stay. And when her new cubs are born... you become the big sibling. You teach them to climb. To swim. To be quiet. Well... quieter than you were.",
+  "pause": 0.8
+ },
+ {
+  "shot": "cam1",
+  "text": "Years go by. You're ten now. Then one morning, a strange little box appears, strapped to a tree. It doesn't smell alive. It blinks at you. Click.",
+  "pause": 0.6
+ },
+ {
+  "shot": "cam2",
+  "text": "That's a camera trap. Researchers hide them all over the forest to count tigers. And every tiger's stripes are unique, just like a fingerprint. So they know exactly who's who.",
+  "pause": 0.3
+ },
+ {
+  "shot": "cam3",
+  "text": "Tiger forty-seven. Tiger one-twelve. Tiger number... uh...",
+  "pause": 0.4
+ },
+ {
+  "shot": "cam3",
+  "id": "hi1",
+  "voice": "hm_psi",
+  "lang": "hi",
+  "text": "अरे! ये तो एक बच्चा है!",
+  "en": "Wait! That's a kid!",
+  "pause": 0.35
+ },
+ {
+  "shot": "cam3",
+  "id": "en1",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Zoom in. Zoom in!",
+  "en": "",
+  "pause": 0.5
+ },
+ {
+  "shot": "cam4",
+  "text": "A human child, wearing leaves, walking side by side with a full-grown tigress. Within a week, there's a whole team out looking for you.",
+  "pause": 0.7
+ },
+ {
+  "shot": "found1",
+  "text": "They find you at the river. You chuff at them. They don't chuff back. Rude.",
+  "pause": 0.4
+ },
+ {
+  "shot": "found2",
+  "text": "Amba watches from the trees. And for the first time ever, she doesn't come to protect you. Maybe she knows. Maybe she always knew.",
+  "pause": 0.6
+ },
+ {
+  "shot": "found3",
+  "text": "One researcher kneels down and holds out her hand. And you choose. You take it. But first, you chuff goodbye. And from deep in the jungle... Amba chuffs back.",
+  "pause": 1.2
+ },
+ {
+  "shot": "home1",
+  "text": "And it turns out, your parents never stopped looking. Ten years later, the baby from the basket walks back into the village.",
+  "pause": 0.3
+ },
+ {
+  "shot": "home1",
+  "id": "hi2",
+  "voice": "hf_alpha",
+  "lang": "hi",
+  "text": "मेरा बच्चा!",
+  "en": "My baby!",
+  "pause": 0.4
+ },
+ {
+  "shot": "home2",
+  "text": "You greet your mom the only way you know how. You rub your whole head against her face. She cries anyway.",
+  "pause": 0.8
+ },
+ {
+  "shot": "learn",
+  "text": "Then comes the hardest part: words. Scientists think the first few years of life are the best time to learn a language, and you missed them. So it's slow. Really slow. But after months of practice, you say your first human word. Mango.",
+  "pause": 0.8
+ },
+ {
+  "shot": "life1",
+  "text": "Living with humans is weird. Beds are too soft, so you sleep on the floor. You nap eighteen hours a day. Shoes are a crime. And the vacuum cleaner? The vacuum cleaner is your mortal enemy.",
+  "pause": 0.7
+ },
+ {
+  "shot": "life2",
+  "text": "But some things are great. Bath time? You love it. Hide and seek? Undefeated. And in P.E., you climb the rope in four seconds flat, then try to ambush the teacher.",
+  "pause": 0.6
+ },
+ {
+  "shot": "life3",
+  "text": "And every cat in the neighborhood seems to know. They don't hiss at you. They bow.",
+  "pause": 0.9
+ },
+ {
+  "shot": "end1",
+  "text": "Twenty years later, you're a forest ranger, protecting the jungle you grew up in. There are only about five thousand wild tigers left on Earth, and around three quarters of them live in India.",
+  "pause": 0.3
+ },
+ {
+  "shot": "end1",
+  "text": "You know a lot of them by their stripes.",
+  "pause": 0.7
+ },
+ {
+  "shot": "end2",
+  "text": "One evening on patrol, an old tigress steps out of the trees. Her face is gray. Her steps are slow. She sniffs the air... and looks right at you.",
+  "pause": 1.0
+ },
+ {
+  "shot": "end3",
+  "text": "And then... she chuffs at you.",
+  "pause": 1.6
+ },
+ {
+  "shot": "end4",
+  "text": "You chuff back. Some families have stripes. Some don't. Yours has both.",
+  "pause": 1.0
+ },
+ {
+  "shot": "outro",
+  "text": "So, would you stay with the tigers, or come back home? Tell me in the comments. And if you'd want a tiger for a sibling... you know what to do.",
+  "pause": 0.5
+ }
+]
