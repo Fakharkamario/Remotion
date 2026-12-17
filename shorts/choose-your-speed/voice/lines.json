@@ -1,0 +1,452 @@
+[
+ {
+  "shot": "hook",
+  "text": "This glass of milk is falling. Right now. At full speed.",
+  "pause": 0.5
+ },
+ {
+  "shot": "hook2",
+  "text": "It just doesn't look like it... because today, I'm moving a hundred times faster than everything else on Earth.",
+  "pause": 0.4
+ },
+ {
+  "shot": "hook3",
+  "text": "Which means I've got about forty-five seconds before it hits the floor. Plenty of time.",
+  "pause": 0.7
+ },
+ {
+  "shot": "hook4",
+  "text": "Every morning, I get to choose my speed. Twice as fast. Half as slow. Or a hundred times faster than normal life.",
+  "pause": 0.35
+ },
+ {
+  "shot": "hook4",
+  "text": "Sounds like a superpower, right? It is. Until it almost ruins my whole life.",
+  "pause": 0.6
+ },
+ {
+  "shot": "title",
+  "text": "So... what if you could choose your speed every morning?",
+  "pause": 1.0
+ },
+ {
+  "shot": "dial1",
+  "text": "It started on a Monday. I woke up, and next to my alarm clock, there was this. A dial. No box. No instructions. Just a sticky note.",
+  "pause": 0.35
+ },
+ {
+  "shot": "dial2",
+  "text": "It said: choose your speed. Resets at midnight.",
+  "pause": 0.6
+ },
+ {
+  "shot": "rules",
+  "text": "I figured out the rules pretty fast. Rule one: the dial changes my speed, not the world's. Rule two: whatever I pick, I'm stuck with it until midnight. And rule three: nobody else can see the dial. Just me.",
+  "pause": 0.35
+ },
+ {
+  "shot": "rules2",
+  "text": "So on day one, I start small.",
+  "pause": 0.6
+ },
+ {
+  "shot": "mon1",
+  "text": "Two times speed.",
+  "pause": 0.4
+ },
+ {
+  "shot": "mon1b",
+  "text": "Instantly, everything feels... lazy. My alarm clock goes off, but it sounds like this.",
+  "pause": 1.6
+ },
+ {
+  "shot": "mon2",
+  "text": "I brush my teeth in one minute. I shower in three. I'm dressed, packed, and eating breakfast before my alarm even finishes ringing.",
+  "pause": 0.5
+ },
+ {
+  "shot": "mon3",
+  "text": "Then Mom walks in.",
+  "pause": 0.2
+ },
+ {
+  "shot": "mon3",
+  "id": "mom1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Good morning, sweetie!",
+  "en": "",
+  "pause": 0.3,
+  "fx": 0.5
+ },
+ {
+  "shot": "mon3",
+  "text": "To me, everyone sounds like they're talking underwater. And to her, I sound like this.",
+  "pause": 0.2
+ },
+ {
+  "shot": "mon3",
+  "id": "you1",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Morning, Mom! Love you, bye!",
+  "en": "",
+  "pause": 0.6,
+  "fx": 2.0
+ },
+ {
+  "shot": "mon4",
+  "text": "And here's the cool part. My brain isn't just moving faster. It's thinking faster too. And some animals live like this every single day.",
+  "pause": 0.3
+ },
+ {
+  "shot": "mon4b",
+  "text": "A housefly sees the world about four times slower than you do. That's why it's so hard to swat. To a fly, your hand is moving in slow motion.",
+  "pause": 0.6
+ },
+ {
+  "shot": "mon5",
+  "text": "At school, tests are easy. I get twice as much time to think as everyone else.",
+  "pause": 0.4
+ },
+ {
+  "shot": "mon6",
+  "text": "And dodgeball? I'm untouchable. Every ball looks like a balloon drifting through the air.",
+  "pause": 0.6
+ },
+ {
+  "shot": "mon6b",
+  "text": "Even my reflexes are faster. When my friend Leo knocks his juice off the lunch table, I catch it before it hits the floor. Everyone thinks I'm a ninja.",
+  "pause": 0.6
+ },
+ {
+  "shot": "mon7",
+  "text": "But by ten o'clock, I'm starving. Moving twice as fast means burning energy twice as fast. I eat breakfast. Second breakfast. Lunch. Second lunch. A snack. And a snack for the snack.",
+  "pause": 0.6
+ },
+ {
+  "shot": "mon8",
+  "text": "And here's something nobody tells you. If I lived at two times every single day, I'd also get older twice as fast. Every day for you would be two days for me.",
+  "pause": 0.35
+ },
+ {
+  "shot": "mon8",
+  "text": "Monday was fun. But it was a lot.",
+  "pause": 0.7
+ },
+ {
+  "shot": "tue1",
+  "text": "So on Tuesday, I try the other direction. Half speed.",
+  "pause": 0.3
+ },
+ {
+  "shot": "tue1b",
+  "text": "Now the whole world is on fast-forward. People zip around me like they've had ten coffees.",
+  "pause": 0.2
+ },
+ {
+  "shot": "tue1b",
+  "id": "mom2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Sweetie, you're going to miss the bus!",
+  "en": "",
+  "pause": 0.3,
+  "fx": 2.0
+ },
+ {
+  "shot": "tue2",
+  "text": "And I do. Twice.",
+  "pause": 0.7
+ },
+ {
+  "shot": "tue3",
+  "text": "But here's the good part. Boring things are over in no time. A one-hour math class? To me, it feels like thirty minutes.",
+  "pause": 0.5
+ },
+ {
+  "shot": "tue4",
+  "text": "The bad part: so is everything else. In soccer, the ball is in the net before I've even turned around. Lunch break ends before I've unwrapped my sandwich.",
+  "pause": 0.6
+ },
+ {
+  "shot": "tue5",
+  "text": "And by the evening, I can barely remember the day. It just... went by.",
+  "pause": 0.4
+ },
+ {
+  "shot": "tue6",
+  "text": "Funny thing is, a lot of grown-ups say life starts to feel like this as they get older. Scientists think that's partly because when every day is the same, your brain stores fewer new memories. So looking back, the time seems to vanish.",
+  "pause": 0.5
+ },
+ {
+  "shot": "tue7",
+  "text": "So I decide: no more slow. On Wednesday, I go big.",
+  "pause": 0.7
+ },
+ {
+  "shot": "wed1",
+  "text": "Ten times speed.",
+  "pause": 0.4
+ },
+ {
+  "shot": "wed1b",
+  "text": "The first thing I notice is the sound. Everything gets deep. Really deep. A bird starts singing outside my window... and it sounds like a whale.",
+  "pause": 0.5
+ },
+ {
+  "shot": "wed2",
+  "text": "That's because sound is just vibrations in the air. If I'm ten times faster, those vibrations feel ten times slower. And slower vibrations sound lower.",
+  "pause": 0.6
+ },
+ {
+  "shot": "wed3",
+  "text": "Then it starts raining. Except, for me, rain doesn't really fall anymore. A raindrop falls at about thirty kilometers an hour. At ten times speed, it drifts down like a snowflake.",
+  "pause": 0.3
+ },
+ {
+  "shot": "wed3b",
+  "text": "I walk to school between the drops. I arrive completely dry.",
+  "pause": 0.6
+ },
+ {
+  "shot": "wed4",
+  "text": "But walking at ten times speed means I'm moving at about fifty kilometers an hour. As fast as a car in the city. The wind in my face never stops.",
+  "pause": 0.6
+ },
+ {
+  "shot": "wed4b",
+  "text": "There are perks, though. Between two ticks of the classroom clock, I can finish a whole page of homework. By lunch, I've done the homework for the entire month.",
+  "pause": 0.6
+ },
+ {
+  "shot": "wed5",
+  "text": "I try to talk to my friend Maya.",
+  "pause": 0.2
+ },
+ {
+  "shot": "wed5",
+  "id": "you2",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Hey Maya! Guess what? I'm ten times faster today!",
+  "en": "",
+  "pause": 0.3,
+  "fx": 4.0
+ },
+ {
+  "shot": "wed5",
+  "text": "To her, it sounds like a mosquito with hiccups.",
+  "pause": 0.7
+ },
+ {
+  "shot": "wed6",
+  "text": "And then the worst part hits me. At ten times speed, a six-hour school day lasts, for me, two and a half days. Every lesson feels like a week. And every recess, I'm alone, because everyone around me is basically a statue.",
+  "pause": 0.4
+ },
+ {
+  "shot": "wed7",
+  "text": "By Wednesday night, I've lived almost a whole week in one day. So on Thursday, I go slow. Really slow.",
+  "pause": 0.7
+ },
+ {
+  "shot": "thu1",
+  "text": "One hundredth speed.",
+  "pause": 0.4
+ },
+ {
+  "shot": "thu1b",
+  "text": "Now every second of mine is almost two minutes for everyone else. I brush my teeth, and when I look up... the morning is gone.",
+  "pause": 0.5
+ },
+ {
+  "shot": "thu2",
+  "text": "Outside, the city turns into a river of light. Cars are just streaks. People are ghosts. The sun crosses the whole sky in about seven minutes.",
+  "pause": 0.5
+ },
+ {
+  "shot": "thu2b",
+  "text": "The moon rises like a balloon. Clouds boil across the sky like milk in hot coffee.",
+  "pause": 0.5
+ },
+ {
+  "shot": "thu3",
+  "text": "The plant on my windowsill grows like it's dancing. An ice cream cone melts before I can take a second lick.",
+  "pause": 0.5
+ },
+ {
+  "shot": "thu4",
+  "text": "I bend down to tie my shoes. That takes about an hour. When I stand up, it's dark, and the stars are spinning over my head.",
+  "pause": 0.3
+ },
+ {
+  "shot": "thu4b",
+  "text": "For me, the entire day lasts about fourteen minutes. And it's the most beautiful thing I've ever seen.",
+  "pause": 0.6
+ },
+ {
+  "shot": "thu5",
+  "text": "Then midnight comes, the world slows down, and my phone buzzes. Forty-seven messages. Maya's soccer final. A pop quiz. Grandma called. Twice.",
+  "pause": 0.4
+ },
+ {
+  "shot": "thu5b",
+  "text": "I missed an entire day of my life... tying my shoes.",
+  "pause": 0.6
+ },
+ {
+  "shot": "thu6",
+  "text": "Which brings us to Friday. The day I turn it all the way up.",
+  "pause": 0.8
+ },
+ {
+  "shot": "fri1",
+  "text": "One hundred times speed.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fri1b",
+  "text": "And this is where we came in.",
+  "pause": 0.6
+ },
+ {
+  "shot": "fri2",
+  "text": "To me, the world has stopped. Birds hang in the sky. A water fountain looks like glass. A soccer ball floats in the air like a tiny planet.",
+  "pause": 0.5
+ },
+ {
+  "shot": "fri3",
+  "text": "And it's silent. Every sound is way too low for my ears. The whole world is a museum... and I'm the only visitor.",
+  "pause": 0.6
+ },
+ {
+  "shot": "fri4",
+  "text": "But physics doesn't care that I'm having fun. Walking at a hundred times speed means moving at about five hundred kilometers an hour. That's faster than a Formula One car. The air hits me like a wall. My hoodie flaps like a flag in a hurricane.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fri4b",
+  "text": "So I learn to walk... very... slowly.",
+  "pause": 0.7
+ },
+ {
+  "shot": "fri4c",
+  "text": "And I learn something scarier. I toss a pebble, just a gentle toss. To me, it flies at a normal speed. But for the rest of the world, it's going about ten thousand kilometers an hour. Faster than a bullet. It goes straight through a parked car's window.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fri4c",
+  "text": "At a hundred times speed, I'm not just fast. I'm dangerous.",
+  "pause": 0.7
+ },
+ {
+  "shot": "fri5",
+  "text": "Then I see it. A little kid, chasing a ball, stepping into the street. And a truck, coming around the corner.",
+  "pause": 0.5
+ },
+ {
+  "shot": "fri6",
+  "text": "I've got all the time in the world. I run over, and I almost push him... and then I stop. Because at a hundred times speed, even a gentle push would hit him like a truck.",
+  "pause": 0.5
+ },
+ {
+  "shot": "fri7",
+  "text": "So I lift him. Gently. One millimeter at a time. It takes me three whole hours. For everyone else, it takes less than two minutes.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fri7b",
+  "text": "The kid never even knows I was there.",
+  "pause": 0.7
+ },
+ {
+  "shot": "fri8",
+  "text": "And then... I'm starving. Again. At a hundred times speed, one school day lasts, for me, about a month.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fri8b",
+  "text": "I eat everything in the vending machine. I fall asleep on a bench. I wake up, and it's still ten fifteen.",
+  "pause": 0.6
+ },
+ {
+  "shot": "fri9",
+  "text": "I try yelling for help. My voice comes out so high and so fast, it's just a tiny chirp. The only one who notices is a dog.",
+  "pause": 0.4
+ },
+ {
+  "shot": "fri9b",
+  "text": "That's when I understand: the fastest speed is also the loneliest.",
+  "pause": 0.8
+ },
+ {
+  "shot": "fri10",
+  "text": "When midnight finally comes, the world starts moving again. The noise rushes back in. Cars. Birds. People laughing.",
+  "pause": 0.3
+ },
+ {
+  "shot": "fri10b",
+  "text": "And honestly? It's the best sound I've ever heard.",
+  "pause": 0.8
+ },
+ {
+  "shot": "sat1",
+  "text": "On Saturday, it's Maya's birthday party. And I think I'm being smart. Two times speed. Twice the cake. Twice the fun.",
+  "pause": 0.5
+ },
+ {
+  "shot": "sat1b",
+  "text": "I blow out the candles on her cake before she even takes a breath. She is not thrilled.",
+  "pause": 0.5
+ },
+ {
+  "shot": "sat2",
+  "text": "Then everyone starts singing. I finish the whole song... before they finish the word happy.",
+  "pause": 0.6
+ },
+ {
+  "shot": "sat3",
+  "text": "Someone tells a joke, and by the punchline, I've been waiting so long, I forgot how it started. And in the group photo... I'm just a blur.",
+  "pause": 0.6
+ },
+ {
+  "shot": "sat4",
+  "text": "That's when it clicks. Being faster means you're always waiting for everyone. Being slower means everyone's always waiting for you.",
+  "pause": 0.3
+ },
+ {
+  "shot": "sat4",
+  "text": "Either way... you're alone.",
+  "pause": 0.9
+ },
+ {
+  "shot": "sun1",
+  "text": "So on Sunday morning, I do something I never expected. I set the dial... to one.",
+  "pause": 0.6
+ },
+ {
+  "shot": "sun2",
+  "text": "Normal speed. Same as everyone. Grandma tells the same story she always tells. Maya laughs at my terrible jokes. And for the first time all week, we're all laughing at the exact same time.",
+  "pause": 0.6
+ },
+ {
+  "shot": "sun3",
+  "text": "It turns out, the best thing about normal speed isn't the speed. It's that you're in it together.",
+  "pause": 0.9
+ },
+ {
+  "shot": "rank",
+  "text": "So here's my official ranking. Half speed: great for the dentist. Two times: perfect for tests, terrible for your stomach. Ten times: amazing in the rain, terrible for friendships. One hundredth: the best sunset of your life, and the worst way to lose a day. And a hundred times: you get to be a hero. A very lonely, very hungry hero.",
+  "pause": 0.8
+ },
+ {
+  "shot": "end1",
+  "text": "Of course... next Monday, the dial is still there. And I'm not going to lie. Monday mornings at two times speed? Still very tempting.",
+  "pause": 0.7
+ },
+ {
+  "shot": "outro",
+  "text": "So, what speed would you choose tomorrow morning? Tell me in the comments. And if you pick a hundred times faster... pack snacks.",
+  "pause": 1.0
+ }
+]
