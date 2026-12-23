@@ -115,7 +115,7 @@ export const Hook3: ShotFC = ({f}) => {
 			<Lab f={f} c="#33407a" />
 			<FocusLines f={f} amount={rev * 0.5} color={GOLD} cy={520} inner={520} />
 			<g transform={cam(960, lerp(540, 470, rev), lerp(1, 1.5, rev))}>
-				<g transform="translate(960,960)">
+				<g transform={`translate(${960 - split * 330},960)`}>
 					<rect x={-300} y={-10} width={600} height={64} rx={20} fill={lit('#c9ccd4')} stroke={INK} strokeWidth={8} />
 				</g>
 				<You x={960 - split * 330} y={950} s={1.98} f={f} vest={split < 0.05} pose={rev > 0.5 ? {armL: [-34, -96], armR: [34, 96], legL: [-6, 0], legR: [6, 0], handL: 'point', handR: 'point'} : P_STAND} expr={rev > 0.5 ? 'squint' : split > 0.5 ? 'smile' : 'neutral'} glowK={rev} sq={0.1 * Math.exp(-f / 4)} />
@@ -131,8 +131,8 @@ export const Hook3: ShotFC = ({f}) => {
 			<g transform={`translate(960,${lerp(170, 130, rev)}) scale(${1.35 * (1 - rev * 0.25)})`} opacity={1 - rev}>
 				<ScaleRead v={v} w={420} />
 			</g>
-			<Say f={f} at={B.s(1)} out={B.s(3) - 8} text="YOU" x={300} y={560} size={100} color="#bfe6ff" />
-			<Say f={f} at={B.s(2)} out={B.s(3) - 8} text="THIS THING" x={1640} y={560} size={100} color={GOLD} />
+			<Say f={f} at={B.s(1)} out={B.s(3) - 8} text="YOU" x={300} y={620} size={100} color="#bfe6ff" />
+			<Say f={f} at={B.s(2)} out={B.s(3) - 8} text="THIS THING" x={1290} y={900} size={100} color={GOLD} />
 			<Say f={f} at={B.s(3)} text="1,000 POUNDS OF IRON" y={110} size={120} color={GOLD} stamp />
 			<Grade tint={GOLD} tintA={0.05} vig={0.5} />
 		</g>
@@ -215,11 +215,12 @@ export const Hook4: ShotFC = ({f}) => {
 export const Hook5: ShotFC = ({f}) => {
 	const B = beats('hook5');
 	const r0 = B.w('back') - 12;
-	const r = clamp((f - r0) / (B.dur - r0 - 26));
+	const stork = B.s(2) - 6;
+	const r = clamp((f - r0) / (stork - r0 - 6));
 	const ages = [17, 16, 13, 11, 9, 6, 1];
 	const idx = Math.min(6, Math.floor(r * 7));
 	const bump = r > 0 ? 1 + 0.12 * Math.exp(-((r * 7) % 1) * 5) : 1;
-	const stork = ramp(f, B.dur - 40, 14);
+	const oh = ramp(f, B.w('career') - 2, 6);
 	return (
 		<g>
 			{f < r0 ? (
@@ -232,6 +233,14 @@ export const Hook5: ShotFC = ({f}) => {
 						<Rain f={f} />
 					</g>
 					<Say f={f} at={B.w('eleven')} out={B.s(1) - 4} text="11 LIVES" x={1350} y={230} size={130} color={GOLD} />
+				</g>
+			) : f >= stork ? (
+				<g transform={cam(960, 520, lerp(1.0, 1.22, (f - stork) / (B.dur - stork)), Math.sin(f / 20))}>
+					<Suburb f={f} scroll={f * 9} gy={1000} />
+					<SpeedLines f={f} amount={0.35} />
+					<g transform={`translate(${lerp(-500, 930, easeOut((f - stork) / 26))},${540 + Math.sin(f * 0.35) * 22 + oh * 30}) rotate(${oh * 6})`}>
+						<Stork f={f} strain={oh * 0.6} s={1.9} expr={oh > 0.5 ? 'pain' : 'ok'} />
+					</g>
 				</g>
 			) : (
 				<g>
@@ -251,7 +260,8 @@ export const Hook5: ShotFC = ({f}) => {
 					</g>
 				</g>
 			)}
-			{stork > 0 ? <Fill c="#ffffff" a={stork} /> : null}
+			<Say f={f} at={B.w('worst')} text="WORST. DAY. EVER." y={960} size={150} color={RED} stamp />
+			<Flash f={f} at={stork} len={10} />
 			<Flash f={f} at={r0} len={8} />
 			<Grade tint="#8a6aff" tintA={0.06} vig={0.5} />
 		</g>
