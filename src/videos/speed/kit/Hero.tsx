@@ -477,9 +477,11 @@ export type HeroProps = {
 	holdR?: React.ReactNode;
 	holdL?: React.ReactNode;
 	headOnly?: boolean;
+	gear?: React.ReactNode; // worn over the torso, under the arms (e.g. the iron vest)
+	sq?: number; // squash (+) / stretch (-) around the feet
 };
 
-export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, pose = P_STAND, expr = 'neutral', turn = 0, flip, lookX = 0, lookY = 0, blink, talk = 0, rot = 0, noShadow, wind = 0, blur = 0, holdR, holdL, headOnly}) => {
+export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, pose = P_STAND, expr = 'neutral', turn = 0, flip, lookX = 0, lookY = 0, blink, talk = 0, rot = 0, noShadow, wind = 0, blur = 0, holdR, holdL, headOnly, gear, sq = 0}) => {
 	const hs = look.headScale ?? 1;
 	const ls = look.legScale ?? 1;
 	const bob = pose.bob ?? 0;
@@ -487,6 +489,7 @@ export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, 
 	const tilt = pose.tilt ?? 0;
 	const legLen = 1 * ls;
 	const hipY = HIP_Y * ls + (1 - ls) * 0;
+	const hipDrop = -HIP_Y * (1 - ls);
 	const skin = look.skin;
 	const pants = look.pants;
 	const shoes = look.shoes;
@@ -564,7 +567,7 @@ export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, 
 
 	const head = (
 		<g transform={`translate(0,${HEAD_Y}) rotate(${tilt}) scale(${hs})`}>
-			<HairBack look={look} turn={turn} />
+			{headOnly ? <HairBack look={look} turn={turn} /> : null}
 			{/* ears */}
 			<circle cx={-49 + turn * 6} cy={6} r={9} fill={ball(skin)} stroke={INK} strokeWidth={3.2} />
 			<circle cx={49 + turn * 6} cy={6} r={9} fill={ball(skin)} stroke={INK} strokeWidth={3.2} />
@@ -587,7 +590,7 @@ export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, 
 		);
 
 	return (
-		<g transform={`translate(${x},${y}) rotate(${rot}) scale(${flip ? -s : s},${s})`}>
+		<g transform={`translate(${x},${y}) rotate(${rot}) scale(${(flip ? -s : s) * (1 + sq * 0.6)},${s * (1 - sq)})`}>
 			{!noShadow ? <ellipse cx={0} cy={4} rx={70} ry={11} fill={SOFT()} /> : null}
 			{blur > 0
 				? [3, 2, 1].map((k) => (
@@ -596,11 +599,19 @@ export const Hero: React.FC<HeroProps> = ({x, y, s = 1, f = 0, look = NARRATOR, 
 						</g>
 					))
 				: null}
-			{pose.backL ? armAt(-1, true) : null}
-			{pose.backR ? armAt(1, true) : null}
+			{pose.backL || pose.backR ? (
+				<g transform={`translate(0,${hipDrop})`}>
+					{pose.backL ? armAt(-1, true) : null}
+					{pose.backR ? armAt(1, true) : null}
+				</g>
+			) : null}
 			{legs}
-			<g transform={`translate(0,${bob}) rotate(${lean},0,${HIP_Y}) ${wind ? `skewX(${flap * 0.2})` : ''}`}>
+			<g transform={`translate(0,${bob + hipDrop}) rotate(${lean},0,${HIP_Y}) ${wind ? `skewX(${flap * 0.2})` : ''}`}>
+				<g transform={`translate(0,${HEAD_Y}) rotate(${tilt}) scale(${hs})`}>
+					<HairBack look={look} turn={turn} />
+				</g>
 				<Torso look={look} f={f} sway={wind ? -wind * 14 + flap : 0} />
+				{gear}
 				{!pose.backL ? armAt(-1, false) : null}
 				{!pose.backR ? armAt(1, false) : null}
 				{head}
