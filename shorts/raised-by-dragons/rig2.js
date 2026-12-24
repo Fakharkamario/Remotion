@@ -19,8 +19,10 @@ export function ringEye(g,x,y,rx,ry,p,s,o={}){const look=p.look||[0,0],e=p._e||p
     g.restore();ell(g,0,0,rx*w,ry*w);g.lineWidth=1.5;g.stroke();
     if(o.lash){g.lineWidth=1.3;for(const a of[0,1,2]){g.beginPath();g.moveTo(s*rx*(.95-a*.2),-ry*(.35+a*.25));g.lineTo(s*rx*(1.55-a*.25),-ry*(.65+a*.4));g.stroke();}}}
   g.restore();}
+// `spin`: turn a whole flat puppet about its middle (tumbling, upside down) without cutting it at the feet
+const spinCards=st=>{if(st.gl._spin)return;st.gl._spin=1;const r=st.gl.render.bind(st.gl);st.gl.render=(sc,cam)=>{for(const k in st._sp||{}){const c=st.cards.get(k);if(c&&c.o.parent)c.o.rotateZ(-st._sp[k]*Math.PI/180);}st._sp={};r(sc,cam);};};
 const _pose=Studio.prototype.pose;
-Studio.prototype.pose=function(a,t,abs){const p=_pose.call(this,a,t,abs),c=this.s.cast[a.id],sh=this.shotAt(abs),i=(sh.actors||[]).indexOf(a),st=this;
+Studio.prototype.pose=function(a,t,abs){const p=_pose.call(this,a,t,abs),c=this.s.cast[a.id],sh=this.shotAt(abs);if(p.bob)p.jump=(p.jump||0)+Math.sin(abs*1.9)*p.bob;const i=(sh.actors||[]).indexOf(a),st=this;if(p.spin){spinCards(st);(st._sp||={})[a.id+'#'+i]=p.spin;}
   if(c.draw){const was=p.prop;p.prop=(g)=>{g.save();const m=g.getTransform();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);g.setTransform(m);c.draw(g,c,p,abs);if(was)was(g,p,abs,t);g.restore();};}
   else if(c.face==='ring'||c.over){ // paint inside the head, at the moment the engine asks about tears, so that hands still go in front
     const tear=p.tear;if(c.face==='ring'){p._e=p.eyes;if(p.eyes==='wide'&&p.brow)p.brow=[p.brow[0]+2.6,p.brow[1],p.brow[2]+2.6,p.brow[3]];else if(p.brow)p.brow=[p.brow[0]+1.8,p.brow[1],p.brow[2]+1.8,p.brow[3]];p.eyes='ring';}
@@ -46,11 +48,14 @@ export function wing(g,s,c,k,f,t){ // k 0 folded, 1 spread; f = flap -1..1
   g.beginPath();g.moveTo(W[0]-s*2,W[1]);g.lineTo(W[0]+s*1,W[1]-7);g.lineTo(W[0]+s*3,W[1]+1);ol(g,c.horn);}
 function claw(g,x,y,s,c){for(const i of[-1,0,1]){g.beginPath();g.moveTo(x+i*3.4-1.5,y);g.lineTo(x+i*3.6,y+5);g.lineTo(x+i*3.4+1.5,y);ol(g,c.horn,.6);}ell(g,x,y-1,5.6,4.3);ol(g,c.col);}
 function elbow(a,h,s){const mx=(a[0]+h[0])/2,my=(a[1]+h[1])/2,d=Math.hypot(h[0]-a[0],h[1]-a[1]),b=Math.sqrt(Math.max(0,15*15-d*d/4));const nx=-(h[1]-a[1])/(d||1),ny=(h[0]-a[0])/(d||1),k=(s*nx>0?1:-1);return[mx+nx*b*k,my+ny*b*k];}
+const body=(g,w)=>{g.beginPath();g.moveTo(-9*w,-61);g.bezierCurveTo(-15*w,-54,-25*w,-34,-24*w,-17);g.bezierCurveTo(-23*w,-3,-10*w,-2,0,-2);g.bezierCurveTo(10*w,-2,23*w,-3,24*w,-17);g.bezierCurveTo(25*w,-34,15*w,-54,9*w,-61);g.closePath();};
 export function drawDragon(g,c,p,t){
   const sd=c.seed||1,yaw=clamp(p.yaw||0,-1,1),br=Math.sin(t*1.9+sd),B=c.fat||1,H=c.head||1,fly=p.fly||0,drop=(p.drop||0)*.9;
   const f=fly?Math.sin(t*(p.beat||7)+sd):.92+br*.04,k=fly?1:(p.spread||0);
   g.translate(0,-5.2);if(c.k)g.scale(c.k,c.k);
   if(fly)g.translate(0,Math.sin(t*(p.beat||7)+sd+2)*2-3);
+  if(p.headOnly){g.translate(0,p.hy??66);}
+  if(!p.headOnly){
   // tail
   const ts=c.tailSide||1,wag=Math.sin(t*1.6+sd)*4*(p.wag||1);const tp=fly?[[0,-12],[ts*6,4],[ts*12,-2],[ts*22+wag,6]]:[[ts*10,-9],[ts*36,4],[ts*52+wag*.3,-4],[ts*46+wag,-30]];
   const e=tp[3],a=Math.atan2(e[1]-tp[2][1],e[0]-tp[2][0]);g.save();g.translate(...e);g.rotate(a);g.beginPath();g.moveTo(-1,0);g.quadraticCurveTo(-1,-8,3,-7);g.lineTo(12,0);g.lineTo(3,7);g.quadraticCurveTo(-1,8,-1,0);ol(g,c.wing);g.restore();
@@ -58,18 +63,21 @@ export function drawDragon(g,c,p,t){
   for(const s of[-1,1])wing(g,s,c,k,f,t);
   g.translate(0,drop);
   // body
-  const w=B*(1-Math.abs(yaw)*.08),by=()=>{g.beginPath();g.moveTo(-9*w,-61);g.bezierCurveTo(-15*w,-54,-25*w,-34,-24*w,-17);g.bezierCurveTo(-23*w,-3,-10*w,-2,0,-2);g.bezierCurveTo(10*w,-2,23*w,-3,24*w,-17);g.bezierCurveTo(25*w,-34,15*w,-54,9*w,-61);g.closePath();};
+  const w=B*(1-Math.abs(yaw)*.08),by=()=>body(g,w);
   if(!fly)for(const s of[-1,1]){ell(g,s*17*w,-11,11*w,12);ol(g,shade(c.col,-.12));}
   by();ol(g,c.col);g.save();by();g.clip();const bx=yaw*7;g.strokeStyle=shade(c.col,-.3);g.lineWidth=1.1;const r=rng(sd+4);for(let i=0;i<16;i++){const x=(i%2?1:-1)*(16+r()*7)*w,y=-48+r()*42;g.beginPath();g.arc(x,y,1.9,.3,2.8);g.stroke();}
   ell(g,bx,-24,15*w,34);g.fillStyle=c.belly;g.fill();g.strokeStyle=INK;g.lineWidth=1;g.stroke();g.save();ell(g,bx,-24,15*w,34);g.clip();g.strokeStyle=shade(c.belly,-.24);g.lineWidth=1.3;for(let i=0;i<8;i++){g.beginPath();g.moveTo(bx-18*w,-55+i*7.4);g.quadraticCurveTo(bx,-50+i*7.4+br*.3,bx+18*w,-55+i*7.4);g.stroke();}g.restore();
   shadeIn(g,0,24*w,-70,0);g.restore();
   for(const s of[-1,1]){const fy=fly?3:0,fx=s*(fly?11:18)*w;for(const i of[-1,0,1]){g.beginPath();g.moveTo(fx+i*4.6-2.2,-1+fy);g.lineTo(fx+i*5,4.4+fy);g.lineTo(fx+i*4.6+2.2,-1+fy);ol(g,c.horn,.6);}ell(g,fx,-3.4+fy,9.4,5.4);ol(g,c.col);}
+  }
+  const w=B*(1-Math.abs(yaw)*.08),bx=yaw*7,by=()=>body(g,w);
   // neck and head
-  const hx=yaw*5+(p.headX||0),hy=-84+(p.headY||0)+br*.7,np=[[0,-50],[0,-62],[hx*.7,hy+20],[hx,hy+4]],nk=tube(g,np,21*w,16,c.col,14);
-  g.save();by();g.clip();g.fillStyle=c.col;g.fillRect(-16*w,-64,32*w,18.6);g.beginPath();g.rect(-40,-64,80,19);g.clip();ell(g,bx,-24,15*w,34);g.fillStyle=c.belly;g.fill();g.restore();
+  const hx=yaw*5+(p.headX||0),hy=-84+(p.headY||0)+br*.7;if(p.headOnly&&!p.noNeck){tube(g,[[hx*.2-yaw*16,-210],[hx*.4-yaw*16,-150],[hx,hy-46],[hx,hy]],26,17,shade(c.col,-.14));}
+  const np=[[0,-50],[0,-62],[hx*.7,hy+20],[hx,hy+4]],nk=p.headOnly?()=>[0,0]:tube(g,np,21*w,16,c.col,14);
+  if(!p.headOnly){  g.save();by();g.clip();g.fillStyle=c.col;g.fillRect(-16*w,-64,32*w,18.6);g.beginPath();g.rect(-40,-64,80,19);g.clip();ell(g,bx,-24,15*w,34);g.fillStyle=c.belly;g.fill();g.restore();
   g.save();g.beginPath();const st=[];for(let i=0;i<=10;i++)st.push(nk(i/10));const wd=u=>lerp(10.5*w,5.4,Math.min(1,u*1.7));st.forEach((q,i)=>{const x=q[0]+lerp(bx,yaw*3+hx*.0,i/10);i?g.lineTo(x-wd(i/10),q[1]):g.moveTo(x-wd(0),q[1]);});[...st].reverse().forEach((q,j)=>{const i=10-j;g.lineTo(q[0]+lerp(bx,yaw*3,i/10)+wd(i/10),q[1]);});
   g.fillStyle=c.belly;g.fill();g.clip();g.strokeStyle=shade(c.belly,-.24);g.lineWidth=1.3;for(let y=-44;y>hy;y-=6.6){g.beginPath();g.moveTo(-40,y-2);g.quadraticCurveTo(bx+hx*.4,y+2.4,40,y-2);g.stroke();}g.restore();
-  if(c.shoulder)c.shoulder(g,w,t,p);
+  if(c.shoulder)c.shoulder(g,w,t,p);}
   g.save();g.translate(hx,hy);g.rotate(((p.tilt||0)+Math.sin(t*1.1+sd*2)*1.1)*Math.PI/180);g.scale(H,H);
   const talk=p.talk||0,mo=p.mouth||'flat',open=clamp(Math.max(p.jaw||0,talk*.62,mo==='shout'?.75:mo==='open'?.42:mo==='o'?.35:0)),sx=yaw*7;
   for(const s of[-1,1]){ // ear fins and horns
@@ -92,10 +100,10 @@ export function drawDragon(g,c,p,t){
   const bb=p.brow||[0,0,0,0];for(const s of[-1,1]){const i=s<0?0:2;g.save();g.translate(ex+s*8.4*cs,ey-(ew?9.4:7.6)-bb[i]);g.rotate(-bb[i+1]*Math.PI/180*s);g.beginPath();g.moveTo(-6.4,1.4);g.quadraticCurveTo(0,-3.4,6.4,1.4);g.strokeStyle=INK;g.lineWidth=5.2;g.lineCap='round';g.stroke();g.strokeStyle=c.browC||shade(c.col,-.2);g.lineWidth=3;g.stroke();g.restore();}
   if(p.tear){for(const s of[-1,1]){const q=(t*.7+(s>0?.5:0))%1;ell(g,ex+s*11,-1+q*14,1.9,3);ol(g,'#9be0ff',.5);}}
   c.hat&&c.hat(g,c,p,t);
-  if(p.smoke){for(const s of[-1,1])for(let i=0;i<3;i++){const q=(t*.5+i/3+(s>0?.17:0))%1;g.globalAlpha=(1-q)*.8*p.smoke;ell(g,sx+s*(8+q*20),3-q*24,1.4+q*4,1.4+q*4);g.fillStyle='#efe6f4';g.fill();}g.globalAlpha=1;}
+  if(p.smoke){for(const s of[-1,1])for(let i=0;i<3;i++){const q=(t*.5+i/3+(s>0?.17:0))%1;const z=Math.sin(.3+q*2.8)*p.smoke;ell(g,sx+s*(9+q*30),4-q*9-q*q*12,.3+z*3.8,.3+z*3.8);g.fillStyle='#efe6f4';g.fill();}g.globalAlpha=1;}
   g.restore();
   // arms
-  if(!p.noArms)for(const s of[-1,1]){const h0=p[s<0?'hL':'hR']||[s*17,-28],h=[h0[0]*w*.95,h0[1]+br*.5],a=[s*14*w,-47],el=elbow(a,h,s);if(p[s<0?'gL':'gR']==='none')continue;
+  if(!p.noArms&&!p.headOnly)for(const s of[-1,1]){const h0=p[s<0?'hL':'hR']||[s*17,-28],h=[h0[0]*w*.95,h0[1]+br*.5],a=[s*14*w,-47],el=elbow(a,h,s);if(p[s<0?'gL':'gR']==='none')continue;
     g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(...a);g.lineTo(...el);g.lineTo(...h);g.strokeStyle=INK;g.lineWidth=9.2;g.stroke();g.strokeStyle=c.col;g.lineWidth=7.6;g.stroke();claw(g,h[0],h[1],s,c);}
 }
 export const cow=(g,x,y,k,t=0)=>{g.save();g.translate(x,y);g.scale(k,k);for(const q of[-6,-2.6,3.4,6.6]){g.beginPath();g.roundRect(q-1.2,-6,2.4,7,1);ol(g,'#fff');}g.beginPath();g.roundRect(-9,-15,18,10.5,4.6);ol(g,'#fff');g.save();g.clip();g.fillStyle='#4a3a4e';ell(g,-4,-13,4,3);g.fill();ell(g,4.6,-8,3.4,2.6);g.fill();g.restore();
@@ -119,3 +127,20 @@ export const cast={
   knightA:{hair:'bald',skin:'#f3cfae',top:'jacket',topCol:'#9aa5bf',trim:'#d8412f',pants:'#6c7690',shoes:'#4a5068',seed:6,over:helmet,ears:false,build:1.1},
   knightB:{hair:'bald',skin:'#c98d64',top:'jacket',topCol:'#9aa5bf',trim:'#2f62c9',pants:'#6c7690',shoes:'#4a5068',seed:9,over:helmet,ears:false,plume:'#2f62c9'}
 };
+
+Object.assign(cast,{
+  queen:{hair:'bun',hairCol:'#6b3a20',skin:'#f3cdb0',top:'dress',topCol:'#2f77c4',trim:'#ffd36b',pants:'#3a3d5e',shoes:'#3a2a54',face:'ring',lashes:1,seed:7,scale:1.04,over:(g,c,p)=>crown(g,(p.yaw||0)*6,-24,.8,'#3b8fd6')},
+  baker:{hair:'cap',hat:'#fff6ea',hairCol:'#c8602c',skin:'#f3c9a6',top:'dungarees',topCol:'#e8a552',trim:'#fff6ea',pants:'#7a4a34',shoes:'#4a2c24',moustache:'#c8602c',seed:12,build:1.3},
+  vA:{hair:'ponytail',hairCol:'#8a3f1e',skin:'#c98d64',top:'dress',topCol:'#2f9a68',trim:'#ffe08a',seed:13,lashes:1},
+  vB:{hair:'bald',skin:'#f0c8a4',top:'cardigan',topCol:'#7a5a9c',trim:'#f4ead6',pants:'#4a4a5e',moustache:'#d9d2de',seed:14},
+  vC:{hair:'long',hairCol:'#e0a83a',skin:'#fadcc4',top:'tee',topCol:'#d8502c',pants:'#3f6fa8',seed:15,freckles:1},
+  vD:{hair:'beanie',hat:'#a62a3c',hairCol:'#2c1c18',skin:'#8a5a3c',top:'plaid',topCol:'#c98742',seed:16},
+  knight:{hair:'bald',skin:'#f3cfae',top:'jacket',topCol:'#aeb8d0',trim:'#ffc83d',pants:'#6c7690',shoes:'#4a5068',seed:20,over:helmet,ears:false,plume:'#ffc83d',build:1.15,scale:1.06},
+  ambas:{hair:'granny',hairCol:'#e8e2ea',skin:'#f6d6c0',top:'jacket',topCol:'#2f6f5c',trim:'#ffe08a',moustache:'#b8aec0',seed:22}
+});
+cast.gpahead={...cast.grandpa};
+// the king marched here dressed as one of his own knights: first helmet on, then off
+cast.kingA={...cast.king,topCol:cast.knight.topCol,trim:'#ffc83d',pants:cast.knight.pants,shoes:cast.knight.shoes};cast.kingH={...cast.kingA,over:helmet,ears:false,plume:'#ffc83d'};
+
+
+export const sword=(g,x,y,a,k=1)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);g.beginPath();g.moveTo(-2.4,0);g.lineTo(-2.4,-38);g.lineTo(0,-44);g.lineTo(2.4,-38);g.lineTo(2.4,0);g.closePath();ol(g,'#e8ecf6');g.beginPath();g.roundRect(-7.5,-2,15,4,2);ol(g,'#ffc83d');g.beginPath();g.roundRect(-1.6,2,3.2,8,1.4);ol(g,'#8a5530');g.restore();};
