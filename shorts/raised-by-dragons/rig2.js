@@ -49,7 +49,7 @@ function elbow(a,h,s){const mx=(a[0]+h[0])/2,my=(a[1]+h[1])/2,d=Math.hypot(h[0]-
 export function drawDragon(g,c,p,t){
   const sd=c.seed||1,yaw=clamp(p.yaw||0,-1,1),br=Math.sin(t*1.9+sd),B=c.fat||1,H=c.head||1,fly=p.fly||0,drop=(p.drop||0)*.9;
   const f=fly?Math.sin(t*(p.beat||7)+sd):.92+br*.04,k=fly?1:(p.spread||0);
-  if(c.k)g.scale(c.k,c.k);
+  g.translate(0,-5.2);if(c.k)g.scale(c.k,c.k);
   if(fly)g.translate(0,Math.sin(t*(p.beat||7)+sd+2)*2-3);
   // tail
   const ts=c.tailSide||1,wag=Math.sin(t*1.6+sd)*4*(p.wag||1);const tp=fly?[[0,-12],[ts*6,4],[ts*12,-2],[ts*22+wag,6]]:[[ts*10,-9],[ts*36,4],[ts*52+wag*.3,-4],[ts*46+wag,-30]];
