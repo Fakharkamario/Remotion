@@ -15,6 +15,7 @@ Rebuild (`$D` is the inkorama-animation skill folder):
     python3 mix.py $D                                   # writes out/final.mp4
 
 `mix.py` reads `out/info.json`, the shot list with sounds that the renderer page reports as `info`.
+`story.js` gives the last camera key of each shot its end time, because the engine otherwise skips the move.
 Changing a helper outside the shots does not mark finished pieces as old: delete `out/pieces` after that.
 
 Facts used: bowerbirds collect blue objects; crocodile young call from the egg and are carried in the mother's mouth;
