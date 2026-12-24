@@ -1,0 +1,9 @@
+import {cast,spoon} from '/project/rig2.js';import {sets,props} from '/project/world.js';
+const N=['knightA','knightB'];
+export default()=>({dur:6,lines:[],cast,sets,props,shots:[
+ {id:'hero',dur:1,set:'cave',mood:'golden',dof:3,cam:{pos:[.3,1.0,4.9],at:[.15,1.5,0],fov:42},props:[{type:'pot',pos:[1.45,0,.2]}],actors:[{id:'morga',pos:[-2.2,-4.4],act:[{t:0,face:'smile',size:.78,look:[2,3],yaw:.35,headX:6}]},{id:'you',pos:[0,.6],act:[{t:0,pose:'hips',face:'smile',hR:[31,-55],gR:'fist',prop:(g,q)=>spoon(g,32,-56,.2,1.35)}]}]},
+ {id:'morga',dur:1,set:'cave',mood:'golden',dof:2,cam:{pos:[0,2.0,9.4],at:[0,3.0,0],fov:40},actors:[{id:'morga',pos:[0,-1.2],act:[{t:0,face:'flat',spread:.55,yaw:.25,look:[2,4],kink:1}]},{id:'you',pos:[2.7,1.2],act:[{t:0,size:.62,pose:'wave',face:'happy'}]}]},
+ {id:'kids',dur:1,set:'cave',mood:'golden',dof:3,cam:{pos:[0,1.25,5.2],at:[0,1.15,0],fov:38},actors:[{id:'duchess',pos:[-1.45,.1],act:[{t:0,pose:'hips',face:'flat',mouth:'smirk',yaw:.2}]},{id:'toast',pos:[1.5,.2],act:[{t:0,pose:'cheer',face:'happy',smoke:1}]},{id:'you',pos:[0,.9],act:[{t:0,size:.72,pose:'armsOut',face:'smile'}]}]},
+ {id:'grandpa',dur:1,set:'hill',cam:{pos:[0,1.2,10.5],at:[0,7.3,-8],fov:57},actors:[{id:'grandpa',pos:[0,-9],act:[{t:0,face:'smug',mouth:'open',look:[0,4],spread:.3}]},...[-4,-2.7,2.6,3.9].map((x,i)=>({id:N[i%2],pos:[x,2+(i%2)*.6],act:[{t:0,pose:'panic',face:'scared',yaw:x<0?-.4:.4}]})),{id:'you',pos:[0,3.4],act:[{t:0,pose:'idle',back:1,hR:[24,-74],gR:'fist',prop:(g)=>spoon(g,24,-74,.15,1.35)}]}]},
+ {id:'king',dur:1,set:'hill',mood:'golden',dof:4,cam:{pos:[0,1.35,3.6],at:[0,1.15,0],fov:36},actors:[{id:'king',pos:[0,.3],act:[{t:0,pose:'clasp',face:'sad'}]},{id:'knightA',pos:[-1.25,-.7],act:[{t:0,face:'worried',yaw:.4}]},{id:'knightB',pos:[1.25,-.8],act:[{t:0,face:'flat',yaw:-.4}]}]}
+]});
