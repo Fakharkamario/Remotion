@@ -120,7 +120,7 @@ mix = v + m + e + q * act * 2; print('effects', n, 'peak before limit', round(np
 mix = np.tanh(mix / act * .16 * 1.0) ; f = int(.7 * SR); end = int(DUR * SR); mix = mix[:end]; mix[-f:] *= np.linspace(1, 0, f)
 w = np.roll(m[:end] / act * .16, int(.009 * SR)) * .35   # a little width on the music only
 st = np.stack([mix + w * .5, mix - w * .5], 1); sf.write(OUT + 'mix.wav', st / max(1, np.abs(st).max() / .98), SR)
-def join(video, out, extra=()): subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', video, '-i', OUT + 'mix.wav', *extra, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-14.5:TP=-1.3:LRA=9', '-ar', '48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k', '-shortest', '-movflags', '+faststart', out], check=True)
+def join(video, out, extra=()): subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', video, '-i', OUT + 'mix.wav', *extra, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-14.5:TP=-2:LRA=9,aresample=192000,alimiter=limit=0.79:level=disabled:attack=2:release=60,aresample=48000', '-ar', '48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k', '-shortest', '-movflags', '+faststart', out], check=True)
 if TO:
     ps = [p for p in sorted(glob.glob(OUT + 'pieces/*.mp4')) if not p.endswith('.tmp.mp4')][:int(TO // 8 + (TO % 8 > 0))]; open(OUT + 'pv.txt', 'w').writelines(f"file '{p}'\n" for p in ps)
     subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', OUT + 'pv.txt', '-c', 'copy', OUT + 'pv.mp4'], check=True); join(OUT + 'pv.mp4', OUT + 'preview.mp4', ('-t', str(TO)))
