@@ -1,0 +1,2 @@
+# both late sections at once, each from its own copy so the sheets do not collide
+for n in "$@"; do (W=/tmp/claude-0/s/643718226774/scratchpad/chk$n; rm -rf $W; mkdir -p $W; cp *.js *.sh vo.json $W/; cd $W; bash chk.sh $n 2>&1 | grep -E "Error|sheet" | head -8; mkdir -p /home/user/Remotion/shorts/baby-king/out/c$n; rm -f /home/user/Remotion/shorts/baby-king/out/c$n/*; cp out/sheet_* /home/user/Remotion/shorts/baby-king/out/c$n/) & done; wait
