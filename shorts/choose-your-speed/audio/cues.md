@@ -1,0 +1,250 @@
+# SFX cues (seconds)
+
+-    0.00  frozen hum hook
+-    0.10  deep heartbeat
+-    2.36  glass ring
+-    3.40  sting full speed
+-    4.97  steps frozen
+-    8.21  whoosh 100x
+-   12.43  clock tick 1
+-   13.43  clock tick
+-   14.43  clock tick
+-   15.43  clock tick
+-   16.86  catch glass
+-   17.86  clink saved
+-   20.49  dial 2
+-   20.64  zip 2
+-   21.78  dial half
+-   21.93  slow half
+-   22.95  dial 100
+-   23.10  wind 100
+-   25.82  sparkle super
+-   28.89  crack ruin
+-   28.89  sting ruin
+-   31.07  title whoosh
+-   33.29  title pop
+-   34.35  title pop2
+-   35.57  bedroom morning
+-   37.21  alarm 7am
+-   38.41  yawn
+-   40.45  dial reveal
+-   41.43  no box
+-   42.55  no instructions
+-   43.94  sticky note
+-   47.35  midnight dong
+-   50.92  rule 1 pop
+-   54.35  rule 2 pop
+-   58.09  rule 3 pop
+-   60.86  just me
+-   62.27  dial turn 2
+-   62.87  dial set 2
+-   64.05  day card mon1
+-   64.47  dial click mon1
+-   64.67  dial click2 mon1
+-   64.93  dial set mon1
+-   65.73  bedroom mon
+-   71.61  SLOW ALARM
+-   73.33  brush fast
+-   75.15  shower
+-   77.14  eat fast
+-   77.94  slow alarm 2
+-   81.90  door
+-   86.06  bubbles
+-   91.25  zip past mom
+-   91.60  door slam
+-   95.78  gears
+-   97.87  fly
+-  100.70  fly big
+-  107.08  slow swat
+-  109.87  school
+-  110.17  pencil
+-  113.01  A+
+-  115.10  slow ball
+-  116.10  slow ball
+-  117.10  slow ball
+-  117.77  balloon squeak
+-  125.27  ooops slow
+-  127.20  ninja dash
+-  127.94  catch
+-  128.66  ninja sting
+-  131.41  stomach growl
+-  133.39  energy drain
+-  136.62  food 0
+-  137.12  chomp 0
+-  137.94  food 1
+-  138.44  chomp 1
+-  139.31  food 2
+-  139.81  chomp 2
+-  140.20  food 3
+-  140.70  chomp 3
+-  141.35  food 4
+-  141.85  chomp 4
+-  142.34  food 5
+-  142.84  chomp 5
+-  146.95  calendar flip
+-  155.60  tired sigh
+-  158.57  dial back
+-  159.57  tue card
+-  160.44  tue dial set
+-  161.00  kitchen ff
+-  161.40  zip mom
+-  162.60  zip dad
+-  164.00  zip mom2
+-  167.47  city tue
+-  167.81  bus 1
+-  168.80  bus 2
+-  169.87  school tue
+-  174.07  clock spin
+-  180.50  kick
+-  180.84  goal
+-  185.80  lunch bell
+-  191.41  film zip
+-  198.74  same day
+-  199.01  same day
+-  199.27  same day
+-  199.54  same day
+-  199.81  same day
+-  200.07  same day
+-  200.34  same day
+-  205.17  vanish
+-  209.41  dial go big
+-  210.51  go big sting
+-  211.18  day card wed1
+-  211.60  dial click wed1
+-  211.80  dial click2 wed1
+-  212.07  dial set wed1
+-  215.26  deep world
+-  218.23  deep birds
+-  220.81  WHALE
+-  223.52  wave fast
+-  227.02  wave slow
+-  232.30  rain deep
+-  240.44  snowflake drift
+-  243.97  steps dry
+-  245.95  ding dry
+-  247.93  city wed
+-  253.12  car pass
+-  259.24  single TICK
+-  259.54  scribble fast
+-  261.14  TICK 2
+-  263.98  month
+-  267.13  park wed
+-  270.16  mosquito
+-  271.26  hic 1
+-  272.56  hic 2
+-  276.70  bar grows
+-  282.49  lonely sting
+-  287.57  night wed
+-  287.67  cal flip wed
+-  291.54  dial slow
+-  294.68  day card thu1
+-  295.10  dial click thu1
+-  295.30  dial click2 thu1
+-  295.57  dial set thu1
+-  296.47  time lapse
+-  301.00  clock zoom
+-  303.10  morning gone
+-  307.58  light trails
+-  309.30  ghosts
+-  314.25  moon pop
+-  319.73  plant grow
+-  323.09  ice melt
+-  329.76  night falls
+-  338.08  wonder
+-  340.03  night thu
+-  342.17  phone buzz
+-  342.37  msg
+-  342.49  msg
+-  342.61  msg
+-  342.73  msg
+-  342.85  msg
+-  342.97  msg
+-  343.09  msg
+-  343.21  msg
+-  343.33  msg
+-  343.45  msg
+-  343.57  msg
+-  343.69  msg
+-  343.81  msg
+-  343.93  msg
+-  345.63  msg big 2
+-  347.10  msg big 3
+-  348.33  msg big 4
+-  349.55  msg big 5
+-  353.04  sad shoes
+-  356.78  crank 100
+-  357.58  thunk 100
+-  358.75  day card fri1
+-  359.17  dial click fri1
+-  359.37  dial click2 fri1
+-  359.63  dial set fri1
+-  360.77  frozen hum fri
+-  360.77  rewind
+-  366.01  frozen chime
+-  371.55  mute
+-  389.40  wind wall
+-  391.43  hoodie flap
+-  394.17  careful steps
+-  400.98  toss
+-  411.96  CRASH glass
+-  416.24  danger sting
+-  419.15  tension
+-  426.51  run over
+-  428.91  stop
+-  431.13  imagine crash
+-  436.78  strain
+-  439.45  clock tick fri
+-  444.00  truck passes
+-  444.40  truck whoosh
+-  448.37  stomach fri
+-  450.41  days count
+-  454.87  vend eat
+-  455.22  vend eat
+-  455.57  vend eat
+-  455.92  vend eat
+-  456.27  vend eat
+-  456.97  snore
+-  459.04  still 1015
+-  462.91  chirp 1
+-  463.91  chirp 2
+-  468.02  dog whine
+-  473.33  lonely
+-  475.04  midnight dong fri
+-  478.02  RUSH back
+-  478.62  city back
+-  480.07  vroom
+-  481.02  tweet
+-  481.91  laughing
+-  486.67  party
+-  491.28  dial 2 sat
+-  495.83  dash candles
+-  496.30  candles out
+-  499.21  huh
+-  500.97  song slow
+-  502.59  song fast
+-  509.17  crickets joke
+-  514.20  camera
+-  525.08  alone sting
+-  526.60  sunday room
+-  531.72  dial 1
+-  532.12  dial 1 set
+-  541.83  laugh all
+-  550.43  warm
+-  553.78  rank 1
+-  555.86  rank 2
+-  559.27  rank 3
+-  562.82  rank 4
+-  567.34  rank 5
+-  567.94  hero sting
+-  570.93  growl rank
+-  573.00  alarm monday
+-  580.01  tempting
+-  584.61  comment pop
+-  589.00  snack thud
+-  589.18  snack thud
+-  589.36  snack thud
+-  589.54  snack thud
+-  589.72  snack thud
+-  589.90  snack thud
+-  590.08  snack thud
+-  590.26  snack thud

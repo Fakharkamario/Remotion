@@ -1,0 +1,6 @@
+// thumbnail, drawn with the film's own cast and set: render.py . stills 0.5 --story thumb.js
+import st from '/project/story.js';import {C,A,SP} from '/project/kit.js';
+export default vo=>{const a=st(vo);a.lines=[];a.dur=2;
+a.overlays={...a.overlays,mom:(g,W,H)=>{g.save();g.translate(W*.245,H*.17);g.rotate(-.05);g.font=`900 ${H*.18}px Poppins`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='#1d0850';g.lineWidth=H*.05;g.strokeText('MY MOM',0,0);g.fillStyle='#fff';g.fillText('MY MOM',0,0);g.restore();
+ g.save();g.lineCap='round';g.lineJoin='round';const P=()=>{g.beginPath();g.moveTo(W*.36,H*.3);g.quadraticCurveTo(W*.4,H*.4,W*.485,H*.375);g.moveTo(W*.448,H*.31);g.lineTo(W*.49,H*.374);g.lineTo(W*.455,H*.445);g.stroke();};g.strokeStyle='#1d0850';g.lineWidth=H*.066;P();g.strokeStyle='#ffd23f';g.lineWidth=H*.034;P();g.restore();}};
+a.shots=[{id:'thumb',start:0,set:'cave',mood:'golden',cam:C(0,1.35,4.2,0,1.42,0,46),dof:3,actors:[A('morga',1.0,-1,{headOnly:1,size:1.12,face:'angry',look:[-1,3],smoke:0,jaw:.55,mouth:'open',ember:1,hy:52,noBlob:1}),A('you',-1.12,1.15,{pose:'idle',face:'sweet',mouth:'smile',size:.94,hR:[27,-58],gR:'fist',prop:SP}),A('toast',2.2,.5,{size:.55,face:'happy',pose:'wave'})],over:[{type:'mom'}]}];return a;};

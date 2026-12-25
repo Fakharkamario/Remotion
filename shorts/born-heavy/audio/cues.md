@@ -1,0 +1,526 @@
+# SFX cues (seconds)
+
+-    0.00  storm hook
+-    0.00  thunder open
+-    0.50  creak open
+-    2.78  bus groan
+-    3.08  sting falls
+-    7.01  creak half
+-    8.12  pebble plop
+-   10.52  push in
+-   10.87  YOU stamp
+-   13.89  chomp hook
+-   15.41  scale count
+-   18.74  scale drop
+-   20.82  scale up
+-   22.17  vest reveal
+-   22.30  vest boom
+-   25.20  tug
+-   25.60  tug
+-   26.00  tug
+-   29.14  bed crunch
+-   29.70  bike crunch
+-   31.12  pool boom
+-   31.12  pool splash
+-   33.10  eleven
+-   35.70  rewind
+-   38.66  stork honk
+-   41.14  title drop
+-   41.59  TITLE THUD
+-   41.59  title crash
+-   43.67  morning born
+-   43.97  flap
+-   44.34  honk
+-   47.54  flap fast
+-   48.78  strain stork
+-   50.25  fall whistle
+-   51.90  KRAKOOM
+-   51.90  krakoom crash
+-   52.77  feather
+-   53.40  crater birds
+-   54.33  crater peek
+-   55.91  baby
+-   60.31  iron ring
+-   61.89  coo
+-   65.40  room born
+-   67.36  pull creak
+-   68.26  saw
+-   72.43  magnet hum
+-   72.96  CLANG
+-   74.20  two problems
+-   77.72  land piano
+-   77.72  piano chord
+-   77.72  piano chord
+-   77.72  piano chord
+-   77.72  piano chord
+-   77.72  piano chord
+-   79.18  land horse
+-   79.34  neigh
+-   80.29  land polar
+-   81.15  bear
+-   82.42  forever
+-   85.48  splat
+-   86.76  poof
+-   88.55  superpower
+-   91.05  floor
+-   91.61  furniture
+-   92.57  friends
+-   94.11  no deal
+-   94.75  age whoosh one1
+-   95.23  age stamp one1
+-   95.37  age ding one1
+-   96.13  home one
+-   96.33  crawl
+-   97.88  plow
+-   98.67  plow planks
+-  100.88  crib crack
+-  103.04  chair crack
+-  105.34  park
+-  105.60  back up beep
+-  110.13  camera on
+-  112.40  suspense roll
+-  113.90  FIRST STEP
+-  114.97  siren quake
+-  115.07  needle
+-  124.40  floor crack 0
+-  124.50  floor snap 0
+-  125.07  floor crack 1
+-  125.17  floor snap 1
+-  125.67  floor crack 2
+-  125.77  floor snap 2
+-  127.50  basement THOOM
+-  127.50  basement crash
+-  128.28  washer
+-  129.08  age whoosh six1
+-  129.57  age stamp six1
+-  129.70  age ding six1
+-  130.57  playground
+-  130.67  school bell
+-  135.73  chair
+-  135.73  you win
+-  136.16  chair
+-  136.59  chair
+-  137.03  chair
+-  139.12  hop
+-  140.22  BOING castle
+-  140.42  scream fly
+-  142.98  deflate
+-  145.10  stomp six3
+-  145.77  stomp six3
+-  146.43  stomp six3
+-  147.76  sprouts
+-  151.43  leo sit
+-  158.89  jump on
+-  159.42  TWANG
+-  159.42  seesaw slam
+-  159.46  leo launch
+-  161.40  twinkle bye
+-  166.30  lever
+-  168.54  lever 2
+-  170.19  remember
+-  173.33  street six
+-  173.60  stomp six7
+-  174.07  stomp six7
+-  174.60  stomp six7
+-  175.07  stomp six7
+-  175.60  stomp six7
+-  176.07  stomp six7
+-  176.60  stomp six7
+-  177.07  stomp six7
+-  177.60  stomp six7
+-  178.07  stomp six7
+-  178.60  stomp six7
+-  179.07  stomp six7
+-  179.60  stomp six7
+-  180.07  stomp six7
+-  180.60  stomp six7
+-  181.07  stomp six7
+-  181.60  stomp six7
+-  182.07  stomp six7
+-  182.60  stomp six7
+-  183.07  stomp six7
+-  183.73  heels
+-  186.03  harder
+-  187.42  RUN
+-  189.10  playground 2
+-  189.99  leo falls
+-  191.03  leo lands
+-  192.48  age whoosh nine1
+-  192.97  age stamp nine1
+-  193.10  age ding nine1
+-  196.20  zoom in bone
+-  197.94  bone load
+-  198.71  bone build
+-  200.91  bone shrink
+-  202.63  tennis
+-  203.14  xray buzz
+-  203.63  tennis
+-  204.63  tennis
+-  206.23  space
+-  214.90  bone reveal
+-  214.90  bone reveal boom
+-  216.43  room nine
+-  222.35  elephant
+-  226.23  lift strain
+-  227.71  lift crowd
+-  229.19  bar clang
+-  229.19  bar drop
+-  230.77  stomp nine5b
+-  231.17  stomp nine5b
+-  231.57  stomp nine5b
+-  231.97  stomp nine5b
+-  232.37  stomp nine5b
+-  232.52  remote click
+-  241.07  chomp burger
+-  241.31  chomp burger
+-  241.55  chomp burger
+-  241.79  chomp burger
+-  242.03  chomp burger
+-  242.27  chomp burger
+-  242.73  every single day 4
+-  243.59  every single day 5
+-  244.51  every single day 6
+-  245.30  buffet
+-  247.23  photo
+-  248.49  not compliment
+-  250.15  age whoosh pool1
+-  250.63  age stamp pool1
+-  250.77  age ding pool1
+-  251.67  pool party
+-  252.27  pool splash bg
+-  253.66  warning
+-  257.06  sizzle hot
+-  257.97  underwater pool
+-  258.02  dive in
+-  260.38  sink
+-  261.18  sink land
+-  262.33  stomp pool4
+-  263.00  stomp pool4
+-  263.67  stomp pool4
+-  264.33  stomp pool4
+-  265.00  stomp pool4
+-  265.67  stomp pool4
+-  266.33  stomp pool4
+-  266.91  idea
+-  267.00  stomp pool4
+-  267.67  stomp pool4
+-  268.33  stomp pool4
+-  269.00  stomp pool4
+-  269.67  stomp pool4
+-  270.33  stomp pool4
+-  270.70  stomp pool5
+-  271.37  stomp pool5
+-  272.03  stomp pool5
+-  272.17  find 1
+-  272.70  stomp pool5
+-  273.37  stomp pool5
+-  273.62  find 2
+-  274.03  stomp pool5
+-  274.64  find 3
+-  274.70  stomp pool5
+-  275.24  teeth
+-  275.37  stomp pool5
+-  276.03  stomp pool5
+-  276.53  poolside
+-  278.45  board creak
+-  279.39  board boing
+-  279.70  board tempt
+-  280.39  KASPLOOSH
+-  280.39  kasploosh boom
+-  283.63  drain
+-  286.15  last drip
+-  286.68  age whoosh teen1
+-  287.17  age stamp teen1
+-  287.30  age ding teen1
+-  288.40  teen wind
+-  288.60  thirteen thunder
+-  293.45  car squash
+-  295.92  car drives
+-  296.07  stomp teen3
+-  296.63  stomp teen3
+-  297.20  stomp teen3
+-  297.77  stomp teen3
+-  298.33  stomp teen3
+-  298.90  stomp teen3
+-  299.47  stomp teen3
+-  299.97  teen dance far
+-  301.01  upstairs
+-  302.81  upstairs
+-  304.55  upstairs
+-  308.10  elevator ding
+-  310.03  elevator creak
+-  312.75  BEEP
+-  313.22  BEEP
+-  313.68  BEEP
+-  314.15  BEEP
+-  315.00  crickets teen
+-  316.50  stomp teen5
+-  317.50  stomp teen5
+-  318.50  stomp teen5
+-  319.08  sad sting
+-  319.50  stomp teen5
+-  322.83  pull
+-  323.77  push
+-  325.22  tow engine
+-  326.83  tow rev
+-  327.97  tow clonk
+-  328.33  tow whine
+-  332.58  moon
+-  338.27  moon jump
+-  342.00  light footsteps
+-  344.89  ladder
+-  347.70  maya lies
+-  350.37  shooting star
+-  351.23  morning teen
+-  352.23  treehouse reveal
+-  356.07  for you
+-  358.97  laugh house
+-  361.32  age whoosh pow1
+-  361.80  age stamp pow1
+-  361.93  age ding pow1
+-  365.13  power up
+-  366.97  power sting
+-  367.67  stadium
+-  367.77  whistle
+-  369.16  charge
+-  370.32  tackle
+-  370.49  tackle
+-  370.66  tackle
+-  371.73  tackle
+-  372.86  mascot boop
+-  375.28  zero inches
+-  376.80  storm pow
+-  377.00  thunder pow
+-  379.38  gust
+-  381.41  something is you
+-  383.17  sea
+-  385.14  anchor drop
+-  385.68  anchor splash
+-  386.24  sea under
+-  386.28  anchor land
+-  388.99  fish
+-  390.83  dance crowd
+-  396.11  dance jump
+-  397.23  DANCE BOOM
+-  397.43  dance cheer
+-  405.87  wall jump
+-  412.61  cancel
+-  416.09  KABOOM
+-  416.09  kaboom crash
+-  416.59  tip
+-  418.00  bridge rain
+-  418.20  age17
+-  418.27  stomp bus1
+-  418.80  stomp bus1
+-  419.33  stomp bus1
+-  419.87  stomp bus1
+-  420.40  stomp bus1
+-  420.85  bus engine
+-  420.93  stomp bus1
+-  421.47  stomp bus1
+-  422.00  stomp bus1
+-  422.53  stomp bus1
+-  423.07  stomp bus1
+-  423.60  stomp bus1
+-  424.13  stomp bus1
+-  424.67  stomp bus1
+-  425.20  stomp bus1
+-  425.73  stomp bus1
+-  425.83  bus engine 2
+-  427.79  SKREEE
+-  430.10  CRUNCH
+-  430.10  crunch boom
+-  432.46  groan 1
+-  433.70  half nothing
+-  437.34  breath
+-  438.44  breath
+-  438.92  tip creak
+-  439.54  breath
+-  441.03  bag fwump
+-  441.71  bag slide
+-  445.11  bag bonk
+-  445.71  CREEEAK
+-  450.02  realize
+-  450.55  memory twang
+-  451.50  diagram
+-  455.46  lever aha
+-  457.23  stomp bus6
+-  457.57  stomp bus6
+-  457.90  stomp bus6
+-  458.23  stomp bus6
+-  458.57  stomp bus6
+-  458.90  stomp bus6
+-  459.23  stomp bus6
+-  459.57  stomp bus6
+-  459.90  stomp bus6
+-  460.23  stomp bus6
+-  460.57  stomp bus6
+-  460.90  stomp bus6
+-  461.23  stomp bus6
+-  461.57  stomp bus6
+-  461.90  stomp bus6
+-  462.23  stomp bus6
+-  465.60  thing
+-  468.66  sit whoosh
+-  469.09  WHUMP
+-  469.16  bus slam
+-  475.72  it stops
+-  477.41  PHEW
+-  479.98  kid out
+-  480.21  kid out
+-  480.44  kid out
+-  480.67  kid out
+-  480.90  kid out
+-  481.13  kid out
+-  481.36  kid out
+-  481.59  kid out
+-  481.82  kid out
+-  482.05  kid out
+-  482.28  kid out
+-  483.64  sandwich
+-  487.37  chomp bus
+-  490.38  cheer safe
+-  493.71  crick
+-  493.78  crick2
+-  498.74  crack spread
+-  502.42  KRAAACK
+-  502.42  kraack boom
+-  504.10  fall wind
+-  508.61  KASPLOOOSH
+-  508.61  kasploosh boom 2
+-  510.27  river under
+-  511.77  river land
+-  516.87  stomp riv2
+-  519.28  mud suck
+-  522.13  mud ankles
+-  523.11  mud knees
+-  524.00  stuck
+-  526.27  air tick
+-  526.27  heartbeat
+-  527.27  air tick
+-  528.27  air tick
+-  529.27  air tick
+-  530.27  air tick
+-  531.27  air tick
+-  532.40  air tick fast
+-  532.90  air tick fast
+-  533.40  air tick fast
+-  533.90  air tick fast
+-  534.40  air tick fast
+-  534.90  air tick fast
+-  535.40  air tick fast
+-  535.90  air tick fast
+-  536.40  air tick fast
+-  536.90  air tick fast
+-  537.40  air tick fast
+-  538.40  rope ploosh
+-  538.90  hope
+-  540.50  bank rain
+-  540.90  strain maya
+-  541.10  rope creak
+-  543.42  nothing
+-  549.04  grab rope
+-  549.04  grab tone
+-  550.60  grab rope
+-  550.60  grab tone
+-  551.72  grab rope
+-  551.72  grab tone
+-  551.92  grab rope
+-  551.92  grab tone
+-  552.12  grab rope
+-  552.12  grab tone
+-  552.32  grab rope
+-  552.32  grab tone
+-  553.54  grab rope
+-  553.54  grab tone
+-  553.77  grab rope
+-  553.77  grab tone
+-  554.01  grab rope
+-  554.01  grab tone
+-  556.52  GARY
+-  558.40  magnet clang
+-  563.01  impossible
+-  564.03  twenty
+-  564.11  twenty
+-  564.19  twenty
+-  564.27  twenty
+-  564.35  twenty
+-  564.43  twenty
+-  564.51  twenty
+-  564.59  twenty
+-  564.67  twenty
+-  564.75  twenty
+-  564.83  twenty
+-  564.91  twenty
+-  564.99  twenty
+-  565.07  twenty
+-  565.15  twenty
+-  565.23  twenty
+-  565.31  twenty
+-  565.39  twenty
+-  565.47  twenty
+-  565.55  twenty
+-  566.42  easy
+-  568.23  big pull
+-  568.23  river under 2
+-  569.33  mud release
+-  570.60  foot
+-  576.40  THE CLICK
+-  576.55  click bloom
+-  579.73  vest falls
+-  584.42  someone else
+-  585.60  bank clear
+-  585.65  surface
+-  587.87  scale light
+-  591.13  light
+-  593.59  BOING
+-  593.62  fly up
+-  593.95  sky wind
+-  596.03  legs grow
+-  603.96  over house
+-  606.33  roof
+-  607.00  tiny tip
+-  608.93  wait
+-  610.54  roof tweet
+-  611.66  holds
+-  615.93  handle pull
+-  616.18  handle clink
+-  616.90  handle door
+-  617.15  handle clink
+-  617.36  handle handle
+-  617.61  handle clink
+-  618.52  ACHOO
+-  619.25  bush
+-  622.04  SMACK
+-  622.07  leo bye
+-  623.93  leo twinkle
+-  624.73  home free
+-  630.17  hug squeeze
+-  630.77  hug warm
+-  633.23  night free
+-  638.87  cup crash
+-  643.80  phantom
+-  645.40  tree
+-  648.06  lift house
+-  648.16  treehouse up
+-  651.60  climb
+-  653.00  YOU CLIMB
+-  654.20  street end
+-  656.70  see it
+-  656.80  everyone vest
+-  665.08  leo jokes
+-  667.91  not okay
+-  670.62  number
+-  672.60  push weight
+-  678.48  maths
+-  681.46  rope hand
+-  682.06  weight moves
+-  683.50  park end
+-  684.00  tow end
+-  685.44  vest out splash
+-  692.33  CLUNK
+-  692.33  clunk ring
+-  698.47  comments
+-  701.12  leo returns
+-  702.47  LEO LANDS
+-  703.23  end cheer
