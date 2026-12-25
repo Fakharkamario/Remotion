@@ -28,7 +28,7 @@ for k in(2,5,8,11,14):
     f=N.binary_fill_holes(np.pad(w,1))[1:-1,1:-1,1:-1]; ins=f&~w; L,m=N.label(ins); 
     if m: c=np.bincount(L.ravel())[1:]; ins=np.isin(L,np.flatnonzero(c>2000)+1)
     v_=int(ins.sum()); print("bridge",k,"shell",int(w.sum()),"inside",v_)
-    if v_>.02*O.size: break
+    if v_>.02*O.size or (k==2 and (O>0).mean()>.05): break
 # grow the inside back out to the real surface; the shell itself stops it
 gr=N.binary_dilation(ins,iterations=2,mask=f&~sh) if v_ else ins; sol=gr|sh; sol=N.binary_closing(sol,iterations=1)
 G=np.where(gr,1.,np.clip((O+2)/3,-1,1)); G=np.where(sol&(G<0),.3,G)

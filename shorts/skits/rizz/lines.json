@@ -1,0 +1,152 @@
+[
+ {
+  "who": "marlon",
+  "text": "Are you Wi-Fi? Because I feel a connection!",
+  "s": 0.35,
+  "e": 2.187
+ },
+ {
+  "who": "sophia",
+  "text": "I'm disconnecting.",
+  "s": 2.5,
+  "e": 3.338
+ },
+ {
+  "who": "andrew",
+  "text": "Bro. That hurt me.",
+  "s": 3.75,
+  "e": 4.858
+ },
+ {
+  "who": "marlon",
+  "text": "Fine! Felax, you try!",
+  "s": 5.15,
+  "e": 6.204
+ },
+ {
+  "who": "felax",
+  "text": "Did you eat today?",
+  "s": 7.0,
+  "e": 8.064
+ },
+ {
+  "who": "sophia",
+  "text": "No. Nobody ever asks me that.",
+  "s": 8.95,
+  "e": 10.655
+ },
+ {
+  "who": "marlon",
+  "text": "That worked?!",
+  "s": 10.95,
+  "e": 11.535
+ },
+ {
+  "who": "felax",
+  "text": "You work too hard.",
+  "s": 12.2,
+  "e": 13.404
+ },
+ {
+  "who": "mia",
+  "text": "I do work too hard!",
+  "s": 13.75,
+  "e": 14.95
+ },
+ {
+  "who": "marlon",
+  "text": "He's not even looking at you!",
+  "s": 15.2,
+  "e": 16.323
+ },
+ {
+  "who": "andrew",
+  "text": "Did you eat. I'm writing this down.",
+  "s": 16.7,
+  "e": 18.471
+ },
+ {
+  "who": "marlon",
+  "text": "Mia. Did you eat today?",
+  "s": 19.0,
+  "e": 19.948
+ },
+ {
+  "who": "mia",
+  "text": "Why? Do I look hungry?!",
+  "s": 20.4,
+  "e": 21.639
+ },
+ {
+  "who": "felax",
+  "text": "Wear the blue one.",
+  "s": 22.6,
+  "e": 23.715
+ },
+ {
+  "who": "sophia",
+  "text": "I have a blue one!",
+  "s": 24.0,
+  "e": 24.761
+ },
+ {
+  "who": "mia",
+  "text": "I have two!",
+  "s": 24.95,
+  "e": 25.762
+ },
+ {
+  "who": "felax",
+  "text": "I love you too.",
+  "s": 26.9,
+  "e": 28.057
+ },
+ {
+  "who": "andrew",
+  "text": "Which one of us?",
+  "s": 30.5,
+  "e": 31.423
+ },
+ {
+  "who": "felax",
+  "text": "Sorry. Were you talking?",
+  "s": 32.6,
+  "e": 34.089
+ },
+ {
+  "who": "sophia",
+  "text": "Who is on the phone?!",
+  "s": 34.6,
+  "e": 35.434
+ },
+ {
+  "who": "felax",
+  "text": "Bye, Mom.",
+  "s": 36.0,
+  "e": 36.942
+ },
+ {
+  "who": "mia",
+  "text": "He calls his mom.",
+  "s": 37.6,
+  "e": 38.667
+ },
+ {
+  "who": "sophia",
+  "text": "That's even better!",
+  "s": 38.9,
+  "e": 39.697
+ },
+ {
+  "who": "marlon",
+  "text": "Hi, Mom!",
+  "s": 40.4,
+  "e": 40.955
+ },
+ {
+  "who": "marlon",
+  "text": "She hung up.",
+  "s": 42.9,
+  "e": 43.483
+ }
+]

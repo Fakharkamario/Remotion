@@ -2,11 +2,11 @@
 import * as T from 'three';
 const V=(a)=>new T.Vector3(...a),load=(u)=>new Promise((r,j)=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;r(t)},undefined,j));
 const geo=(d,sets)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.nor,3));g.setAttribute('restN',new T.Float32BufferAttribute(d.nor,3));for(const s of sets)g.setAttribute(s,new T.Float32BufferAttribute(d[s],2));g.setAttribute('skinIndex',new T.Uint16BufferAttribute(d.si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(d.sw,4));g.setIndex(d.idx);return g};
-const proj=(tex,kind)=>{const m=new T.MeshLambertMaterial({color:'#fff',side:T.DoubleSide});m.userData.u={tF:{value:tex.F},tB:{value:tex.B},tS:{value:tex.S||tex.F}};m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+const proj=(tex,kind)=>{const m=new T.MeshLambertMaterial({color:'#fff',side:T.DoubleSide});m.userData.u={tF:{value:tex.F},tB:{value:tex.B},tS:{value:tex.S||tex.F}};m.customProgramCacheKey=()=>'proj-'+kind;m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
 s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 uvF,uvB,aux;attribute vec3 restN;varying vec2 vF,vB,vS,vA;varying vec3 vR;'+(kind==='head'?'attribute vec2 uvS;':'')).replace('#include <begin_vertex>','#include <begin_vertex>\nvF=uvF;vB=uvB;vA=aux;vR=restN;'+(kind==='head'?'vS=uvS;':'vS=uvF;'));
 s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tF,tB,tS;varying vec2 vF,vB,vS,vA;varying vec3 vR;').replace('#include <map_fragment>',kind==='head'?
 `vec3 n=normalize(vR);vec3 f=texture2D(tF,vF).rgb,b=texture2D(tB,vB).rgb,s=texture2D(tS,vS).rgb;
-float sd=smoothstep(.45,.75,abs(n.x))*(1.-smoothstep(.2,.5,vA.x));float bk=smoothstep(.15,.55,-n.z)*(1.-smoothstep(-.35,.0,vA.x));float inn=step(0.,vA.y);
+float sd=smoothstep(.2,.45,abs(n.x))*(1.-smoothstep(.22,.52,vA.x));float bk=smoothstep(.15,.55,-n.z)*(1.-smoothstep(-.35,.0,vA.x));float inn=step(0.,vA.y);
 vec3 c=mix(f,s,sd*inn);c=mix(c,b,bk*inn);diffuseColor.rgb*=c;`:
 `vec3 n=normalize(vR);vec3 f=texture2D(tF,vF).rgb,b=texture2D(tB,vB).rgb;diffuseColor.rgb*=mix(f,b,smoothstep(.05,.4,-n.z)*vA.x);`)};return m};
 export const HANDS={open:[8,10,8,0],relax:[22,30,20,8],flat:[2,3,2,0],fist:[82,92,60,38],point:[82,92,60,38,1],pinch:[48,55,30,34],cup:[46,42,28,20],two:[82,92,60,38,2,6],spread:[0,4,3,-10,0,9]};

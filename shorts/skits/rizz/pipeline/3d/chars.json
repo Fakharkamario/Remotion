@@ -49,7 +49,9 @@
   "hr": 0.118,
   "collarmode": "light",
   "sleeve": 1,
-  "cuff": 0.0
+  "cuff": 0.0,
+  "e0": 0.8,
+  "e1": 1.0
  },
  "marlon": {
   "ax": 842,
@@ -98,11 +100,14 @@
   "hand": 0.19,
   "collar": 0.03,
   "collr": 0.1,
-  "hr": 0.092,
+  "hr": 0.075,
   "collarmode": "dark",
   "sleeve": 1,
   "cuff": 0.0,
-  "sn": 10
+  "sn": 10,
+  "uc": 0.008,
+  "e0": 0.86,
+  "e1": 0.97
  },
  "sophia": {
   "ax": 840,
@@ -150,7 +155,13 @@
   "skin": "#cf9268",
   "hand": 0.165,
   "long": 1,
-  "ncut": 0.0
+  "ncut": 0.0,
+  "flat": 0.38,
+  "sleeve": 2,
+  "cuff": 0.0,
+  "sn": 4,
+  "nk": 0.97,
+  "armx": 0.2
  },
  "mia": {
   "ax": 840,
@@ -198,7 +209,13 @@
   "skin": "#d79a72",
   "hand": 0.165,
   "long": 1,
-  "ncut": 0.0
+  "ncut": 0.0,
+  "flat": 0.38,
+  "sleeve": 2,
+  "cuff": 0.0,
+  "sn": 9,
+  "nk": 0.97,
+  "armx": 0.2
  },
  "andrew": {
   "ax": 843,
@@ -247,6 +264,11 @@
   "hand": 0.19,
   "collar": 0.0,
   "hr": 0.14,
-  "sn": 10
+  "sn": 10,
+  "sleeve": 2,
+  "cuff": 0.0,
+  "armx": 0.31,
+  "cw": 1.5,
+  "cy": 0.005
  }
 }

@@ -6,6 +6,7 @@ VI=dict(c={},s=dict(mouth=22,smile=.18),m=dict(mouth=42),l=dict(mouth=66),x=dict
 base=im.resize((512,512),Image.LANCZOS); yy,xx=np.mgrid[0:512,0:512]; C=json.load(open("facebox.json"))[n]; d=np.sqrt(((xx-C[0])/C[2])**2+((yy-C[1])/C[3])**2); m=Image.fromarray((np.clip((1.12-d)/.18,0,1)*255).astype(np.uint8)); ref=frame()
 os.makedirs(f"facebank/{n}",exist_ok=True)
 for q in json.load(open("bank.json"))[n][j::k]:
+    if os.path.exists(f"facebank/{n}/{q}.jpg"): continue
     e,v=q.split("_"); z={}
     for s in(EX[e],VI[v]):
         for a_,b_ in s.items(): z[a_]=z.get(a_,0)+b_

@@ -46,7 +46,7 @@ def weights(P,head=False):
     for s,w in(("L",r),("R",1-r)): kn=1-ss(pos("kn"+s)[1]-.06,pos("kn"+s)[1]+.06,y); an=1-ss(pos("an"+s)[1]-.02,pos("an"+s)[1]+.03,y); W[:,I["hip"+s]]+=leg*w*(1-kn); W[:,I["kn"+s]]+=leg*w*kn*(1-an); W[:,I["an"+s]]+=leg*w*an
     for s in"LR":
         a,b,c=pos("sh"+s),pos("el"+s),pos("wr"+s); d1=(b-a)/np.linalg.norm(b-a); d2=(c-b)/np.linalg.norm(c-b); t=(P-a)@d1; L=np.linalg.norm(b-a); tc=np.clip(t,-.02,L); q=np.linalg.norm(P-a-tc[:,None]*d1,axis=1); q2=np.linalg.norm(P-b-np.clip((P-b)@d2,0,1)[:,None]*d2,axis=1); q=np.minimum(q,q2)
-        w=ss(-.045,.055,t)*(1-ss(C["armr"],C["armr"]*1.35,q)); el=ss(-.045,.045,(P-b)@((d1+d2)/np.linalg.norm(d1+d2))); W*=(1-w)[:,None]; W[:,I["sh"+s]]+=w*(1-el); W[:,I["el"+s]]+=w*el
+        w=ss(-.045,.055,t)*(1-ss(C["armr"],C["armr"]*1.35,q)); sx=1 if s=='L' else -1; w=w if not C.get('armx') else np.maximum(w,ss(C['armx'],C['armx']+.06,P[:,0]*sx)*(y>pos('hips')[1]-.12)); el=ss(-.045,.045,(P-b)@((d1+d2)/np.linalg.norm(d1+d2))); W*=(1-w)[:,None]; W[:,I["sh"+s]]+=w*(1-el); W[:,I["el"+s]]+=w*el
     return W
 Wb=weights(P); F=np.array(mb.faces); ctr=P[F].mean(1); keep=np.ones(len(F),bool)
 hx=C["headw"]*bs*K; NR=C["neckw"]*bs*K; cr=np.hypot(ctr[:,0],ctr[:,2]-pos("neck")[2]); chy=S(ax,C["chin"])[1]
@@ -54,10 +54,24 @@ _t=np.asarray(Image.open(f"tex/{n}_bf.png").convert("RGB")).astype(int); _q=lamb
 cm=C.get("collarmode"); coll=np.zeros(len(F),bool)
 if cm=="light": coll=(lum>165)&(warm<62)&(cr>.055)
 if cm=="dark": coll=(lum<62)&(cr>.078)
-top_=chy+C.get("collar",0.); inn=np.abs(ctr[:,0])<hx
+def even(sel,Fc,nv,it=5):
+    # smooth a face selection so its border is a clean line, not a saw
+    x=sel.astype(float); 
+    for _ in range(it): v=np.zeros(nv); c_=np.zeros(nv); np.add.at(v,Fc.ravel(),np.repeat(x,3)); np.add.at(c_,Fc.ravel(),1); x=(v/np.maximum(c_,1))[Fc].mean(1)
+    return x>.5
+coll=even(coll,F,len(P),8)
+top_=chy+C.get("collar",0.); inn=(np.abs(ctr[:,0])<hx)|((np.abs(ctr[:,0])<hx*C.get("cw",1.))&(ctr[:,1]>chy-C.get("cy",0.)))
 keep&=~(inn&((ctr[:,1]>top_)|((ctr[:,1]>chy-C.get("ncut",.042))&~coll)))
-for s in"LR": b,c=pos("el"+s),pos("wr"+s); d=(c-b)/np.linalg.norm(c-b); cu=C.get("cuff",0.); keep&=~(((ctr-c)@d>(cu-.045 if C.get("sleeve") else cu))&(np.linalg.norm(ctr-c,axis=1)<.35))
+for s in"LR": b,c=pos("el"+s),pos("wr"+s); d=(c-b)/np.linalg.norm(c-b); cu=C.get("cuff",0.); keep&=~(((ctr-c)@d>(cu-(.045 if C["sleeve"]==1 else -.016) if C.get("sleeve") else cu))&(np.linalg.norm(ctr-c,axis=1)<.35))
 F=F[keep]
+# inside the hood / collar behind the neck the front picture shows skin: use a cloth sample instead
+if cm:
+    nz=pos("neck")[2]; q_=lambda A:np.clip((A/1024*_t.shape[0]).astype(int),0,_t.shape[0]-1); vc=_t[q_(bw),q_(bu)]; skin_=((vc[:,0]-vc[:,2]>38)&(vc.mean(1)>58)) if cm=="dark" else (vc[:,0]-vc[:,2]>62)
+    vb_=skin_&(np.abs(P[:,0])<hx*2)&(P[:,1]>chy-.24)&(P[:,2]<tb-.035)&(np.hypot(P[:,0],P[:,2]-nz)>NR*1.02); vb_|=np.isin(np.arange(len(P)),F[vb_[F].any(1)&(P[F].mean(1)[:,2]<tb-.035)])
+    cf=np.flatnonzero(coll&(ctr[:,1]>chy-.12)&(np.abs(ctr[:,0])<hx*1.8)&(np.asarray(mb.face_normals)[:,2]>.3))
+    if len(cf): fm=cf[np.argsort(lum[cf])[len(cf)//2]]; vi=np.array(mb.faces)[fm][0]; bu=bu.copy();bw=bw.copy(); bu[vb_]=bu[vi]; bw[vb_]=bw[vi]; print("lining",int(vb_.sum()))
+if C.get("flat"): # the generator exaggerates the figure on the front view: bring the depth back to the sheet's side view
+    b_=(P[:,2]>pos("chest")[2])&(np.abs(P[:,0])<abs(pos("shL")[0])*1.05); e_=ss(pos("spine")[1],pos("chest")[1],P[:,1])*(1-ss(pos("shL")[1]-.02,pos("neck")[1],P[:,1])); P[:,2]-=np.where(b_,(P[:,2]-pos("chest")[2])*C["flat"]*e_,0)
 def smooth_n(Nn,F,it):
     from scipy.sparse import coo_matrix
     e=np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]); A_=coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(len(Nn),)*2).tocsr()
@@ -71,7 +85,7 @@ def cuffs(P,Nb,F,Wb,bu,bw):
         if len(q)<8: continue
         cen=q.mean(0); cen=cen-d*((cen-o)@d); e1=np.cross(d,[0,0,1.]); e1/=np.linalg.norm(e1); e2=np.cross(d,e1); r1=np.percentile(np.abs((q-cen)@e1),88); r2=np.percentile(np.abs((q-cen)@e2),88)
         J["wr"+s][1][:]=cen-d*C.get("cuff",0.)
-        m2=(t>-.13)&(t<-.075)&(np.linalg.norm(Q-o,axis=1)<.16); i=u_[m2][np.argsort(-Q[m2][:,2])[:40]]; uu,vv=np.median(bu[i]),np.median(bw[i]); g1=C["hand"]*.215/((r1+r2)/2); g1=min(g1,1.); prof=[(-.075,.85),(-.055,1.08),(-.04,1.07),(-.032,.45*1.05+.55*g1),(-.016,g1*1.06),(.004,g1*1.03),(.008,g1*.93),(-.012,g1*.86),(-.016,.02)]; k=len(P); mm=24; pt=[];nr=[]
+        m2=(t>-.13)&(t<-.085)&(np.linalg.norm(Q-o,axis=1)<.16); i=u_[m2][np.argsort(-Q[m2][:,2])[:40]]; uu,vv=np.median(bu[i]),np.median(bw[i]); g1=C["hand"]*.215/((r1+r2)/2); g1=min(g1,1.); prof=[(-.10,.97),(-.085,1.02),(-.05,.5+.52*g1),(-.02,g1*1.04),(.006,g1*.99),(.012,g1*.9),(0.,.02)] if C.get('sleeve')==2 else [(-.075,.85),(-.055,1.08),(-.04,1.07),(-.032,.45*1.05+.55*g1),(-.016,g1*1.06),(.004,g1*1.03),(.008,g1*.93),(-.012,g1*.86),(-.016,.02)]; k=len(P); mm=24; pt=[];nr=[]
         for j,(a,g) in enumerate(prof):
             for x in np.linspace(0,2*np.pi,mm,endpoint=False): v=e1*np.cos(x)*r1+e2*np.sin(x)*r2; pt.append(cen+d*a+v*g); z=e1*np.cos(x)+e2*np.sin(x); nr.append(z*(1 if j<6 else -.6)+d*(-.4 if j==0 else .7 if j==6 else 0))
         f=[]
@@ -81,21 +95,35 @@ def cuffs(P,Nb,F,Wb,bu,bw):
         f=np.array(f); pa=np.array(pt); g=np.cross(pa[f[0,1]-k]-pa[f[0,0]-k],pa[f[0,2]-k]-pa[f[0,0]-k])@nr[f[0,0]-k]; f=f if g>0 else f[:,::-1]
         P=np.vstack([P,pa]); Nb=np.vstack([Nb,nr]); F=np.vstack([F,f]); Wb=np.vstack([Wb,w]); bu=np.r_[bu,np.full(len(pt),uu)]; bw=np.r_[bw,np.full(len(pt),vv)]
     return P,Nb,F,Wb,bu,bw
-if C.get("sleeve"): P,Nb,F,Wb,bu,bw=cuffs(P,Nb,F,Wb,bu,bw)
+if C.get("sleeve")==2:
+    # bare arm: shape the end of the forearm so it closes neatly on the hand
+    for s in"LR":
+        b,c=pos("el"+s),pos("wr"+s); d=(c-b)/np.linalg.norm(c-b); u_=np.unique(F); Q=P[u_]; t=(Q-c)@d; m=(t>-.03)&(t<.004)&(np.linalg.norm(Q-c,axis=1)<.09); 
+        if m.sum()<8: print("no wrist",s); continue
+        cen=Q[m].mean(0); cen=cen-d*((cen-c)@d); J["wr"+s][1][:]=cen; rr=np.linalg.norm((Q[m]-cen)-((Q[m]-cen)@d)[:,None]*d,axis=1).mean(); g=C["hand"]*.2
+        z=np.flatnonzero((np.linalg.norm(P-cen,axis=1)<.16)&((P-cen)@d>-.13)); v=P[z]-cen; al=(v@d)[:,None]*d; rad=v-al; L_=np.linalg.norm(rad,axis=1); k=ss(-.13,-.015,v@d); g=g*(1-.38*ss(-.004,.012,v@d)); P[z]=cen+al+rad*(1-k+k*g/np.maximum(L_,1e-4))[:,None]
+        print("wrist",s,round(rr,3),"->",round(float(np.max(g)),3))
+if C.get("bare"):
+    # forearm skin: background/sleeve colour that bled into the arm's edge is replaced by the arm's own centre line
+    bu=bu.copy();bw=bw.copy();qq=lambda A:np.clip((A/1024*_t.shape[0]).astype(int),0,_t.shape[0]-1); im_=lambda p:np.array([X0+p[0]/K,Yf-p[1]/K])
+    for s in"LR":
+        z=np.flatnonzero(Wb[:,I["el"+s]]>.4); a,b=im_(pos("el"+s)),im_(pos("wr"+s)); v=np.c_[bu[z],bw[z]]; t=np.clip((v-a)@(b-a)/((b-a)@(b-a)),.12,.9); on=a+t[:,None]*(b-a); v=on+(v-on)*.6; c_=_t[qq(v[:,1]),qq(v[:,0])]; dk=(c_.mean(1)<85)|(c_[:,0]-c_[:,2]<30); ok=np.flatnonzero(~dk&(c_.mean(1)>np.percentile(c_[~dk].mean(1),45))); v[dk]=v[ok[np.abs(t[dk][:,None]-t[ok][None]).argmin(1)]]; bu[z],bw[z]=v[:,0],v[:,1]; 
+        y_=np.flatnonzero((Wb[:,I["sh"+s]]>.3)&(Wb[:,I["el"+s]]<.4)); a0_=im_(pos("sh"+s)); v2=np.c_[bu[y_],bw[y_]]; t2=np.clip((v2-a0_)@(a-a0_)/((a-a0_)@(a-a0_)),0,1); on=a0_+t2[:,None]*(a-a0_); v2=on+(v2-on)*(1-.4*Wb[y_,I["sh"+s]][:,None]); bu[y_],bw[y_]=v2[:,0],v2[:,1]; print("arm recolour",s,int(dk.sum()),"of",len(z))
+if C.get("sleeve")==1: P,Nb,F,Wb,bu,bw=cuffs(P,Nb,F,Wb,bu,bw)
 # head placement: same scale + position as the small head on the full-body picture
 sc=(C["chin"]-C["top"])*bs/((C["hchin"]-C["htop"])*hs)*C.get("hs",1.0); hx0,hy=h_im(C["hax"],C["hchin"]); cy=S(ax,C["chin"])[1]
 PH=np.c_[(hu-hx0)*sc*K,cy+(hy-hw)*sc*K,hz*sc*K]; Fh=np.array(mh.faces); q=np.abs(PH[:,0])<hx*.6; 
 PH[:,2]+=tb-throat(PH,yt)+C.get("hz",0.)
 c=PH[Fh].mean(1); low=S(ax,C["hcut"])[1]; zn=pos("neck")[2]; r_=np.hypot(c[:,0],c[:,2]-zn); front=c[:,2]>zn+.03
-k=(c[:,1]>cy+.028)|(front&(c[:,1]>cy-.022)&(np.abs(c[:,0])<NR*2.2))|((c[:,1]>cy-.004)&(r_<C.get("hr",.13)))
+k=(c[:,1]>cy+.028)|(front&(c[:,1]>cy-C.get("uc",.022))&(np.abs(c[:,0])<NR*2.2))|((c[:,1]>cy-.004)&(r_<C.get("hr",.13)))
 _h=np.asarray(Image.open(f"tex/{n}_hf.png").convert("RGB")).astype(int); _r=lambda A:np.clip((A[Fh].mean(1)/1024*_h.shape[0]).astype(int),0,_h.shape[0]-1); hc_=_h[_r(hw),_r(hu)]; hl=hc_.mean(1); hwm=hc_[:,0]-hc_[:,2]
 if cm=="light": k&=~((c[:,1]<cy+.03)&((r_>NR*1.12)&~front&(hl>95)|(hl>165)&(hwm<70)))
 if cm=="dark": k&=~((c[:,1]<cy+.0)&(hl<55))
 if C.get("long"): k=c[:,1]>low
-Fh=Fh[k]; Wh=weights(PH,True); Nh=smooth_n(np.array(mh.vertex_normals),np.array(mh.faces),C.get("sn",2))
+k=k&even(k,Fh,len(PH),6) if not C.get("long") else k; Fh=Fh[k]; Wh=weights(PH,True); Nh=smooth_n(np.array(mh.vertex_normals),np.array(mh.faces),C.get("sn",2))
 def neck_tube():
     # clean elliptical neck between collar and jaw, textured from the front panel's own neck
-    zb=pos("neck")[2]; ys=np.linspace(low-.05,cy+.03,12); A=np.linspace(0,2*np.pi,29)[:-1]; pts=[];nr=[]
+    zb=pos("neck")[2]; ys=np.linspace(low-(.05 if not C.get('long') else .035),cy+(.03 if not C.get('long') else .012),12); A=np.linspace(0,2*np.pi,29)[:-1]; pts=[];nr=[]
     for y in ys:
         q=(y-ys[0])/(ys[-1]-ys[0]); rx=NR*(1.05-.09*q)*C.get("nk",1.); rz=rx*1.02; z0=zb-.004+.006*q
         for a in A: pts.append((rx*np.sin(a),y,z0+rz*np.cos(a))); nr.append((np.sin(a),0,np.cos(a)))
@@ -116,10 +144,16 @@ zc2=(zmin+zmax)/2
 bm_=np.asarray(Image.open(f"tex/{n}_bb_m.png"))>0; ys,xs=np.where(bm_); H,Wd=bm_.shape; h=C["height"]; bx=xs.min()/Wd,xs.max()/Wd; vb2=1-(1-ys.min()/H)*0-0; by0,by1=ys.min()/H,ys.max()/H
 bsx=(ys.max()-ys.min())/h/Wd; ub2=(xs.min()+xs.max())/2/Wd-P[:,0]*bsx; vbb=by0+(h-P[:,1])/h*(by1-by0)
 tw=C["torso"]*bs*K; aw=Wb[:,[I[k+s] for k in("sh","el") for s in"LR"]].sum(1); useB=(1-np.clip(aw*1.6,0,1))
-if not C.get("long"):
+if 1:
     pt,nr,nf=neck_tube(); k0=len(PH); PH=np.vstack([PH,pt]); Nh=np.vstack([Nh,nr]); Fh=np.vstack([Fh,nf+k0]); Wh=np.vstack([Wh,weights(pt,True)])
     nu=hx0+np.clip(pt[:,0],-NR*.75,NR*.75)/(sc*K); nv=np.clip(hy-(pt[:,1]-cy)/(sc*K),hy+.030/(sc*K),hy+.055/(sc*K)); hu=np.r_[hu,nu]; hw=np.r_[hw,nv]; ub,vb,us,vs=[np.r_[q,np.zeros(len(pt))] for q in(ub,vb,us,vs)]; hz=np.zeros(len(PH))
+zf=(PH[:,2]-zc2)/(zmax-zc2)
+if not C.get("long"):
+    fr_=(zf>.12)&(PH[:,1]>cy-.03); yb=np.clip(((PH[:,1]-cy)/(ytop-cy)*24).astype(int),-1,24); 
+    for b_ in range(-1,25):
+        m=fr_&(yb==b_)
+        if m.sum()>5: hw_=np.percentile(np.abs(PH[m,0]),99); zf[m]-=.75*ss(C.get("e0",.74),C.get("e1",.88),np.abs(PH[m,0])/hw_)
 out=dict(name=n,joints=[dict(n=k,p=I[J[k][0]] if J[k][0] else -1,x=J[k][1].round(4).tolist()) for k in names],
  body=pack(P,Nb,F,Wb,dict(uvF=(bu/1024,bw/1024),uvB=(ub2,vbb),aux=(useB,useB*0))),
- head=pack(PH,Nh,Fh,Wh,dict(uvF=(hu/1024,hw/1024),uvB=(ub,vb),uvS=(us,vs),aux=((PH[:,2]-zc2)/(zmax-zc2),np.where(np.arange(len(PH))>=len(mh.vertices),-1.,(PH[:,1]-cy)/(ytop-cy))))),height=h,skin=C["skin"],hand=C["hand"])
+ head=pack(PH,Nh,Fh,Wh,dict(uvF=(hu/1024,hw/1024),uvB=(ub,vb),uvS=(us,vs),aux=(zf,np.where(np.arange(len(PH))>=len(mh.vertices),-1.,(PH[:,1]-cy)/(ytop-cy))))),height=h,skin=C["skin"],hand=C["hand"])
 json.dump(out,open(f"rig/{n}.json","w")); print(n,"body",len(F),"head",len(Fh),{k:J[k][1].round(2).tolist() for k in("hips","neck","head","shL","elL","wrL")},"sc",round(sc,3))

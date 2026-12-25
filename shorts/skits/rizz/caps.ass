@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Liberation Sans,64,&H0000FFFF,&H0000FFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,120,120,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:00.99,C,,0,0,0,,Are you Wi-Fi?
+Dialogue: 0,0:00:00.99,0:00:02.44,C,,0,0,0,,Because I feel a connection!
+Dialogue: 0,0:00:02.50,0:00:03.59,C,,0,0,0,,I'm disconnecting.
+Dialogue: 0,0:00:03.75,0:00:05.11,C,,0,0,0,,Bro. That hurt me.
+Dialogue: 0,0:00:05.15,0:00:05.76,C,,0,0,0,,Fine! Felax,
+Dialogue: 0,0:00:05.76,0:00:06.45,C,,0,0,0,,you try!
+Dialogue: 0,0:00:07.00,0:00:08.31,C,,0,0,0,,Did you eat today?
+Dialogue: 0,0:00:08.95,0:00:10.90,C,,0,0,0,,No. Nobody ever asks me that.
+Dialogue: 0,0:00:10.95,0:00:11.79,C,,0,0,0,,That worked?!
+Dialogue: 0,0:00:12.20,0:00:13.65,C,,0,0,0,,You work too hard.
+Dialogue: 0,0:00:13.75,0:00:15.20,C,,0,0,0,,I do work too hard!
+Dialogue: 0,0:00:15.20,0:00:16.57,C,,0,0,0,,He's not even looking at you!
+Dialogue: 0,0:00:16.70,0:00:17.35,C,,0,0,0,,Did you eat.
+Dialogue: 0,0:00:17.35,0:00:18.72,C,,0,0,0,,I'm writing this down.
+Dialogue: 0,0:00:19.00,0:00:20.20,C,,0,0,0,,Mia. Did you eat today?
+Dialogue: 0,0:00:20.40,0:00:21.89,C,,0,0,0,,Why? Do I look hungry?!
+Dialogue: 0,0:00:22.60,0:00:23.96,C,,0,0,0,,Wear the blue one.
+Dialogue: 0,0:00:24.00,0:00:24.95,C,,0,0,0,,I have a blue one!
+Dialogue: 0,0:00:24.95,0:00:26.01,C,,0,0,0,,I have two!
+Dialogue: 0,0:00:26.90,0:00:28.31,C,,0,0,0,,I love you too.
+Dialogue: 0,0:00:30.50,0:00:31.67,C,,0,0,0,,Which one of us?
+Dialogue: 0,0:00:32.60,0:00:34.34,C,,0,0,0,,Sorry. Were you talking?
+Dialogue: 0,0:00:34.60,0:00:35.68,C,,0,0,0,,Who is on the phone?!
+Dialogue: 0,0:00:36.00,0:00:37.19,C,,0,0,0,,Bye, Mom.
+Dialogue: 0,0:00:37.60,0:00:38.90,C,,0,0,0,,He calls his mom.
+Dialogue: 0,0:00:38.90,0:00:39.95,C,,0,0,0,,That's even better!
+Dialogue: 0,0:00:40.40,0:00:41.20,C,,0,0,0,,Hi, Mom!
+Dialogue: 0,0:00:42.90,0:00:43.73,C,,0,0,0,,She hung up.
