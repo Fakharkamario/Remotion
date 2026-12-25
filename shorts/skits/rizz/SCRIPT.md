@@ -1,4 +1,4 @@
-# Zero Effort (original, ~45 s) - DRAFT, waiting for approval
+# Zero Effort (original, ~45 s) - APPROVED: 9:16, Andrew in a plain navy shirt
 
 Place: a cafe booth by a window. Felax has effortless rizz. No glow, no light rays.
 Rizz moments: slow push-in, soft background, one smooth sax note, everyone else freezes.

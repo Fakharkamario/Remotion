@@ -1,0 +1,177 @@
+[
+ {
+  "n": 1,
+  "who": "MARLON",
+  "text": "Are you Wi-Fi? Because I feel a connection!",
+  "s": 0.12,
+  "e": 1.957
+ },
+ {
+  "n": 2,
+  "who": "SOPHIA",
+  "text": "I'm disconnecting.",
+  "s": 2.207,
+  "e": 3.045
+ },
+ {
+  "n": 3,
+  "who": "ANDREW",
+  "text": "Bro. That hurt me.",
+  "s": 3.295,
+  "e": 4.403
+ },
+ {
+  "n": 4,
+  "who": "MARLON",
+  "text": "Fine! Felax, you try!",
+  "s": 4.653,
+  "e": 5.707
+ },
+ {
+  "n": 5,
+  "who": "FELAX",
+  "text": "Did you eat today?",
+  "s": 6.307,
+  "e": 7.371
+ },
+ {
+  "n": 6,
+  "who": "SOPHIA",
+  "text": "No. Nobody ever asks me that.",
+  "s": 7.871,
+  "e": 9.576
+ },
+ {
+  "n": 7,
+  "who": "MARLON",
+  "text": "That worked?!",
+  "s": 9.776,
+  "e": 10.361
+ },
+ {
+  "n": 8,
+  "who": "FELAX",
+  "text": "You work too hard.",
+  "s": 10.761,
+  "e": 11.965
+ },
+ {
+  "n": 9,
+  "who": "MIA",
+  "text": "I do work too hard!",
+  "s": 12.315,
+  "e": 13.515
+ },
+ {
+  "n": 10,
+  "who": "MARLON",
+  "text": "He's not even looking at you!",
+  "s": 13.665,
+  "e": 14.788
+ },
+ {
+  "n": 11,
+  "who": "ANDREW",
+  "text": "Did you eat. I'm writing this down.",
+  "s": 15.038,
+  "e": 16.809
+ },
+ {
+  "n": 12,
+  "who": "MARLON",
+  "text": "Mia. Did you eat today?",
+  "s": 17.109,
+  "e": 18.057
+ },
+ {
+  "n": 13,
+  "who": "MIA",
+  "text": "Why? Do I look hungry?!",
+  "s": 18.357,
+  "e": 19.596
+ },
+ {
+  "n": 14,
+  "who": "FELAX",
+  "text": "Wear the blue one.",
+  "s": 20.046,
+  "e": 21.161
+ },
+ {
+  "n": 15,
+  "who": "SOPHIA",
+  "text": "I have a blue one!",
+  "s": 21.461,
+  "e": 22.222
+ },
+ {
+  "n": 16,
+  "who": "MIA",
+  "text": "I have two!",
+  "s": 22.322,
+  "e": 23.134
+ },
+ {
+  "n": 17,
+  "who": "FELAX",
+  "text": "I love you too.",
+  "s": 23.534,
+  "e": 24.691
+ },
+ {
+  "n": 18,
+  "who": "ANDREW",
+  "text": "Which one of us?",
+  "s": 25.991,
+  "e": 26.914
+ },
+ {
+  "n": 19,
+  "who": "FELAX",
+  "text": "Sorry. Were you talking?",
+  "s": 27.514,
+  "e": 29.003
+ },
+ {
+  "n": 20,
+  "who": "SOPHIA",
+  "text": "Who is on the phone?!",
+  "s": 29.303,
+  "e": 30.137
+ },
+ {
+  "n": 21,
+  "who": "FELAX",
+  "text": "Bye, Mom.",
+  "s": 30.487,
+  "e": 31.429
+ },
+ {
+  "n": 22,
+  "who": "MIA",
+  "text": "He calls his mom.",
+  "s": 31.929,
+  "e": 32.996
+ },
+ {
+  "n": 23,
+  "who": "SOPHIA",
+  "text": "That's even better!",
+  "s": 33.146,
+  "e": 33.943
+ },
+ {
+  "n": 24,
+  "who": "MARLON",
+  "text": "Hi, Mom!",
+  "s": 34.243,
+  "e": 34.798
+ },
+ {
+  "n": 25,
+  "who": "MARLON",
+  "text": "She hung up.",
+  "s": 35.698,
+  "e": 36.281
+ }
+]
