@@ -1,0 +1,5 @@
+// thumbnail, drawn with the film's own cast and set: render.py . stills 0.5 --story thumb.js
+import st from '/project/story.js';import {C,A} from '/project/kit.js';
+export default vo=>{const a=st(vo);a.lines=[];a.dur=2;
+a.overlays={...a.overlays,heard:(g,W,H)=>{const T=(s,x,y,z,c)=>{g.save();g.translate(W*x,H*y);g.rotate(-.04);g.font=`900 ${H*z}px Poppins`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='#1d0850';g.lineWidth=H*.05;g.strokeText(s,0,0);g.fillStyle=c;g.fillText(s,0,0);g.restore();};T('HE  HEARD',.7,.115,.15,'#fff');T('EVERYTHING',.7,.265,.125,'#ffd23f');}};
+a.shots=[{id:'thumb',start:0,set:'hall',mood:'golden',cam:C(0,1.1,3.3,0,1.2,0,44),dof:4,actors:[A('uncle',-1.2,.1,{pose:'idle',face:'smug',yaw:.4,look:[3,1],tilt:12,size:1.12,hR:[26,-52],gR:'open'}),A('kb',-.1,.62,{crownB:1,eyes:'lid',mouth:'smirk',look:[0,0],size:1.75,y:0,nb:1,brow:[-1,10,-1,10]}),A('you',1.22,.3,{pose:'idle',face:'smug',size:.8,hL:[-28,-52],gL:'point'})],over:[{type:'heard'}]}];return a;};
