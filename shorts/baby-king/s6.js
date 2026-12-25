@@ -8,7 +8,7 @@ s(324,'she sits by your crib','nursery',mv(C(.5,1.6,4.8,1.4,1.0,0,42),C(.9,1.4,3
 s(325,'just like always','nursery',C(1.5,1.0,2.4,1.7,.95,0,40),[...CRIB(1.2,{look:[3,0],yaw:.3}),Q()],{...NQ,dof:2});
 s(326,'but thank you','nursery',pu(C(2.1,1.0,1.8,2.3,1.0,.3,38),.14),[Q({face:'sad',mouth:'smile'})],{...NQ,dof:5});
 s(327,'hand through the bars','nursery',C(1.6,.75,1.7,1.65,.72,0,38),[A('cribB',1.2,-.3,{}),A('kb',1.2,-.1,{y:.5,size:.95,eyes:'wide',look:[3,2]}),A('crib',1.2,.1,{}),A('reach',1.62,.16,{y:.36,noBlob:1,x:0},[.4,{x:1,pop:.7}]),Q({hL:[-22,-32]})],{...NQ,dof:3});
-s(328,'you find her finger','nursery',pu(C(0,.95,1.9,0,.85,0,38),.12),[A('grip',0,.2,{g:0,col:'#fbe0cb',slv:'#fbe0cb'},[.35,{g:1,pop:.4}])],{...NQ,dof:6,sfx:fx([.6,'heart'],[.65,'sparkle',.8])});
+s(328,'you find her finger','nursery',pu(C(0,.9,1.62,0,.84,0,38),.12),[A('grip',0,.2,{g:.5,col:'#fbe0cb',slv:'#fbe0cb'},[.35,{g:1,pop:.4}])],{...NQ,dof:6,sfx:fx([.6,'heart'],[.65,'sparkle',.8])});
 s(329,'Mama','nursery',pu(C(1.2,1.1,1.45,1.2,1.02,0,34),.1),[...CRIB(1.2,{look:[1.5,0],mouth:'flat',nb:1})],{...NQ,dof:6});
 s([329,.75],'she stops breathing','nursery',C(2.1,1.0,1.5,2.3,1.02,.3,36),[Q({face:'sad',mouth:'smile'},[.15,{face:'scared',shine:1,eyes:'wide',mouth:'o'}])],{...NQ,dof:6,sfx:fx([.15,'heart',1.3])});
 s(330,'I heard','nursery',pu(C(1.2,1.06,1.3,1.2,1.02,0,34),.1),[...CRIB(1.2,{look:[1.5,0],mouth:'smile',nb:1})],{...NQ,dof:7});

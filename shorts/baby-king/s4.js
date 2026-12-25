@@ -7,7 +7,7 @@ s(206,'one person','nursD',mv(C(-1,1.4,4.2,-.4,1.1,0,42),C(.4,1.4,3.6,.4,1.1,0,4
 s([206,'secrets'],'the queen keeps smiling','nursD',C(.9,1.35,1.8,.9,1.25,-.2,38),[A('queen',.9,-.2,{pose:'clasp',face:'smile'},[.7,{face:'worried'}])],{dof:5});
 s(207,'she waits','nursery',C(2.0,1.4,3.6,1.8,1.1,0,40),[...CRIB(1.2,{look:[3,-1]}),A('queen',2.9,-.5,{pose:'clasp',face:'flat',yaw:-.4,dark:.3})],{...N,hand:.12});
 s(208,'the candles go out','nursery',C(0,1.1,2.6,0,1.0,0,40),[A('chand',0,-.2,{y:.2,noBlob:1,size:.9},[.75,{out:1}])],{...N,light:{amb:2.8,lamp:14},dof:3,hand:.12,sfx:fx([.75,'whoosh',.7])});
-s(209,'stop being the queen','nursery',pu(C(.1,1.4,2.2,0,1.3,0,38),.1),[A('queen',0,0,{face:'closed',pose:'idle'},[.8,{hL:[-12,-88],hR:[12,-88],gL:'fist',gR:'fist'}],[1.4,{hL:[-14,-34],hR:[14,-34],face:'sad'}])],{...N,dof:4,hand:.12,sfx:fx([.9,'sparkle',.4])});
+s(209,'stop being the queen','nursery',pu(C(.1,1.4,2.2,0,1.3,0,38),.1),[A('queen',0,0,{face:'closed',pose:'idle'},[.8,{hL:[-25,-88],hR:[25,-88],gL:'open',gR:'open'}],[1.4,{hL:[-14,-34],hR:[14,-34],face:'sad'}])],{...N,dof:4,hand:.12,sfx:fx([.9,'sparkle',.4])});
 s(210,'sits on the floor','nursery',mv(C(.4,1.7,5.0,1.4,1.0,0,42),C(.9,1.4,3.7,1.7,.9,0,42)),[...CRIB(1.2,{look:[3,0]}),A('queenN',2.35,.3,{pose:'idle',face:'sad',yaw:-.3},[.8,{pose:'sit',pop:.5}]),A('goose',-.2,-.1,{})],{...N,hand:.12});
 s(211,'she talks to you','nursery',C(1.5,1.0,2.4,1.7,.95,0,40),[...CRIB(1.2,{look:[3,0],yaw:.3}),Q()],{...N,dof:2,hand:.12});
 s(212,"don't know what I'm doing",'nursery',pu(C(2.1,1.0,1.8,2.3,1.0,.3,38),.1),[Q({hL:[-10,-36],hR:[6,-36]})],{...N,dof:5,hand:.12});
@@ -23,7 +23,7 @@ s(218,'ends the same way','nursery',C(.8,1.5,4.6,1.5,1.0,0,42),[...CRIB(1.2,{loo
 s(219,"can't understand me",'nursery',pu(C(2.0,1.0,1.7,2.25,1.0,.3,36),.12),[Q({face:'sad',mouth:'smile'})],{...N,dof:6,hand:.12});
 s(220,'standing at the glass','head',mv(C(0,1.9,5.0,0,2.1,-1,46),C(0,2.1,3.0,0,2.35,-2,46)),[BIG('queenN',{face:'sad',look:[0,2]}),A('you',0,-1.75,{back:1,y:.92,noBlob:1,pose:'panic'})],{props:V2('night'),mood:'dusk',hand:.15});
 const BANG=[[.1,{hL:[-26,-92],hR:[18,-74],pop:.1}],[.35,{hL:[-20,-74],hR:[26,-92],pop:.1}],[.6,{hL:[-26,-92],hR:[18,-74],pop:.1}],[.85,{hL:[-20,-74],hR:[26,-92],pop:.1}],[1.1,{hL:[-26,-92],hR:[18,-74],pop:.1}],[1.35,{hL:[-20,-74],hR:[26,-92],pop:.1}]];
-s(221,'banging with both hands','head',C(-1.6,2.3,.6,.0,2.3,-2.2,48),[BIG('queenN',{face:'sad',look:[0,2]}),A('you',0,-1.75,{back:1,y:.92,noBlob:1,pose:'panic'},...BANG)],{props:V2('night'),mood:'dusk',shake:[{t:.1,a:.03,d:1.2}],sfx:fx([.1,'thud'],[.35,'thud'],[.6,'thud'],[.85,'thud'],[1.1,'thud'],[1.35,'thud'])});
+s(221,'banging with both hands','head',C(-1.0,2.2,1.4,.0,2.3,-2.2,48),[BIG('queenN',{face:'sad',look:[0,2]}),A('you',0,-1.75,{back:1,y:.92,noBlob:1,pose:'panic'},...BANG)],{props:V2('night'),mood:'dusk',shake:[{t:.1,a:.03,d:1.2}],sfx:fx([.1,'thud'],[.35,'thud'],[.6,'thud'],[.85,'thud'],[1.1,'thud'],[1.35,'thud'])});
 s(222,'I can hear you','head',C(0,1.45,2.0,0,1.35,.3,42),[A('you',0,.3,{face:'yell',shine:1,pose:'panic',brow:[2,-18,2,-18]},[.5,{pose:'armsOut'}],[1.0,{hL:[-6,-44],hR:[6,-44]}])],{props:VW('night'),mood:'dusk',dof:4,sfx:fx([0,'thud',.7]) });
 s(223,'buh','nursery',C(1.2,1.05,1.45,1.2,1.02,0,36),[...CRIB(1.2,{look:[3,0],mouth:'flat',drool:1})],{...N,dof:6,hand:.12,sfx:fx([0,'pop',.6])});
 s(224,'kisses your head','nursery',C(1.0,1.3,2.4,1.3,1.1,0,40),[A('cribB',1.2,-.3,{}),A('kb',1.2,-.1,{y:.5,size:.95,eyes:'wide',look:[2,-3]},[.7,{eyes:'closed'}]),A('crib',1.2,.1,{}),A('queenN',2.3,-.05,{face:'closed',mouth:'small',yaw:-.6,tilt:-10,move:[{t:.1,pos:[1.78,-.05],pop:.5}]})],{...N,dof:3,hand:.12,sfx:fx([.65,'pop',.8]) });
@@ -38,7 +38,7 @@ s([230,'hundred'],'a hundred muscles','head',C(.1,1.2,2.1,.1,1.05,0,40),[A('mout
 s([230,'moving'],'all at the right time','head',mv(C(-1.6,1.6,2.0,-1.2,1.3,-1.5,44),C(1.2,1.6,2.0,1.2,1.3,-1.5,44)),[A('you',0,-.8,{back:1,hL:[-30,-56],hR:[10,-50]},[.3,{hL:[-10,-56],hR:[34,-54]}],[.6,{hL:[-34,-50],hR:[8,-58]}],[.9,{hL:[-8,-54],hR:[30,-58]}],[1.2,{hL:[-30,-56],hR:[12,-50]}])],{props:V2('gold',21),sfx:fx([.2,'snap'],[.5,'snap'],[.8,'snap'],[1.1,'snap'],[1.4,'snap'])});
 s(231,'mostly dribble','nursD',C(0,.65,1.5,0,.55,0,36),[A('drip',.12,.25,{size:.25,y:.05,noBlob:1}),A('kb',0,.2,{eyes:'lid',mouth:'open',drool:1})],{dof:6,sfx:fx([.3,'pop',.6],[.9,'pop',.6])});
 s(232,'again','head',C(0,1.4,2.2,0,1.3,.2,40),[A('you',0,.2,{face:'angry',pose:'pointUp'})],{props:V2('gold'),dof:4});
-s(233,'pfff','nursD',C(0,.65,1.1,0,.56,0,34),[A('kb',0,.2,{eyes:'closed',puke:.5,mouth:'o'})],{dof:7});
+s(233,'pfff','nursD',C(0,.65,1.1,0,.56,0,34),[A('drip',.12,.25,{size:.25,y:.05,noBlob:1}),A('kb',0,.2,{eyes:'closed',drool:1,mouth:'o'})],{dof:7});
 s(234,'again!','head',C(0,1.35,1.5,0,1.3,.2,38),[A('you',0,.2,{face:'yell',pose:'pointUp'})],{props:V2('gold'),dof:5,shake:[{t:.05,a:.03}],sfx:fx([0,'thud',.7])});
 s(235,'gah','nursD',C(.2,.7,1.4,0,.56,0,36),[A('kb',0,.2,{eyes:'wide',mouth:'open',tilt:0},[.2,{tilt:12}])],{dof:6});
 s(236,'month eight','nursD',C(0,1.1,2.6,0,.85,0,38),[A('sign',.3,.1,{text:'MONTH 8',z:19,size:.95}),A('goose',-.95,.1,{})],{dof:4,sfx:fx([.05,'ding'])});
@@ -64,7 +64,7 @@ s([252,'storm'],'the storm broke his ship','sea',C(0,1.6,7,0,1.6,-3,46),[A('ship
 s([252,'island'],'island of the gray rocks','isle',mv(C(3.2,2.6,8.5,.4,.9,0,44),C(1.8,2.0,6.4,.4,.95,0,44)),[A('father',.2,.7,{pose:'wave',face:'sad'})],{mood:'outdoor',sfx:fx([.2,'whoosh',.4])});
 s([252,'please'],'please send a boat','isle',C(.3,1.6,3.0,.25,1.25,.5,40),[A('father',.2,.7,{pose:'clasp',face:'sad'},[.7,{pose:'armsOut'}])],{mood:'outdoor',dof:3});
 s([252,'signed'],'signed, the King','study',C(.1,1.0,1.05,.1,.98,-.2,36),[LET({y:.72,size:.36})],{...ST,props:DK,dof:6,sfx:fx([.6,'thud',1.3])});
-s(253,"your father isn't dead",'head',punch(C(0,1.45,3.2,0,1.35,.2,42),.25,.4),[A('you',0,.2,{pose:'panic',face:'scared'},[.6,{hL:[-14,-82],hR:[14,-82]}])],{props:V2('red'),dof:2,sfx:fx([.25,'thud',1.5])});
+s(253,"your father isn't dead",'head',punch(C(0,1.45,3.2,0,1.35,.2,42),.25,.4),[A('you',0,.2,{pose:'panic',face:'scared'},[.6,{hL:[-28,-70],hR:[28,-70]}])],{props:V2('red'),dof:2,sfx:fx([.25,'thud',1.5])});
 s(254,'waiting on a rock','isle',C(-1.6,1.7,5.4,.1,1.0,.5,42),[A('father',.2,.7,{pose:'think',face:'flat',look:[-3,0]})],{mood:'gloom',light:{amb:2.4},sfx:fx([.6,'pop',.5])});
 s(255,'for a year','isle',C(.2,1.5,2.4,.2,1.3,.6,38),[A('father',.2,.7,{face:'flat'},[.4,{look:[0,3]}])],{mood:'outdoor',dof:4,sfx:fx([.1,'tick'],[.4,'tick']) });
 s(256,'the only person who knows','study',C(.1,.55,2.2,.1,1.2,-1,46),[A('uncle',.1,-1.2,{face:'smug',look:[-2,0],dark:.45})],{...ST,dof:3,sfx:fx([.8,'heart'])});
