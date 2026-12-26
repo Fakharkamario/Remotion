@@ -1,0 +1,1 @@
+n=$1; v3/bin/python ps2/fuse.py $n ${2:-11000} > ps2/out/$n.log 2>&1 && v3/bin/python ps2/bake.py $n >> ps2/out/$n.log 2>&1 && v3/bin/python ps2/turn.py $n >> ps2/out/$n.log 2>&1; tail -2 ps2/out/$n.log

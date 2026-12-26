@@ -6,10 +6,10 @@ const nz=(t,s)=>Math.sin(t*1.13+s*7.1)*.5+Math.sin(t*2.31+s*3.7)*.3+Math.sin(t*.
 const hnd=h=>{const a=Array.isArray(h)?h:HANDS[h||'relax'];return[...a,0,0,0,0,0,0].slice(0,6)};
 const mh=(a,b,k)=>({to:mv(a.to,b.to,k),el:mv(a.el||[0,-1,-.3],b.el||[0,-1,-.3],k),dir:mv(a.dir,b.dir,k),palm:mv(a.palm,b.palm,k),hand:mv(hnd(a.hand),hnd(b.hand),k)});
 export async function start(){
-const{S,sun}=buildCafe();const cues=await(await fetch(base+'cues.json')).json();
+const{S,sun}=await buildCafe(base);const cues=await(await fetch(base+'cues.json')).json();
 const A={};for(const n of Object.keys(SEATS)){if(only&&!only.includes(n))continue;const a=A[n]=await actor(n,base);const s=SEATS[n];a.root.position.set(...s.at);a.root.rotation.y=s.ry*rad;S.add(a.root);a.bank={};a.seed=Object.keys(A).length}
 for(const n in A)for(const f of new Set(cues.face[n]||[]))try{A[n].bank[f]=await load(`${base}face/${n}/${f}.jpg`)}catch{}
-const P=propsAt(S,T);const fill=new T.DirectionalLight('#fff1e0',1.15);S.add(fill,fill.target);const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;document.body.append(R.domElement);
+const P=propsAt(S,T);const fill=new T.DirectionalLight('#ffffff',.75);S.add(fill,fill.target);const R=new T.WebGLRenderer({antialias:Q.get('aa')!=='0',preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;document.body.append(R.domElement);
 const C=new T.PerspectiveCamera(),wp=o=>o.getWorldPosition(new T.Vector3());
 const key=(n,t)=>{const K=ACT[n];let i=0;while(i+1<K.length&&K[i+1][0]<=t)i++;return[K[Math.max(0,i-1)],K[i]]};
 const poseAt=(n,t)=>{const[a,b]=key(n,t),d=b[2]?.dur??.42,x=(t-b[0])/d,k=ss(x),over=1+.05*Math.sin(Math.min(1,Math.max(0,(x-.75)/1.1))*Math.PI);const ga=GEST[a[1]](t-a[0],t),gb=GEST[b[1]](t-b[0],t),o={};for(const p of['hips','spine','chest','neck','head'])o[p]=mv(ga[p]||[0,0,0],gb[p]||[0,0,0],k*over);o.L=mh(ga.L,gb.L,k);o.R=mh(ga.R,gb.R,k);o.sit=1;o.hips[1]+=.56-A[n].R.hips.y;
