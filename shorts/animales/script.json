@@ -1,0 +1,1108 @@
+{
+ "title": "¿Y si pudieras hablar con los animales?",
+ "names": {
+  "N": "Narrator",
+  "bruno": "Bruno",
+  "tu": "Tu",
+  "cleo": "Cleo",
+  "pez": "Pez",
+  "pajaro": "Pajaro",
+  "pajara": "Pajara",
+  "ramiro": "Ramiro",
+  "mosquita": "Mosquita",
+  "hormigas": "Hormigas",
+  "cuervo": "Cuervo",
+  "veterinaria": "Veterinaria",
+  "conejo": "Conejo",
+  "gato": "Gato",
+  "rata": "Rata",
+  "perrito": "Perrito",
+  "murci": "Murci",
+  "murcia": "Murcia",
+  "lola": "Lola",
+  "gallina": "Gallina",
+  "cerdo": "Cerdo",
+  "leon": "Leon",
+  "leona": "Leona",
+  "gacela": "Gacela",
+  "elefanta": "Elefanta",
+  "delfin": "Delfin",
+  "pulpo": "Pulpo",
+  "tiburon": "Tiburon",
+  "ballena": "Ballena",
+  "abeja": "Abeja",
+  "mielero": "Mielero"
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Siete de la mañana. Alguien te está mirando dormir.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "bruno",
+   "text": "¡Oye! ¡Oye! ¿Te moriste?",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Abres un ojo. En tu cuarto no hay nadie. Solo tu perro.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "bruno",
+   "text": "¡Está vivo! ¡Es el mejor día de mi vida!",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Tu perro acaba de hablar.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y tú acabas de entenderlo.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Hoy, y solo hoy, puedes hablar con todos los animales del planeta.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Vas a descubrir quién te odia...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "quién te espía...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "y quién lleva años insultándote desde tu propia ventana.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Pero cuidado. Antes de medianoche, un animal de doscientos años te hará una pregunta.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Una sola. Y nadie en toda la humanidad sabrá responderla.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "tu",
+   "text": "¿Qué está pasando?",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "bruno",
+   "text": "¡Que vamos a desayunar!",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Bruno lleva seis años guardándose las preguntas.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "bruno",
+   "text": "¿Por qué recoges mi caca en una bolsita? ¿La vendes?",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "bruno",
+   "text": "¿A dónde vas cada mañana? ¿A cazar? ¿Y por qué nunca traes nada?",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Te ríes. Pero entonces te huele la mano, y se pone serio.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "bruno",
+   "text": "Ayer tocaste a otro perro. Macho. Joven. Había comido pollo.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "No es magia. Un perro puede tener trescientos millones de receptores de olor.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Tú tienes unos seis millones.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Tú entras a la cocina y hueles sopa.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Él huele la zanahoria, la sal, el apio, y quién la cocinó.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Por eso, para Bruno, salir a pasear es leer las noticias.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "bruno",
+   "text": "Uy. Canela se mudó. Toby está enfermo. ¡Y Rocky ha vuelto!",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Cada poste es una red social.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces le haces la pregunta que todos queremos hacer.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "tu",
+   "text": "Bruno... ¿tú me quieres?",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "bruno",
+   "text": "Cuando cierras la puerta, yo me quedo ahí sentado. Hasta que vuelves.",
+   "sec": "2 Casa",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Necesitas un momento.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "Qué escena tan patética.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Es Cleo. Tu gata. Y trae una lista de quejas.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "Uno. El agua es del lunes. Dos. Tu música. Tres. Tú.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "tu",
+   "text": "Pero si me maúllas con cariño.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "¿Cariño? Eso es servicio al cliente.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Y duele, porque es verdad. Los gatos adultos casi nunca se maúllan entre ellos.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "El maullido es, sobre todo, un idioma para humanos.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Tu gata desarrolló un idioma entero para hablar contigo.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "¿Y tú qué aprendiste? Michi, michi.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "Cada vez que dices michi, michi, pierdo respeto por tu especie.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "tu",
+   "text": "¿Y por qué tiras los vasos de la mesa?",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "Porque te levantas.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Te levantas.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "cleo",
+   "text": "¿Ves?",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Y desde la pecera, un tercer testigo.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "pez",
+   "text": "El castillo es de plástico. Me mintieron.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Lo de los tres segundos de memoria es un mito. Los peces recuerdan cosas durante meses.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "pez",
+   "text": "Yo lo recuerdo todo. Todo.",
+   "sec": "2 Casa"
+  },
+  {
+   "who": "N",
+   "text": "Sales a la calle a respirar. Gran error.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Toda tu vida oíste a los pajaritos y pensaste: qué bonito.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Ahora entiendes la letra.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "pajaro",
+   "text": "¡Este árbol es mío! ¡Mío! ¡Largo de aquí!",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "pajara",
+   "text": "¡Soltero! ¡Tengo nido propio! ¡Soltero!",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "El canto del amanecer es básicamente eso. Amenazas de vecino y anuncios de soltero.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Y no hay botón para bajar el volumen.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "ramiro",
+   "text": "¡Muchachos! ¡Es él! ¡El que canta en la ducha!",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Esa paloma se llama Ramiro. Y te conoce demasiado bien.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "ramiro",
+   "text": "¡Canta horrible! ¡Horrible!",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Entonces, una voz finísima en tu oído.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "mosquita",
+   "text": "Tranquilo. Soy madre. Es solo una gotita.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Solo pican las hembras. Usan la proteína de tu sangre para hacer sus huevos.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Levantas la mano... y dudas.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "mosquita",
+   "text": "Son doscientos niños, señor.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Felicidades. Acabas de pedirle perdón a un mosquito.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Miras al suelo, y es peor.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "En la Tierra hay unos veinte mil billones de hormigas. Dos millones y medio por cada persona.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "hormigas",
+   "text": "Izquierda, derecha, izquierda, derecha... ¡Zapato! ¡Zapato!",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Caminas de puntitas las siguientes tres cuadras.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Hasta que, desde un cable, alguien dice algo que te congela la sangre.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "cuervo",
+   "text": "Nueve años. Camiseta roja. Una piedra.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "No puede ser. Tenías nueve años. Y le tiraste una piedra a un cuervo.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "cuervo",
+   "text": "Fallaste. Yo no.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Los cuervos recuerdan caras humanas.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "En Seattle, unos científicos se pusieron una máscara y atraparon a varios cuervos.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Años después, los cuervos seguían gritándole a esa máscara.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Incluso cuervos que ni siquiera habían nacido.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "cuervo",
+   "text": "Se lo conté a mis hijos. Y ellos, a los suyos.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Levantas la vista. Son muchos hijos.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "tu",
+   "text": "Perdón. De verdad. Perdón.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "cuervo",
+   "text": "Lo hablaremos en familia.",
+   "sec": "3 Ciudad"
+  },
+  {
+   "who": "N",
+   "text": "Al mediodía ya eres la persona más famosa del mundo.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Primero te llaman los veterinarios. Porque ningún animal puede decir dónde le duele.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Hasta hoy.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "veterinaria",
+   "text": "Lleva cuatro días sin comer. No encontramos nada.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "conejo",
+   "text": "Es una muela. La de atrás. Por favor.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Una muela. Un minuto. Un conejo salvado.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Los gatos son más difíciles. Esconden el dolor, porque en la naturaleza parecer débil es peligroso.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "gato",
+   "text": "Estoy perfectamente.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "tu",
+   "text": "Tienes una pata rota.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "gato",
+   "text": "¿Cuál? Ah. Esa.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Y en la jaula del fondo, unas ratas se mueren... de risa.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "rata",
+   "text": "¡Otra vez! ¡Cosquillas otra vez!",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Es real. Las ratas se ríen cuando les hacen cosquillas. Pero tan agudo, que tú no lo oyes.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Luego te llama el gobierno. Quieren saber si las palomas pueden espiar.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "ramiro",
+   "text": "Por media pizza te doy al presidente.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Y no es tan absurdo. En la Primera Guerra Mundial, las palomas llevaban mensajes entre las trincheras.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Pero el mejor espía del mundo es otro. Vive en un agujero, y pesa un kilo.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "perrito",
+   "text": "¡Alerta! ¡Humano! ¡Alto! ¡Camisa amarilla!",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Es el perrito de la pradera. Tú oyes un chillido.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Pero un biólogo pasó décadas estudiando esas alarmas, y parecen describir al intruso.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Su tamaño. Su forma. Y hasta el color de su camisa.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "perrito",
+   "text": "¡Ahora camisa azul! ¡Es el mismo! ¡Se cambió!",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Llevan toda la vida hablando de nosotros. Y nosotros sin saberlo.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "¿Y los murciélagos? Seguro que hablan de cosas oscuras y misteriosas.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "murci",
+   "text": "¡Quítate! ¡Ese es mi sitio!",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "murcia",
+   "text": "¡Me estás respirando encima!",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Unos investigadores analizaron quince mil gritos de murciélago. Casi todos eran peleas.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Por la comida. Por el sitio. Y porque alguien se puso demasiado cerca.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "O sea: un autobús a las ocho de la mañana.",
+   "sec": "4 Fama"
+  },
+  {
+   "who": "N",
+   "text": "Todo es muy divertido. Hasta que te da hambre.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Tienes una hamburguesa en la mano. Y enfrente, una granja.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "lola",
+   "text": "Hola. ¿Vienes a conocernos?",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Escondes la hamburguesa. Demasiado tarde.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "gallina",
+   "text": "¡Shhh! Están hablando.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "La gallina no está loca. Los pollitos pían dentro del huevo antes de nacer.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Y la madre les contesta.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "cerdo",
+   "text": "¿Trajiste el videojuego?",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Tampoco es un chiste. En un experimento, unos cerdos aprendieron a mover un cursor con una palanca. Con el hocico.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "cerdo",
+   "text": "Nivel cuatro. Sin manos.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Y luego está ella. Se llama Lola.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Siempre deja un hueco a su lado. Es el sitio de Margarita, su mejor amiga.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Porque las vacas tienen amigas. Y cuando las separan, su corazón late más rápido.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "lola",
+   "text": "Oye, tú que hablas con ellos. ¿Te puedo preguntar algo?",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "tu",
+   "text": "Claro.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "lola",
+   "text": "El martes, Margarita se subió a un camión. ¿Cuándo vuelve?",
+   "sec": "5 Granja",
+   "gap": 1.0
+  },
+  {
+   "who": "N",
+   "text": "Buscas una respuesta. No encuentras ninguna que puedas decir en voz alta.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Cada año, los humanos comemos más de ochenta mil millones de animales de granja.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Nunca tuvimos que explicárselo a uno.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Esa tarde, medio planeta pide ensalada.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Y el otro medio, se compra tapones para los oídos.",
+   "sec": "5 Granja"
+  },
+  {
+   "who": "N",
+   "text": "Necesitas aire. Así que te vas a África, a buscar al rey de los animales.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "leon",
+   "text": "¿Cazar? No, no. Caza ella. Yo soy... la imagen.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "leona",
+   "text": "Duerme veinte horas al día.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "leon",
+   "text": "¡Estoy pensando!",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Esperabas sabiduría. Encontraste un matrimonio.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "La gacela, en cambio, va al grano.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "gacela",
+   "text": "¿Mis planes para hoy? No morir. ¿Y los tuyos?",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "tu",
+   "text": "Contestar correos.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "gacela",
+   "text": "Qué horror.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Entonces el suelo empieza a temblar.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Elefantes. La abuela del grupo lanza un sonido tan grave que tu oído casi no lo capta.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "elefanta",
+   "text": "Amara.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Y a lo lejos, una elefanta levanta la cabeza. Solo una.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Porque ese es su nombre.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "En dos mil veinticuatro, unos científicos descubrieron que los elefantes parecen llamarse por su nombre.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Como tú. Como yo.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Las sigues hasta un claro. En el suelo hay huesos.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Las elefantas los tocan con la trompa. Despacio. En silencio.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "tu",
+   "text": "¿Quién era?",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "elefanta",
+   "text": "Mi madre. Ella sabía dónde había agua. Ahora lo sé yo.",
+   "sec": "6 Sabana",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Por primera vez en todo el día, no hace falta traducir nada.",
+   "sec": "6 Sabana"
+  },
+  {
+   "who": "N",
+   "text": "Queda un solo lugar. El más grande de todos.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Respiras hondo... y saltas.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Siempre nos dijeron que el mar era silencioso. Mentira.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "delfin",
+   "text": "¡Uno nuevo! ¡Hay uno nuevo! ¡Silba tu nombre!",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Cada delfín se inventa un silbido propio. Es su nombre.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Y pueden reconocer el de un viejo amigo veinte años después.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "tu",
+   "text": "Fiu, fiu.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "delfin",
+   "text": "¡Eso significa atún triste! ¡Hola, Atún Triste!",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Desde una roca, alguien te observa. Tiene ocho brazos, tres corazones, y mucho rencor.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "pulpo",
+   "text": "Abrí el frasco. Abrí la jaula. Me escapé del acuario. Y nadie aplaudió.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Luego aparece una aleta. Te preparas para morir.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "tiburon",
+   "text": "Ay, no. Un humano. No me haga daño.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Tiene razón. Los tiburones matan a unas seis personas al año.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Nosotros matamos a unos ochenta millones de tiburones.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "tiburon",
+   "text": "Con permiso. Yo ya me iba.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Y de pronto... todo el mar se calla.",
+   "sec": "7 Oceano",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Desde lo más profundo sube una sombra, más larga que un autobús.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Es una ballena de Groenlandia. Puede vivir más de doscientos años.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Cuando esta nació, no había coches. No había teléfonos. No había ni una sola bombilla.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "ballena",
+   "text": "Antes, los oía a todos. De un lado al otro del mar.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "ballena",
+   "text": "Luego llegaron los motores. Y dejé de oír a mi hermana.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Nuestros barcos hacen tanto ruido que tapan sus voces.",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "tu",
+   "text": "¿Querías preguntarme algo?",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Y aquí está. La pregunta. Un ojo de doscientos años te mira, y dice:",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "ballena",
+   "text": "Nosotros siempre estuvimos hablando. ¿Por qué nunca escucharon?",
+   "sec": "7 Oceano",
+   "gap": 1.0
+  },
+  {
+   "who": "N",
+   "text": "No dices nada. ¿Qué podrías decir?",
+   "sec": "7 Oceano"
+  },
+  {
+   "who": "N",
+   "text": "Once de la noche. El mundo entero convoca una reunión de emergencia.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "N",
+   "text": "Cada especie puede pedir una sola cosa.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "ramiro",
+   "text": "¡Pizza!",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "leon",
+   "text": "Siesta obligatoria.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "cleo",
+   "text": "Que abran todas las puertas. Y que luego las cierren. Y que las vuelvan a abrir.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "abeja",
+   "text": "Nosotras polinizamos la mayoría de sus cultivos. Gratis. Venimos a hablar del sueldo.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "N",
+   "text": "Nadie se ríe. Sin polinizadores, adiós al chocolate, a las almendras, y a buena parte de la fruta.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "lola",
+   "text": "Yo solo quiero saber dónde está Margarita.",
+   "sec": "8 Asamblea",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Silencio. Todos te miran a ti.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "tu",
+   "text": "No tengo una buena respuesta. Pero puedo empezar por escuchar.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces ves el reloj. Faltan cuatro minutos para la medianoche.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "N",
+   "text": "Y te das cuenta de que estás gastando el último rato con el planeta entero... y no con él.",
+   "sec": "8 Asamblea"
+  },
+  {
+   "who": "N",
+   "text": "Corres. Corres como nunca has corrido.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Bruno está exactamente donde dijo que estaría.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "bruno",
+   "text": "¡Volviste! ¡Volviste! ¡Siempre vuelves!",
+   "sec": "9 Final"
+  },
+  {
+   "who": "tu",
+   "text": "Bruno, se acaba el tiempo. ¿Qué es lo más importante que quieres decirme?",
+   "sec": "9 Final"
+  },
+  {
+   "who": "bruno",
+   "text": "Cuando estás triste, yo lo huelo. No sé arreglarlo. Por eso te traigo la pelota.",
+   "sec": "9 Final",
+   "gap": 0.7
+  },
+  {
+   "who": "tu",
+   "text": "Te quiero, Bruno.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "bruno",
+   "text": "Ya lo sé. Me lo dices todos los días. Cuando me...",
+   "sec": "9 Final",
+   "gap": 1.0
+  },
+  {
+   "who": "bruno",
+   "text": "Guau.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Se acabó. Es solo un perro, con una pelota en la boca.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y tú lo entiendes perfectamente.",
+   "sec": "9 Final",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Pero espera. Porque hay algo que no te he contado.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Hoy, en la vida real, hay personas que hablan con un animal salvaje.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "En Mozambique, los buscadores de miel hacen un sonido especial.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "mielero",
+   "text": "¡Brrrr, jum!",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y un pájaro libre, que nadie ha entrenado, llega volando y los guía hasta la colmena.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Las personas se llevan la miel. El pájaro, la cera.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y ahora mismo, hay científicos usando inteligencia artificial para descifrar a los cachalotes.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Así que la pregunta no es si los animales hablan.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "La pregunta es si tú vas a escuchar.",
+   "sec": "9 Final",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Y ahora dime: ¿a qué animal te daría más miedo entender? Escríbelo en los comentarios.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Ah, y una última cosa. En tu ventana hay alguien.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "ramiro",
+   "text": "Cu, cu.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Ya no entiendes a las palomas. Pero sabes perfectamente lo que dijo.",
+   "sec": "9 Final"
+  }
+ ]
+}

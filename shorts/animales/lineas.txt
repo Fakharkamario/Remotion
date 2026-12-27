@@ -1,0 +1,212 @@
+0 2.8 N Siete de la mañana. Alguien te está mirando dormir.
+1 1.0 bruno ¡Oye! ¡Oye! ¿Te moriste?
+2 3.1 N Abres un ojo. En tu cuarto no hay nadie. Solo tu perro.
+3 1.7 bruno ¡Está vivo! ¡Es el mejor día de mi vida!
+4 1.0 N Tu perro acaba de hablar.
+5 1.2 N Y tú acabas de entenderlo.
+6 3.6 N Hoy, y solo hoy, puedes hablar con todos los animales del planeta.
+7 1.5 N Vas a descubrir quién te odia...
+8 0.8 N quién te espía...
+9 2.8 N y quién lleva años insultándote desde tu propia ventana.
+10 4.9 N Pero cuidado. Antes de medianoche, un animal de doscientos años te har
+11 3.0 N Una sola. Y nadie en toda la humanidad sabrá responderla.
+12 0.8 tu ¿Qué está pasando?
+13 0.9 bruno ¡Que vamos a desayunar!
+14 2.6 N Bruno lleva seis años guardándose las preguntas.
+15 1.8 bruno ¿Por qué recoges mi caca en una bolsita? ¿La vendes?
+16 2.5 bruno ¿A dónde vas cada mañana? ¿A cazar? ¿Y por qué nunca traes nada?
+17 3.0 N Te ríes. Pero entonces te huele la mano, y se pone serio.
+18 2.8 bruno Ayer tocaste a otro perro. Macho. Joven. Había comido pollo.
+19 4.3 N No es magia. Un perro puede tener trescientos millones de receptores d
+20 1.3 N Tú tienes unos seis millones.
+21 1.9 N Tú entras a la cocina y hueles sopa.
+22 3.1 N Él huele la zanahoria, la sal, el apio, y quién la cocinó.
+23 3.1 N Por eso, para Bruno, salir a pasear es leer las noticias.
+24 2.8 bruno Uy. Canela se mudó. Toby está enfermo. ¡Y Rocky ha vuelto!
+25 1.4 N Cada poste es una red social.
+26 2.4 N Y entonces le haces la pregunta que todos queremos hacer.
+27 1.2 tu Bruno... ¿tú me quieres?
+28 2.6 bruno Cuando cierras la puerta, yo me quedo ahí sentado. Hasta que vuelves.
+29 1.1 N Necesitas un momento.
+30 1.4 cleo Qué escena tan patética.
+31 2.8 N Es Cleo. Tu gata. Y trae una lista de quejas.
+32 4.3 cleo Uno. El agua es del lunes. Dos. Tu música. Tres. Tú.
+33 1.5 tu Pero si me maúllas con cariño.
+34 2.2 cleo ¿Cariño? Eso es servicio al cliente.
+35 4.3 N Y duele, porque es verdad. Los gatos adultos casi nunca se maúllan ent
+36 2.8 N El maullido es, sobre todo, un idioma para humanos.
+37 2.8 N Tu gata desarrolló un idioma entero para hablar contigo.
+38 1.5 N ¿Y tú qué aprendiste? Michi, michi.
+39 4.0 cleo Cada vez que dices michi, michi, pierdo respeto por tu especie.
+40 1.6 tu ¿Y por qué tiras los vasos de la mesa?
+41 1.0 cleo Porque te levantas.
+42 0.6 N Te levantas.
+43 0.4 cleo ¿Ves?
+44 1.8 N Y desde la pecera, un tercer testigo.
+45 2.4 pez El castillo es de plástico. Me mintieron.
+46 4.7 N Lo de los tres segundos de memoria es un mito. Los peces recuerdan cos
+47 1.5 pez Yo lo recuerdo todo. Todo.
+48 2.3 N Sales a la calle a respirar. Gran error.
+49 3.1 N Toda tu vida oíste a los pajaritos y pensaste: qué bonito.
+50 1.2 N Ahora entiendes la letra.
+51 2.1 pajaro ¡Este árbol es mío! ¡Mío! ¡Largo de aquí!
+52 2.0 pajara ¡Soltero! ¡Tengo nido propio! ¡Soltero!
+53 4.6 N El canto del amanecer es básicamente eso. Amenazas de vecino y anuncio
+54 1.6 N Y no hay botón para bajar el volumen.
+55 2.7 ramiro ¡Muchachos! ¡Es él! ¡El que canta en la ducha!
+56 3.2 N Esa paloma se llama Ramiro. Y te conoce demasiado bien.
+57 1.2 ramiro ¡Canta horrible! ¡Horrible!
+58 2.0 N Entonces, una voz finísima en tu oído.
+59 2.4 mosquita Tranquilo. Soy madre. Es solo una gotita.
+60 4.4 N Solo pican las hembras. Usan la proteína de tu sangre para hacer sus h
+61 1.6 N Levantas la mano... y dudas.
+62 1.8 mosquita Son doscientos niños, señor.
+63 3.0 N Felicidades. Acabas de pedirle perdón a un mosquito.
+64 1.2 N Miras al suelo, y es peor.
+65 5.1 N En la Tierra hay unos veinte mil billones de hormigas. Dos millones y 
+66 3.4 hormigas Izquierda, derecha, izquierda, derecha... ¡Zapato! ¡Zapato!
+67 2.4 N Caminas de puntitas las siguientes tres cuadras.
+68 3.5 N Hasta que, desde un cable, alguien dice algo que te congela la sangre.
+69 3.2 cuervo Nueve años. Camiseta roja. Una piedra.
+70 4.4 N No puede ser. Tenías nueve años. Y le tiraste una piedra a un cuervo.
+71 1.1 cuervo Fallaste. Yo no.
+72 2.0 N Los cuervos recuerdan caras humanas.
+73 4.8 N En Seattle, unos científicos se pusieron una máscara y atraparon a var
+74 3.4 N Años después, los cuervos seguían gritándole a esa máscara.
+75 2.2 N Incluso cuervos que ni siquiera habían nacido.
+76 3.3 cuervo Se lo conté a mis hijos. Y ellos, a los suyos.
+77 2.2 N Levantas la vista. Son muchos hijos.
+78 1.4 tu Perdón. De verdad. Perdón.
+79 1.4 cuervo Lo hablaremos en familia.
+80 2.7 N Al mediodía ya eres la persona más famosa del mundo.
+81 4.4 N Primero te llaman los veterinarios. Porque ningún animal puede decir d
+82 0.5 N Hasta hoy.
+83 2.5 veterinaria Lleva cuatro días sin comer. No encontramos nada.
+84 2.2 conejo Es una muela. La de atrás. Por favor.
+85 2.3 N Una muela. Un minuto. Un conejo salvado.
+86 5.7 N Los gatos son más difíciles. Esconden el dolor, porque en la naturalez
+87 1.2 gato Estoy perfectamente.
+88 1.1 tu Tienes una pata rota.
+89 1.0 gato ¿Cuál? Ah. Esa.
+90 3.1 N Y en la jaula del fondo, unas ratas se mueren... de risa.
+91 1.5 rata ¡Otra vez! ¡Cosquillas otra vez!
+92 4.9 N Es real. Las ratas se ríen cuando les hacen cosquillas. Pero tan agudo
+93 3.8 N Luego te llama el gobierno. Quieren saber si las palomas pueden espiar
+94 1.8 ramiro Por media pizza te doy al presidente.
+95 5.6 N Y no es tan absurdo. En la Primera Guerra Mundial, las palomas llevaba
+96 4.0 N Pero el mejor espía del mundo es otro. Vive en un agujero, y pesa un k
+97 2.2 perrito ¡Alerta! ¡Humano! ¡Alto! ¡Camisa amarilla!
+98 2.6 N Es el perrito de la pradera. Tú oyes un chillido.
+99 5.0 N Pero un biólogo pasó décadas estudiando esas alarmas, y parecen descri
+100 3.3 N Su tamaño. Su forma. Y hasta el color de su camisa.
+101 2.1 perrito ¡Ahora camisa azul! ¡Es el mismo! ¡Se cambió!
+102 3.7 N Llevan toda la vida hablando de nosotros. Y nosotros sin saberlo.
+103 3.7 N ¿Y los murciélagos? Seguro que hablan de cosas oscuras y misteriosas.
+104 1.1 murci ¡Quítate! ¡Ese es mi sitio!
+105 1.3 murcia ¡Me estás respirando encima!
+106 5.0 N Unos investigadores analizaron quince mil gritos de murciélago. Casi t
+107 3.8 N Por la comida. Por el sitio. Y porque alguien se puso demasiado cerca.
+108 2.2 N O sea: un autobús a las ocho de la mañana.
+109 2.2 N Todo es muy divertido. Hasta que te da hambre.
+110 3.1 N Tienes una hamburguesa en la mano. Y enfrente, una granja.
+111 1.6 lola Hola. ¿Vienes a conocernos?
+112 2.2 N Escondes la hamburguesa. Demasiado tarde.
+113 1.0 gallina ¡Shhh! Están hablando.
+114 4.0 N La gallina no está loca. Los pollitos pían dentro del huevo antes de n
+115 1.1 N Y la madre les contesta.
+116 1.3 cerdo ¿Trajiste el videojuego?
+117 7.0 N Tampoco es un chiste. En un experimento, unos cerdos aprendieron a mov
+118 1.7 cerdo Nivel cuatro. Sin manos.
+119 1.8 N Y luego está ella. Se llama Lola.
+120 4.3 N Siempre deja un hueco a su lado. Es el sitio de Margarita, su mejor am
+121 4.7 N Porque las vacas tienen amigas. Y cuando las separan, su corazón late 
+122 3.6 lola Oye, tú que hablas con ellos. ¿Te puedo preguntar algo?
+123 0.4 tu Claro.
+124 4.2 lola El martes, Margarita se subió a un camión. ¿Cuándo vuelve?
+125 4.0 N Buscas una respuesta. No encuentras ninguna que puedas decir en voz al
+126 4.4 N Cada año, los humanos comemos más de ochenta mil millones de animales 
+127 1.9 N Nunca tuvimos que explicárselo a uno.
+128 2.0 N Esa tarde, medio planeta pide ensalada.
+129 2.5 N Y el otro medio, se compra tapones para los oídos.
+130 4.2 N Necesitas aire. Así que te vas a África, a buscar al rey de los animal
+131 3.6 leon ¿Cazar? No, no. Caza ella. Yo soy... la imagen.
+132 1.1 leona Duerme veinte horas al día.
+133 1.0 leon ¡Estoy pensando!
+134 2.6 N Esperabas sabiduría. Encontraste un matrimonio.
+135 1.5 N La gacela, en cambio, va al grano.
+136 2.1 gacela ¿Mis planes para hoy? No morir. ¿Y los tuyos?
+137 0.9 tu Contestar correos.
+138 0.5 gacela Qué horror.
+139 1.6 N Entonces el suelo empieza a temblar.
+140 4.9 N Elefantes. La abuela del grupo lanza un sonido tan grave que tu oído c
+141 0.6 elefanta Amara.
+142 2.9 N Y a lo lejos, una elefanta levanta la cabeza. Solo una.
+143 1.0 N Porque ese es su nombre.
+144 5.8 N En dos mil veinticuatro, unos científicos descubrieron que los elefant
+145 0.8 N Como tú. Como yo.
+146 2.7 N Las sigues hasta un claro. En el suelo hay huesos.
+147 3.6 N Las elefantas los tocan con la trompa. Despacio. En silencio.
+148 0.4 tu ¿Quién era?
+149 5.4 elefanta Mi madre. Ella sabía dónde había agua. Ahora lo sé yo.
+150 3.3 N Por primera vez en todo el día, no hace falta traducir nada.
+151 2.4 N Queda un solo lugar. El más grande de todos.
+152 1.6 N Respiras hondo... y saltas.
+153 3.0 N Siempre nos dijeron que el mar era silencioso. Mentira.
+154 2.2 delfin ¡Uno nuevo! ¡Hay uno nuevo! ¡Silba tu nombre!
+155 3.1 N Cada delfín se inventa un silbido propio. Es su nombre.
+156 3.0 N Y pueden reconocer el de un viejo amigo veinte años después.
+157 0.5 tu Fiu, fiu.
+158 2.5 delfin ¡Eso significa atún triste! ¡Hola, Atún Triste!
+159 5.0 N Desde una roca, alguien te observa. Tiene ocho brazos, tres corazones,
+160 4.9 pulpo Abrí el frasco. Abrí la jaula. Me escapé del acuario. Y nadie aplaudió
+161 2.6 N Luego aparece una aleta. Te preparas para morir.
+162 2.3 tiburon Ay, no. Un humano. No me haga daño.
+163 3.5 N Tiene razón. Los tiburones matan a unas seis personas al año.
+164 2.8 N Nosotros matamos a unos ochenta millones de tiburones.
+165 1.4 tiburon Con permiso. Yo ya me iba.
+166 1.8 N Y de pronto... todo el mar se calla.
+167 3.4 N Desde lo más profundo sube una sombra, más larga que un autobús.
+168 3.7 N Es una ballena de Groenlandia. Puede vivir más de doscientos años.
+169 5.3 N Cuando esta nació, no había coches. No había teléfonos. No había ni un
+170 4.4 ballena Antes, los oía a todos. De un lado al otro del mar.
+171 4.5 ballena Luego llegaron los motores. Y dejé de oír a mi hermana.
+172 2.9 N Nuestros barcos hacen tanto ruido que tapan sus voces.
+173 1.2 tu ¿Querías preguntarme algo?
+174 4.1 N Y aquí está. La pregunta. Un ojo de doscientos años te mira, y dice:
+175 5.0 ballena Nosotros siempre estuvimos hablando. ¿Por qué nunca escucharon?
+176 1.9 N No dices nada. ¿Qué podrías decir?
+177 3.7 N Once de la noche. El mundo entero convoca una reunión de emergencia.
+178 1.8 N Cada especie puede pedir una sola cosa.
+179 0.5 ramiro ¡Pizza!
+180 1.1 leon Siesta obligatoria.
+181 4.8 cleo Que abran todas las puertas. Y que luego las cierren. Y que las vuelva
+182 4.2 abeja Nosotras polinizamos la mayoría de sus cultivos. Gratis. Venimos a hab
+183 6.0 N Nadie se ríe. Sin polinizadores, adiós al chocolate, a las almendras, 
+184 2.4 lola Yo solo quiero saber dónde está Margarita.
+185 1.7 N Silencio. Todos te miran a ti.
+186 3.3 tu No tengo una buena respuesta. Pero puedo empezar por escuchar.
+187 3.7 N Y entonces ves el reloj. Faltan cuatro minutos para la medianoche.
+188 4.8 N Y te das cuenta de que estás gastando el último rato con el planeta en
+189 2.0 N Corres. Corres como nunca has corrido.
+190 2.2 N Bruno está exactamente donde dijo que estaría.
+191 2.0 bruno ¡Volviste! ¡Volviste! ¡Siempre vuelves!
+192 3.5 tu Bruno, se acaba el tiempo. ¿Qué es lo más importante que quieres decir
+193 3.4 bruno Cuando estás triste, yo lo huelo. No sé arreglarlo. Por eso te traigo 
+194 0.7 tu Te quiero, Bruno.
+195 2.4 bruno Ya lo sé. Me lo dices todos los días. Cuando me...
+196 0.5 bruno Guau.
+197 3.1 N Se acabó. Es solo un perro, con una pelota en la boca.
+198 1.5 N Y tú lo entiendes perfectamente.
+199 2.3 N Pero espera. Porque hay algo que no te he contado.
+200 3.6 N Hoy, en la vida real, hay personas que hablan con un animal salvaje.
+201 3.2 N En Mozambique, los buscadores de miel hacen un sonido especial.
+202 0.8 mielero ¡Brrrr, jum!
+203 4.4 N Y un pájaro libre, que nadie ha entrenado, llega volando y los guía ha
+204 2.8 N Las personas se llevan la miel. El pájaro, la cera.
+205 5.2 N Y ahora mismo, hay científicos usando inteligencia artificial para des
+206 2.2 N Así que la pregunta no es si los animales hablan.
+207 1.6 N La pregunta es si tú vas a escuchar.
+208 4.8 N Y ahora dime: ¿a qué animal te daría más miedo entender? Escríbelo en 
+209 2.6 N Ah, y una última cosa. En tu ventana hay alguien.
+210 0.4 ramiro Cu, cu.
+211 3.6 N Ya no entiendes a las palomas. Pero sabes perfectamente lo que dijo.
