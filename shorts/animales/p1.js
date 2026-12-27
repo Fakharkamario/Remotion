@@ -16,7 +16,7 @@ go(s(8),'pradera',{cam:cam('perrito',0,0,'M',{y:.2}),actors:[A('perrito',0,0,[[0
 go(s(9),'living',{cam:W(2.9,1.2,1.0,2.5,{az:-58,up:.05,push:.14}),actors:[A('ramiro',2.98,1.25,[[0,'angry -.6'],[.5,'yell',{wing:.7}],[.9,'',{wing:0}],[1.3,'',{wing:.8}]],{y:.93,noBlob:true})]});
 go(w(9,'desde'),'living',{dof:5,cam:cam('ramiro',2.98,1.25,'C',{y:.93,az:-55,push:.1}),actors:[A('ramiro',2.98,1.25,'harto -.6',{y:.93,noBlob:true})]});
 cua(s(10),'digital',{text:'23:59',buzz:true,fx:[[0,'tick'],[.5,'tick'],[1,'tick']]});
-go(w(10,'un'),'abismo',{mood:'night',light:h.HO,hand:.1,cam:W(.6,1.6,-6,10,{up:0,push:.12}),actors:[A('ballena',-.4,-6,'.5',{y:-2,noBlob:true}),A('buzo',4.2,-2.6,'panico -.5',{y:.2,noBlob:true})],over:[{type:'burbujas',n:10}],fx:[[0,'grave']]});
+go(w(10,'un'),'abismo',{mood:'night',light:h.HO,hand:.1,cam:W(.8,1.6,-6,11,{up:0,push:.12}),actors:[A('ballena',-.4,-6,'.5',{y:-2,noBlob:true}),A('buzo',4.0,-3.4,'panico -.5',{y:.2,noBlob:true})],over:[{type:'burbujas',n:10}],fx:[[0,'grave']]});
 go(w(10,'te'),'abismo',{mood:'night',light:h.HO,hand:.1,cam:cam('ballena',-.4,-6,'F',{y:-2,zoom:.62,push:.12}),actors:[A('ballena',-.4,-6,'.5',{y:-2,noBlob:true})],fx:[[.1,'heart'],[.9,'heart']]});
 cua(s(11),'cartel',{col:['#5a4ab8','#46389c'],texto:'?',tf:300,tx:.5,ty:.3,pup:[{id:'gob',x:.16,y:1.02,s:.62,act:[{t:0,face:'worried',yaw:.4}]},{id:'repo',x:.36,y:1.06,s:.62,act:[{t:.0,pose:'shrug',face:'worried'}]},{id:'gente1',x:.64,y:1.06,s:.62,act:[{t:0,pose:'think',face:'worried'}]},{id:'gente4',x:.84,y:1.02,s:.62,act:[{t:0,pose:'shrug',face:'flat',yaw:-.4}]}],fx:[[0,'thud']]});
 go(s(12),'bedroom',{mood:'golden',dof:4,cam:cam('tu',-.35,-.5,'C',{roll:3}),actors:[A('tu',-.35,-.5,'armsOut panico .3')]});

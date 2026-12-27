@@ -49,7 +49,9 @@ FX=dict(
  martillo=lambda:lay(.6,[(o,bp(N(.12),300,2400)*E(.12,.0006,.02)*1.5+sweep(320,180,.12)*E(.12,.001,.04)) for o in(0,.2)]),
  gemido=lambda:tono(cur(.8,(0,900),(.3,1250),(1,620)),((1,1),(2,.4),(3,.15)))*env(.8,.1,.35)*.11,
  campana=lambda:sum(a*np.sin(2*np.pi*f*T(3))*E(3,.003,r) for f,a,r in((262,.5,1.1),(524,.35,.8),(629,.25,.6),(786,.18,.5),(1048,.1,.3)))*.6)
+BAJA=dict(grave=.45,infra=.4,motor=.45,boom=.5,ballena=.5,jaws=.6,heart=.55,thud=.7,viento=.6,rugido=.6,clics=.7)
 S.FX.update(FX)
+for k,g in BAJA.items(): S.FX[k]=(lambda f,g:lambda:f()*g)(S.FX[k],g)
 # ---- music: bpm, chords (semitones from A2), feel per section
 MOD=dict(juguete=(112,[[3,7,10],[8,12,15],[5,8,12],[10,14,17]],'a'),chula=(104,[[0,3,7],[5,8,12],[0,3,7],[7,11,14]],'b'),
  epica=(116,[[0,3,7],[8,12,15],[3,7,10],[10,14,17]],'c'),sabana=(100,[[3,7,10],[10,14,17],[0,3,7],[8,12,15]],'d'),
@@ -87,7 +89,7 @@ def musica():
     import re
     y=np.zeros((int(v['dur']*SR)+SR,2))
     for (a,m),(b,_) in zip(P,P[1:]):
-        q=tramo(m,b-a+.35);q=q/np.sqrt((q**2).mean())*.16;i=int(a*SR);q=q[:len(y)-i];y[i:i+len(q)]+=q;print(round(a,1),m)
+        q=tramo(m,b-a+.35);q=q/np.sqrt((q**2).mean())*.25;i=int(a*SR);q=q[:len(y)-i];y[i:i+len(q)]+=q;print(round(a,1),m)
     a=int((L[195]['end']-.02)*SR);y[a:a+int(4.6*SR)]*=.08 # silence when midnight strikes
     sf.write('out/musica.wav',np.tanh(y),SR)
 if __name__=='__main__':
