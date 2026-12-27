@@ -14,6 +14,6 @@ export default function(){
     g.save();g.translate(W*.73,H*.19);g.rotate(-.035);g.scale(k,k);g.lineJoin='round';
     const b=()=>{g.beginPath();g.roundRect(-455,-165,910,330,80);};
     g.beginPath();g.moveTo(-60,150);g.lineTo(-110,235);g.lineTo(100,150);g.closePath();g.strokeStyle=INK;g.lineWidth=26;g.stroke();b();g.stroke();g.fillStyle='#fff';b();g.fill();g.beginPath();g.moveTo(-60,150);g.lineTo(-110,235);g.lineTo(100,150);g.closePath();g.fill();
-    g.fillStyle='#e02a1f';g.font='800 158px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText(sh.texto,0,10);g.restore();};
+    g.fillStyle='#e02a1f';g.font='800 146px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText(sh.texto,0,10);g.restore();};
   return{title:'miniatura',dur:3,lines:[],cast,sets:{},props:{},inserts:{...inserts,mini},overlays:{},shots:[{id:'mini',start:0,dur:3,insert:'mini',texto:'LO VI TODO'}]};
 }
