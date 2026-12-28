@@ -94,6 +94,20 @@ ticks back) and reports 30 times a second. Hits, torn armour and sounds go as re
     tests/lan.sh [LOG_DIR] [duel|pale|whitefall]             # three programs, one on a bad link
     godot --headless --fixed-fps 60 res://tests/hunt.tscn -- duel
 
+### The arena
+
+`net/arena.gd` holds what makes a fight a game: rules, zone, crystals, drops, crown, rounds, sides.
+Places come from a seed every device shares; only the host decides what happens there. The zone is a
+list of circles computed from that seed, so it needs no traffic beyond the match clock.
+`net/rival.gd` plays computer hunters through the same commands as people.
+
+    godot --headless --fixed-fps 60 res://tests/hunt.tscn -- arena free|teams|last|crown summit|valley [seconds]
+
+## Looking at movement and cost
+
+    godot res://tests/moves.tscn -- OUT_DIR run,jump,combo side     # ten frames of each move on a plain floor
+    godot res://tests/cost.tscn -- 0,1                              # draw calls and triangles per preset and spot
+
 ## Phase 1: verified and not verified
 
 Verified by automated checks or inspection: movement, dodge, vault, crouch, swimming, multi-touch

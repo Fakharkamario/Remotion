@@ -96,7 +96,7 @@ func glide() -> void:
 	await _ticks(172)
 	InputHub.press(PlayerCommand.JUMP)
 	await _ticks(16)
-	InputHub.press(PlayerCommand.JUMP)
+	InputHub.press(PlayerCommand.FLY)
 	await _ticks(60)
 
 
@@ -134,6 +134,23 @@ func blast() -> void:
 	beast._shed("tank_L", Vector3.UP, main.player)
 	beast._shed("shield_R", Vector3.UP, main.player)
 	await _ticks(9)
+
+
+func bulwark() -> void:
+	await _begin(_arena(), 2.2, 0.02)
+	beast = _spawn("bulwark", 8.0, 0.9)
+	beast.position += main.player.global_basis.x * 2.6
+	beast.target = main.player
+	beast._enter(Machine.State.HUNT)
+	beast._hold = 9.0
+	await _ticks(30)
+
+
+func scan() -> void:
+	await bulwark()
+	_spawn("stalker", 17.0, 0.4)
+	InputHub.press(PlayerCommand.INTERACT)
+	await _ticks(25)
 
 
 func roar() -> void:
@@ -342,6 +359,13 @@ func hunter() -> void:
 	await _ticks(20)
 
 
+func trophies() -> void:
+	main.show_menu()
+	main.open_trophies()
+	main._fade.visible = false
+	await _ticks(20)
+
+
 func practise() -> void:
 	main.show_menu()
 	main.lobby.practise()
@@ -351,7 +375,7 @@ func practise() -> void:
 
 func _fight(mode: String, seconds: float) -> void:
 	var s := main.session
-	s.host("Test", 5, 48000 + randi() % 900)
+	s.host("Test", 5, 20000 + OS.get_process_id() % 20000)
 	s.arena.adopt({"mode": mode, "bots": 4, "zone": "fast"})
 	s.arena.seat_bots()
 	await main.hunt("duel", main.world.map)

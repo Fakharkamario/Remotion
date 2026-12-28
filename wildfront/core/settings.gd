@@ -6,6 +6,7 @@ signal changed(key: String)
 const PATH := "user://settings.json"
 const DEFAULTS := {
 	"graphics_preset": -1, # -1 = use the recommendation for this device
+	"auto_drop": 0, # detail steps this device proved to need below its recommendation
 	"fps_limit": 60,
 	"dynamic_resolution": true,
 	"battery_saver": false,

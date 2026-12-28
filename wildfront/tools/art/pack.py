@@ -63,13 +63,6 @@ def hdr(p):
                 if n > 128: o[y, x:x + n - 128, c] = d[i + 1]; x += n - 128; i += 2
                 else: o[y, x:x + n, c] = d[i + 1:i + 1 + n]; x += n; i += 1 + n
     return o[..., :3] * np.exp2(o[..., 3:].astype(np.float32) - 136)
-# Storm panorama, upper half, sRGB-like square-root code with 4x headroom.
-h = hdr(f"{raw}/h2/overcast_soil_puresky.hdr"); half = h.shape[0] // 2; h = h / np.median(h[:half].max(-1)) * 0.62
-u = (np.sqrt(np.clip(h[:half + 24] / 4.0, 0, 1)) * 255).astype(np.uint8); Image.fromarray(u).resize((2048, 512), Image.LANCZOS).save(f"{out}/sky/storm.png")
-open(f"{out}/sky/storm.png.import", "w").write((IMPORT % ("assets/sky/storm.png", "false")).replace("mode=2", "mode=0").replace("mipmaps/generate=true", "mipmaps/generate=false"))
-ring = h[int(half * 0.86):int(half * 0.98)].mean(0); k = max(1, ring.shape[0] // 24); ring = np.apply_along_axis(lambda x: np.convolve(np.r_[x, x, x], np.ones(k * 3) / k / 3, "same")[len(x):2 * len(x)], 0, ring)
-band = h[int(half * 0.45):half].mean(2).mean(0); best = int(np.argmax(np.convolve(np.r_[band, band, band], np.ones(k * 3), "same")[len(band):2 * len(band)]))
-import json; json.dump({"horizon": ring.mean(0).tolist(), "bright": ring[best].tolist(), "bright_u": best / len(band)}, open(f"{out}/sky/storm.json", "w")); print("storm", ring.mean(0), ring[best], best / len(band))
 h = hdr(f"{raw}/h/kloofendal_48d_partly_cloudy_puresky.hdr"); m = h.max(-1) + 1e-6; sat = 1 - h.min(-1) / m
 half = h.shape[0] // 2; cov = np.clip((0.62 - sat) / 0.42, 0, 1); lum = np.clip(m / np.percentile(m[:half], 93), 0, 1.0) ** 0.8
 im = np.stack([cov, lum, cov * 0], -1)[:half]; print("cloud cover %.2f" % cov[:half].mean())

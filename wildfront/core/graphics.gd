@@ -7,7 +7,7 @@ signal preset_applied(preset: Dictionary)
 const NAMES: Array[String] = ["Low", "Medium", "High", "Ultra"]
 const PRESETS: Array[Dictionary] = [
 	{"scale": 0.6, "msaa": Viewport.MSAA_DISABLED, "shadows": true, "shadow_size": 1024,
-		"shadow_distance": 26.0, "splits": 0, "grass": 0.3, "grass_distance": 34.0, "grass_blades": false, "under_distance": 20.0,
+		"shadow_distance": 26.0, "splits": 0, "grass": 0.42, "grass_distance": 34.0, "grass_blades": false, "under_distance": 20.0,
 		"tree_distance": 1600.0, "tree_lod": 26.0, "glow": false, "detail": false, "lod_threshold": 4.0, "lean": true, "rock_near": 0.25, "rock_far": 1.3},
 	{"scale": 0.75, "msaa": Viewport.MSAA_DISABLED, "shadows": true, "shadow_size": 2048,
 		"shadow_distance": 45.0, "splits": 0, "grass": 0.55, "grass_distance": 48.0, "grass_blades": false, "under_distance": 30.0,
@@ -25,9 +25,12 @@ var active := 1
 var _factor := 1.0
 var _smoothed_ms := 16.0
 var _settle := 0.0
+var _slow := 0.0 # seconds spent too slow at the lowest resolution
+var drop := 0 # steps the device proved to need below its recommended level
 
 
 func _ready() -> void:
+	drop = clampi(Settings.get_value("auto_drop"), 0, 3)
 	Settings.changed.connect(_on_setting_changed)
 	apply()
 
@@ -65,7 +68,7 @@ func current() -> Dictionary:
 
 func apply() -> void:
 	var chosen: int = Settings.get_value("graphics_preset")
-	active = recommended() if chosen < 0 else clampi(chosen, 0, PRESETS.size() - 1)
+	active = maxi(recommended() - drop, 0) if chosen < 0 else clampi(chosen, 0, PRESETS.size() - 1)
 	if Settings.get_value("battery_saver"):
 		active = mini(active, 0)
 	var p := current()
@@ -96,6 +99,15 @@ func _process(delta: float) -> void:
 	if _settle > 0.0:
 		return
 	var budget := 1000.0 / target_fps()
+	# Resolution is not enough: in Auto, give up a whole step of detail instead.
+	var stuck: bool = _smoothed_ms > budget * 1.25 and _factor <= MIN_SCALE_FACTOR + 0.01 and Settings.get_value("graphics_preset") < 0 and active > 0
+	_slow = _slow + delta if stuck else 0.0
+	if _slow > 6.0:
+		_slow = 0.0
+		drop += 1
+		apply()
+		Settings.set_value("auto_drop", drop) # remembered, so the next start is right at once
+		return
 	var next := _factor
 	if _smoothed_ms > budget * 1.15:
 		next = maxf(_factor - 0.08, MIN_SCALE_FACTOR)

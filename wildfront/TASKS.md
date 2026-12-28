@@ -16,8 +16,8 @@
 ## Look and motion (client list, 2026-12-28)
 - [x] Instanced forest: 6 tree models, 8,719 trees, undergrowth, distance models
 - [x] Scanned colour, roughness and normal maps; noise-mixed mud trail
-- [x] Storm sky as light and backdrop
-- [x] Wet surfaces, puddles, ripples, rain, foot splashes
+- [x] Photographed sky as light and backdrop
+- Rain, storm sky and wet surfaces were built, then removed at the client's request (0.4.0)
 - [x] Depth mist with drifting noise
 - [x] Film grade
 - [x] Follow camera with collision, lag, shake, swing blur
@@ -33,7 +33,9 @@
 - [x] Whitefall Summit snow map
 - [x] Reticle, hit marks, damage numbers, boss bar, minimap, arrow wheel; synthesised sound
 - [~] Touch buttons for all of it (laid out and checked in software, never held in a hand)
-- [ ] More machine kinds; scan highlight; loot and crafting; first-person aim, gyroscope, aim assist
+- [x] Scan: machines, plates and hearts marked through walls; supply caches to find in solo hunts
+- [~] Aim assist (touch and gamepad) and aiming by tilting the phone: written, only a device can judge them
+- [ ] More machine kinds; crafting; first-person aim
 - Superseded by the client: guns, ammunition, attachments, human soldiers with firearms
 
 ## Phase 3: friends against friends on local Wi-Fi (client direction, 2026-12-28: no machines here)
@@ -43,22 +45,35 @@
 - [x] Cloak and scan powers; no names or map dots for hidden rivals; supply caches to find
 - [x] Checked with three separate programs, one on a simulated bad link
 - [~] Android network permissions set; never tried between real phones or on a real hotspot
-- [ ] Teams, bots to fill a room, host migration, battle royale
+- [x] Closing zone with a visible wall, both circles on the maps, damage outside; it keeps wandering in modes with respawn
+- [x] Four games: free for all, two teams, last hunter standing (one life a round), keep the crown
+- [x] Computer rivals fill empty seats and give theirs up to people; also playable with nobody else
+- [x] Compass, distance marks for friends who are far (host chooses far/always/never), full map with "You are here"
+- [x] Power crystals, supply drops, bounties for runs of wins, gestures, watching after a fall
+- [ ] Host migration
 - The code can still run machine hunts for a group, but nothing in the menus offers it, as the client asked
+
+## Movement and animation (0.4.0)
+- [x] Springs carry weight through starts, stops, turns and landings; boots lie along slopes
+- [x] Running leap, somersault double jump, FLY from the ground or air with climbing while held, hover board
+- [x] Spear blows step in with the whole body; ready stance in a fight; weight shifts and glances when idle
 
 ## Phase 4: open world
 - [x] ~1 km² map with waterfall, outpost, city, research site, temple
 - [ ] Streaming, caves, bunkers, wrecks
-- [x] Changing weather: clear, cloudy, storm
+- [x] Changing weather: clear and cloudy, no rain
+- [x] Launch pads on both maps
 - [ ] Camps, loot sites, missions, occlusion culling
 
 ## Phase 5: visual polish
 - [x] Skinned character with procedural movement; scanned vegetation
-- [ ] Better face and hair, authored buildings, effects, reflections, music and ambience
+- [ ] Better face and hair, authored buildings, effects, reflections
+- [x] Two original music loops, calm and fight, that fade into each other
 
 ## Phase 6: additional features
-- [ ] Battle Royale, Team Deathmatch, Squad vs AI, Hunter Mode
-- [ ] Vehicles, character customization, progression, achievements, bosses
+- [x] Last hunter standing (the battle royale), two teams; computer rivals
+- [x] Hover board (the vehicle), outfit colours opened by level, levels, 13 trophies
+- [ ] Squad vs AI waves, Hunter Mode, faces and hair to choose, land vehicles
 
 ## Phase 7: release
 - [ ] Device matrix, hotspot and interruption tests, profiling, release signing

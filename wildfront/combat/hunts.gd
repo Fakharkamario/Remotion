@@ -16,8 +16,10 @@ const LIST := {
 	"first": {"title": "First Tracks", "map": "valley", "place": "camp", "brief": "Three stalkers have followed the river to the old camp. Bring them down.", "waves": [[["stalker", 3]]], "xp": 120},
 	"street": {"title": "Teeth in the Ruins", "map": "valley", "place": "city", "brief": "A pack nests in the overgrown city. Expect a second one.", "waves": [[["stalker", 3]], [["stalker", 4]]], "xp": 240},
 	"ravager": {"title": "Ravager of the Valley", "map": "valley", "place": "outpost", "brief": "It walks where the outpost fell. Tear off its armour and strike the core.", "waves": [[["ravager", 1]]], "xp": 500},
+	"wall": {"title": "The Walking Wall", "map": "valley", "place": "lab", "brief": "Two Bulwarks guard the research site. Let them charge past, then strike from behind.", "waves": [[["bulwark", 2]]], "xp": 380},
 	"pale": {"title": "The Pale Pack", "map": "summit", "place": "clearing", "brief": "Four stalkers circle the clearing below the summit. Leap, glide, strike.", "waves": [[["stalker", 4]]], "xp": 160},
 	"whitefall": {"title": "Whitefall Ravager", "map": "summit", "place": "clearing", "brief": "The great machine of the snowfield. Fire slows its frost; the glow under its belly is its heart.", "waves": [[["ravager", 1]]], "xp": 600},
+	"avalanche": {"title": "Avalanche", "map": "summit", "place": "terrace", "brief": "Bulwarks hold the terrace, and a pack runs with them.", "waves": [[["bulwark", 1], ["stalker", 2]], [["bulwark", 1], ["stalker", 3]]], "xp": 560},
 	"icebound": {"title": "Icebound", "map": "summit", "place": "lake", "brief": "On open ice there is nowhere to hide. A pack first, then its master.", "waves": [[["stalker", 4]], [["ravager", 1], ["stalker", 2]]], "xp": 850},
 	"winter": {"title": "The Long Winter", "map": "summit", "place": "clearing", "brief": "Wave after wave until you fall. How long can you last?", "waves": [], "xp": 90, "endless": true},
 	"duel": {"title": "Hunters' Duel", "map": "", "place": "", "brief": "Friends against friends. No machines.", "waves": [], "xp": 0, "duel": true},
@@ -84,7 +86,7 @@ func trophies() -> Array:
 	var ravagers := int(f.get("ravager", 0))
 	var wave_ := int(record.best.get("winter", 0))
 	var level: int = level_of(record.xp)[0]
-	return [stalkers + ravagers > 0, stalkers >= 25, ravagers > 0, ravagers >= 10, all.call("valley"), all.call("summit"), wave_ >= 5, wave_ >= 10,
+	return [f.size() > 0, stalkers >= 25, ravagers > 0, ravagers >= 10, all.call("valley"), all.call("summit"), wave_ >= 5, wave_ >= 10,
 		record.duels > 0, record.won > 0, record.won >= 10, level >= 5, level >= 10]
 
 
@@ -165,6 +167,8 @@ func _next_wave() -> void:
 		list = [["stalker", mini(1 + wave, 7)]]
 		if wave % 3 == 0:
 			list = [["ravager", 1 + wave / 9], ["stalker", wave / 3]]
+		elif wave % 3 == 2:
+			list = [["bulwark", 1 + wave / 6], ["stalker", mini(wave, 5)]]
 	else:
 		list = info.waves[wave - 1]
 	var group: Array[Machine] = []
@@ -198,7 +202,7 @@ func _spawn(kind: String, about: Vector3, spread: float) -> Machine:
 		at = field.ground(p)
 		var room := PhysicsShapeQueryParameters3D.new()
 		var ball := SphereShape3D.new()
-		ball.radius = 2.6 if kind == "ravager" else 1.0
+		ball.radius = {"ravager": 2.6, "bulwark": 1.7}.get(kind, 1.0)
 		room.shape = ball
 		room.collision_mask = 1
 		room.transform.origin = at + Vector3.UP * (ball.radius + 0.9)
@@ -234,7 +238,7 @@ func _scatter() -> void:
 			_spawn("ravager", at, 5.0)
 		else:
 			for k in 3:
-				group.append(_spawn("stalker", at, 12.0))
+				group.append(_spawn("bulwark" if k == 0 and i % 3 == 1 else "stalker", at, 12.0))
 			for m in group:
 				m.pack = group
 
@@ -244,7 +248,7 @@ func _on_fell(m: Machine, _by: Player) -> void:
 	kills += 1
 	felled.emit(m)
 	record.felled[m.kind] = int(record.felled.get(m.kind, 0)) + 1
-	record.xp += 90 if m.spec.boss else 15
+	record.xp += 90 if m.spec.boss else 40 if m.kind == "bulwark" else 15
 	if not mirror:
 		message.emit("%s felled" % String(m.spec.title).capitalize(), false)
 	for p in combat.hunters: # salvage from the wreck

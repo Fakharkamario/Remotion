@@ -112,7 +112,7 @@ func _fight(seconds: float) -> void:
 func _host() -> void:
 	var guests := int(args[2])
 	check(s.host("Test room", 4, int(args[1])) == OK, "opens a room")
-	check(await until(func() -> bool: return s.roster.size() == guests + 1, 25.0), "%d friends arrive" % guests)
+	check(await until(func() -> bool: return s.roster.values().filter(func(r: Dictionary) -> bool: return not r.get("bot", false)).size() == guests + 1, 25.0), "%d friends arrive" % guests)
 	s.arena.adopt({"mode": OS.get_environment("DUEL_MODE") if OS.has_environment("DUEL_MODE") else "free", "goal": 3, "minutes": 2, "zone": "fast", "bots": 1})
 	s.arena.seat_bots()
 	if args[3] == "duel":
@@ -205,7 +205,7 @@ func _check_duel() -> void:
 	check(not _end.is_empty(), "the duel ends after %.0f s" % main.hunts.elapsed)
 	check(main.combat.machines.is_empty() and main.combat.born == 0, "no machine ever appeared")
 	check(main._table.size() >= 2 and (main._table[0][6] >= s.arena.rules.goal or s.arena.team_points(main._table[0][5]) >= s.arena.rules.goal or main.hunts.elapsed >= 118.0), "the winner is %s with %d" % [main._table[0][0], main._table[0][2]] if main._table.size() else "no table")
-	check(_end.get("won", false) == (main._table.size() > 0 and main._table[0][4] == s.me), "this hunter %s" % ("won" if _end.get("won", false) else "did not win"))
+	check(_end.get("won", false) == (main._table.size() > 0 and (main._table[0][4] == s.me or (s.arena.mode() == "teams" and main._table[0][5] == s.sides.get(s.me, 0)))), "this hunter %s" % ("won" if _end.get("won", false) else "did not win"))
 	check(main.hunts.record.duels == 1, "the duel is on record")
 	print("  %s cloaks %d scans %d caches %d" % [Session.my_name(), Sounds.played.get("focus", 0), main.hud.revealed.size(), _found])
 

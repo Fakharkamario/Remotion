@@ -323,6 +323,18 @@ func _weapons() -> void:
 	p.state = Player.State.DODGE
 	p._state_time = 0.2
 	check(not main.combat.hurt(p, 30.0, p.position + Vector3.FORWARD), "a roll passes through a blow")
+	print("Supplies and scan when hunting alone")
+	await main.hunt("first")
+	p = main.player
+	p.controlled = false
+	check(main.session.caches.size() > 5, "%d supply caches lie on the map" % main.session.caches.size())
+	p.arms.quiver.hunter = 1
+	p.position = main.session.caches[0].at + Vector3.UP * 0.2
+	await steps(6)
+	check(p.arms.quiver.hunter > 10 and not main.session.caches[0].node.visible, "one refills the quiver to %d" % p.arms.quiver.hunter)
+	p.power = 1.0
+	await step(Vector2.ZERO, PlayerCommand.INTERACT)
+	check(main.hud.scan > 5.0, "a scan marks machines")
 	print("Hunters fall and records last")
 	p.state = Player.State.GROUND
 	p.vitals.damage(500.0)

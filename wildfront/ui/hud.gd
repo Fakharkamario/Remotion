@@ -2,6 +2,7 @@ class_name Hud
 extends Control
 ## Everything drawn over the hunt. Minimal: it appears when it matters.
 
+const SOFT := Color(0.93, 0.92, 0.87, 0.82)
 const ICE := Color(0.45, 0.85, 1.0)
 const FIRE := Color(1.0, 0.45, 0.12)
 const VOLT := Color(0.66, 0.42, 1.0)
@@ -33,6 +34,8 @@ var _health_lag := 1.0
 var _tip := ""
 var _tip_left := 0.0
 var big_map := false
+var _taken: Array[Vector2] = [] # where marks already stand this frame
+var scan := 0.0 # solo: seconds the machines' plates stay marked
 var fell_to := "" # who felled us, while down
 var _feed: Array[Dictionary] = [] # {text, color, left}
 var _down := 0.0
@@ -89,6 +92,7 @@ func _process(delta: float) -> void:
 	_tip_left -= real
 	_wheel_open = lerpf(_wheel_open, float(wheel), 1.0 - exp(-16.0 * real))
 	_health_lag = lerpf(_health_lag, player.vitals.health / Vitals.MAX, 1.0 - exp(-3.0 * real))
+	scan = maxf(scan - real, 0.0)
 	_down = 0.0 if player.vitals.alive else _down + real
 	if player.vitals.alive:
 		fell_to = ""
@@ -110,7 +114,7 @@ func _text(at: Vector2, text: String, size := 22, color := UiTheme.TEXT, align :
 	var font := get_theme_default_font()
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var x: float = at.x - (w * 0.5 if align == HORIZONTAL_ALIGNMENT_CENTER else (w if align == HORIZONTAL_ALIGNMENT_RIGHT else 0.0))
-	draw_string_outline(font, Vector2(x, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color(0, 0, 0, color.a * 0.45))
+	draw_string_outline(font, Vector2(x, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 7, Color(0, 0.01, 0.02, color.a * 0.62))
 	draw_string(font, Vector2(x, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 
@@ -160,7 +164,10 @@ func _draw() -> void:
 		if camera and not camera.is_position_behind(m.at):
 			var k: float = m.left / 0.9
 			_text(camera.unproject_position(m.at) + Vector2(0, -46.0 * (1.0 - k)), m.text, int(m.size * (1.0 + 0.35 * maxf(k - 0.8, 0.0) * 5.0)), Color(m.color, minf(k * 2.0, 1.0)))
+	_taken.clear()
 	_draw_friends()
+	if scan > 0.0:
+		_draw_scan()
 	_draw_reticle(mid)
 	_draw_status()
 	_draw_boss()
@@ -178,11 +185,41 @@ func _draw() -> void:
 		if fell_to != "":
 			_text(mid + Vector2(0, 22), "to " + fell_to, 26)
 		if _dueling():
-			_text(mid + Vector2(0, 58), "Watching until the next round" if session.arena.mode() == "last" else "Back in %d" % maxi(ceili(Session.DUEL_RESPAWN - _down), 1), 22, UiTheme.MUTED)
+			_text(mid + Vector2(0, 58), "Watching until the next round" if session.arena.mode() == "last" else "Back in %d" % maxi(ceili(Session.DUEL_RESPAWN - _down), 1), 22, SOFT)
 	_draw_feed()
 	_draw_wheel(mid)
 	if big_map:
 		_draw_big_map()
+
+
+## The nearest free place along the screen's edge: above and below in turn, never endlessly.
+func _free_spot(spot: Vector2, mid: Vector2) -> Vector2:
+	var way := 1.0 if spot.y < mid.y else -1.0
+	for i in 12:
+		var at := spot + Vector2(0, 28.0 * ((i + 1) / 2) * (way if i % 2 else -way))
+		if not _taken.any(func(t: Vector2) -> bool: return t.distance_to(at) < 26.0):
+			return at
+	return spot
+
+
+## After a scan: every machine near, through walls, with what can be torn off it.
+func _draw_scan() -> void:
+	var a := minf(scan, 1.0)
+	for m in player.arms.combat.machines:
+		if not m.vitals.alive or not camera.is_position_in_frustum(m.centre()):
+			continue
+		var far: float = m.centre().distance_to(camera.global_position)
+		if far > 110.0:
+			continue
+		var top := camera.unproject_position(m.centre() + Vector3.UP * (3.2 if m.spec.boss else 1.4))
+		_text(top, "%s   %d m   %d%%" % [String(m.spec.title), far, ceili(m.health_share() * 100.0)], 18, Color(0.78, 0.62, 1.0, a))
+		for part: String in m.armor:
+			var tank: bool = m.armor[part].kind == "tank"
+			var p := camera.unproject_position(m.rig.point(part))
+			var r := clampf(130.0 / far, 4.0, 16.0)
+			draw_polyline(diamond(p, r) + PackedVector2Array([p + Vector2(0, -r)]), Color(1.0, 0.72, 0.25, a) if tank else Color(0.70, 0.52, 1.0, a), 2.0, true)
+		var core := camera.unproject_position(m.rig.point("core"))
+		draw_circle(core, clampf(80.0 / far, 3.0, 9.0), Color(1.0, 0.25, 0.15, a))
 
 
 func _dueling() -> bool:
@@ -215,7 +252,13 @@ func _pin(at: Vector3, color: Color, text: String, r := 8.0) -> Vector2:
 	if spot != Vector2.INF and frame.has_point(spot):
 		draw_colored_polygon(diamond(spot, r), Color(color, 0.95))
 		draw_polyline(diamond(spot, r) + PackedVector2Array([spot + Vector2(0, -r)]), Color(0, 0, 0, 0.5), 1.5, true)
-		_text(spot + Vector2(0, -r - 7), text, 18, Color(color, 0.95))
+		var line := spot + Vector2(0, -r - 7)
+		for i in 10: # stack, never overlap
+			if not _taken.any(func(t: Vector2) -> bool: return absf(t.x - line.x) < 130.0 and absf(t.y - line.y) < 19.0):
+				break
+			line.y -= 20.0
+		_taken.append(line)
+		_text(line, text, 18, Color(color, 0.95))
 		return spot
 	var dir := Vector2(local.x, -local.y - local.z * 0.0).normalized()
 	if local.z > 0.0 and absf(local.x) < 0.1:
@@ -223,6 +266,8 @@ func _pin(at: Vector3, color: Color, text: String, r := 8.0) -> Vector2:
 	var mid := frame.get_center()
 	var k := minf(frame.size.x * 0.5 / maxf(absf(dir.x), 0.001), frame.size.y * 0.5 / maxf(absf(dir.y), 0.001))
 	spot = mid + dir * k
+	spot = _free_spot(spot, mid)
+	_taken.append(spot)
 	var side := dir.orthogonal()
 	draw_colored_polygon(PackedVector2Array([spot + dir * r * 1.7, spot + side * r, spot - side * r]), Color(color, 0.95))
 	_text(spot - dir * 22 + Vector2(0, 5), text, 17, Color(color, 0.95), HORIZONTAL_ALIGNMENT_RIGHT if dir.x > 0.7 else (HORIZONTAL_ALIGNMENT_LEFT if dir.x < -0.7 else HORIZONTAL_ALIGNMENT_CENTER))
@@ -287,15 +332,21 @@ func _draw_scores() -> void:
 	var a := session.arena
 	var ids: Array = session.score.keys().filter(func(i: int) -> bool: return session.roster.has(i))
 	ids.sort_custom(func(x: int, y: int) -> bool: return a.points(x) > a.points(y))
+	if ids.size() > 4: # the leaders and us; thumbs need the rest of that side
+		var us := ids.has(session.me)
+		var ours := ids.find(session.me)
+		ids = ids.slice(0, 4)
+		if us and ours > 3:
+			ids[3] = session.me
 	for i in ids.size():
-		var at := Vector2(48, 134 + i * 28)
+		var at := Vector2(48, 128 + i * 27)
 		_text(at, str(a.points(ids[i])), 21, UiTheme.TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 		var alive: bool = session.everyone().has(ids[i]) and is_instance_valid(session.everyone()[ids[i]]) and session.everyone()[ids[i]].vitals.alive
 		_text(at + Vector2(40, 0), String(session.roster[ids[i]].name) + ("   you" if ids[i] == session.me else ""), 20, Color(Session.bright(ids[i]), 1.0 if alive else 0.4), HORIZONTAL_ALIGNMENT_LEFT)
 	if player.cloak > 0.0:
 		_text(Vector2(size.x * 0.5, size.y * 0.86), "UNSEEN   %d" % ceili(player.cloak), 22, Color(0.62, 0.85, 1.0))
 	elif player.ward > 0.0 and player.vitals.alive:
-		_text(Vector2(size.x * 0.5, size.y * 0.86), "PROTECTED", 20, UiTheme.MUTED)
+		_text(Vector2(size.x * 0.5, size.y * 0.86), "PROTECTED", 20, SOFT)
 	var state := "Frozen: slow" if player.chill > 0.0 else ("Burning" if player.burning > 0.0 else "")
 	if state != "":
 		_text(Vector2(size.x * 0.5, size.y * 0.90), state, 20, ICE if player.chill > 0.0 else FIRE)
@@ -315,7 +366,7 @@ func _draw_zone_line() -> void:
 		_pin(player.global_position + Vector3(in_.x, 0, in_.y).normalized() * (out + 4.0) + Vector3.UP * 2.0, Color(1.0, 0.45, 0.30), "Safe   %d m" % ceili(out), 12.0)
 	elif z.left > 0.0:
 		var to: float = Vector2(player.global_position.x, player.global_position.z).distance_to(z.to) - z.to_r
-		_text(Vector2(mid, 98), ("Zone closing   %d s" if z.closing else "Zone closes in   %d s") % ceili(z.left) + ("" if to <= 0.0 else "     next circle  %d m" % ceili(to)), 19, Color(0.55, 0.80, 1.0) if z.closing else UiTheme.MUTED)
+		_text(Vector2(mid, 98), ("Zone closing   %d s" if z.closing else "Zone closes in   %d s") % ceili(z.left) + ("" if to <= 0.0 else "     next circle  %d m" % ceili(to)), 19, Color(0.55, 0.80, 1.0) if z.closing else SOFT)
 
 
 func _draw_feed() -> void:
@@ -431,7 +482,7 @@ func _draw_status() -> void:
 	if hunts and hunts.running:
 		_text(Vector2(46, 62), hunts.objective(), 25, UiTheme.TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 		var t := int(hunts.elapsed)
-		_text(Vector2(46, 92), "%d:%02d" % [t / 60, t % 60], 19, UiTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
+		_text(Vector2(46, 92), "%d:%02d" % [t / 60, t % 60], 19, SOFT, HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _draw_boss() -> void:
@@ -575,14 +626,14 @@ func _draw_big_map() -> void:
 	draw_colored_polygon(PackedVector2Array([me + dir * 13, me - dir * 9 + dir.orthogonal() * 9, me - dir * 4, me - dir * 9 - dir.orthogonal() * 9]), Color.WHITE)
 	_text(me + Vector2(0, 32), "You are here", 20, Color.WHITE)
 	var key := Vector2(corner.x - 24, corner.y + 30)
-	_text(key, TerrainField.MAPS[field.map].title if field and "map" in field else "Map", 28, UiTheme.TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(key, TerrainField.MAPS[field.id].title if field else "Map", 28, UiTheme.TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 	var rows := [["launch pad", Color(0.45, 0.85, 1.0)], ["supplies", UiTheme.ACCENT]]
 	if _dueling():
 		rows.append_array([["zone now", Color(0.30, 0.62, 1.0)], ["next circle", Color.WHITE], ["power crystal", Color(0.72, 0.45, 1.0)]])
 	for i in rows.size():
-		_text(key + Vector2(-22, 44 + i * 30), rows[i][0], 19, UiTheme.MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(key + Vector2(-22, 44 + i * 30), rows[i][0], 19, SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
 		draw_circle(key + Vector2(-8, 37 + i * 30), 5.0, rows[i][1])
-	_text(Vector2(corner.x + side + 24, corner.y + 30), "Tap to close", 19, UiTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(Vector2(corner.x + side + 24, corner.y + 30), "Tap to close", 19, SOFT, HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func wheel_pick() -> int:

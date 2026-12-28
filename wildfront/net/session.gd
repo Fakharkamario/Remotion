@@ -1292,6 +1292,8 @@ func _move_machine(m: Machine, a: Dictionary, b: Dictionary, k: float, delta: fl
 
 func _physics_process(delta: float) -> void:
 	if role == Role.OFF:
+		if caches.size() and main.hunts.running and main.mode == Main.Mode.PLAYING:
+			_tend_caches(delta) # supplies to find when hunting alone
 		return
 	_tick += 1
 	_clock += delta

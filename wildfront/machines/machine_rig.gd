@@ -4,7 +4,7 @@ extends Node3D
 ## same way as the survivor's; the body leans on whichever feet carry it.
 
 const PAINT := {
-	"gear": {}, "ravager": {"shell": Color(0.50, 0.49, 0.46)}, "stalker": {"accent": Color(0.42, 0.28, 0.05), "shell": Color(0.44, 0.45, 0.45)},
+	"gear": {}, "bulwark": {"shell": Color(0.36, 0.40, 0.42), "accent": Color(0.40, 0.13, 0.07)}, "ravager": {"shell": Color(0.50, 0.49, 0.46)}, "stalker": {"accent": Color(0.42, 0.28, 0.05), "shell": Color(0.44, 0.45, 0.45)},
 }
 
 signal stepped(at: Vector3, weight: float)
@@ -60,7 +60,7 @@ static func hull(id: String) -> ShaderMaterial:
 		m.shader = preload("res://world/shaders/machine.gdshader")
 		m.set_shader_parameter("grime_map", preload("res://assets/ground/plate_n.png"))
 		m.set_shader_parameter("rust_map", preload("res://assets/ground/rust_n.png"))
-		m.set_shader_parameter("grain", {"ravager": 1.0, "gear": 9.0}.get(id, 2.2))
+		m.set_shader_parameter("grain", {"ravager": 1.0, "bulwark": 1.5, "gear": 9.0}.get(id, 2.2))
 		for key in PAINT[id]:
 			m.set_shader_parameter(key, PAINT[id][key])
 		_material[id] = m

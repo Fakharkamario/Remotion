@@ -27,7 +27,7 @@ func _ready() -> void:
 	_slider(list, "Music", "music", 0.0, 1.0)
 	_slider(list, "Screen shake", "screen_shake", 0.0, 1.0)
 	list.add_child(UiTheme.label("GRAPHICS", 18, UiTheme.ACCENT))
-	var names: Array[String] = ["Auto (%s)" % Graphics.NAMES[Graphics.recommended()]]
+	var names: Array[String] = ["Auto (%s)" % Graphics.NAMES[maxi(Graphics.recommended() - Graphics.drop, 0)]]
 	names.append_array(Graphics.NAMES)
 	_choice(list, "Quality", "graphics_preset", names, [-1, 0, 1, 2, 3])
 	_choice(list, "Frame-rate limit", "fps_limit", ["30", "45", "60", "90", "120"], [30, 45, 60, 90, 120])

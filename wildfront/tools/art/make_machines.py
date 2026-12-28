@@ -201,6 +201,8 @@ if __name__ == "__main__": OUT = sys.argv[1]; ONLY = sys.argv[2:]
 MACHINES = {
     # Ravager: the boss. High shoulders, plough jaws, twin coolant tanks.
     "ravager": dict(s=1.45, height=3.5, rump=.80, length=4.3, width=1.35, girth=1.02, leg=1.35, hock=1.0, neck=(1.0, .10), head=(1.25, .42, .62), eye=1.25, horns=2, plow=1, blades=9, ridge=1.05, tail=3.6, club=6, vent=1.0, hp=170, detail=.8),
+    # Bulwark: a stocky charger behind heavy shoulder plates, short neck, broad horned head.
+    "bulwark": dict(s=.95, height=1.95, rump=.76, length=2.5, width=.82, girth=.70, leg=.92, hock=.9, neck=(.72, -.10), head=(1.05, .52, .66), eye=1.0, horns=3, plow=1, blades=6, ridge=.55, tail=2.0, club=4, vent=1.0, hp=95, detail=.55),
     # Stalker: the pack hunter. Lean and low, long legs.
     "stalker": dict(s=.62, height=1.35, rump=.96, length=1.75, width=.44, girth=.36, leg=1.05, hock=1.0, neck=(.95, .38), head=(1.12, .34, .50), eye=1.2, horns=1, plow=0, blades=5, ridge=.7, tail=3.2, club=0, vent=1.0, hp=32, detail=.36),
 }

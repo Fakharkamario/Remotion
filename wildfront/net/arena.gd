@@ -59,7 +59,7 @@ func _init(owner_: Session) -> void:
 	side.cap_top = false
 	side.cap_bottom = false
 	wall.mesh = side
-	wall.material_override = curtain(Color(0.16, 0.45, 1.0), 4.5, 0.8, 120.0)
+	wall.material_override = curtain(Color(0.20, 0.50, 1.0), 2.6, 0.6, 120.0, 0.62)
 	wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	wall.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	wall.custom_aabb = AABB(Vector3(-1, -0.5, -1), Vector3(2, 1, 2))

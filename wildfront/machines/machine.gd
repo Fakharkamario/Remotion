@@ -11,6 +11,8 @@ enum State { ROAM, ALERT, HUNT, WINDUP, ATTACK, RECOVER, STUN, DEAD }
 const KINDS := {
 	"ravager": {"title": "RAVAGER", "health": 2600.0, "walk": 2.4, "run": 11.5, "turn": 1.5, "sight": 75.0, "resist": 2.6, "bite": 34.0, "boss": true, "keep": 13.0,
 		"moves": {"charge": [9.0, 42.0, 3.0], "slam": [0.0, 13.0, 3.0], "tail": [0.0, 9.5, 2.2], "volley": [12.0, 60.0, 2.6], "breath": [5.0, 20.0, 1.8], "swipe": [0.0, 8.0, 2.6]}},
+	"bulwark": {"title": "Bulwark", "health": 820.0, "walk": 1.8, "run": 9.6, "turn": 2.0, "sight": 55.0, "resist": 1.7, "bite": 22.0, "boss": false, "keep": 9.0,
+		"moves": {"charge": [7.0, 34.0, 3.4], "slam": [0.0, 7.0, 2.4], "swipe": [0.0, 5.0, 2.0], "volley": [14.0, 42.0, 1.0]}},
 	"stalker": {"title": "Stalker", "health": 260.0, "walk": 1.6, "run": 8.8, "turn": 3.4, "sight": 48.0, "resist": 1.0, "bite": 14.0, "boss": false, "keep": 8.0,
 		"moves": {"pounce": [3.5, 13.0, 3.0], "swipe": [0.0, 3.4, 2.0], "spit": [8.0, 34.0, 1.2]}},
 }

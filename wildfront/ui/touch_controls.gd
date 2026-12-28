@@ -24,7 +24,7 @@ const BUTTONS := {
 	"heal": [Vector2(0.150, 0.42), 42.0, "HEAL"],
 	"sprint": [Vector2(0.055, 0.42), 46.0, "SPRINT"],
 	"emote": [Vector2(0.232, 0.42), 32.0, ""],
-	"pause": [Vector2(0.965, 0.08), 32.0, "II"],
+	"pause": [Vector2(0.965, 0.08), 34.0, ""],
 }
 
 var editing := false:
@@ -233,7 +233,7 @@ func _draw() -> void:
 		var r := button_radius(id)
 		var on := _active(id)
 		var line := Color(UiTheme.ACCENT if on or editing else UiTheme.TEXT, alpha)
-		draw_circle(at, r, Color(UiTheme.INK, (0.62 if on else 0.44) * alpha))
+		draw_circle(at, r, Color(UiTheme.INK, (0.70 if on else 0.55) * alpha))
 		draw_arc(at, r, 0, TAU, 48, Color(line, line.a * 0.55), 2.0, true)
 		var charge := _charge(id)
 		if charge >= 0.0:
@@ -242,7 +242,7 @@ func _draw() -> void:
 		var lift := r * 0.16 if text != "" else 0.0
 		_glyph("cloak" if id == "focus" and duel else id, at + Vector2(0, -lift), r * 0.46, line)
 		if text != "":
-			var fs := int(clampf(r * 0.27, 12, 18))
+			var fs := int(clampf(r * 0.31, 14, 20))
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			draw_string_outline(font, at + Vector2(-w / 2, r * 0.70), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.5 * alpha))
 			draw_string(font, at + Vector2(-w / 2, r * 0.70), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line)

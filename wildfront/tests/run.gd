@@ -126,6 +126,28 @@ func _presets() -> void:
 	check(Graphics.recommend(true, 3 * gb, 8, "Mali-G52") == 0, "3 GB phone -> Low")
 	check(Graphics.recommend(true, 6 * gb, 8, "Adreno (TM) 619") == 1, "6 GB mid-range -> Medium")
 	check(Graphics.recommend(true, 12 * gb, 8, "Adreno (TM) 750") == 2, "12 GB flagship -> High")
+	var h := Hud.new()
+	var spots: Array[Vector2] = []
+	for i in 9: # friends bunched up behind us: their marks spread out along the edge
+		spots.append(h._free_spot(Vector2(60, 420), Vector2(800, 360)))
+		h._taken.append(spots[-1])
+	check(spots.all(func(a: Vector2) -> bool: return spots.count(a) == 1), "nine marks on one edge all find a place")
+	h.free()
+	var was_active := Graphics.active
+	Settings.set_value("graphics_preset", -1)
+	Graphics.drop = 0
+	Graphics.apply()
+	var first := Graphics.active
+	for i in 60 * 20: # as if every frame took 90 ms
+		Graphics._smoothed_ms = 90.0
+		Graphics._process(1.0 / 60.0)
+		Graphics._smoothed_ms = 90.0
+	check(Graphics.active < first and Settings.get_value("auto_drop") > 0, "a device that stays too slow is given a lighter level (%d to %d)" % [first, Graphics.active])
+	Settings.set_value("auto_drop", 0)
+	Graphics.drop = 0
+	Graphics._smoothed_ms = 16.0
+	Settings.set_value("graphics_preset", was_active)
+	Graphics.apply()
 	Engine.max_fps = 0
 
 

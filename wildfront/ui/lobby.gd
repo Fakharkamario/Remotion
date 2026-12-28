@@ -130,7 +130,7 @@ func open_room() -> void:
 	_show("room", s.room if s.room != "" else "Joining…")
 	if hosting:
 		var at := Lan.addresses()
-		_body.add_child(UiTheme.label("Address for friends who cannot see the room:  " + (", ".join(at) if at.size() else "no Wi-Fi or hotspot found"), 19, UiTheme.MUTED))
+		_body.add_child(UiTheme.label("Address for friends who cannot see the room:  " + ", ".join(at) if at.size() else "No Wi-Fi or hotspot is on, so only the computer can join.", 19, UiTheme.MUTED))
 	_body.add_child(UiTheme.label("Hunters   %d / %d" % [s.roster.size(), s.limit], 22, UiTheme.ACCENT))
 	for id in s.roster:
 		var r: Dictionary = s.roster[id]

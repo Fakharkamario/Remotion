@@ -8,7 +8,6 @@ Everything below ships in the game. Nothing here needs attribution, but sources 
 | Rocks, cliffs, logs, roots, branches (`rocks/`) | Poly Haven, `reduce.py` | CC0 1.0 | Final candidate |
 | Fern, shrub, nettle, flowers, grass (`plants/`) | Poly Haven, `bake_grass.py`, `key_grass.py` | CC0 1.0 | Final candidate |
 | Ground, wall, metal and cloth textures (`ground/`) | Poly Haven, `pack.py` | CC0 1.0 | Final candidate |
-| Storm sky (`sky/storm.png`) | Poly Haven `overcast_soil_puresky` | CC0 1.0 | Final candidate |
 | Fair-weather clouds (`sky/clouds.png`) | Poly Haven pure-sky photo, `pack.py` | CC0 1.0 | Final candidate |
 | Props (`props/`) | Poly Haven, `reduce.py` | CC0 1.0 | Final candidate |
 | Snow and thawing ground (`ground/snow`, `ground/thaw`) | Poly Haven `snow_02`, `snow_03` | CC0 1.0 | Final candidate |

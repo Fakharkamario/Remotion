@@ -180,10 +180,10 @@ func _tick_powers(pressed: int, delta: float) -> void:
 		cloak -= delta
 		if cloak <= 0.0 or not vitals.alive:
 			unveil()
-	if not dueling or not vitals.alive:
+	if not vitals.alive:
 		return
 	power = minf(power + delta / POWER_REFILL, 1.0)
-	if pressed & PlayerCommand.FOCUS:
+	if dueling and pressed & PlayerCommand.FOCUS:
 		if cloak > 0.0:
 			unveil()
 		elif power >= CLOAK_COST:

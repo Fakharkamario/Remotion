@@ -52,7 +52,7 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = true
 	get_tree().quit_on_go_back = false
 	Sounds.attach(self)
-	for bed in ["wind", "leaves", "birds", "glide"]:
+	for bed in ["wind", "leaves", "birds", "glide", "music_calm", "music_fight"]:
 		_beds[bed] = Sounds.loop(self, bed)
 	Settings.changed.connect(_on_setting)
 	_on_setting("volume")
@@ -71,6 +71,12 @@ func _ready() -> void:
 	_menu_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_menu_camera.far = 1400.0
 	_menu_camera.fov = 42.0
+	_lamp.omni_range = 9.0
+	_lamp.light_energy = 2.4
+	_lamp.light_color = Color(1.0, 0.93, 0.84)
+	_lamp.position = Vector3(1.6, 0.8, -0.5)
+	_lamp.visible = false
+	_menu_camera.add_child(_lamp)
 
 	_build_lens()
 	var layer := CanvasLayer.new()
@@ -289,6 +295,11 @@ func open_world(map: String, ready_made: World = null) -> void:
 	player.position = world.spawn_point()
 	combat.enlist(player)
 	player.pads = world.build_pads()
+	player.scanned.connect(func() -> void:
+		if not session.on():
+			hud.scan = 8.0
+			combat.effects.ring(player.global_position, Color(0.55, 0.40, 1.0), 14.0, 0.7)
+			Sounds.ui("focus", -6.0))
 	world.add_child(player)
 	touch.player = player
 	player.launched.connect(func() -> void:
@@ -370,6 +381,9 @@ func hunt(id: String, map := "") -> void:
 			open_world(to)
 	player.arms.reset()
 	combat.clear()
+	if not session.on():
+		session._forget_world()
+		session._lay_caches()
 	_place(_approach(id, false, session.me), true)
 	play()
 	session.enter()
@@ -493,6 +507,17 @@ func _tick_focus(real: float) -> void:
 	if mode == Mode.PLAYING:
 		pace = 1.0 if session.on() else 0.12 if InputHub.wheel else (SLOW if hud.focusing else 1.0)
 	Engine.time_scale = lerpf(Engine.time_scale, pace, 1.0 - exp(-14.0 * real)) if absf(Engine.time_scale - pace) > 0.01 else pace
+
+
+func _music(bed: String, to: float, real: float) -> void:
+	var p: AudioStreamPlayer = _beds[bed]
+	to *= 0.42 * float(Settings.get_value("music"))
+	if to > 0.001 and not p.playing:
+		p.play()
+	var now := move_toward(db_to_linear(p.volume_db), to, real * 0.22)
+	p.volume_db = linear_to_db(maxf(now, 0.0001))
+	if now <= 0.001 and to <= 0.001 and p.playing: # silence costs nothing
+		p.stop()
 
 
 ## Touch and gamepad: the view slows over a target and leans towards it while
@@ -660,6 +685,8 @@ func uses_touch() -> bool:
 
 
 func _set_mode(next: Mode) -> void:
+	if _page:
+		_close_page()
 	mode = next
 	InputHub.enabled = mode == Mode.PLAYING
 	get_tree().paused = false
@@ -688,6 +715,9 @@ func _process(delta: float) -> void:
 	_tick_focus(real)
 	if mode == Mode.PLAYING:
 		_tick_hunt(delta, real)
+	var fierce := mode == Mode.PLAYING and player.vitals.alive and (rig._alert_left > 0.0 or camera.fighting)
+	_music("music_calm", 0.0 if fierce else (0.55 if mode == Mode.PLAYING else 1.0), real)
+	_music("music_fight", 0.85 if fierce else 0.0, real)
 	_grade.visible = world.stage >= World.Stage.FILM
 	_blur.visible = mode == Mode.PLAYING and Graphics.active >= 2 and camera.swing.length() > 0.004
 	if _blur.visible: # copying the screen costs time, so only while it shows
@@ -776,6 +806,7 @@ func _build_menu() -> Control:
 
 
 var _page: Control
+var _lamp := OmniLight3D.new() # lights the figure's front while choosing clothes
 
 
 func _open_page(title: String) -> VBoxContainer:
@@ -792,12 +823,16 @@ func _open_page(title: String) -> VBoxContainer:
 func _close_page() -> void:
 	_page.queue_free()
 	_page = null
+	player.facing = spawn_yaw()
+	_lamp.visible = false
 	_menu.visible = true
 
 
 ## Colours for the hunter, shown on the live figure beside the list. Friends see them too.
 func open_hunter() -> void:
 	var column := _open_page("Your hunter")
+	player.facing = spawn_yaw() + PI + 0.55 # turned to the camera
+	_lamp.visible = true
 	var level: int = Hunts.level_of(hunts.record.xp)[0]
 	column.add_child(UiTheme.label("Level %d. New colours open as you rise." % level, 20, UiTheme.MUTED))
 	var parts := ["Scarf", "Jacket", "Coat"]

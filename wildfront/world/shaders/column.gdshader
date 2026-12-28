@@ -18,7 +18,7 @@ void fragment() {
 	float far = length(at - CAMERA_POSITION_WORLD);
 	vec2 p = vec2(around, at.y - TIME * rise) / cell_size;
 	float detail = 1.0 - smoothstep(60.0, 190.0, far * 3.0 / cell_size);
-	float line = smoothstep(0.86, 0.98, cell(p)) * detail;
+	float line = smoothstep(0.93, 0.99, cell(p)) * detail;
 	float wave = pow(0.5 + 0.5 * sin(at.y * 0.55 / max(cell_size * 0.4, 0.2) - TIME * 2.4 * rise), 4.0);
 	float up = clamp(UV.y * 2.0, 0.0, 1.0); // a cylinder's side fills the upper half of its map
 	float base = pow(up, 1.6);
