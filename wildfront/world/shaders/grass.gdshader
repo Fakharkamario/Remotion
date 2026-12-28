@@ -43,7 +43,7 @@ void vertex() {
 	keep *= 1.0 - smoothstep(outer * 0.78, outer, d + r1 * 3.0);
 	keep *= smoothstep(inner - 3.0, inner, d + r2 * 3.0 + step(inner, 0.1) * 10.0);
 	float size = keep * mix(0.75, 1.45, hash(id + 5.3)) * mix(0.7, 1.15, nm.w) * mix(0.85, 1.1, patchy);
-	up = card ? 1.0 - UV.y : clamp(VERTEX.y / 0.34, 0.0, 1.0);
+	up = card ? 1.0 - UV.y : UV.y;
 	float s = sin(r1 * 6.283); float c = cos(r1 * 6.283);
 	vec3 v = vec3(c * VERTEX.x - s * VERTEX.z, VERTEX.y, s * VERTEX.x + c * VERTEX.z) * size;
 	vec3 base = vec3(at.x, y - 0.03, at.y);
@@ -58,11 +58,17 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 t = texture(color_map, UV);
-	ALPHA = t.a * (1.0 + 0.25 * max(textureQueryLod(color_map, UV).x, 0.0)); ALPHA_SCISSOR_THRESHOLD = 0.38;
-	vec3 c = min(t.rgb * tone * 3.0, vec3(0.5)); // the scan itself is very dark
+	vec3 c;
+	if (card) {
+		vec4 t = texture(color_map, UV);
+		ALPHA = t.a * (1.0 + 0.22 * max(textureQueryLod(color_map, UV).x, 0.0)); ALPHA_SCISSOR_THRESHOLD = 0.38;
+		c = clamp(t.rgb * tone * 3.0, vec3(0.035, 0.050, 0.015), vec3(0.5));
+	} else {
+		c = mix(vec3(0.105, 0.150, 0.045), vec3(0.200, 0.190, 0.085), UV.x * UV.x) * tone * mix(0.75, 1.25, UV.y);
+	}
 	ALBEDO = c * mix(0.34, 1.05, up) * mix(1.0, 0.82, wet);
 	AO = mix(0.5, 1.0, up);
+	if (!FRONT_FACING) { NORMAL = -NORMAL; } // undo the engine flip: both sides catch the sky
 	ROUGHNESS = mix(0.68, 0.42, wet);
 	SPECULAR = 0.16;
 	BACKLIGHT = c * vec3(0.9, 0.95, 0.35) * up * 0.9;

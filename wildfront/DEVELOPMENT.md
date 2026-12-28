@@ -10,7 +10,7 @@ The brief asks for Unreal Engine 5. It could not be used in the build environmen
 |---|---|
 | Unreal Engine 5 | Not installed. Epic's GitHub repository needs a linked Epic account; access was refused. |
 | GPU | None (software Vulkan only) |
-| Android SDK / NDK | Not installed; `dl.google.com` is blocked by the network policy |
+| Android SDK / NDK | Not installed |
 | Android device / emulator | None; no `/dev/kvm` |
 | JDK 21, CMake, Clang | Available |
 
@@ -25,7 +25,8 @@ brief. Moving to Unreal later means rewriting gameplay code and scenes; textures
 | `core/` | Flow (`main`), settings, crash-safe saves, graphics presets and dynamic resolution |
 | `input/` | Touch, keyboard/mouse and gamepad merged into one `PlayerCommand` per tick |
 | `player/` | `Player.simulate(command, delta)` motor, camera, character rig |
-| `world/` | Terrain field, chunks, vegetation, ruins, water, sky |
+| `world/` | Terrain, vegetation, sites, water, sky, weather, build stages |
+| `tools/art/` | Offline scripts that turn CC0 scans into the shipped assets |
 | `ui/` | Theme, touch overlay, settings |
 | `tests/` | Headless checks and screenshot tool |
 
@@ -35,7 +36,8 @@ the host and replays them for prediction.
 ## Build and test
 
     godot --headless --import
-    godot --headless --fixed-fps 60 res://tests/run.tscn     # exits 1 on failure
+    godot --headless --fixed-fps 60 res://tests/run.tscn     # exits 1 on failure; "-- basics|movement|camera|touch" runs a part
+    godot --headless res://tests/gait.tscn -- x 3.6          # foot slide, knees, hip travel at a speed
     tools/build_apk.sh                                       # -> build/wildfront.apk
 
 Install with `adb install build/wildfront.apk`, or open the file on the phone.
@@ -46,6 +48,17 @@ exports from Godot's prebuilt template; native plugins built here would need the
 
 Desktop keys: WASD, mouse, Shift sprint, C crouch, Space jump/vault, Alt dodge, RMB aim, Esc pause.
 Add `-- --touch` to show the touch overlay.
+
+## World and look
+
+`tools/art/make_world.py` bakes the valley: heights, ground cover, and every plant's place. The game
+only reads the result. Trees are MultiMesh batches per cell with three models by distance.
+`World.set_stage()` builds the picture up from plain colours to the final grade; the game always
+runs at the last stage. Mist is computed per material from distance, height and moving noise, so it
+needs no depth read, which is slow on phone GPUs.
+
+Found and fixed late: the fir and pine scans were 12 m and 6 m off centre, so their colliders stood
+away from the visible trunks. `centre_tree.py` corrects this and the checks now read the models.
 
 ## Phase 1: verified and not verified
 

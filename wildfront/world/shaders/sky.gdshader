@@ -1,5 +1,6 @@
 shader_type sky;
 #include "look.gdshaderinc"
+uniform bool empty_sky = false; // build stages before the sky step
 uniform sampler2D storm_map : filter_linear, repeat_enable; // sqrt-coded, 4x range
 uniform float storm = 0.0;
 uniform float storm_u = 0.0; // turns the best clouds to face the trail
@@ -46,6 +47,6 @@ void sky() {
 		c = mix(c, s * storm_light, storm);
 	}
 	if (!AT_CUBEMAP_PASS && mist.x > 0.0) { c = mix(c, mist_tint(vec3(d.x, 0.0, d.z)), clamp(mist.x * 45.0, 0.0, 1.0) * smoothstep(0.30, -0.02, d.y)); }
-	if (plain > 0.5) { c = vec3(0.42, 0.55, 0.68); }
+	if (empty_sky) { c = vec3(0.42, 0.55, 0.68); }
 	COLOR = c;
 }

@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_child(main)
 	p = main.player
 	await _frames(5)
-	# Parts can run side by side:  ... run.tscn -- basics | movement | touch
+	# Parts can run side by side:  ... run.tscn -- basics | movement | camera | touch
 	var part: String = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args() else ""
 	if part in ["", "basics"]:
 		await _storage()
@@ -26,6 +26,8 @@ func _ready() -> void:
 		_weather()
 	if part in ["", "movement"]:
 		await _movement()
+	if part in ["", "camera"]:
+		await _camera()
 	if part in ["", "touch"]:
 		await _touch()
 	_clean()
@@ -281,6 +283,15 @@ func _placement() -> void:
 		offset += n
 	check(offset * 7 == data.size(), "placement file matches its index")
 	check(models == 6 and trees.size() > 5000, "%d trees from %d models" % [trees.size(), models])
+	# The planting list says where trees go; the models must stand there too.
+	for kind in Vegetation.TREES:
+		var wood: PackedVector3Array = Scans.mesh("trees/" + kind).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var foot := AABB()
+		for v in wood:
+			if v.y < 0.8:
+				foot = AABB(v, Vector3.ZERO) if foot.size == Vector3.ZERO and foot.position == Vector3.ZERO else foot.expand(v)
+		var off := Vector2(foot.get_center().x, foot.get_center().z).length()
+		check(off < 0.35, "%s trunk stands on its spot (%.2f m off)" % [kind, off])
 	var closest := INF
 	for t in trees:
 		var c := Vector2i(floori(t.x / 5), floori(t.y / 5))
@@ -313,3 +324,59 @@ func _weather() -> void:
 	w.set_stage(World.Stage.FILM)
 	w.set_weather(World.Weather.CLEAR, true)
 	check(not w._rain.visible, "clear weather is dry")
+
+
+## Backs the camera into trunks and slopes, and counts frames where it ends up
+## inside one, with its near plane's reach as the margin.
+func _camera() -> void:
+	print("Camera")
+	main.play()
+	var f := main.world.field
+	var trail: Array = f.info.trails[1]
+	var trees := PackedVector2Array()
+	var data := FileAccess.get_file_as_bytes(TerrainField.DIR + "instances.bin").to_float32_array()
+	var offset := 0
+	for kind in f.info.counts:
+		if Vegetation.TREES.has(kind):
+			for i in int(f.info.counts[kind]):
+				trees.append(Vector2(data[(offset + i) * 7], data[(offset + i) * 7 + 2]))
+		offset += int(f.info.counts[kind])
+	var ball := SphereShape3D.new()
+	ball.radius = 0.12
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = ball
+	query.collision_mask = 1
+	var frames := 0
+	var inside := 0
+	var under := 0
+	var pulled := 0
+	for spot in 24:
+		var near := Vector2(trail[(spot * 5 + 3) % trail.size()][0], trail[(spot * 5 + 3) % trail.size()][1])
+		var tree := trees[0]
+		for t in trees:
+			if t.distance_squared_to(near) < tree.distance_squared_to(near):
+				tree = t
+		# Stand 2.2 m from the trunk, looking away from it, then swing past it.
+		var away := (near - tree).normalized()
+		var at := tree + away * 2.2
+		p.position = Vector3(at.x, f.height(at.x, at.y) + 0.1, at.y)
+		p.velocity = Vector3.ZERO
+		InputHub.yaw = atan2(-away.x, -away.y) - 0.5
+		InputHub.pitch = -0.35 + 0.05 * (spot % 14)
+		main.camera.snap()
+		await _drive(12, Vector2.ZERO, 0, InputHub.yaw)
+		for i in 30:
+			InputHub.yaw += 1.0 / 30.0
+			await _drive(1, Vector2(0, 1), 0, InputHub.yaw)
+			var eye := main.camera.camera.global_position
+			query.transform = Transform3D(Basis(), eye)
+			frames += 1
+			if not p.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+				inside += 1
+			if eye.y < f.height(eye.x, eye.z) + 0.10:
+				under += 1
+			if main.camera._arm.get_hit_length() < CameraRig.DISTANCE - 0.3:
+				pulled += 1
+	check(pulled > frames / 10, "obstacles really were in the way (%d of %d frames)" % [pulled, frames])
+	check(inside == 0, "camera never inside a trunk or rock (%d frames)" % inside)
+	check(under == 0, "camera never under the ground (%d frames)" % under)

@@ -186,3 +186,5 @@ for o in list(bpy.data.objects):
     if o.name.startswith("cluster") or o.type == "CAMERA": bpy.data.objects.remove(o)
 bpy.ops.export_scene.gltf(filepath=f"{A.out}/{A.name}.glb", export_format="GLB", export_yup=True, export_vertex_color="ACTIVE", export_materials="PLACEHOLDER", export_normals=True, export_tangents=False)
 print("done", A.name, os.path.getsize(f"{A.out}/{A.name}.glb") // 1024, "KB")
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "centre_tree.py"), f"{A.out}/{A.name}.glb"], check=True)

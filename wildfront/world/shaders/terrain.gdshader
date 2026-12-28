@@ -68,7 +68,7 @@ void fragment() {
 	float trail = (1.0 - cover.g) * 6.0; // metres from the trail's centre line
 	float rag = (mist_noise(wpos.xz * 0.9) - 0.5) * 1.3 + (mist_noise(wpos.xz * 3.7) - 0.5) * 0.7;
 	float pk = 1.0 - smoothstep(1.35, 2.35, trail + rag);
-	float rut = pk * (1.0 - smoothstep(0.12, 0.40, abs(trail - 0.82 + rag * 0.12)));
+	float rut = pk * (1.0 - smoothstep(0.12, 0.40, abs(trail - 0.82 + rag * 0.30 + (mist_noise(wpos.xz * 0.45 + 21.0) - 0.5) * 0.5)));
 	p *= 1.0 - 0.28 * rut;
 	ground = mix(ground, p, pk);
 	float up = wpos.y + (macro - 0.8) * 1.4;
@@ -107,10 +107,14 @@ void fragment() {
 	rough *= mix(1.0, 0.6, soak);
 	// Puddles fill wheel ruts and hollows first, following the mud's own relief.
 	float low = smoothstep(0.94, 0.72, cover.a) * 0.25;
-	float fill = mist_noise(wpos.xz * 0.33 + 3.1) * 0.62 + mist_noise(wpos.xz * 1.1) * 0.24 + rut * 0.30 + pk * 0.10 + low - height * 0.5;
-	float puddle = smoothstep(0.50, 0.62, fill) * wet * (1.0 - k) * smoothstep(0.955, 0.985, n0.y) * smoothstep(0.05, 0.35, max(pk, low * 2.5));
+	float pool = smoothstep(0.42, 0.72, mist_noise(wpos.xz * 0.30 + 3.1)); // where water gathers at all
+	float fill = pool * (0.30 + 0.38 * rut) + mist_noise(wpos.xz * 1.7) * 0.16 + low * pool - height * 1.1;
+	float puddle = smoothstep(0.17, 0.25, fill) * wet * (1.0 - k) * smoothstep(0.955, 0.985, n0.y) * smoothstep(0.05, 0.35, max(pk, low * 2.5));
+	float damp = pk * wet * (1.0 - puddle) * smoothstep(-0.10, 0.20, fill); // dark wet rim
+	col *= 1.0 - 0.35 * damp;
+	rough *= 1.0 - 0.45 * damp;
 	if (puddle > 0.01) {
-		col = mix(col, col * 0.35, puddle);
+		col = mix(col, col * 0.22, puddle);
 		rough = mix(rough, 0.03, puddle);
 		vec2 r = ripples(wpos.xz) * (1.0 - smoothstep(10.0, 28.0, length(VERTEX)));
 		n = normalize(mix(n, normalize(vec3(r.x, 1.0, r.y)), puddle));

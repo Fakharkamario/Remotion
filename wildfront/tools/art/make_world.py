@@ -106,8 +106,8 @@ for x, z in c:
     if all((x - q[0]) ** 2 + (z - q[1]) ** 2 > 4.5 ** 2 for i in (-1, 0, 1) for j in (-1, 0, 1) for q in grid.get((k[0] + i, k[1] + j), ())): grid.setdefault(k, []).append((x, z)); kept.append((x, z))
 kept = np.array(kept); up_ = at(high, kept[:, 0], kept[:, 1]); wetness = at(moist, kept[:, 0], kept[:, 1]); inside = at(forest, kept[:, 0], kept[:, 1])
 #            norm  weight by place
-MODELS = {"broadleaf": (0.95, lambda: 0.9 * (1 - up_) * inside), "pine": (0.85, lambda: 0.55 * inside + 0.8 * up_), "fir": (1.15, lambda: 0.35 * inside + 1.3 * up_),
-          "olive": (2.0, lambda: 0.35 * (1 - up_) + 0.4 * (1 - inside)), "island": (1.7, lambda: 0.35 * (1 - up_) + 0.3 * (1 - inside)), "thicket": (1.6, lambda: 0.12 + 0.5 * (1 - wetness))}
+MODELS = {"broadleaf": (0.95, lambda: 0.22 * (1 - up_) * inside * (at(near, kept[:, 0], kept[:, 1]) < 0.05)), "pine": (0.85, lambda: 0.75 * inside + 0.8 * up_), "fir": (1.15, lambda: 0.35 * inside + 1.3 * up_),
+          "olive": (2.0, lambda: 0.35 * (1 - up_) + 0.4 * (1 - inside)), "island": (1.7, lambda: 0.75 * (1 - up_) + 0.3 * (1 - inside)), "thicket": (1.6, lambda: 0.12 + 0.5 * (1 - wetness))}
 w = np.stack([f() for _, f in MODELS.values()], 1) + 1e-6; pick = (rng.random((len(kept), 1)) > np.cumsum(w / w.sum(1, keepdims=True), 1)).sum(1).clip(0, 5); big = kept
 for i, (name, (norm, _)) in enumerate(MODELS.items()):
     p = kept[pick == i]; kinds[name] = np.c_[p[:, 0], at(h, p[:, 0], p[:, 1]) - 0.2, p[:, 1], rng.uniform(0, 6.283, len(p)), norm * rng.uniform(0.75, 1.35, len(p)), rng.normal(0, 0.03, (len(p), 2))].astype(np.float32)

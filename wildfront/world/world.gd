@@ -32,6 +32,7 @@ var _weather_time := 0.0
 var _ground := 0.0
 var _drift := 0.0
 var _haze := 0.0
+var _glow_dir := Vector3.FORWARD
 var _rain := MultiMeshInstance3D.new()
 var _rain_material := ShaderMaterial.new()
 var _splashes: Array[GPUParticles3D] = []
@@ -75,6 +76,7 @@ func set_stage(next: Stage) -> void:
 	vegetation.visible = stage >= Stage.FOREST
 	RenderingServer.global_shader_parameter_set("plain", float(stage < Stage.TEXTURES))
 	terrain.material.set_shader_parameter("shade", float(stage >= Stage.SKY))
+	_sky.set_shader_parameter("empty_sky", stage < Stage.SKY)
 	refresh_sky()
 	_apply_preset(Graphics.current())
 
@@ -206,7 +208,7 @@ func refresh_sky() -> void:
 	RenderingServer.global_shader_parameter_set("mist_color", haze.lerp(storm_haze, storm).linear_to_srgb())
 	RenderingServer.global_shader_parameter_set("mist_glow", clear_glow.lerp(storm_glow, storm).linear_to_srgb())
 	var glow_dir := Vector3(sky_sun.x, 0, sky_sun.z).normalized().lerp(Vector3(sin(_storm_yaw), 0, -cos(_storm_yaw)), storm).normalized()
-	RenderingServer.global_shader_parameter_set("mist_dir", Vector4(glow_dir.x, glow_dir.y, glow_dir.z, 0))
+	_glow_dir = glow_dir
 	RenderingServer.global_shader_parameter_set("wet", rain if stage >= Stage.RAIN else 0.0)
 	_rain.visible = stage >= Stage.RAIN and _storm > 0.05
 	_rain_material.set_shader_parameter("strength", smoothstep(0.1, 0.9, _storm))
@@ -219,6 +221,7 @@ func refresh_sky() -> void:
 
 
 func _set_mist() -> void:
+	RenderingServer.global_shader_parameter_set("mist_dir", Vector4(_glow_dir.x, _glow_dir.y, _glow_dir.z, _drift)) # w is the weather clock
 	RenderingServer.global_shader_parameter_set("mist", Vector4(_haze if stage >= Stage.MIST else 0.0, _ground, _drift * 0.045, 1.0 if stage >= Stage.FILM else 0.25))
 
 
@@ -357,8 +360,8 @@ func _build_splashes() -> void:
 		p.one_shot = true
 		p.explosiveness = 0.95
 		p.emitting = false
-		var quad := _soft_quad(Color(0.80, 0.84, 0.86, 0.75))
-		quad.size = Vector2(0.030, 0.045)
+		var quad := _soft_quad(Color(0.62, 0.66, 0.68, 0.6))
+		quad.size = Vector2(0.016, 0.026)
 		p.draw_pass_1 = quad
 		add_child(p)
 		_splashes.append(p)

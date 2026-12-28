@@ -17,12 +17,13 @@ void fragment() {
 	c *= mix(0.72, 1.18, COLOR.g);
 	c = mix(c * vec3(0.42, 0.38, 0.34), c, smoothstep(0.35, 0.85, COLOR.r)); // dirt settles in creases
 	c = mix(c * 0.5 + vec3(0.030, 0.022, 0.014), c, smoothstep(0.02, 0.50, bind.y + (COLOR.g - 0.5) * 0.35)); // mud climbs from the boots
-	ALBEDO = c * mix(1.0, 0.66, wet);
+	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); // fibres catch light at the edge
+	ALBEDO = min(c * 1.75 * mix(1.0, 0.80, wet) * (1.0 + rim * 1.6), vec3(0.75));
 	NORMAL_MAP = vec3(d.xy, 1.0);
 	NORMAL_MAP_DEPTH = 0.9;
 	ROUGHNESS = clamp(d.b - gloss, 0.2, 1.0) * mix(1.0, 0.6, wet);
-	SPECULAR = 0.35;
-	AO = mix(0.5, 1.0, COLOR.r);
+	SPECULAR = 0.5;
+	AO = mix(0.6, 1.0, COLOR.r);
 	if (plain > 0.5) { ALBEDO = tint; NORMAL_MAP_DEPTH = 0.0; ROUGHNESS = 0.95; }
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

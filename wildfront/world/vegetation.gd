@@ -6,9 +6,9 @@ extends Node3D
 const CELL := 64.0
 const STRIDE := 7 # x y z yaw scale tilt_x tilt_z
 const TREES := {
-	"broadleaf": [Color(1.0, 1.08, 0.72), 1.9, 0.55], "fir": [Color(0.86, 1.0, 0.86), 1.5, 0.35],
-	"pine": [Color(0.86, 1.0, 0.78), 1.5, 0.4], "island": [Color(0.98, 1.05, 0.72), 1.4, 0.3],
-	"olive": [Color(0.95, 1.05, 0.72), 1.35, 0.22], "thicket": [Color(1.05, 1.0, 0.8), 1.35, 0.4],
+	"broadleaf": [Color(1.0, 1.08, 0.72), 1.9, 0.72], "fir": [Color(0.86, 1.0, 0.86), 1.5, 0.27],
+	"pine": [Color(0.86, 1.0, 0.78), 1.5, 0.19], "island": [Color(0.98, 1.05, 0.72), 1.4, 0.42],
+	"olive": [Color(0.95, 1.05, 0.72), 1.35, 0.14], "thicket": [Color(1.05, 1.0, 0.8), 1.35, 0.38],
 }
 
 var field: TerrainField
@@ -72,7 +72,7 @@ func _trees(kind: String, cells: Dictionary) -> void:
 	var far := Scans.leaves("trees/%s_far" % kind, spec[0], spec[1])
 	var shape := CylinderShape3D.new()
 	shape.radius = spec[2]
-	shape.height = 7.0
+	shape.height = 5.0 # model units, like the radius; each tree scales it
 	for cell in cells.values():
 		for lod in 3:
 			var mesh: Mesh = Scans.mesh("trees/" + kind, "LOD%d" % lod)
@@ -85,7 +85,8 @@ func _trees(kind: String, cells: Dictionary) -> void:
 		for xf: Transform3D in cell.items:
 			var hit := CollisionShape3D.new()
 			hit.shape = shape
-			hit.position = xf.origin + Vector3.UP * 3.2
+			var size := xf.basis.x.length()
+			hit.transform = Transform3D(Basis.from_scale(Vector3.ONE * size), xf.origin + Vector3.UP * 2.3 * size)
 			body.add_child(hit)
 			trunk_count += 1
 
@@ -150,12 +151,26 @@ func _litter(path: String, parts: Array, cells: Dictionary) -> void:
 func _build_grass(terrain: Terrain) -> void:
 	var tuft := SurfaceTool.new()
 	tuft.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var i := 0
-	for part in ["P8_LOD1", "P9_LOD1", "P10_LOD1"]:
-		var a := i * TAU / 3.0
-		var xf := Transform3D(Basis(Vector3.UP, a * 1.7).scaled(Vector3(1.7, 1.9, 1.7)), Vector3(cos(a), 0, sin(a)) * 0.15)
-		tuft.append_from(Scans.mesh("plants/grass", part), 0, xf)
-		i += 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	for blade in 15: # curved, tapering blades; opaque, so they cost no overdraw
+		var at := Vector3(rng.randf_range(-0.27, 0.27), 0, rng.randf_range(-0.27, 0.27))
+		var yaw := rng.randf() * TAU
+		var side := Vector3(cos(yaw), 0, sin(yaw)) * rng.randf_range(0.006, 0.011)
+		var lean := Vector3(-sin(yaw), 0, cos(yaw)) * rng.randf_range(0.05, 0.26)
+		var tall := rng.randf_range(0.16, 0.42)
+		var shade := rng.randf()
+		var ring := []
+		for k in 4:
+			var h := k / 3.0
+			var c := at + Vector3.UP * tall * (h - 0.18 * h * h) + lean * h * h
+			var w := side * (1.0 - h * h * 0.96)
+			ring.append([c - w, c + w, h])
+		for k in 3:
+			for v in [[k, 0], [k, 1], [k + 1, 1], [k, 0], [k + 1, 1], [k + 1, 0]]:
+				tuft.set_uv(Vector2(shade, ring[v[0]][2]))
+				tuft.set_normal((lean.normalized() * (0.3 + ring[v[0]][2]) + Vector3.UP).normalized())
+				tuft.add_vertex(ring[v[0]][v[1]])
 	var cards := SurfaceTool.new()
 	cards.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for a in [0.0, PI / 2]:
@@ -164,8 +179,8 @@ func _build_grass(terrain: Terrain) -> void:
 			cards.set_uv(Vector2(v[0] * 0.5 + 0.5, 1.0 - v[1]))
 			cards.set_normal(Vector3.UP)
 			cards.add_vertex(x * v[0] + Vector3.UP * v[1] * 0.72)
-	_grass_ring(terrain, tuft.commit(), "res://assets/plants/grass_blades.png", false, 0.5, 0.0, 15.0, 4)
-	_grass_ring(terrain, cards.commit(), "res://assets/plants/grass_far.png", true, 1.0, 13.0, 80.0, 6)
+	_grass_ring(terrain, tuft.commit(), "res://assets/plants/grass_blades.png", false, 0.36, 0.0, 14.0, 4)
+	_grass_ring(terrain, cards.commit(), "res://assets/plants/grass_far.png", true, 0.9, 12.0, 80.0, 6)
 
 
 func _grass_ring(terrain: Terrain, mesh: ArrayMesh, texture: String, card: bool, spacing: float, inner: float, outer: float, tiles: int) -> void:
@@ -242,7 +257,7 @@ func apply_preset(p: Dictionary) -> void:
 		ring.material.set_shader_parameter("density", p.grass)
 		if ring.card:
 			ring.material.set_shader_parameter("outer", minf(ring.outer, p.grass_distance))
-			ring.material.set_shader_parameter("inner", 13.0 if p.grass_blades else 0.0)
+			ring.material.set_shader_parameter("inner", 12.0 if p.grass_blades else 0.0)
 		else:
 			ring.root.visible = p.grass_blades
 

@@ -32,13 +32,13 @@ void fragment() {
 	ALPHA = clamp(t.a * (1.0 + max(lod, 0.0) * 0.16) - blur * (0.62 - fleck) * 0.95, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	t.rgb *= mix(1.0, 0.42 + 1.16 * fleck, blur); // lit and shaded leaves
-	vec3 c = t.rgb * gain * tint * mix(vec3(0.86, 0.95, 0.82), vec3(1.16, 1.06, 0.84), vary);
-	ALBEDO = c * mix(0.30, 1.0, occ) * mix(1.0, 0.82, wet);
+	vec3 c = t.rgb * gain * tint * mix(vec3(0.86, 0.95, 0.82), vec3(1.08, 1.02, 0.86), vary);
+	ALBEDO = c * mix(0.48, 1.0, occ) * mix(1.0, 0.82, wet);
 	AO = mix(0.45, 1.0, occ);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
 	ROUGHNESS = mix(0.62, 0.37, wet);
 	SPECULAR = 0.18;
-	BACKLIGHT = c * vec3(0.95, 1.05, 0.35) * occ * 0.85; // sun glowing through leaves
+	BACKLIGHT = c * vec3(0.72, 0.95, 0.30) * occ * 0.55; // sun glowing through leaves
 	if (plain > 0.5) { ALBEDO = vec3(0.13, 0.24, 0.08); BACKLIGHT = vec3(0.0); ROUGHNESS = 0.95; METALLIC = 0.0; SPECULAR = 0.2; }
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }
