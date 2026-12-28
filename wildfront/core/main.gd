@@ -19,6 +19,8 @@ var _settings: SettingsPanel
 var _edit_bar: Control
 var _fade := ColorRect.new()
 var _time := 0.0
+var _blur := ColorRect.new()
+var _grade := ColorRect.new()
 
 
 func _ready() -> void:
@@ -30,6 +32,7 @@ func _ready() -> void:
 	world.add_child(player)
 	rig.player = player
 	world.add_child(rig)
+	rig.stepped.connect(world.footfall)
 	camera.target = player
 	world.add_child(camera)
 	world.add_child(_menu_camera)
@@ -37,7 +40,9 @@ func _ready() -> void:
 	_menu_camera.far = 1400.0
 	_menu_camera.fov = 42.0
 
+	_build_lens()
 	var layer := CanvasLayer.new()
+	layer.layer = 2
 	add_child(layer)
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,11 +60,23 @@ func _ready() -> void:
 	show_menu()
 
 
+func _build_lens() -> void:
+	var lens := CanvasLayer.new()
+	add_child(lens)
+	for pair in [[_blur, "blur"], [_grade, "grade"]]:
+		var m := ShaderMaterial.new()
+		m.shader = load("res://world/shaders/%s.gdshader" % pair[1])
+		pair[0].material = m
+		pair[0].set_anchors_preset(Control.PRESET_FULL_RECT)
+		pair[0].mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lens.add_child(pair[0])
+
+
 func show_menu() -> void:
 	_set_mode(Mode.MENU)
 	player.position = world.spawn_point()
 	player.velocity = Vector3.ZERO
-	player.facing = -1.95
+	player.facing = -0.33
 	player.reset_physics_interpolation()
 	_fade_in()
 
@@ -68,6 +85,7 @@ func play() -> void:
 	_set_mode(Mode.PLAYING)
 	InputHub.yaw = player.facing
 	InputHub.pitch = -0.12
+	camera.snap()
 	_fade_in()
 
 
@@ -99,16 +117,21 @@ func _set_mode(next: Mode) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	world.vegetation.track(rig.global_position)
+	_grade.visible = world.stage >= World.Stage.FILM
+	_blur.visible = mode == Mode.PLAYING and Graphics.active >= 2 and camera.swing.length() > 0.004
+	if _blur.visible: # copying the screen costs time, so only while it shows
+		_blur.material.set_shader_parameter("swing", camera.swing)
+	world.track(get_viewport().get_camera_3d().global_position, rig.global_position)
 	if mode == Mode.MENU:
 		# Slow drift that keeps the survivor on the right and the lake behind.
 		var focus := world.spawn_point() + Vector3(0, 1.25, 0)
-		var a := 2.62 + sin(_time * 0.11) * 0.07
-		_menu_camera.position = focus + Vector3(sin(a) * -4.4, 0.35 + sin(_time * 0.17) * 0.06, cos(a) * 4.4)
+		var a := 0.12 + sin(_time * 0.11) * 0.05
+		_menu_camera.position = focus + Vector3(sin(a) * 5.2, 0.15 + sin(_time * 0.17) * 0.05, cos(a) * 5.2)
 		var floor_y := world.field.height(_menu_camera.position.x, _menu_camera.position.z) + 0.5
 		_menu_camera.position.y = maxf(_menu_camera.position.y, floor_y)
 		_menu_camera.look_at(focus)
-		_menu_camera.rotate_object_local(Vector3.UP, 0.27)
+		_menu_camera.rotate_object_local(Vector3.UP, 0.24)
+		_menu_camera.rotate_object_local(Vector3.RIGHT, 0.07)
 
 
 func _notification(what: int) -> void:

@@ -1,59 +1,64 @@
 class_name Terrain
 extends Node3D
-## Chunked terrain with two geometric LODs. Skirts hide the seams between them.
+## A few shared grid meshes displaced on the GPU, with three distance LODs.
 
-const CHUNK := 32 # cells per side
+const CHUNK := 32 # cells per side (64 m)
 
 var field: TerrainField
 var material := ShaderMaterial.new()
+var height_map: ImageTexture
+var normal_map: Texture2D = preload("res://assets/world/normal.png")
+var cover_map: Texture2D = preload("res://assets/world/cover.png")
 
 
 func build(source: TerrainField) -> void:
 	field = source
+	var side := TerrainField.CELLS + 1
+	var image := Image.create_from_data(side, side, false, Image.FORMAT_RF, field.heights.to_byte_array())
+	height_map = ImageTexture.create_from_image(image)
 	material.shader = preload("res://world/shaders/terrain.gdshader")
-	material.set_shader_parameter("ground_albedo", preload("res://assets/textures/ground037_alb_ht.png"))
-	material.set_shader_parameter("ground_normal", preload("res://assets/textures/ground037_nrm_rgh.png"))
-	material.set_shader_parameter("rock_albedo", preload("res://assets/textures/rock023_alb_ht.png"))
-	material.set_shader_parameter("rock_normal", preload("res://assets/textures/rock023_nrm_rgh.png"))
-	material.set_shader_parameter("water_level", TerrainField.WATER)
-	var body := StaticBody3D.new()
-	body.collision_layer = 1
-	body.collision_mask = 0
-	add_child(body)
+	material.set_shader_parameter("height_map", height_map)
+	material.set_shader_parameter("normal_map", normal_map)
+	material.set_shader_parameter("cover_map", cover_map)
+	for id in ["grass", "forest", "mud", "strata", "rock"]:
+		material.set_shader_parameter(id + "_c", load("res://assets/ground/%s_c.jpg" % id))
+	for id in ["grass", "forest", "mud", "strata", "rock"]:
+		material.set_shader_parameter(id + "_n", load("res://assets/ground/%s_n.png" % id))
+	var lods := [[_grid(1), 0.0, 150.0], [_grid(2), 150.0, 330.0], [_grid(4), 330.0, 0.0]]
 	for cz in range(0, TerrainField.CELLS, CHUNK):
 		for cx in range(0, TerrainField.CELLS, CHUNK):
-			_chunk(cx, cz, 1, 0.0, 150.0)
-			_chunk(cx, cz, 4, 150.0, 0.0)
-			body.add_child(_collision(cx, cz))
+			var low := INF
+			var high := -INF
+			for z in range(cz, cz + CHUNK + 1, 2):
+				for x in range(cx, cx + CHUNK + 1, 2):
+					low = minf(low, field.at_index(x, z))
+					high = maxf(high, field.at_index(x, z))
+			for lod in lods:
+				var node := MeshInstance3D.new()
+				node.mesh = lod[0]
+				node.position = Vector3((cx + CHUNK / 2.0) * TerrainField.STEP - TerrainField.HALF, 0,
+						(cz + CHUNK / 2.0) * TerrainField.STEP - TerrainField.HALF)
+				node.material_override = material
+				var half := CHUNK * TerrainField.STEP / 2.0
+				node.custom_aabb = AABB(Vector3(-half, low - 5, -half), Vector3(half * 2, high - low + 8, half * 2))
+				node.visibility_range_begin = lod[1]
+				node.visibility_range_end = lod[2]
+				node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+				add_child(node)
+	_collision()
 
 
-func _chunk(cx: int, cz: int, stride: int, begin: float, end: float) -> void:
-	var node := MeshInstance3D.new()
-	node.position = Vector3((cx + CHUNK / 2.0) * TerrainField.STEP - TerrainField.HALF, 0,
-			(cz + CHUNK / 2.0) * TerrainField.STEP - TerrainField.HALF)
-	node.mesh = _mesh(cx, cz, stride, node.position)
-	node.material_override = material
-	node.visibility_range_begin = begin
-	node.visibility_range_end = end
-	node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	add_child(node)
-
-
-func _mesh(cx: int, cz: int, stride: int, origin: Vector3) -> ArrayMesh:
+## Flat grid; UV2.x marks the skirt that hides cracks between LODs.
+func _grid(stride: int) -> ArrayMesh:
 	var n := CHUNK / stride
 	var verts := PackedVector3Array()
-	var normals := PackedVector3Array()
+	var skirt := PackedVector2Array()
 	var index := PackedInt32Array()
 	for z in range(-1, n + 2):
 		for x in range(-1, n + 2):
-			var gx := cx + clampi(x, 0, n) * stride
-			var gz := cz + clampi(z, 0, n) * stride
-			var skirt := x < 0 or z < 0 or x > n or z > n
-			var h := field.at_index(gx, gz)
-			verts.append(Vector3(gx * TerrainField.STEP - TerrainField.HALF - origin.x, h - (3.0 if skirt else 0.0),
-					gz * TerrainField.STEP - TerrainField.HALF - origin.z))
-			normals.append(Vector3(field.at_index(gx - 1, gz) - field.at_index(gx + 1, gz), TerrainField.STEP * 2.0,
-					field.at_index(gx, gz - 1) - field.at_index(gx, gz + 1)).normalized())
+			verts.append(Vector3((clampi(x, 0, n) * stride - CHUNK / 2.0) * TerrainField.STEP, 0,
+					(clampi(z, 0, n) * stride - CHUNK / 2.0) * TerrainField.STEP))
+			skirt.append(Vector2(1.0 if x < 0 or z < 0 or x > n or z > n else 0.0, 0))
 	var row := n + 3
 	for z in n + 2:
 		for x in n + 2:
@@ -62,24 +67,26 @@ func _mesh(cx: int, cz: int, stride: int, origin: Vector3) -> ArrayMesh:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
-	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV2] = skirt
 	arrays[Mesh.ARRAY_INDEX] = index
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
 
 
-func _collision(cx: int, cz: int) -> CollisionShape3D:
-	var faces := PackedVector3Array()
-	var point := func(x: int, z: int) -> Vector3:
-		return Vector3(x * TerrainField.STEP - TerrainField.HALF, field.at_index(x, z), z * TerrainField.STEP - TerrainField.HALF)
-	for z in range(cz, cz + CHUNK):
-		for x in range(cx, cx + CHUNK):
-			var b: Vector3 = point.call(x + 1, z)
-			var c: Vector3 = point.call(x, z + 1)
-			faces.append_array([point.call(x, z), b, c, b, point.call(x + 1, z + 1), c])
-	var shape := ConcavePolygonShape3D.new()
-	shape.set_faces(faces)
+func _collision() -> void:
+	var shape := HeightMapShape3D.new()
+	shape.map_width = TerrainField.CELLS + 1
+	shape.map_depth = TerrainField.CELLS + 1
+	var data := field.heights.duplicate()
+	for i in data.size():
+		data[i] /= TerrainField.STEP # the shape is scaled up uniformly
+	shape.map_data = data
 	var node := CollisionShape3D.new()
 	node.shape = shape
-	return node
+	node.scale = Vector3.ONE * TerrainField.STEP
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.add_child(node)
+	add_child(body)

@@ -1,12 +1,16 @@
 shader_type spatial;
-// World-projected rock/concrete with moss gathering on upward faces.
-uniform sampler2D albedo_map : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D normal_map : hint_normal, filter_linear_mipmap, repeat_enable;
+render_mode diffuse_burley, specular_schlick_ggx;
+#include "look.gdshaderinc"
+
+// World-projected building material: grime runs down walls, moss sits on ledges.
+uniform sampler2D color_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D detail_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D moss_map : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D grime_map : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 tint : source_color = vec3(1.0);
-uniform float saturation = 1.0;
 uniform float tiling = 0.3;
 uniform float moss = 0.6;
+uniform float metal = 0.0;
 varying vec3 wp;
 varying vec3 wn;
 
@@ -17,18 +21,24 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(wn);
-	vec3 w = pow(abs(n), vec3(5.0)); w /= w.x + w.y + w.z;
-	vec4 a = texture(albedo_map, wp.zy * tiling) * w.x + texture(albedo_map, wp.xz * tiling) * w.y + texture(albedo_map, wp.xy * tiling) * w.z;
-	vec4 nr = texture(normal_map, wp.zy * tiling) * w.x + texture(normal_map, wp.xz * tiling) * w.y + texture(normal_map, wp.xy * tiling) * w.z;
-	vec3 col = mix(vec3(dot(a.rgb, vec3(0.3, 0.6, 0.1))), a.rgb, saturation) * tint;
-	float streak = texture(albedo_map, vec2((wp.x + wp.z) * 0.35, wp.y * 0.03)).a;
-	col *= mix(1.0, 0.55 + 0.6 * streak, 1.0 - w.y);
-	float m = smoothstep(0.35, 0.75, n.y * 0.7 + (1.0 - a.a) * 0.35 + streak * 0.25) * moss;
-	col = mix(col, texture(moss_map, wp.xz * 0.35).rgb * vec3(0.55, 0.72, 0.34), m);
-	vec3 t = nr.rgb * 2.0 - 1.0;
-	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n + (vec3(t.x, t.y, t.x)) * 0.45), 0.0)).xyz);
-	ALBEDO = col;
-	ROUGHNESS = mix(clamp(nr.a, 0.45, 1.0), 0.95, m);
-	SPECULAR = 0.3;
-	AO = mix(0.6, 1.0, a.a);
+	vec3 a = abs(n);
+	vec2 uv = a.y > max(a.x, a.z) ? wp.xz : (a.x > a.z ? vec2(wp.z, -wp.y) : vec2(wp.x, -wp.y));
+	vec3 c = texture(color_map, uv * tiling).rgb * tint;
+	vec3 d = texture(detail_map, uv * tiling).rgb;
+	float wall = 1.0 - smoothstep(0.4, 0.8, a.y);
+	float run = texture(grime_map, vec2(uv.x * 0.22, wp.y * 0.035)).r;
+	c *= mix(1.0, 0.42 + 0.95 * run, wall * 0.85);
+	float blot = texture(grime_map, wp.xz * 0.06 + wp.y * 0.05).g;
+	float m = clamp(smoothstep(0.35, 0.8, n.y * 0.75 + blot * 0.8 - 0.1) + wall * smoothstep(0.50, 0.66, blot + run * 0.25) * 0.7, 0.0, 1.0) * moss;
+	c = mix(c, texture(moss_map, uv * 0.42).rgb * vec3(0.46, 0.66, 0.26), m);
+	vec3 tx = a.x > a.z ? vec3(0, 0, 1) : vec3(1, 0, 0);
+	vec2 t = (d.xy * 2.0 - 1.0);
+	vec3 bump = a.y > max(a.x, a.z) ? vec3(t.x, 0.0, -t.y) : tx * t.x + vec3(0.0, t.y, 0.0);
+	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n + bump), 0.0)).xyz);
+	ALBEDO = c * mix(1.0, 0.66, wet);
+	ROUGHNESS = mix(d.b, 0.95, m) * mix(1.0, 0.6, wet);
+	METALLIC = metal * (1.0 - m);
+	SPECULAR = 0.35;
+	if (plain > 0.5) { ALBEDO = tint * vec3(0.42, 0.41, 0.39); NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz); ROUGHNESS = 0.95; METALLIC = 0.0; SPECULAR = 0.2; }
+	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

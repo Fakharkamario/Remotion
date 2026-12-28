@@ -7,17 +7,17 @@ signal preset_applied(preset: Dictionary)
 const NAMES: Array[String] = ["Low", "Medium", "High", "Ultra"]
 const PRESETS: Array[Dictionary] = [
 	{"scale": 0.6, "msaa": Viewport.MSAA_DISABLED, "shadows": false, "shadow_size": 1024,
-		"shadow_distance": 30.0, "splits": 0, "grass": 0.25, "grass_distance": 28.0,
-		"tree_distance": 160.0, "tree_lod": 24.0, "glow": false, "detail": false, "lod_threshold": 4.0},
+		"shadow_distance": 30.0, "splits": 0, "grass": 0.3, "grass_distance": 34.0, "grass_blades": false, "under_distance": 20.0,
+		"tree_distance": 420.0, "tree_lod": 26.0, "glow": false, "detail": false, "lod_threshold": 4.0},
 	{"scale": 0.75, "msaa": Viewport.MSAA_DISABLED, "shadows": true, "shadow_size": 2048,
-		"shadow_distance": 45.0, "splits": 0, "grass": 0.5, "grass_distance": 42.0,
-		"tree_distance": 260.0, "tree_lod": 40.0, "glow": false, "detail": true, "lod_threshold": 2.0},
+		"shadow_distance": 45.0, "splits": 0, "grass": 0.55, "grass_distance": 48.0, "grass_blades": false, "under_distance": 30.0,
+		"tree_distance": 600.0, "tree_lod": 42.0, "glow": true, "detail": true, "lod_threshold": 2.0},
 	{"scale": 0.9, "msaa": Viewport.MSAA_2X, "shadows": true, "shadow_size": 2048,
-		"shadow_distance": 80.0, "splits": 1, "grass": 0.8, "grass_distance": 60.0,
-		"tree_distance": 420.0, "tree_lod": 60.0, "glow": true, "detail": true, "lod_threshold": 1.0},
+		"shadow_distance": 85.0, "splits": 1, "grass": 0.85, "grass_distance": 68.0, "grass_blades": true, "under_distance": 45.0,
+		"tree_distance": 1100.0, "tree_lod": 62.0, "glow": true, "detail": true, "lod_threshold": 1.0},
 	{"scale": 1.0, "msaa": Viewport.MSAA_4X, "shadows": true, "shadow_size": 4096,
-		"shadow_distance": 130.0, "splits": 2, "grass": 1.0, "grass_distance": 80.0,
-		"tree_distance": 700.0, "tree_lod": 90.0, "glow": true, "detail": true, "lod_threshold": 1.0},
+		"shadow_distance": 140.0, "splits": 2, "grass": 1.0, "grass_distance": 80.0, "grass_blades": true, "under_distance": 60.0,
+		"tree_distance": 1600.0, "tree_lod": 85.0, "glow": true, "detail": true, "lod_threshold": 1.0},
 ]
 const MIN_SCALE_FACTOR := 0.6
 

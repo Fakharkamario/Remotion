@@ -9,18 +9,25 @@ var checks := 0
 
 
 func _ready() -> void:
-	Settings.path = "user://test_settings.json"
+	Settings.path = "user://test_settings_%d.json" % OS.get_process_id()
 	_clean()
 	Settings.reload()
 	main = Main.new()
 	add_child(main)
 	p = main.player
 	await _frames(5)
-	await _storage()
-	_protocol()
-	_presets()
-	await _movement()
-	await _touch()
+	# Parts can run side by side:  ... run.tscn -- basics | movement | touch
+	var part: String = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args() else ""
+	if part in ["", "basics"]:
+		await _storage()
+		_protocol()
+		_presets()
+		_placement()
+		_weather()
+	if part in ["", "movement"]:
+		await _movement()
+	if part in ["", "touch"]:
+		await _touch()
 	_clean()
 	print("%d checks, %d failed" % [checks, failures])
 	get_tree().quit(1 if failures else 0)
@@ -103,9 +110,9 @@ func _presets() -> void:
 	var scales: Array[float] = []
 	for i in 4:
 		Settings.set_value("graphics_preset", i)
-		grass.append(main.world.vegetation.visible_grass())
+		grass.append(main.world.vegetation.visible_undergrowth())
 		scales.append(get_viewport().scaling_3d_scale)
-		check(main.world._sun.shadow_enabled == (i > 0), "%s: shadows %s" % [Graphics.NAMES[i], "on" if i else "off"])
+		check(main.world.sun.shadow_enabled == (i > 0), "%s: shadows %s" % [Graphics.NAMES[i], "on" if i else "off"])
 	check(grass[0] < grass[1] and grass[1] < grass[2] and grass[2] < grass[3], "grass density rises: %s" % [grass])
 	check(scales[0] < scales[1] and scales[1] < scales[2] and scales[2] < scales[3], "render scale rises: %s" % [scales])
 	Settings.set_value("battery_saver", true)
@@ -147,7 +154,7 @@ func _movement() -> void:
 	await _drive(38, Vector2.ZERO)
 	check(p.state == Player.State.GROUND and p.position.distance_to(start) > 2.5, "dodge covers %.1f m" % p.position.distance_to(start))
 
-	var ruins := Vector3(TerrainField.RUINS.x, TerrainField.RUINS_HEIGHT, TerrainField.RUINS.y)
+	var ruins := _obstacle_course()
 	await _place(ruins + Vector3(-5.6, 0.3, 6.6)) # inside, facing the low south wall
 	await _drive(20, Vector2(0, 1), 0, PI)
 	check(p.position.z < ruins.z + 8.0, "a low wall blocks walking")
@@ -162,7 +169,7 @@ func _movement() -> void:
 	await _drive(110, Vector2(0, 1), PlayerCommand.CROUCH)
 	await _place_check_gap(ruins)
 
-	await _place(Vector3(TerrainField.LAKE.x, 0.5, TerrainField.LAKE.y))
+	await _place(Vector3(main.world.field.lake.x, 0.5, main.world.field.lake.y))
 	await _drive(90, Vector2.ZERO)
 	check(p.state == Player.State.SWIM, "swims in the lake")
 	check(absf(p.position.y + Player.SWIM_DEPTH) < 0.3, "floats with the head above water (feet %.2f)" % p.position.y)
@@ -202,6 +209,7 @@ func _slide(index: int, at: Vector2, relative: Vector2) -> void:
 
 func _touch() -> void:
 	print("Touch")
+	main.play()
 	main.touch.visible = true
 	await _place(main.world.spawn_point())
 	p.controlled = true
@@ -239,3 +247,69 @@ func _touch() -> void:
 	check(t.button_position("jump").distance_to(s * 0.5) < 2.0, "buttons can be moved")
 	t.reset_layout()
 	check(t.button_position("jump").distance_to(s * TouchControls.BUTTONS.jump[0]) < 1.0, "and reset")
+
+
+## Fixed geometry high above the map, so movement rules are tested apart from
+## level design.
+func _obstacle_course() -> Vector3:
+	var at := Vector3(0, 150, 0)
+	var kit := Kit.new(1)
+	var skin := StandardMaterial3D.new()
+	kit.block(skin, Vector3(0, -0.5, 0), Vector3(40, 1, 40))
+	kit.block(skin, Vector3(-5.6, 0.5, 8.2), Vector3(6, 1.0, 0.35)) # vaultable wall
+	kit.block(skin, Vector3(-3.0, 2.0, 0.2), Vector3(4, 1.3, 1.5)) # crouch gap below 1.35 m
+	var node := kit.finish()
+	node.position = at
+	main.world.add_child(node)
+	return at
+
+
+func _placement() -> void:
+	print("Planting")
+	var f := main.world.field
+	var data := FileAccess.get_file_as_bytes(TerrainField.DIR + "instances.bin").to_float32_array()
+	var trees := PackedVector2Array()
+	var grid := {}
+	var models := 0
+	var offset := 0
+	for kind in f.info.counts:
+		var n := int(f.info.counts[kind])
+		if Vegetation.TREES.has(kind):
+			models += 1
+			for i in n:
+				trees.append(Vector2(data[(offset + i) * 7], data[(offset + i) * 7 + 2]))
+		offset += n
+	check(offset * 7 == data.size(), "placement file matches its index")
+	check(models == 6 and trees.size() > 5000, "%d trees from %d models" % [trees.size(), models])
+	var closest := INF
+	for t in trees:
+		var c := Vector2i(floori(t.x / 5), floori(t.y / 5))
+		for x in range(-1, 2):
+			for y in range(-1, 2):
+				for o: Vector2 in grid.get(c + Vector2i(x, y), []):
+					closest = minf(closest, t.distance_to(o))
+		grid.get_or_add(c, []).append(t)
+	check(closest > 4.4, "no two trees closer than %.2f m" % closest)
+	var clear := INF
+	for line in f.info.trails:
+		for p2 in line:
+			var c := Vector2i(floori(p2[0] / 5), floori(p2[1] / 5))
+			for x in range(-1, 2):
+				for y in range(-1, 2):
+					for o: Vector2 in grid.get(c + Vector2i(x, y), []):
+						clear = minf(clear, o.distance_to(Vector2(p2[0], p2[1])))
+	check(clear > 2.5, "trails stay clear of trunks (%.1f m)" % clear)
+
+
+func _weather() -> void:
+	print("Weather and stages")
+	var w := main.world
+	w.weather_runs = false
+	w.set_weather(World.Weather.STORM, true)
+	check(w._rain.visible and w.rain == 1.0, "storm rains")
+	for stage in [World.Stage.PLAIN, World.Stage.TEXTURES, World.Stage.SKY]:
+		w.set_stage(stage)
+		check(not w._rain.visible and not w._env.glow_enabled and w.vegetation.visible == (stage >= World.Stage.FOREST), "stage %d shows nothing from later stages" % stage)
+	w.set_stage(World.Stage.FILM)
+	w.set_weather(World.Weather.CLEAR, true)
+	check(not w._rain.visible, "clear weather is dry")
