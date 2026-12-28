@@ -127,6 +127,7 @@ func open_world(map: String) -> void:
 	player.vitals.died.connect(func(_by: Object, _part: String) -> void: _fallen = 0.0)
 	hud.friends = session.bodies
 	hud.names = session.names
+	hud.session = session
 	hud.follow(player, hunts, camera.camera)
 	hud.map_texture = load(world.field.dir + "map.png")
 
@@ -191,6 +192,8 @@ func hunt(id: String, map := "") -> void:
 ## Where a hunter starts. After a fall they come back near the fight, not on the summit.
 func _approach(id: String, again := false, seat := 1) -> Array:
 	var info: Dictionary = Hunts.LIST[id]
+	if info.has("duel"):
+		return session.spot(seat)
 	if info.place == "" or (world.field.snowy and not again):
 		return [world.field.spawn + _seat(seat), spawn_yaw()]
 	var goal: Vector3 = world.field.places[info.place].at
@@ -227,7 +230,6 @@ func _put(at: Vector3, yaw: float, revive: bool) -> void:
 func _on_finished(won: bool, reward: Dictionary) -> void:
 	if session.role == Session.Role.HOST:
 		session.finish(won)
-		_table = session.table()
 	await get_tree().create_timer(2.5).timeout
 	if mode != Mode.PLAYING:
 		return
@@ -239,24 +241,31 @@ func _show_results(won: bool, reward: Dictionary) -> void:
 	var column: VBoxContainer = _results.get_meta("column")
 	for c in column.get_children():
 		c.queue_free()
-	column.add_child(UiTheme.label("Hunt complete" if won else "The hunt is over", 60))
-	column.add_child(UiTheme.label(hunts.info.title, 26, UiTheme.ACCENT))
+	var duel: bool = hunts.info.has("duel")
+	if duel:
+		column.add_child(UiTheme.label("You win!" if won else "%s wins" % (_table[0][0] if _table.size() else "Nobody"), 60, UiTheme.ACCENT if won else UiTheme.TEXT))
+		column.add_child(UiTheme.label("%s   ·   %s" % [hunts.info.title, TerrainField.MAPS[world.map].title], 24, UiTheme.MUTED))
+	else:
+		column.add_child(UiTheme.label("Hunt complete" if won else "The hunt is over", 60))
+		column.add_child(UiTheme.label(hunts.info.title, 26, UiTheme.ACCENT))
 	column.add_child(_gap(14))
-	column.add_child(UiTheme.label("Time   %d:%02d" % [int(reward.time) / 60, int(reward.time) % 60] + ("     new best" if reward.record else ""), 24))
-	column.add_child(UiTheme.label("Machines felled   %d" % reward.kills, 24))
+	if duel:
+		for i in _table.size():
+			var row: Array = _table[i]
+			column.add_child(UiTheme.label("%d     %s     %d felled   ·   fell %d×   ·   %d damage" % [i + 1, row[0], row[2], row[3], row[1]], 26, Session.bright(row[4])))
+		column.add_child(_gap(8))
+	else:
+		column.add_child(UiTheme.label("Time   %d:%02d" % [int(reward.time) / 60, int(reward.time) % 60] + ("     new best" if reward.record else ""), 24))
+		column.add_child(UiTheme.label("Machines felled   %d" % reward.kills, 24))
 	column.add_child(UiTheme.label("Experience   +%d" % reward.xp, 24))
 	column.add_child(UiTheme.label(("Level up!   " if reward.rose else "") + "Hunter level %d" % reward.level, 24, UiTheme.ACCENT if reward.rose else UiTheme.TEXT))
-	if session.on():
-		column.add_child(_gap(8))
-		for row in _table:
-			column.add_child(UiTheme.label("%s     %d damage   ·   %d felled   ·   fell %d×" % row, 21, UiTheme.MUTED))
 	column.add_child(_gap(20))
 	var again := hunts.id
 	if session.guest():
-		column.add_child(UiTheme.label("Waiting for the host to choose the next hunt…", 21, UiTheme.ACCENT))
+		column.add_child(UiTheme.label("Waiting for the host to start again…", 21, UiTheme.ACCENT))
 	else:
-		column.add_child(UiTheme.button("Hunt again", func() -> void: hunt(again, world.map)))
-		column.add_child(UiTheme.button("Choose another hunt", lobby.open_room if session.on() else open_hunts))
+		column.add_child(UiTheme.button("Play again" if duel else "Hunt again", func() -> void: hunt(again, world.map)))
+		column.add_child(UiTheme.button("Back to the room" if session.on() else "Choose another hunt", lobby.open_room if session.on() else open_hunts))
 	column.add_child(UiTheme.button("Leave to menu", show_menu))
 
 
@@ -429,6 +438,7 @@ func _set_mode(next: Mode) -> void:
 	lobby.visible = false
 	hud.visible = mode == Mode.PLAYING
 	Engine.time_scale = 1.0
+	touch.duel = session.dueling()
 	touch.visible = mode == Mode.PLAYING and uses_touch()
 	(_menu_camera if mode == Mode.MENU else camera.camera).make_current()
 	if DisplayServer.get_name() != "headless":
@@ -499,8 +509,8 @@ func _build_menu() -> Control:
 	column.add_child(UiTheme.label("The world grew back. So did its hunters.", 22, UiTheme.MUTED))
 	column.add_child(_gap(26))
 	column.add_child(UiTheme.button("Hunt", open_hunts))
-	column.add_child(UiTheme.button("Host Local Game", func() -> void: lobby.open_host()))
-	column.add_child(UiTheme.button("Join Local Game", func() -> void: lobby.open_join()))
+	column.add_child(UiTheme.button("Fight Friends: Host", func() -> void: lobby.open_host()))
+	column.add_child(UiTheme.button("Fight Friends: Join", func() -> void: lobby.open_join()))
 	column.add_child(UiTheme.button("Settings", open_settings))
 	column.add_child(UiTheme.button("Exit", func() -> void:
 		Settings.save()

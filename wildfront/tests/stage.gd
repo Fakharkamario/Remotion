@@ -143,3 +143,124 @@ func roar() -> void:
 	beast._enter(Machine.State.WINDUP)
 	beast.move = "slam"
 	await _ticks(44)
+
+
+## Three hunters and a ravager, posed as a guest would see them.
+func friends() -> void:
+	await _begin(_arena(), 2.2, 0.0)
+	beast = _spawn("ravager", 15.0, 0.5)
+	beast.target = main.player
+	beast._enter(Machine.State.WINDUP)
+	beast.move = "slam"
+	var s := main.session
+	s.roster = {1: {"name": "You"}, 2: {"name": "Ada"}, 3: {"name": "Bo"}}
+	var b := Basis(Vector3.UP, InputHub.yaw)
+	for id in [2, 3]:
+		var p := Player.new()
+		p.position = main.world.field.ground(_arena() + Vector2((b * Vector3(-3.4 if id == 2 else 3.6, 0, -4.5 if id == 2 else -7.0)).x, (b * Vector3(-3.4 if id == 2 else 3.6, 0, -4.5 if id == 2 else -7.0)).z))
+		p.facing = InputHub.yaw
+		s._dress(id, p)
+		p.command.yaw = InputHub.yaw
+	for i in 44:
+		await _ticks(1)
+		for id in [2, 3]:
+			var c := PlayerCommand.new()
+			c.tick = i
+			c.yaw = InputHub.yaw + (0.25 if id == 3 else -0.15)
+			c.buttons = (PlayerCommand.AIM | PlayerCommand.FIRE) if id == 2 else (PlayerCommand.MELEE if i > 34 and i < 38 else 0)
+			c.move = Vector2(0, 1) if id == 3 else Vector2.ZERO
+			s.bodies[id].simulate(c, 1.0 / 60.0)
+
+
+func quake() -> void:
+	await roar()
+	beast._enter(Machine.State.ATTACK)
+	await _ticks(38)
+
+
+func room() -> void:
+	main.show_menu()
+	main.session.host("Snow night", 4)
+	main.session.roster[2] = {"name": "Ada", "ping": 12, "here": true}
+	main.session.roster[3] = {"name": "Bo", "ping": 31, "here": true}
+	main.lobby.open_room()
+	main._fade.visible = false
+	await _ticks(3)
+
+
+## Friends against friends: one rival drawing a bow, one cloaked and caught by a scan.
+func duel() -> void:
+	var s := main.session
+	s.host("Snow night", 4)
+	s.roster = {1: {"name": "You", "ping": 0, "here": true}, 2: {"name": "Ada", "ping": 12, "here": true}, 3: {"name": "Bo", "ping": 31, "here": true}}
+	await main.hunt("duel", main.world.map)
+	main._fade.visible = false
+	for i in 3:
+		s.score[i + 1] = {"damage": 0.0, "felled": [4, 6, 3][i], "falls": 2}
+	main._place([_arena(), 2.2], true)
+	main.player.ward = 0.0
+	InputHub.pitch = 0.0
+	var b := Basis(Vector3.UP, 2.2)
+	for id in [2, 3]:
+		var off := b * (Vector3(1.0, 0, -11.0) if id == 2 else Vector3(-3.2, 0, -8.0))
+		var p := Player.new()
+		p.position = main.world.field.ground(_arena() + Vector2(off.x, off.z))
+		p.facing = 2.2 + PI
+		s._dress(id, p)
+		if id == 3:
+			p.cloak = 8.0
+	s.caches[0].node.global_position = main.world.field.ground(_arena() + Vector2((b * Vector3(4.5, 0, -7.0)).x, (b * Vector3(4.5, 0, -7.0)).z))
+	s.caches[0].at = s.caches[0].node.global_position
+	for i in 60:
+		await _ticks(1)
+		for id in [2, 3]:
+			var c := PlayerCommand.new()
+			c.tick = i
+			c.yaw = 2.2 + PI
+			c.buttons = PlayerCommand.AIM | PlayerCommand.FIRE if id == 2 else 0
+			s.bodies[id].simulate(c, 1.0 / 60.0)
+	main.hud.revealed[3] = main.hud._time + 9.0
+
+
+func results() -> void:
+	await duel()
+	for i in 3:
+		main.session.score[i + 1] = {"damage": [812.0, 640.0, 415.0][i], "felled": [10, 7, 4][i], "falls": [5, 8, 9][i]}
+	main.session._settle()
+	main._show_results(true, {"xp": 400, "time": 300.0, "kills": 0, "wave": 0, "record": false, "level": 2, "rose": true})
+	await _ticks(2)
+
+
+func menu() -> void:
+	main.show_menu()
+	main._fade.visible = false
+	await _ticks(10)
+
+
+func hunts() -> void:
+	main.open_hunts()
+	await _ticks(3)
+
+
+func _draw_some(n: int) -> void:
+	get_viewport().disable_3d = false
+	for i in n:
+		await RenderingServer.frame_post_draw
+
+
+## The hunter's own cloak, and the same hunter once it is off again.
+func cloak() -> void:
+	await _begin(_arena(), 2.2, 0.0)
+	await _draw_some(3)
+	main.player.cloak = 30.0
+	await _ticks(4)
+
+
+func uncloak() -> void:
+	await cloak()
+	await _draw_some(3)
+	print("taking it off")
+	main.player.unveil()
+	await _ticks(4)
+	await _draw_some(3)
+	print("off")

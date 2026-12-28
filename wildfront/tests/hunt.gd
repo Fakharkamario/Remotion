@@ -1,6 +1,6 @@
 extends Node
 ## Combat checks and a bot that plays whole hunts through the same commands a
-## person sends.   godot --headless --fixed-fps 60 res://tests/hunt.tscn -- moves | weapons | bot HUNT [seconds]
+## person sends.   godot --headless --fixed-fps 60 res://tests/hunt.tscn -- moves | weapons | duel | bot HUNT [seconds]
 
 var main: Main
 var p: Player
@@ -21,6 +21,8 @@ func _ready() -> void:
 			await _moves()
 		"weapons":
 			await _weapons()
+		"duel":
+			await _duel()
 		"bot":
 			await _bot(args[1], float(args[2]) if args.size() > 2 else 240.0)
 	for f in [Settings.path, main.hunts._path]:
@@ -327,3 +329,89 @@ func _bot(id: String, limit: float) -> void:
 	check(worst < 2.6, "machines keep to the ground (%.1f m at most, mid-leap)" % worst)
 	if ended.size():
 		print("  reward ", ended[0][1])
+
+
+## Two hunters in one world, judged as a host would.
+func _duel() -> void:
+	print("Hunter against hunter")
+	await _arena("summit", "clearing")
+	var c := main.combat
+	c.duel = true
+	p.dueling = true
+	var foe := Player.new()
+	foe.controlled = false
+	foe.dueling = true
+	foe.position = p.position + Vector3(0, 0, -18)
+	main.world.add_child(foe)
+	c.enlist(foe)
+	var calm := PlayerCommand.new()
+	for i in 30:
+		await step()
+		foe.simulate(calm, 1.0 / 60.0)
+	var seen := []
+	p.arms.struck.connect(func(at: Vector3, amount: float, critical: bool, killed: bool) -> void: seen.append([at, amount, critical, killed]))
+	await _shoot(foe.global_position + Vector3.UP * 1.0)
+	check(seen.size() == 1 and absf(seen[0][1] - 34.0) < 1.0 and foe.vitals.health < 67.0, "a full draw to the body costs %.0f" % (100.0 - foe.vitals.health))
+	foe.vitals.revive()
+	seen.clear()
+	await _shoot(foe.global_position + Vector3.UP * (foe.height() - 0.16))
+	check(seen.size() == 1 and seen[0][2] and seen[0][1] > 60.0, "a headshot costs %.0f" % (seen[0][1] if seen else 0.0))
+	for pair in [["frost", 2], ["burn", 3], ["shock", 4], ["", 5]]:
+		foe.vitals.revive()
+		foe.state = Player.State.GROUND
+		await step(Vector2.ZERO, 0, 0.0, 0.0, pair[1])
+		await steps(20)
+		await _shoot(foe.global_position + Vector3.UP * 1.0)
+		var took: bool = {"frost": foe.chill > 0.0, "burn": foe.burning > 0.0}.get(pair[0], foe.state == Player.State.KNOCK)
+		check(took, "%s arrows leave their mark" % ("breaker" if pair[0] == "" else pair[0]))
+		foe.chill = 0.0
+		foe.burning = 0.0
+	foe.state = Player.State.GROUND
+	foe.position = p.position + Vector3(0, 0, -1.7)
+	foe.vitals.revive()
+	seen.clear()
+	for i in 34:
+		await step(Vector2.ZERO, PlayerCommand.MELEE if i < 2 else 0)
+	check(seen.size() == 1 and foe.vitals.health < 85.0, "the spear costs %.0f" % (100.0 - foe.vitals.health))
+	foe.vitals.revive()
+	foe.position = p.position + Vector3(2.0, 0, 0)
+	p.position.y += 9.0
+	p.state = Player.State.AIR
+	await steps(8)
+	await step(Vector2.ZERO, PlayerCommand.MELEE)
+	await steps(60)
+	check(foe.vitals.health < 80.0, "a plunge beside them costs %.0f" % (100.0 - foe.vitals.health))
+	print("Safety and hiding")
+	foe.vitals.revive()
+	foe.state = Player.State.GROUND
+	foe.ward = 3.0
+	c.wound(p, {"rival": foe, "at": foe.global_position, "head": true}, 90.0)
+	check(foe.vitals.health >= 100.0, "someone who has just arrived cannot be hurt")
+	foe.ward = 0.0
+	p.power = 1.0
+	await step(Vector2.ZERO, PlayerCommand.FOCUS)
+	await steps(3)
+	check(p.cloak > 7.0 and p.power < 0.6, "a cloak costs half the power")
+	var rig := main.rig
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(not rig._bare.is_empty(), "and hides the body")
+	await steps(60, Vector2.ZERO, PlayerCommand.AIM | PlayerCommand.FIRE)
+	check(p.cloak > 0.0, "drawing keeps it")
+	await steps(2, Vector2.ZERO, PlayerCommand.AIM)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(p.cloak == 0.0 and rig._bare.is_empty(), "loosing ends it, and the body is itself again")
+	print("Fair to distant friends")
+	foe.position = p.position + Vector3(0, 0, -14)
+	for i in 30: # crossing at walking speed
+		foe.position.x += 0.06
+		await step()
+	c.lag[p] = 12
+	var was: Vector3 = c._seen_at(foe, p) + Vector3.UP
+	check(absf(foe.position.x - was.x - 0.72) < 0.15, "12 ticks ago the rival was %.2f m further back" % (foe.position.x - was.x))
+	check(not c.trace_rival(p, p.eye(), was + (was - p.eye()) * 0.1).is_empty(), "a guest who aims at what they see hits")
+	c.lag[p] = 0
+	check(c.trace_rival(p, p.eye(), was + (was - p.eye()) * 0.1).is_empty(), "without that allowance it would have missed")
+	check(c.machines.is_empty(), "no machines anywhere")
+	check(not "duel" in Hunts.for_map("summit"), "and the duel is not offered in solo play")

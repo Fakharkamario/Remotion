@@ -13,13 +13,17 @@ signal wavering(on: bool) # connection lost, trying again
 
 enum Role { OFF, HOST, GUEST }
 
-const VERSION := "3"
+const VERSION := "4"
 const TICK := 1.0 / 60.0
 const EVERY := 2 # physics ticks between reports: 30 a second
 const LATE := 0.09 # seconds a guest draws others in the past
 const RELAY := ["ring", "kick", "shake", "hit", "pulse", "blast", "burst"]
 const COLORS := [Color(0.40, 0.17, 0.095), Color(0.10, 0.28, 0.42), Color(0.42, 0.34, 0.08), Color(0.12, 0.34, 0.16), Color(0.32, 0.14, 0.36), Color(0.42, 0.40, 0.38), Color(0.08, 0.34, 0.34), Color(0.42, 0.12, 0.22)]
 const RESPAWN := 7.0
+const DUEL_RESPAWN := 4.0
+const WARD := 3.0
+const CACHES := 18
+const CACHE_BACK := 40.0
 enum { HELLO = 1, WELCOME, ROSTER, REFUSE, READY, COMMANDS, REPORT, EVENTS, BYE }
 
 var role := Role.OFF
@@ -32,6 +36,9 @@ var roster := {} # id -> {name, ping, here}; the same on every device
 var bodies := {} # id -> Player (friends only)
 var names := {} # Player -> name
 var score := {} # host: id -> {damage, felled, falls}
+var goal := 10
+var minutes := 10
+var caches: Array[Dictionary] = [] # {at, node, wait}
 var hunt := "" # running or chosen
 var map := ""
 var trip := 0 # counts journeys, so late answers are ignored
@@ -69,6 +76,17 @@ func _ready() -> void:
 	lan.received.connect(_on_packet)
 	lan.connected.connect(func() -> void: lan.send(_pack(HELLO, [VERSION, _key, my_name()]), true))
 	lan.failed.connect(_on_failed)
+
+
+## The host judges its own place before its record is written.
+func settle_own() -> void:
+	_judge(table())
+
+
+## The same colour for text and markers.
+static func bright(id: int) -> Color:
+	var c: Color = COLORS[(id - 1) % COLORS.size()]
+	return Color.from_hsv(c.h, minf(c.s, 0.62), 1.0)
 
 
 func on() -> bool:
@@ -204,11 +222,23 @@ func begin(id: String, to: String) -> void:
 		s.kept = {}
 	for i in roster:
 		score[i] = {"damage": 0.0, "felled": 0, "falls": 0}
-	lan.send(_pack(EVENTS, [["travel", id, to, trip, main.hunts.difficulty]]), true)
+	lan.send(_pack(EVENTS, [["travel", id, to, trip, _rules()]]), true)
 	_announce()
 
 
+func _rules() -> Dictionary:
+	return {"difficulty": main.hunts.difficulty, "goal": goal, "minutes": minutes}
+
+
+func dueling() -> bool:
+	return on() and hunt == "duel"
+
+
 func _forget_world() -> void:
+	for x in caches:
+		if is_instance_valid(x.node):
+			x.node.queue_free()
+	caches.clear()
 	for id in bodies.keys():
 		_remove_body(id)
 	_machines.clear()
@@ -227,11 +257,23 @@ func enter() -> void:
 		return
 	names[main.player] = my_name()
 	c.authority = role == Role.HOST
+	c.duel = dueling()
+	main.player.dueling = c.duel
+	main.player.power = 1.0
+	main.player.ward = WARD if c.duel else 0.0
+	main.hunts.goal = goal
+	main.hunts.minutes = minutes
+	if c.duel:
+		_lay_caches()
+		if not main.player.scanned.is_connected(_on_scan):
+			main.player.scanned.connect(_on_scan.bind(main.player))
+			main.player.cloaked.connect(func(on_: bool) -> void: Sounds.ui("focus" if on_ else "unfocus", -6.0))
 	main.hunts.mirror = role == Role.GUEST
 	if role == Role.HOST:
 		if not c.relayed.is_connected(_on_relay):
 			c.relayed.connect(_on_relay)
 			main.hunts.spawned.connect(_on_spawn) if not main.hunts.spawned.is_connected(_on_spawn) else null
+			main.hunts.time_up.connect(_settle) if not main.hunts.time_up.is_connected(_settle) else null
 			main.hunts.felled.connect(fell) if not main.hunts.felled.is_connected(fell) else null
 			main.hunts.message.connect(_on_message) if not main.hunts.message.is_connected(_on_message) else null
 			main.player.vitals.died.connect(_on_fall.bind(1))
@@ -255,6 +297,7 @@ func _dress(id: int, p: Player) -> void:
 	main.world.add_child(rig)
 	rig.stepped.connect(main._on_step)
 	_rigs[id] = rig
+	p.dueling = dueling()
 	main.combat.enlist(p)
 
 
@@ -320,10 +363,12 @@ func _from_guest(peer: int, kind: int, data: PackedByteArray) -> void:
 				s.ready = true
 				_arrive(id)
 		COMMANDS:
-			if not s.ready or (data.size() - 1) % PlayerCommand.SIZE != 0 or data.size() > 1 + PlayerCommand.SIZE * 12:
+			if not s.ready or data.size() < 5 or (data.size() - 5) % PlayerCommand.SIZE != 0 or data.size() > 5 + PlayerCommand.SIZE * 12:
 				return
-			for i in (data.size() - 1) / PlayerCommand.SIZE:
-				var c := PlayerCommand.decode(data.slice(1 + i * PlayerCommand.SIZE, 1 + (i + 1) * PlayerCommand.SIZE))
+			if bodies.has(id):
+				main.combat.lag[bodies[id]] = clampi(_tick - data.decode_u32(1), 0, Combat.TRAIL - 1)
+			for i in (data.size() - 5) / PlayerCommand.SIZE:
+				var c := PlayerCommand.decode(data.slice(5 + i * PlayerCommand.SIZE, 5 + (i + 1) * PlayerCommand.SIZE))
 				if c and c.tick > s.newest and s.queue.size() < 40:
 					s.newest = c.tick
 					s.queue.append(c)
@@ -364,7 +409,7 @@ func _admit(peer: int, said: Array) -> void:
 	_links[peer] = id
 	var who := String(said[2]).strip_edges().left(16)
 	roster[id] = {"name": who if who != "" else "Hunter %d" % id, "ping": 0, "here": true}
-	var travelling: Array = [hunt, map, trip, main.hunts.difficulty] if hunt != "" and main.hunts.running else []
+	var travelling: Array = [hunt, map, trip, _rules()] if hunt != "" and main.hunts.running else []
 	lan.send(_pack(WELCOME, [id, room, limit, travelling]), true, peer)
 	main.hud.note("%s joined" % roster[id].name)
 	_tell(["note", "%s joined" % roster[id].name, false])
@@ -395,9 +440,11 @@ func _arrive(id: int) -> void:
 		Sounds.play("wing", p.global_position, 0.0)
 		_tell(["burst", id]))
 	p.vitals.died.connect(_on_fall.bind(id))
+	p.scanned.connect(_on_scan.bind(p))
+	p.ward = WARD if dueling() else 0.0
 	p.reset_physics_interpolation()
 	var h := main.hunts
-	var state := [["start", hunt, h.difficulty, h.wave, h.kills, h.elapsed], ["place", id, p.position, p.facing, false], ["supplies", p.arms.quiver, p.arms.medkits, p.arms.bombs]]
+	var state := [["start", hunt, h.difficulty, h.wave, h.kills, h.elapsed], ["sky", main.world.time_of_day, main.world._weather_time], ["scores", _tally()], ["caches", caches.map(func(x: Dictionary) -> bool: return x.wait <= 0.0)], ["place", id, p.position, p.facing, false], ["supplies", p.arms.quiver, p.arms.medkits, p.arms.bombs]]
 	for m in main.combat.machines:
 		state.append(_describe(m))
 	lan.send(_pack(EVENTS, state), true, s.peer)
@@ -423,13 +470,140 @@ func _on_own_hit(_at: Vector3, amount: float, _critical: bool, killed: bool) -> 
 	score[1].felled += int(killed)
 
 
-func _on_fall(_by: Object, _part: String, id: int) -> void:
+func _on_fall(by: Object, part: String, id: int) -> void:
 	if role != Role.HOST or not main.hunts.running:
 		return
-	_fallen[id] = RESPAWN
+	_fallen[id] = DUEL_RESPAWN if dueling() else RESPAWN
 	score[id].falls += 1
-	_on_message("%s fell" % roster[id].name, false)
-	main.hud.note("%s fell" % roster[id].name)
+	var killer := _id_of(by) if by is Player else 0
+	var line := "%s fell" % roster[id].name
+	if killer and killer != id:
+		line = "%s felled %s%s" % [roster[killer].name, roster[id].name, "   ·   headshot" if part == "head" else ""]
+	_on_message(line, false)
+	main.hud.note(line)
+	_count.call_deferred() # `struck` credits the winner a moment after this
+
+
+func _count() -> void:
+	if role != Role.HOST:
+		return
+	_tell(["scores", _tally()])
+	if dueling() and score.values().any(func(x: Dictionary) -> bool: return x.felled >= goal):
+		_settle()
+
+
+func _settle() -> void:
+	if main.hunts.running:
+		settle_own()
+		main.hunts.finish(true)
+
+
+func _tally() -> Dictionary:
+	var out := {}
+	for i in score:
+		out[i] = [score[i].felled, score[i].falls]
+	return out
+
+
+## Where to arrive in a duel: a point on the trails far from everyone alive.
+func spot(id: int) -> Array:
+	var f := main.world.field
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([trip, id, score.get(id, {}).get("falls", 0), _tick / 60])
+	var best := f.spawn
+	var room_ := -1.0
+	for attempt in 40:
+		var trail: Array = f.info.trails[rng.randi() % f.info.trails.size()]
+		var pick: Array = trail[rng.randi() % trail.size()]
+		var at := Vector2(pick[0], pick[1])
+		if f.height(at.x, at.y) < TerrainField.WATER + 0.4 or f.normal(at.x, at.y).y < 0.85:
+			continue
+		var near := 400.0
+		for p in main.combat.hunters:
+			if p.vitals.alive and _id_of(p) != id:
+				near = minf(near, Vector2(p.position.x, p.position.z).distance_to(at))
+		# Far, but not a five-minute walk away.
+		var worth := near if near < 150.0 else 300.0 - near
+		if worth > room_:
+			room_ = worth
+			best = at
+	return [best, atan2(best.x, best.y)] # facing the middle of the map
+
+
+# ---- supplies hidden around the map ------------------------------------------------
+
+func _lay_caches() -> void:
+	var f := main.world.field
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([map, trip]) # the same places on every device
+	var names_ := f.places.keys()
+	for i in 400:
+		if caches.size() >= CACHES:
+			break
+		var at := Vector2.ZERO
+		if i < names_.size() * 2:
+			var place: Dictionary = f.places[names_[i % names_.size()]]
+			at = Vector2(place.at.x, place.at.z) + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(4.0, 24.0)
+		else:
+			at = Vector2(rng.randf_range(-400, 400), rng.randf_range(-400, 400))
+		var h := f.height(at.x, at.y)
+		if h < TerrainField.WATER + 0.3 or f.normal(at.x, at.y).y < 0.90 or caches.any(func(x: Dictionary) -> bool: return Vector2(x.at.x, x.at.z).distance_to(at) < 45.0):
+			continue
+		var node := main.combat.effects.cache()
+		node.position = f.ground(at)
+		node.rotation.y = rng.randf() * TAU
+		caches.append({"at": node.position, "node": node, "wait": 0.0})
+
+
+func _tend_caches(delta: float) -> void:
+	var all := everyone()
+	for i in caches.size():
+		var x := caches[i]
+		if x.wait > 0.0:
+			x.wait -= delta
+			if x.wait <= 0.0:
+				x.node.visible = true
+				_tell(["cache", i, true])
+			continue
+		for id: int in all:
+			var p: Player = all[id]
+			if p.vitals.alive and p.global_position.distance_to(x.at) < 1.9:
+				x.wait = CACHE_BACK
+				x.node.visible = false
+				p.arms.refill(0.4)
+				p.vitals.heal(40.0)
+				p.power = 1.0
+				_tell(["cache", i, false])
+				_tell(["took", id, p.arms.quiver.duplicate(), p.arms.medkits, p.arms.bombs])
+				if id == me:
+					_boast()
+				break
+
+
+func _boast() -> void:
+	main.hud.note("Supplies found")
+	Sounds.ui("hit", -4.0)
+
+
+## A pulse that shows who is near, and tells them so. A cloak hides from it
+## except at close range.
+func _on_scan(by: Player) -> void:
+	main.combat.effects.ring(by.global_position, Color(0.55, 0.40, 1.0), 14.0, 0.7)
+	Sounds.play("focus", by.global_position, 0.0)
+	if role == Role.HOST:
+		_tell(["fx", "ring", [by.global_position, Color(0.55, 0.40, 1.0), 14.0, 0.7]], _id_of(by))
+	var all := everyone()
+	for id: int in all:
+		var p: Player = all[id]
+		if p == by or not p.vitals.alive or p.global_position.distance_to(by.global_position) > (12.0 if p.cloak > 0.0 else 70.0):
+			continue
+		if by == main.player:
+			main.hud.revealed[id] = main.hud._time + 4.0
+		if role == Role.HOST:
+			if id == me:
+				main.hud.tip("You were seen!", 1.8)
+			else:
+				_tell(["seen", id])
 
 
 ## Events reach everyone after this tick, in order, exactly once.
@@ -453,14 +627,24 @@ func fell(m: Machine) -> void:
 
 func finish(won: bool) -> void:
 	_tell(["finish", won, main.hunts.wave, main.hunts.kills, main.hunts.elapsed, table()])
+	standings.emit(table())
+
+
+func _judge(list: Array) -> void:
+	for i in list.size():
+		if list[i][4] == me:
+			main.hunts.outcome = {"place": i + 1, "felled": list[i][2]}
 
 
 func table() -> Array:
 	var out := []
 	for id in score:
 		if roster.has(id):
-			out.append([roster[id].name, int(score[id].damage), score[id].felled, score[id].falls])
-	out.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
+			out.append([roster[id].name, int(score[id].damage), score[id].felled, score[id].falls, id])
+	if dueling(): # most falls caused, then fewest suffered, then damage
+		out.sort_custom(func(a: Array, b: Array) -> bool: return [-a[2], a[3], -a[1]] < [-b[2], b[3], -b[1]])
+	else:
+		out.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
 	return out
 
 
@@ -489,9 +673,22 @@ func _host_tick(delta: float) -> void:
 			var c: PlayerCommand = s.queue.pop_front()
 			s.ack = c.tick
 			bodies[id].simulate(c, TICK)
+	if dueling() and main.hunts.running:
+		_tend_caches(delta)
+		for p: Player in everyone().values():
+			if p.burning > 0.0 and p.vitals.alive and _tick % 30 == 0:
+				var last: Object = p.get_meta("lit") if p.has_meta("lit") and is_instance_valid(p.get_meta("lit")) else null
+				_burn(p, last)
 	_tend_fallen(delta)
 	if _tick % 60 == 0:
 		_send_roster()
+
+
+func _burn(p: Player, by: Object) -> void:
+	_tell(["hurt", _id_of(p), 3.0, p.global_position + Vector3.UP, 0.0])
+	p.vitals.damage(3.0, "torso", p.global_position + Vector3.UP, by)
+	if by is Player:
+		by.arms.struck.emit(p.global_position + Vector3.UP * 1.4, 3.0, false, not p.vitals.alive)
 
 
 func _tend_fallen(delta: float) -> void:
@@ -520,6 +717,9 @@ func _tend_fallen(delta: float) -> void:
 			p.state = Player.State.AIR
 			p.vitals.revive()
 			p.reset_physics_interpolation()
+		p.chill = 0.0
+		p.burning = 0.0
+		p.ward = WARD if dueling() else 0.0
 		_tell(["place", id, p.position, where[1], true])
 		if id != me:
 			_tell(["supplies_of", id, p.arms.quiver, p.arms.medkits, p.arms.bombs])
@@ -553,7 +753,7 @@ static func _put_player(b: StreamPeerBuffer, id: int, p: Player) -> void:
 	b.put_8(roundi(p.command.move.y * 127))
 	b.put_u8(p.state)
 	b.put_u8(clampi(roundi(p.state_time() * 50.0), 0, 255))
-	b.put_u8(int(p.crouching) | int(p.aiming) << 1 | int(p.sprinting) << 2 | int(p.vitals.alive) << 3 | int(p.arms.drawing) << 4 | int(p.arms.raised > 0.0) << 5)
+	b.put_u8(int(p.crouching) | int(p.aiming) << 1 | int(p.sprinting) << 2 | int(p.vitals.alive) << 3 | int(p.arms.drawing) << 4 | int(p.arms.raised > 0.0) << 5 | int(p.cloak > 0.0) << 6 | int(p.ward > 0.0) << 7)
 	b.put_u8(roundi(p.arms.draw * 255))
 	b.put_u8((["", "swing", "heal", "throw"].find(p.arms.action)) | p.arms.step << 2 | Arrows.ORDER.find(p.arms.kind) << 4)
 	b.put_u8(roundi(p.arms.progress() * 255))
@@ -668,13 +868,15 @@ func _from_host(kind: int, data: PackedByteArray) -> void:
 						_play(e)
 
 
-func _depart(id: String, to: String, journey: int, difficulty: String) -> void:
+func _depart(id: String, to: String, journey: int, rules: Dictionary) -> void:
 	if not Hunts.LIST.has(id) or not TerrainField.MAPS.has(to):
 		return
 	hunt = id
 	map = to
 	trip = journey
-	main.hunts.difficulty = difficulty
+	main.hunts.difficulty = str(rules.get("difficulty", "normal"))
+	goal = clampi(int(rules.get("goal", 10)), 1, 99)
+	minutes = clampi(int(rules.get("minutes", 10)), 1, 60)
 	_forget_world()
 	travel.emit(id, to)
 
@@ -690,6 +892,29 @@ func _play(e: Array) -> void:
 			main.hunts.wave = e[3]
 			main.hunts.kills = e[4]
 			main.hunts.elapsed = e[5]
+		"sky":
+			main.world.time_of_day = e[1]
+			main.world._weather_time = e[2]
+		"scores":
+			for i in e[1]:
+				score[i] = {"damage": 0.0, "felled": e[1][i][0], "falls": e[1][i][1]}
+		"caches":
+			for i in mini(e[1].size(), caches.size()):
+				caches[i].node.visible = e[1][i]
+		"cache":
+			if e[1] < caches.size():
+				caches[e[1]].node.visible = e[2]
+		"took":
+			if e[1] == me:
+				_supply(e[2], e[3], e[4])
+				main.player.power = 1.0
+				_boast()
+		"seen":
+			if e[1] == me:
+				main.hud.tip("You were seen!", 1.8)
+		"afflict":
+			if e[1] == me:
+				c.afflict(main.player, e[2])
 		"machine":
 			_build(e)
 		"note":
@@ -735,12 +960,16 @@ func _play(e: Array) -> void:
 		"hurt":
 			if e[1] == me:
 				var p := main.player
+				p.unveil()
 				p.vitals.damage(minf(e[2], maxf(p.vitals.health - 1.0, 0.0)), "torso", e[3]) # only the host may end a life
 				if e[4] > 0.0:
 					p.knock(((p.global_position - e[3]) * Vector3(1, 0, 1)).normalized() * e[4] + Vector3.UP * e[4] * 0.45)
 		"place":
 			if e[1] == me:
 				main._put(e[2], e[3], e[4])
+				main.player.ward = WARD if dueling() else 0.0
+				main.player.chill = 0.0
+				main.player.burning = 0.0
 				_past.clear()
 				_apart = 0
 		"supplies":
@@ -753,6 +982,7 @@ func _play(e: Array) -> void:
 			main.hunts.wave = e[2]
 			main.hunts.kills = e[3]
 			main.hunts.elapsed = e[4]
+			_judge(e[5])
 			main.hunts.finish(e[1])
 
 
@@ -853,7 +1083,8 @@ func _on_acted(c: PlayerCommand) -> void:
 	if _sent.size() > 8:
 		_sent.pop_front()
 	if c.tick % 2 == 0: # each command travels four times, so a lost packet costs nothing
-		var b := PackedByteArray([COMMANDS])
+		var b := PackedByteArray([COMMANDS, 0, 0, 0, 0])
+		b.encode_u32(1, maxi(int((_clock + _offset - LATE) / TICK), 0) if _offset > -1e9 else 0)
 		for x in _sent:
 			b.append_array(x)
 		lan.send(b, false)
@@ -905,6 +1136,9 @@ func _move_friend(id: int, a: Dictionary, b: Dictionary, k: float) -> void:
 	p.state = a.state
 	p._state_time = a.time + k * EVERY * TICK
 	p.crouching = a.flags & 1
+	p._set_height(Player.CROUCH_HEIGHT if p.crouching or p.state in [Player.State.DODGE, Player.State.SLIDE, Player.State.KNOCK] else Player.STAND_HEIGHT)
+	p.cloak = 1.0 if a.flags & 64 else 0.0
+	p.ward = 1.0 if a.flags & 128 else 0.0
 	p.aiming = a.flags & 2
 	p.sprinting = a.flags & 4
 	p.vitals.alive = a.flags & 8

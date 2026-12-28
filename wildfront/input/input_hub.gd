@@ -4,12 +4,12 @@ extends Node
 const PITCH_LIMIT := 1.35
 const KEYS := {
 	KEY_SPACE: PlayerCommand.JUMP, KEY_SHIFT: PlayerCommand.SPRINT, KEY_ALT: PlayerCommand.DODGE,
-	KEY_F: PlayerCommand.MELEE, KEY_G: PlayerCommand.BOMB, KEY_H: PlayerCommand.HEAL, KEY_Q: PlayerCommand.FOCUS,
+	KEY_F: PlayerCommand.MELEE, KEY_G: PlayerCommand.BOMB, KEY_H: PlayerCommand.HEAL, KEY_Q: PlayerCommand.FOCUS, KEY_E: PlayerCommand.INTERACT,
 }
 const PAD := {
 	JOY_BUTTON_A: PlayerCommand.JUMP, JOY_BUTTON_B: PlayerCommand.DODGE,
 	JOY_BUTTON_LEFT_STICK: PlayerCommand.SPRINT, JOY_BUTTON_X: PlayerCommand.MELEE, JOY_BUTTON_Y: PlayerCommand.HEAL,
-	JOY_BUTTON_RIGHT_SHOULDER: PlayerCommand.BOMB, JOY_BUTTON_DPAD_UP: PlayerCommand.FOCUS,
+	JOY_BUTTON_RIGHT_SHOULDER: PlayerCommand.BOMB, JOY_BUTTON_DPAD_UP: PlayerCommand.FOCUS, JOY_BUTTON_DPAD_DOWN: PlayerCommand.INTERACT,
 }
 
 var enabled := false:

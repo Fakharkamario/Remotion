@@ -9,6 +9,8 @@ signal acted(cmd: PlayerCommand) # after each simulated tick
 signal burst # the wing fires
 signal landed_hard(at: Vector3)
 signal slid_out
+signal cloaked(on: bool)
+signal scanned
 
 const WALK := 3.6
 const SPRINT := 6.8
@@ -32,6 +34,10 @@ const GLIDE_FALL := 1.9
 const WING_REFILL := 2.6 # seconds on the ground
 const PLUNGE_SPEED := 24.0
 const KNOCK_TIME := 1.05
+const CLOAK_COST := 0.5
+const CLOAK_TIME := 8.0
+const SCAN_COST := 0.35
+const POWER_REFILL := 24.0 # seconds from empty
 const SWIM_DEPTH := 1.35 # feet this far below the surface = swimming
 
 var state := State.AIR
@@ -49,6 +55,13 @@ var team := 0
 var wing := 1.0 # charge for one burst per flight
 var bank := 0.0 # glide roll, for the animation
 var slide_dir := Vector3.FORWARD
+# Against friends.
+var dueling := false
+var power := 1.0
+var cloak := 0.0 # seconds left unseen
+var ward := 0.0 # safe just after arriving
+var chill := 0.0
+var burning := 0.0
 var _leapt := 0.0
 var _knock := Vector3.ZERO
 var _drop_from := 0.0
@@ -93,6 +106,7 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 	_prev_buttons = cmd.buttons
 	_state_time += delta
 	_dodge_wait = maxf(_dodge_wait - delta, 0.0)
+	_tick_powers(pressed, delta)
 	var wish := Basis(Vector3.UP, cmd.yaw) * Vector3(cmd.move.x, 0, -cmd.move.y)
 	if not vitals.alive:
 		aiming = false
@@ -126,6 +140,54 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 	arms.tick(cmd, pressed, delta)
 	vitals.tick(delta)
 	acted.emit(cmd)
+
+
+func _tick_powers(pressed: int, delta: float) -> void:
+	ward = maxf(ward - delta, 0.0)
+	chill = maxf(chill - delta, 0.0)
+	burning = maxf(burning - delta, 0.0)
+	if cloak > 0.0:
+		cloak -= delta
+		if cloak <= 0.0 or not vitals.alive:
+			unveil()
+	if not dueling or not vitals.alive:
+		return
+	power = minf(power + delta / POWER_REFILL, 1.0)
+	if pressed & PlayerCommand.FOCUS:
+		if cloak > 0.0:
+			unveil()
+		elif power >= CLOAK_COST:
+			power -= CLOAK_COST
+			cloak = CLOAK_TIME
+			cloaked.emit(true)
+	if pressed & PlayerCommand.INTERACT and power >= SCAN_COST:
+		power -= SCAN_COST
+		scanned.emit()
+
+
+## Any blow given or taken ends a cloak; giving one also ends the arrival ward.
+func unveil(attacking := false) -> void:
+	if attacking:
+		ward = 0.0
+	if cloak != 0.0:
+		cloak = 0.0
+		cloaked.emit(false)
+
+
+## Where a line first touches this hunter: {at, distance, head}, or {}.
+## `shift` moves the body to where the shooter saw it.
+func trace(from: Vector3, to: Vector3, shift := Vector3.ZERO) -> Dictionary:
+	var base := global_position + shift
+	var h := height()
+	var best := {}
+	for x: Array in [[base + Vector3.UP * 0.30, base + Vector3.UP * (h - 0.52), 0.36, false], [base + Vector3.UP * (h - 0.17), base + Vector3.UP * (h - 0.16), 0.21, true]]:
+		var pair := Geometry3D.get_closest_points_between_segments(from, to, x[0], x[1])
+		var gap := pair[0].distance_to(pair[1])
+		if gap < x[2]:
+			var d := maxf(from.distance_to(pair[0]) - sqrt(x[2] * x[2] - gap * gap), 0.0)
+			if best.is_empty() or d < best.distance:
+				best = {"at": from + (to - from).normalized() * d, "distance": d, "head": x[3]}
+	return best
 
 
 func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: float) -> void:
@@ -169,6 +231,8 @@ func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: fl
 		speed = AIM
 	elif sprinting:
 		speed = SPRINT
+	if chill > 0.0:
+		speed *= 0.6
 	var target := wish * speed
 	var flat := Vector3(velocity.x, 0, velocity.z)
 	if not grounded and flat.length() > speed: # leaps keep the speed they started with
@@ -321,7 +385,7 @@ func height() -> float:
 
 ## Rolling through a blow is safe for most of the roll.
 func untouchable() -> bool:
-	return (state == State.DODGE and _state_time > 0.04 and _state_time < 0.46) or state == State.KNOCK or state == State.VAULT
+	return (state == State.DODGE and _state_time > 0.04 and _state_time < 0.46) or state == State.KNOCK or state == State.VAULT or ward > 0.0
 
 
 func airborne() -> bool:

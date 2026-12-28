@@ -68,6 +68,16 @@ own them. Machines (`machines/machine.gd`) are rigid parts on a jointed skeleton
 arrows are traced against the parts. The bot in `tests/hunt.gd` plays whole hunts through encoded
 commands. It is a crude player: it shows hunts can be finished, not that they are well balanced.
 
+## Friends mode
+
+`net/lan.gd` finds and carries (ENet, UDP 47811; discovery on 47812 by broadcast and by asking the
+local /24). `net/session.gd` is the match. Guests send the 13-byte commands with the tick they were
+looking at; the host simulates them, judges hits against where that guest saw the rival (up to 24
+ticks back) and reports 30 times a second. Hits, torn armour and sounds go as reliable events.
+
+    tests/lan.sh [LOG_DIR] [duel|pale|whitefall]             # three programs, one on a bad link
+    godot --headless --fixed-fps 60 res://tests/hunt.tscn -- duel
+
 ## Phase 1: verified and not verified
 
 Verified by automated checks or inspection: movement, dodge, vault, crouch, swimming, multi-touch

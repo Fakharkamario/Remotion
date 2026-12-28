@@ -7,7 +7,7 @@ var _body: VBoxContainer
 var _title: Label
 var _foot: HBoxContainer
 var _page := ""
-var _pick := "whitefall"
+var _map := "summit"
 var _seats := 4
 var _name_box: LineEdit
 var _room_box: LineEdit
@@ -93,7 +93,7 @@ func _keep_name() -> void:
 
 
 func open_host() -> void:
-	_show("host", "Host a local game")
+	_show("host", "Fight friends: host")
 	_name_box = _field("Your name", Settings.get_value("hunter_name"), "Hunter", 16)
 	_room_box = _field("Room name", "", "My hunt", 24)
 	_body.add_child(UiTheme.label("Hunters", 19, UiTheme.MUTED))
@@ -131,31 +131,39 @@ func open_room() -> void:
 	for id in s.roster:
 		var r: Dictionary = s.roster[id]
 		var state := "host" if id == 1 else ("%d ms" % r.ping if r.here else "reconnecting…")
-		var tint: Color = Session.COLORS[(int(id) - 1) % Session.COLORS.size()].lightened(0.45)
+		var tint: Color = Session.bright(int(id))
 		_body.add_child(UiTheme.label("%s     %s%s" % [r.name, state, "     you" if id == s.me else ""], 24, tint))
 	if hosting:
-		_body.add_child(UiTheme.label("The hunt", 22, UiTheme.ACCENT))
-		var group := ButtonGroup.new()
-		var grid := GridContainer.new()
-		grid.columns = 3
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 8)
-		for id: String in Hunts.LIST:
-			var b := _button(Hunts.LIST[id].title, func() -> void: _pick = id, 330)
-			b.toggle_mode = true
-			b.button_group = group
-			b.button_pressed = id == _pick
-			grid.add_child(b)
-		_body.add_child(grid)
+		_choices("The map", {"valley": TerrainField.MAPS.valley.title, "summit": TerrainField.MAPS.summit.title}, _map, func(v: Variant) -> void: _map = v, 300)
+		_choices("First to", {5: "5", 10: "10", 15: "15", 25: "25"}, s.goal, func(v: Variant) -> void: s.goal = v, 90)
+		_choices("Time", {5: "5 min", 10: "10 min", 15: "15 min", 30: "30 min"}, s.minutes, func(v: Variant) -> void: s.minutes = v, 130)
 	else:
-		_body.add_child(UiTheme.label("The host is choosing the hunt…", 22, UiTheme.MUTED))
+		_body.add_child(UiTheme.label("Waiting for the host to start…", 22, UiTheme.MUTED))
+	_body.add_child(UiTheme.label("Everyone for themselves, no machines. Cloak to vanish, scan to find others, search the map for supplies.", 19, UiTheme.MUTED))
 	_foot.add_child(_button("Leave", back))
 	if hosting:
-		_foot.add_child(_button("Start the hunt", func() -> void: main.hunt(_pick, main.world.map), 320))
+		var start := _button("Start the fight", func() -> void: main.hunt("duel", _map), 320)
+		start.disabled = s.roster.size() < 2
+		start.text = "Start the fight" if s.roster.size() > 1 else "Waiting for a friend…"
+		_foot.add_child(start)
+
+
+func _choices(caption: String, options: Dictionary, now: Variant, pick: Callable, wide: int) -> void:
+	_body.add_child(UiTheme.label(caption, 20, UiTheme.ACCENT))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var group := ButtonGroup.new()
+	for value in options:
+		var b := _button(options[value], func() -> void: pick.call(value), wide)
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = value == now
+		row.add_child(b)
+	_body.add_child(row)
 
 
 func open_join() -> void:
-	_show("join", "Join a local game")
+	_show("join", "Fight friends: join")
 	_name_box = _field("Your name", Settings.get_value("hunter_name"), "Hunter", 16)
 	_body.add_child(UiTheme.label("Rooms on this network", 22, UiTheme.ACCENT))
 	var list := VBoxContainer.new()

@@ -36,10 +36,15 @@
 - [ ] More machine kinds; scan highlight; loot and crafting; first-person aim, gyroscope, aim assist
 - Superseded by the client: guns, ammunition, attachments, human soldiers with firearms
 
-## Phase 3: LAN multiplayer
-- [ ] Host, join, discovery, manual IP, lobby, authoritative host, prediction
-- [ ] Android network permissions, reconnection, host-loss notice
-- [ ] Free-for-All, cooperative survival (2-8 players)
+## Phase 3: friends against friends on local Wi-Fi (client direction, 2026-12-28: no machines here)
+- [x] Host, join, room discovery, typed address, lobby; map, score and time chosen by the host; 2 to 8 hunters
+- [x] Host decides all hits; prediction, interpolation, allowance for delay, reconnection, notice when the host leaves
+- [x] Free-for-all duel: headshots, frost/ember/volt/breaker effects, spear, plunge, bombs, respawn far away, winner screen
+- [x] Cloak and scan powers; no names or map dots for hidden rivals; supply caches to find
+- [x] Checked with three separate programs, one on a simulated bad link
+- [~] Android network permissions set; never tried between real phones or on a real hotspot
+- [ ] Teams, bots to fill a room, host migration, battle royale
+- The code can still run machine hunts for a group, but nothing in the menus offers it, as the client asked
 
 ## Phase 4: open world
 - [x] ~1 km² map with waterfall, outpost, city, research site, temple

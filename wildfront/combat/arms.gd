@@ -116,6 +116,7 @@ func _start(what: String, length: float) -> void:
 
 func _swing(n: int) -> void:
 	step = n
+	owner.unveil(true)
 	_queued = false
 	_start("swing", SWINGS[n])
 	swung.emit(n)
@@ -138,6 +139,7 @@ func _advance(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 			if not _done and t > 0.45:
 				_done = true
 				bombs -= 1
+				owner.unveil(true)
 				combat.throw(owner, Basis.from_euler(Vector3(cmd.pitch + 0.16, cmd.yaw, 0)) * Vector3.FORWARD * 18.0 + owner.velocity * 0.5)
 				changed.emit()
 		"heal":
@@ -161,6 +163,7 @@ func _bow(cmd: PlayerCommand, delta: float) -> void:
 		if draw > 0.16:
 			var power := smoothstep(0.0, 1.0, draw)
 			quiver[kind] -= 1
+			owner.unveil(true)
 			raised = 0.9
 			_wait = NOCK_TIME
 			var rng := RandomNumberGenerator.new()
@@ -175,4 +178,5 @@ func _bow(cmd: PlayerCommand, delta: float) -> void:
 
 
 func slam(force: float) -> void:
+	owner.unveil(true)
 	combat.slam(owner, force)

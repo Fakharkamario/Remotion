@@ -161,7 +161,8 @@ func _process(delta: float) -> void:
 		l.light_energy = lerpf(l.light_energy, 0.0, 1.0 - exp(-9.0 * delta))
 	for r in _rings.duplicate():
 		r.t += delta / r.time
-		r.node.scale = Vector3.ONE * maxf(r.reach * r.t, 0.05)
+		var wide := maxf(r.reach * r.t, 0.05)
+		r.node.scale = Vector3(wide, 1.0 + 1.2 * sin(minf(r.t, 1.0) * PI), wide) # stays low however far it runs
 		r.node.material_override.set_shader_parameter("fade", 1.0 - r.t)
 		if r.t >= 1.0:
 			r.node.queue_free()
@@ -370,7 +371,7 @@ func ring(at: Vector3, tint: Color, reach: float, time := 0.5) -> void:
 	var disc := CylinderMesh.new()
 	disc.top_radius = 1.0
 	disc.bottom_radius = 1.0
-	disc.height = 0.30
+	disc.height = 0.70
 	disc.radial_segments = 48
 	disc.cap_top = false
 	disc.cap_bottom = false
@@ -381,7 +382,7 @@ func ring(at: Vector3, tint: Color, reach: float, time := 0.5) -> void:
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(m)
-	m.global_position = at + Vector3.UP * 0.35
+	m.global_position = at + Vector3.UP * 0.30
 	_rings.append({"node": m, "t": 0.0, "time": time, "reach": reach})
 
 
@@ -467,6 +468,29 @@ func sheet(points: Array) -> void:
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(m)
 	_brief.append({"node": m, "left": 0.03, "life": 0.03})
+
+
+## A supply cache: a field crate with a thin light above it.
+func cache() -> Node3D:
+	var node := Node3D.new()
+	var crate := MeshInstance3D.new()
+	crate.mesh = Scans.mesh("props/crate")
+	crate.material_override = Scans.scan("props/crate")
+	node.add_child(crate)
+	var beam := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.35, 5.0)
+	beam.mesh = quad
+	var m := _glow(Color(1.0, 0.66, 0.28, 0.35))
+	m.albedo_texture = _soft()
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	beam.material_override = m
+	beam.position.y = 2.2
+	beam.visibility_range_end = 60.0 # found by exploring, not from across the map
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_child(beam)
+	add_child(node)
+	return node
 
 
 func shake(at: Vector3, strength: float) -> void:

@@ -78,6 +78,9 @@ func _fight(seconds: float) -> void:
 	var clock := 0
 	var stuck := 0
 	var begun := Time.get_ticks_msec()
+	if s.dueling():
+		await _brawl(seconds)
+		return
 	while _end.is_empty() and s.on() and Time.get_ticks_msec() - begun < seconds * 1000.0:
 		clock += 1
 		var m: Machine = main.hunts.nearest(p.position) if p.vitals.alive else null
@@ -107,10 +110,15 @@ func _host() -> void:
 	var guests := int(args[2])
 	check(s.host("Test room", 4, int(args[1])) == OK, "opens a room")
 	check(await until(func() -> bool: return s.roster.size() == guests + 1, 25.0), "%d friends arrive" % guests)
-	main.hunt(args[3])
+	s.goal = 3
+	s.minutes = 2
+	if args[3] == "duel":
+		main.hunt("duel", OS.get_environment("DUEL_MAP") if OS.has_environment("DUEL_MAP") else "summit")
+	else:
+		main.hunt(args[3])
 	await get_tree().process_frame
 	await get_tree().process_frame
-	await until(func() -> bool: return main.world.map == Hunts.LIST[args[3]].map and main.hunts.running, 20.0)
+	await until(func() -> bool: return main.world.map in [Hunts.LIST[args[3]].map, OS.get_environment("DUEL_MAP") if OS.has_environment("DUEL_MAP") else "summit"] and main.hunts.running, 20.0)
 	p = main.player
 	p.controlled = false
 	check(await until(func() -> bool: return s.bodies.size() == guests, 25.0), "their hunters stand in the world")
@@ -118,9 +126,12 @@ func _host() -> void:
 		await step()
 	check(s.bodies.values().any(func(b: Player) -> bool: return b.position.distance_to(p.position) > 12.0), "the host sees a friend move")
 	await _fight(LIMIT)
-	check(_end.get("won", false), "the hunt is won together: %d felled in %.0f s" % [main.hunts.kills, main.hunts.elapsed])
+	if args[3] == "duel":
+		_check_duel()
+	else:
+		check(_end.get("won", false), "the hunt is won together: %d felled in %.0f s" % [main.hunts.kills, main.hunts.elapsed])
+		check(s.score.values().filter(func(x: Dictionary) -> bool: return x.damage > 30.0).size() >= 2, "more than one hunter's arrows counted")
 	print("  table ", s.table())
-	check(s.score.values().filter(func(x: Dictionary) -> bool: return x.damage > 30.0).size() >= 2, "more than one hunter's arrows counted")
 	await wait(4.0)
 	s.close()
 	await wait(0.5)
@@ -145,7 +156,7 @@ func _guest() -> void:
 	check(await until(func() -> bool: return s.hunt != "" and main.world.map == s.map and main.hunts.running, 45.0), "is taken to the hunt")
 	p = main.player
 	p.controlled = false
-	check(await until(func() -> bool: return s.bodies.size() >= 1 and main.combat.machines.size() > 0, 10.0), "sees %d friends and %d machines" % [s.bodies.size(), main.combat.machines.size()])
+	check(await until(func() -> bool: return s.bodies.size() >= 1 and (s.dueling() or main.combat.machines.size() > 0), 10.0), "sees %d friends and %d machines" % [s.bodies.size(), main.combat.machines.size()])
 	# Every way of moving, while measuring how far the host disagrees.
 	s.snaps = 0
 	s.compared = 0
@@ -175,7 +186,62 @@ func _guest() -> void:
 		p = main.player
 		p.controlled = false
 	await _fight(LIMIT)
-	check(not _end.is_empty() and _end.won, "hears that the hunt is won (%d felled)" % main.hunts.kills)
+	if s.dueling():
+		_check_duel()
+	else:
+		check(not _end.is_empty() and _end.won, "hears that the hunt is won (%d felled)" % main.hunts.kills)
 	check(main._table.size() >= 2, "and sees everyone's result")
 	check(main.hunts.record.xp > 0, "keeps the experience (%d)" % main.hunts.record.xp)
 	check(await until(func() -> bool: return not s.on(), 15.0), "is told when the host closes the game")
+
+
+var _found := 0
+
+
+func _check_duel() -> void:
+	check(not _end.is_empty(), "the duel ends after %.0f s" % main.hunts.elapsed)
+	check(main.combat.machines.is_empty() and main.combat.born == 0, "no machine ever appeared")
+	check(main._table.size() >= 2 and (main._table[0][2] >= s.goal or main.hunts.elapsed >= 118.0), "the winner is %s with %d" % [main._table[0][0], main._table[0][2]] if main._table.size() else "no table")
+	check(_end.get("won", false) == (main._table.size() > 0 and main._table[0][4] == s.me), "this hunter %s" % ("won" if _end.get("won", false) else "did not win"))
+	check(main.hunts.record.duels == 1, "the duel is on record")
+	print("  %s cloaks %d scans %d caches %d" % [Session.my_name(), Sounds.played.get("focus", 0), main.hud.revealed.size(), _found])
+
+
+## Seeks the nearest rival, using everything a person would.
+func _brawl(seconds: float) -> void:
+	var clock := 0
+	var stuck := 0
+	var begun := Time.get_ticks_msec()
+	var full := 0
+	while _end.is_empty() and s.on() and Time.get_ticks_msec() - begun < seconds * 1000.0:
+		clock += 1
+		var foe: Player
+		for b: Player in s.bodies.values():
+			if b.vitals.alive and b.ward <= 0.0 and (foe == null or b.position.distance_to(p.position) < foe.position.distance_to(p.position)):
+				foe = b
+		if foe == null or not p.vitals.alive:
+			await step()
+			continue
+		var to := foe.global_position + Vector3.UP * 1.1 + foe.velocity * clampf(foe.position.distance_to(p.position) / 70.0, 0.0, 0.5) - p.eye()
+		var d := Vector2(to.x, to.z).length()
+		var yaw := atan2(-to.x, -to.z)
+		var move := Vector2(0, 1)
+		var buttons := PlayerCommand.SPRINT
+		if clock % 700 == 100:
+			buttons |= PlayerCommand.FOCUS
+		elif clock % 500 == 300:
+			buttons |= PlayerCommand.INTERACT
+		if d < 2.6:
+			buttons = PlayerCommand.MELEE if clock % 14 < 2 else 0
+		elif d < 32.0:
+			move = Vector2(sin(clock * 0.02), 0.3)
+			full = full + 1 if p.arms.draw >= 1.0 else 0
+			buttons = PlayerCommand.AIM | (0 if full > 8 or p.arms._wait > 0.0 else PlayerCommand.FIRE)
+			if clock % 240 < 2:
+				buttons = PlayerCommand.DODGE
+		stuck = stuck + 1 if move.y > 0.5 and Vector2(p.velocity.x, p.velocity.z).length() < 1.5 else maxi(stuck - 1, 0)
+		if stuck > 30:
+			yaw += 1.4 * (1 if (clock / 240) % 2 == 0 else -1)
+		var had := p.power
+		await step(move, buttons, yaw, atan2(to.y, d), 1 + randi() % 5 if clock % 400 == 0 or p.arms.count() == 0 else 0)
+		_found += int(p.power > had + 0.2)

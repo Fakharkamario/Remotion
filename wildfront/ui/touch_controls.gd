@@ -18,6 +18,7 @@ const BUTTONS := {
 	"wheel": [Vector2(0.870, 0.38), 42.0, "ARROWS"],
 	"bomb": [Vector2(0.955, 0.30), 38.0, "BOMB"],
 	"focus": [Vector2(0.785, 0.50), 38.0, "FOCUS"],
+	"scan": [Vector2(0.700, 0.60), 38.0, "SCAN"],
 	"heal": [Vector2(0.150, 0.42), 38.0, "HEAL"],
 	"sprint": [Vector2(0.055, 0.42), 46.0, "SPRINT"],
 	"pause": [Vector2(0.965, 0.08), 32.0, "II"],
@@ -29,12 +30,17 @@ var editing := false:
 		_release_all()
 		queue_redraw()
 
+## Against friends FOCUS becomes CLOAK, and SCAN appears.
+var duel := false:
+	set(value):
+		duel = value
+		queue_redraw()
 var _touches := {} # finger -> "stick", "look" or a button id
 var _stick_origin := Vector2.ZERO
 var _stick_at := Vector2.ZERO
 var _sprint := false
 const HELD := {"jump": PlayerCommand.JUMP, "dodge": PlayerCommand.DODGE, "melee": PlayerCommand.MELEE, "bomb": PlayerCommand.BOMB,
-	"heal": PlayerCommand.HEAL, "focus": PlayerCommand.FOCUS}
+	"heal": PlayerCommand.HEAL, "focus": PlayerCommand.FOCUS, "scan": PlayerCommand.INTERACT}
 
 
 func _ready() -> void:
@@ -164,6 +170,8 @@ func _button_at(at: Vector2) -> String:
 	var best := ""
 	var nearest := INF
 	for id in BUTTONS:
+		if id == "scan" and not (duel or editing):
+			continue
 		var d := button_position(id).distance_to(at)
 		if d < button_radius(id) * 1.2 and d < nearest:
 			best = id
@@ -180,6 +188,8 @@ func _draw() -> void:
 	var alpha: float = 1.0 if editing else Settings.get_value("controls_opacity")
 	var font := get_theme_default_font()
 	for id in BUTTONS:
+		if id == "scan" and not (duel or editing):
+			continue
 		var at := button_position(id)
 		var r := button_radius(id)
 		var on := _active(id)
@@ -187,7 +197,7 @@ func _draw() -> void:
 		draw_circle(at, r, Color(UiTheme.INK, 0.42 * alpha))
 		draw_arc(at, r, 0, TAU, 48, line, 2.0, true)
 		var fs := int(clampf(r * 0.34, 12, 26))
-		var text: String = BUTTONS[id][2]
+		var text: String = "CLOAK" if id == "focus" and duel else BUTTONS[id][2]
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, at + Vector2(-w / 2, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line)
 	if editing:

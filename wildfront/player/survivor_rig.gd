@@ -59,6 +59,8 @@ var _dead := 0.0
 var _fall := -1.0 # -1 backwards, +1 forwards
 var _flinch := 0.0
 var _slope := 0.0
+static var _shimmer: Array[ShaderMaterial] = []
+var _bare := {} # mesh -> its own material, while cloaked
 
 
 func _ready() -> void:
@@ -86,6 +88,34 @@ func _ready() -> void:
 		player.vitals.hurt.connect(_on_hurt)
 	_leg = _bone_length("thigh.L", "shin.L") + _bone_length("shin.L", "foot.L")
 	_reset()
+
+
+## Swaps every surface for a shimmer, and back. The wing stays bright: gliding
+## gives a hunter away.
+func veil(on: bool) -> void:
+	if on == not _bare.is_empty():
+		return
+	if not on:
+		for m in _bare:
+			if is_instance_valid(m):
+				m.material_override = _bare[m]
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_bare.clear()
+		return
+	if _shimmer.is_empty(): # shared and kept, so it outlives any body that wears it
+		for seen: float in [0.06, 0.9]: # to others, to oneself
+			var m := ShaderMaterial.new()
+			m.shader = preload("res://world/shaders/cloak.gdshader")
+			m.set_shader_parameter("seen", seen)
+			_shimmer.append(m)
+	var shimmer := _shimmer[int(player.controlled)]
+	for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		var own := m.material_override
+		if own is StandardMaterial3D or (own is ShaderMaterial and own.shader.resource_path.ends_with("wing.gdshader")):
+			continue
+		_bare[m] = own
+		m.material_override = shimmer
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 static func _material(id: String, tints := {}) -> ShaderMaterial:
@@ -132,6 +162,8 @@ func _ground(p: Vector3) -> Vector3:
 
 
 func _process(delta: float) -> void:
+	if player:
+		veil(player.cloak > 0.0)
 	if player:
 		var k := 1.0 - exp(-10.0 * delta)
 		global_transform = Transform3D(Basis(Vector3.UP, player.facing), player.get_global_transform_interpolated().origin)

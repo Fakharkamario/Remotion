@@ -14,6 +14,9 @@ var hunters: Array[Player] = []
 var machines: Array[Machine] = []
 var authority := true # false on a guest: it draws, the host decides
 var pain := 1.0 # difficulty: scales what machines deal
+var duel := false # hunters can hurt each other
+var lag := {} # guest's Player -> how many ticks in the past they see others
+var _trail := {} # Player -> recent positions, newest last
 var born := 0 # machines so far, so each has a number
 var effects := Effects.new()
 var _bombs: Array[Dictionary] = []
@@ -44,6 +47,69 @@ func say(sound: String, at: Vector3, db := 0.0, by: Player = null) -> void:
 		relayed.emit(["say", sound, at, db], by)
 
 
+const HEADSHOT := 1.9
+const PIERCE := 0.70 # spear blows, scaled for people
+const TRAIL := 24
+
+
+## Nearest rival a line touches, judged where the attacker saw them, so a good
+## shot counts the same for a guest as for the host.
+func trace_rival(by: Player, from: Vector3, to: Vector3) -> Dictionary:
+	var best := {}
+	if not duel:
+		return best
+	for p in hunters:
+		if p == by or not p.vitals.alive or p.untouchable():
+			continue
+		var hit := p.trace(from, to, _seen_at(p, by) - p.global_position)
+		if not hit.is_empty() and (best.is_empty() or hit.distance < best.distance):
+			best = hit
+			best["rival"] = p
+	return best
+
+
+func _seen_at(p: Player, by: Player) -> Vector3:
+	var back := clampi(lag.get(by, 0), 0, TRAIL - 1)
+	var trail: Array = _trail.get(p, [])
+	return trail[maxi(trail.size() - 1 - back, 0)] if back > 0 and trail.size() else p.global_position
+
+
+## One hunter's blow lands on another. Only the host decides this.
+func wound(by: Player, hit: Dictionary, amount: float, element := "", push := 0.0) -> void:
+	if not authority:
+		return
+	var p: Player = hit.rival
+	if p.untouchable() or not p.vitals.alive:
+		return
+	var dealt := amount * (HEADSHOT if hit.head else 1.0)
+	var from: Vector3 = by.global_position if by != p else hit.at
+	p.unveil()
+	relayed.emit(["hurt", p, dealt, from, push], null)
+	p.vitals.damage(dealt, "head" if hit.head else "torso", from, by)
+	by.arms.struck.emit(hit.at, dealt, hit.head, not p.vitals.alive)
+	if push > 0.0:
+		p.knock(((p.global_position - from) * Vector3(1, 0, 1)).normalized() * push + Vector3.UP * push * 0.45)
+	cast("hit", [hit.at, ((from - hit.at) * Vector3(1, 0, 1)).normalized(), Color(1.0, 0.45, 0.25), element, hit.head])
+	say("hurt", p.global_position, 0.0)
+	if element != "" and p.vitals.alive:
+		p.set_meta("lit", by)
+		afflict(p, element)
+
+
+func afflict(p: Player, element: String) -> void:
+	match element:
+		"frost":
+			p.chill = 3.5
+		"burn":
+			p.burning = 4.0
+		"shock":
+			p.knock(Vector3.UP * 1.6)
+	if authority:
+		cast("burst", [p.global_position + Vector3.UP, element, 0.45])
+		say({"frost": "freeze", "burn": "ignite", "shock": "zap"}[element], p.global_position, -4.0)
+		relayed.emit(["afflict", p, element], null)
+
+
 func world_ray(from: Vector3, to: Vector3) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1))
 
@@ -58,6 +124,9 @@ func loose(by: Player, kind: String, power: float, eye: Vector3, dir: Vector3) -
 		var hit: Dictionary = m.trace(eye, seen)
 		if not hit.is_empty() and hit.distance > 2.0:
 			seen = hit.at
+	var rival := trace_rival(by, eye, seen)
+	if not rival.is_empty() and rival.distance > 1.0:
+		seen = rival.at
 	var hand := Vector3(by.global_position.x, eye.y - 0.10, by.global_position.z) + dir * 0.55
 	var speed := lerpf(Arrows.SPEED.x, Arrows.SPEED.y, power)
 	var flight := hand.distance_to(seen) / speed
@@ -75,6 +144,13 @@ func fly(by: Player, kind: String, power: float, hand: Vector3, v: Vector3) -> v
 
 
 func _physics_process(delta: float) -> void:
+	if duel:
+		for p in hunters:
+			if not _trail.has(p):
+				_trail[p] = []
+			_trail[p].append(p.global_position)
+			if _trail[p].size() > TRAIL:
+				_trail[p].pop_front()
 	for a in _arrows.duplicate():
 		_fly(a, delta)
 	for b in _bolts.duplicate():
@@ -90,6 +166,7 @@ func _physics_process(delta: float) -> void:
 		var struck: bool = not hit.is_empty() or b.fuse <= 0.0
 		for m in machines:
 			struck = struck or not m.trace(from, to).is_empty()
+		struck = struck or not trace_rival(b.by, from, to).is_empty()
 		b.node.global_position = to if hit.is_empty() else hit.position
 		b.node.rotate_x(delta * 11.0)
 		if struck:
@@ -114,6 +191,14 @@ func _fly(a: Dictionary, delta: float) -> void:
 		if not hit.is_empty() and (best.is_empty() or hit.distance < best.distance):
 			best = hit
 			target = m
+	var rival := trace_rival(a.by, from, to)
+	if not rival.is_empty() and (best.is_empty() or rival.distance < best.distance):
+		var kind: Dictionary = Arrows.LIST[a.kind]
+		wound(a.by, rival, (kind.damage if a.kind != "breaker" else 24.0) * a.power, kind.element if a.power > 0.8 else "", 7.0 if a.kind == "breaker" and a.power > 0.8 else 0.0)
+		if is_instance_valid(a.node):
+			a.node.queue_free()
+		_arrows.erase(a)
+		return
 	a.at = to if best.is_empty() else best.at
 	if is_instance_valid(a.node):
 		a.node.global_transform = Transform3D(Basis.looking_at(a.v.normalized(), Vector3.UP if absf(a.v.normalized().y) < 0.99 else Vector3.RIGHT), a.at)
@@ -148,6 +233,16 @@ func melee(by: Player, amount: float, heavy: bool) -> void:
 	say("swing", from, -2.0, by)
 	if not authority:
 		return
+	var rival := {}
+	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8]:
+		var dir := Basis(Vector3.UP, turn) * ahead
+		var h := trace_rival(by, from - dir * 0.2, from + dir * MELEE_REACH)
+		if not h.is_empty() and (rival.is_empty() or h.distance < rival.distance):
+			rival = h
+	if not rival.is_empty() and world_ray(from, rival.at).is_empty():
+		rival.head = false
+		wound(by, rival, amount * PIERCE, "", 8.0 if heavy else 0.0)
+		say("clang", rival.at, 0.0)
 	for m in machines:
 		var hit := {}
 		for turn: float in [0.0, 0.5, -0.5, 0.95, -0.95]: # the blade sweeps an arc
@@ -179,12 +274,24 @@ func slam(by: Player, force: float) -> void:
 	say("thud", at, 5.0, by)
 	if not authority:
 		return
+	_shock(by, at, 4.2, 62.0 * force, 9.0)
 	for m in machines:
 		var hit: Dictionary = m.trace(at + Vector3.UP * 1.0, m.centre())
 		if not hit.is_empty() and hit.distance < 4.2:
 			var out: Dictionary = m.strike(hit, 90.0 * force, 60.0 * force, "", 0.0, by, Vector3.DOWN, m.stunned())
 			by.arms.struck.emit(hit.at, out.damage, true, out.killed)
 			cast("hit", [hit.at, Vector3.UP, Color(0.6, 0.85, 1.0), "", true])
+
+
+## Hurts rivals around a point, less with distance, never through walls.
+func _shock(by: Player, at: Vector3, reach: float, amount: float, push: float) -> void:
+	if not duel:
+		return
+	for p: Player in hunters.duplicate():
+		var chest := p.global_position + Vector3.UP * p.height() * 0.5
+		var d := chest.distance_to(at)
+		if p != by and d < reach and world_ray(at + Vector3.UP * 0.3, chest).is_empty():
+			wound(by, {"rival": p, "at": chest, "head": false}, amount * (1.0 - 0.7 * d / reach), "", push)
 
 
 func throw(by: Player, v: Vector3) -> void:
@@ -210,8 +317,9 @@ func explode(at: Vector3, by: Player, size := 1.0) -> void:
 			var out: Dictionary = m.strike(hit, BLAST_DAMAGE * size * (1.0 - hit.distance / (BLAST_RADIUS * size) * 0.7), 90.0, "burn", 25.0, by, (hit.at - at).normalized())
 			if by != null:
 				by.arms.struck.emit(hit.at, out.damage, false, out.killed)
+	_shock(by, at, BLAST_RADIUS * size, 78.0, 8.0)
 	for p in hunters:
-		if p.global_position.distance_to(at) < BLAST_RADIUS * size * 0.5:
+		if (not duel or p == by) and p.global_position.distance_to(at) < BLAST_RADIUS * size * 0.5:
 			hurt(p, 16.0, at, 7.0)
 
 

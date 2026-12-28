@@ -5,6 +5,7 @@ extends Node
 
 signal changed
 signal finished(won: bool, reward: Dictionary)
+signal time_up
 signal felled(m: Machine)
 signal spawned(m: Machine)
 signal message(text: String, big: bool)
@@ -19,6 +20,7 @@ const LIST := {
 	"whitefall": {"title": "Whitefall Ravager", "map": "summit", "place": "clearing", "brief": "The great machine of the snowfield. Fire slows its frost; the glow under its belly is its heart.", "waves": [[["ravager", 1]]], "xp": 600},
 	"icebound": {"title": "Icebound", "map": "summit", "place": "lake", "brief": "On open ice there is nowhere to hide. A pack first, then its master.", "waves": [[["stalker", 4]], [["ravager", 1], ["stalker", 2]]], "xp": 850},
 	"winter": {"title": "The Long Winter", "map": "summit", "place": "clearing", "brief": "Wave after wave until you fall. How long can you last?", "waves": [], "xp": 90, "endless": true},
+	"duel": {"title": "Hunters' Duel", "map": "", "place": "", "brief": "Friends against friends. No machines.", "waves": [], "xp": 0, "duel": true},
 	"wander": {"title": "Free Roam", "map": "", "place": "", "brief": "No task. Machines roam the whole map; pick your own fights.", "waves": [], "xp": 60, "roam": true},
 }
 const DIFFICULTY := {"easy": [0.6, 0.75], "normal": [1.0, 1.0], "hard": [1.45, 1.35]} # damage taken, machine health
@@ -33,11 +35,14 @@ var kills := 0
 var running := false
 var elapsed := 0.0
 var centre := Vector3.ZERO
-var record := {"xp": 0, "best": {}, "felled": {}}
+var record := {"xp": 0, "best": {}, "felled": {}, "duels": 0, "won": 0}
 var difficulty := "normal"
 
 var mirror := false # a guest follows the host's hunt
 var party := 1
+var goal := 10 # a duel ends at this many falls caused
+var minutes := 10
+var outcome := {} # duel: {place, felled} of this device's hunter
 
 var _gap := 0.0
 var _left: Array[Machine] = []
@@ -64,7 +69,7 @@ static func level_of(xp: int) -> Array: # level, xp into it, xp it needs
 
 
 static func for_map(map: String) -> Array:
-	return LIST.keys().filter(func(k: String) -> bool: return LIST[k].map in [map, ""])
+	return LIST.keys().filter(func(k: String) -> bool: return LIST[k].map in [map, ""] and not LIST[k].has("duel"))
 
 
 func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> void:
@@ -81,8 +86,11 @@ func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> vo
 	elapsed = 0.0
 	running = true
 	centre = field.places[info.place].at if info.place != "" else field.ground(field.spawn)
+	combat.duel = info.has("duel")
 	if mirror:
 		pass
+	elif info.has("duel"):
+		message.emit("Hunt each other", true)
 	elif info.get("roam", false):
 		_scatter()
 		message.emit(info.title, true)
@@ -123,6 +131,9 @@ func _process(_delta: float) -> void:
 func objective() -> String:
 	if not running:
 		return ""
+	if info.has("duel"):
+		var rest := maxi(minutes * 60 - int(elapsed), 0)
+		return "First to %d     %d:%02d left" % [goal, rest / 60, rest % 60]
 	if info.get("roam", false):
 		return "Machines felled: %d" % kills
 	if _left.is_empty():
@@ -233,6 +244,10 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta
 	if mirror:
 		return
+	if info.has("duel"):
+		if elapsed >= minutes * 60.0:
+			time_up.emit()
+		return
 	if _left.is_empty() and not info.get("roam", false):
 		_gap -= delta
 		if _gap <= 0.0:
@@ -248,9 +263,14 @@ func finish(won: bool) -> void:
 	running = false
 	var before: int = level_of(record.xp)[0]
 	var earned: int = info.xp if won else (info.xp * maxi(wave - 1, 0) if info.get("endless", false) else 0)
+	if info.has("duel"):
+		won = outcome.get("place", 2) == 1
+		earned = 25 * int(outcome.get("felled", 0)) + (150 if won else 40)
+		record.duels += 1
+		record.won += int(won)
 	record.xp += earned
 	var better := false
-	if won and (not record.best.has(id) or elapsed < record.best[id]):
+	if won and not info.has("duel") and (not record.best.has(id) or elapsed < record.best[id]):
 		record.best[id] = snappedf(elapsed, 0.1)
 		better = true
 	elif info.get("endless", false) and wave > int(record.best.get(id, 0)):

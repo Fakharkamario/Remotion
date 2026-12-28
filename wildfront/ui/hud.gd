@@ -15,6 +15,8 @@ var wheel := false
 var wheel_at := Vector2.ZERO # pointer offset from the wheel's centre
 var map_texture: Texture2D
 var friends := {} # seat -> Player
+var session: Session
+var revealed := {} # seat -> until when a scan shows them
 var names := {} # Player -> name
 
 var _time := 0.0
@@ -160,25 +162,61 @@ func _draw() -> void:
 	_draw_wheel(mid)
 
 
-## Names and health over friends, and a short list under the task.
+## Allies are always marked. Rivals are not: a name shows only over someone you
+## are looking straight at, or whom your scan has just caught.
 func _draw_friends() -> void:
+	var duel: bool = session != null and session.dueling()
+	if duel:
+		_draw_scores()
 	var row := 0
 	for id in friends:
 		var p: Player = friends[id]
 		if not is_instance_valid(p):
 			continue
-		var tint: Color = Session.COLORS[(id - 1) % Session.COLORS.size()].lightened(0.45)
+		var tint := Session.bright(id)
 		var share := p.vitals.health / Vitals.MAX if p.vitals.alive else 0.0
-		var at := Vector2(48, 150 + row * 44)
-		row += 1
-		_text(at, String(names.get(p, "")) + ("" if p.vitals.alive else "   down"), 20, tint, HORIZONTAL_ALIGNMENT_LEFT)
-		_bar(at + Vector2(0, 8), 130, 7, share, tint)
+		if not duel:
+			var at := Vector2(48, 150 + row * 44)
+			row += 1
+			_text(at, String(names.get(p, "")) + ("" if p.vitals.alive else "   down"), 20, tint, HORIZONTAL_ALIGNMENT_LEFT)
+			_bar(at + Vector2(0, 8), 130, 7, share, tint)
 		var over := p.get_global_transform_interpolated().origin + Vector3.UP * 2.25
-		if camera and camera.is_position_in_frustum(over):
-			var far := over.distance_to(camera.global_position)
-			var spot := camera.unproject_position(over)
+		if camera == null or not camera.is_position_in_frustum(over) or not p.vitals.alive:
+			continue
+		var far := over.distance_to(camera.global_position)
+		var spot := camera.unproject_position(over)
+		if duel:
+			var caught: bool = revealed.get(id, 0.0) > _time
+			if caught:
+				var chest := camera.unproject_position(over + Vector3.DOWN * 1.2)
+				var r := clampf(420.0 / far, 9.0, 70.0)
+				draw_polyline(diamond(chest, r) + PackedVector2Array([chest + Vector2(0, -r)]), Color(0.70, 0.52, 1.0, 0.9), 2.5, true)
+			elif p.cloak > 0.0 or p.crouching or far > 55.0 or spot.distance_to(size * 0.5) > size.y * 0.16 or not _plain_sight(over):
+				continue
+			_text(spot, String(names.get(p, "")) + "   %d m" % far, 18, Color(tint, 0.9))
+		else:
 			_text(spot, String(names.get(p, "")) + ("   %d m" % far if far > 25.0 else ""), 18, Color(tint, 0.9))
-			_bar(spot + Vector2(-28, 6), 56, 5, share, tint)
+		_bar(spot + Vector2(-28, 6), 56, 5, share, tint)
+
+
+func _plain_sight(at: Vector3) -> bool:
+	return player.arms.combat.world_ray(camera.global_position, at + Vector3.DOWN * 0.7).is_empty()
+
+
+func _draw_scores() -> void:
+	var ids: Array = session.score.keys().filter(func(i: int) -> bool: return session.roster.has(i))
+	ids.sort_custom(func(a: int, b: int) -> bool: return session.score[a].felled > session.score[b].felled)
+	for i in ids.size():
+		var at := Vector2(48, 134 + i * 28)
+		_text(at, str(session.score[ids[i]].felled), 21, UiTheme.TEXT, HORIZONTAL_ALIGNMENT_LEFT)
+		_text(at + Vector2(34, 0), String(session.roster[ids[i]].name) + ("   you" if ids[i] == session.me else ""), 20, Session.bright(ids[i]), HORIZONTAL_ALIGNMENT_LEFT)
+	if player.cloak > 0.0:
+		_text(Vector2(size.x * 0.5, size.y * 0.86), "UNSEEN   %d" % ceili(player.cloak), 22, Color(0.62, 0.85, 1.0))
+	elif player.ward > 0.0 and player.vitals.alive:
+		_text(Vector2(size.x * 0.5, size.y * 0.86), "PROTECTED", 20, UiTheme.MUTED)
+	var state := "Frozen: slow" if player.chill > 0.0 else ("Burning" if player.burning > 0.0 else "")
+	if state != "":
+		_text(Vector2(size.x * 0.5, size.y * 0.90), state, 20, ICE if player.chill > 0.0 else FIRE)
 
 
 func _draw_edges() -> void:
@@ -187,6 +225,8 @@ func _draw_edges() -> void:
 		for q in [[Vector2.ZERO, Vector2(size.x, 0), Vector2(size.x, wide), Vector2(0, wide)], [Vector2(0, size.y), size, Vector2(size.x, size.y - wide), Vector2(0, size.y - wide)],
 				[Vector2.ZERO, Vector2(0, size.y), Vector2(wide, size.y), Vector2(wide, 0)], [Vector2(size.x, 0), size, Vector2(size.x - wide, size.y), Vector2(size.x - wide, 0)]]:
 			draw_polygon(PackedVector2Array(q), PackedColorArray([color, color, clear, clear]))
+	if player.cloak > 0.0:
+		glow.call(Color(0.30, 0.62, 1.0, 0.30), size.y * 0.16)
 	if focusing:
 		glow.call(Color(0.52, 0.26, 1.0, 0.42), size.y * 0.20)
 	var low := clampf((0.35 - player.vitals.health / Vitals.MAX) / 0.35, 0.0, 1.0) * (0.55 + 0.2 * sin(_time * 5.0))
@@ -225,7 +265,7 @@ func _draw_status() -> void:
 		at = Vector2(size.x * 0.5 - 160, size.y - 58) # thumbs cover the corners
 	var share := player.vitals.health / Vitals.MAX
 	_bar(at, 320, 15, share, Color(0.95, 0.42, 0.14).lerp(Color(0.9, 0.1, 0.06), clampf(1.0 - share * 2.5, 0.0, 1.0)), _health_lag)
-	_bar(at + Vector2(-8, 21), 210, 7, focus, Color(0.58, 0.34, 1.0))
+	_bar(at + Vector2(-8, 21), 210, 7, player.power if player.dueling else focus, Color(0.58, 0.34, 1.0))
 	_bar(at + Vector2(212, 21), 96, 7, player.wing, Color(0.35, 0.74, 1.0) if player.wing >= 1.0 else Color(0.35, 0.74, 1.0, 0.5))
 	for i in player.arms.medkits:
 		var p := at + Vector2(26 + i * 22, -14)
@@ -294,11 +334,16 @@ func _draw_map() -> void:
 				d = d.limit_length(r - 6.0)
 				var calm: bool = m.state == Machine.State.ROAM
 				draw_colored_polygon(diamond(c + d, (9.0 if m.spec.boss else 6.0) * (0.8 if edge else 1.0)), Color(1.0, 0.75, 0.3) if calm else Color(1.0, 0.22, 0.12))
+	if session and session.dueling():
+		for x in session.caches: # supplies show once you are near
+			var d := Vector2(x.at.x - player.global_position.x, x.at.z - player.global_position.z)
+			if x.node.visible and d.length() < 75.0:
+				draw_rect(Rect2(c + d.rotated(yaw) / span * r - Vector2(4, 4), Vector2(8, 8)), UiTheme.ACCENT)
 	for id in friends:
 		var p: Player = friends[id]
-		if is_instance_valid(p):
+		if is_instance_valid(p) and (not session.dueling() or revealed.get(id, 0.0) > _time):
 			var d := Vector2(p.global_position.x - player.global_position.x, p.global_position.z - player.global_position.z).rotated(yaw) / span * r
-			draw_circle(c + d.limit_length(r - 6.0), 5.5, Session.COLORS[(id - 1) % Session.COLORS.size()].lightened(0.45))
+			draw_circle(c + d.limit_length(r - 6.0), 5.5, Session.bright(id))
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -9), c + Vector2(6, 7), c + Vector2(0, 3), c + Vector2(-6, 7)]), Color.WHITE)
 
 
