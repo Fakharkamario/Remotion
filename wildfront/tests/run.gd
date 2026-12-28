@@ -1,0 +1,241 @@
+extends Node
+## Headless Phase 1 checks:  godot --headless --fixed-fps 60 res://tests/run.tscn
+## Exits non-zero if anything fails.
+
+var main: Main
+var p: Player
+var failures := 0
+var checks := 0
+
+
+func _ready() -> void:
+	Settings.path = "user://test_settings.json"
+	_clean()
+	Settings.reload()
+	main = Main.new()
+	add_child(main)
+	p = main.player
+	await _frames(5)
+	await _storage()
+	_protocol()
+	_presets()
+	await _movement()
+	await _touch()
+	_clean()
+	print("%d checks, %d failed" % [checks, failures])
+	get_tree().quit(1 if failures else 0)
+
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+	print(("  ok   " if ok else "  FAIL ") + what)
+
+
+func _clean() -> void:
+	for suffix in ["", ".bak", ".tmp", ".corrupt"]:
+		DirAccess.remove_absolute(Settings.path + suffix)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _drive(n: int, move: Vector2, buttons := 0, yaw := 0.0) -> void:
+	p.controlled = false
+	for i in n:
+		await get_tree().physics_frame
+		var c := PlayerCommand.new()
+		c.move = move
+		c.yaw = yaw
+		c.buttons = buttons
+		p.simulate(c, 1.0 / 60.0)
+
+
+func _place(at: Vector3) -> void:
+	p.position = at
+	p.velocity = Vector3.ZERO
+	await _drive(30, Vector2.ZERO)
+
+
+func _speed() -> float:
+	return Vector2(p.velocity.x, p.velocity.z).length()
+
+
+func _storage() -> void:
+	print("Local saves")
+	Settings.set_value("camera_sensitivity", 1.7)
+	Settings.set_value("fps_limit", 45)
+	Settings.save()
+	Settings.reload()
+	check(Settings.get_value("camera_sensitivity") == 1.7 and Settings.get_value("fps_limit") == 45, "settings survive a restart")
+	Settings.set_value("fps_limit", 90)
+	Settings.save()
+	var f := FileAccess.open(Settings.path, FileAccess.WRITE)
+	f.store_string('{"sha256": "0", "data": "{trunc')
+	f.close()
+	Settings.reload()
+	check(Settings.get_value("fps_limit") == 45, "a corrupted save falls back to the backup")
+	check(FileAccess.file_exists(Settings.path + ".corrupt"), "the damaged file is quarantined")
+	_clean()
+	Settings.reload()
+	check(Settings.get_value("fps_limit") == 60, "missing saves give defaults")
+
+
+func _protocol() -> void:
+	print("Commands")
+	var c := PlayerCommand.new()
+	c.tick = 70000
+	c.move = Vector2(-0.5, 0.8)
+	c.yaw = 4.2
+	c.pitch = -0.7
+	c.buttons = 21
+	var d := PlayerCommand.decode(c.encode())
+	check(d.tick == c.tick and d.buttons == 21 and d.move.distance_to(c.move) < 0.01 and absf(d.yaw - 4.2) < 0.001 and absf(d.pitch + 0.7) < 0.001, "round trip through 11 bytes")
+	check(PlayerCommand.decode(PackedByteArray([1, 2])) == null, "malformed packets are rejected")
+
+
+func _presets() -> void:
+	print("Graphics")
+	var grass: Array[int] = []
+	var scales: Array[float] = []
+	for i in 4:
+		Settings.set_value("graphics_preset", i)
+		grass.append(main.world.vegetation.visible_grass())
+		scales.append(get_viewport().scaling_3d_scale)
+		check(main.world._sun.shadow_enabled == (i > 0), "%s: shadows %s" % [Graphics.NAMES[i], "on" if i else "off"])
+	check(grass[0] < grass[1] and grass[1] < grass[2] and grass[2] < grass[3], "grass density rises: %s" % [grass])
+	check(scales[0] < scales[1] and scales[1] < scales[2] and scales[2] < scales[3], "render scale rises: %s" % [scales])
+	Settings.set_value("battery_saver", true)
+	check(Graphics.active == 0 and Engine.max_fps == 30, "battery saver forces Low at 30 FPS")
+	Settings.set_value("battery_saver", false)
+	Settings.set_value("graphics_preset", -1)
+	var gb := 1073741824
+	check(Graphics.recommend(true, 3 * gb, 8, "Mali-G52") == 0, "3 GB phone -> Low")
+	check(Graphics.recommend(true, 6 * gb, 8, "Adreno (TM) 619") == 1, "6 GB mid-range -> Medium")
+	check(Graphics.recommend(true, 12 * gb, 8, "Adreno (TM) 750") == 2, "12 GB flagship -> High")
+	Engine.max_fps = 0
+
+
+func _movement() -> void:
+	print("Movement")
+	main.play()
+	await _place(main.world.spawn_point())
+	check(p.is_on_floor(), "stands on the terrain")
+	check(absf(p.position.y - main.world.field.height(p.position.x, p.position.z)) < 0.15, "feet match the analytic height")
+	var start := p.position
+	await _drive(45, Vector2(0, 1))
+	check(absf(_speed() - Player.WALK) < 0.6, "walk speed %.2f" % _speed())
+	check(p.position.z < start.z - 1.5, "forward at yaw 0 is -Z")
+	await _drive(40, Vector2(0, 1), PlayerCommand.SPRINT)
+	check(absf(_speed() - Player.SPRINT) < 0.9, "sprint speed %.2f" % _speed())
+	await _drive(25, Vector2.ZERO)
+	check(_speed() < 0.05, "stops without sliding")
+	var y := p.position.y
+	await _drive(1, Vector2.ZERO, PlayerCommand.JUMP)
+	var peak := y
+	for i in 50:
+		await _drive(1, Vector2.ZERO)
+		peak = maxf(peak, p.position.y)
+	check(peak - y > 0.75 and peak - y < 1.15, "jump apex %.2f m" % (peak - y))
+	check(p.state == Player.State.GROUND, "lands again")
+	start = p.position
+	await _drive(1, Vector2(0, 1), PlayerCommand.DODGE)
+	check(p.state == Player.State.DODGE, "dodge starts")
+	await _drive(38, Vector2.ZERO)
+	check(p.state == Player.State.GROUND and p.position.distance_to(start) > 2.5, "dodge covers %.1f m" % p.position.distance_to(start))
+
+	var ruins := Vector3(TerrainField.RUINS.x, TerrainField.RUINS_HEIGHT, TerrainField.RUINS.y)
+	await _place(ruins + Vector3(-5.6, 0.3, 6.6)) # inside, facing the low south wall
+	await _drive(20, Vector2(0, 1), 0, PI)
+	check(p.position.z < ruins.z + 8.0, "a low wall blocks walking")
+	await _drive(1, Vector2(0, 1), PlayerCommand.JUMP, PI)
+	check(p.state == Player.State.VAULT, "jumping at it vaults")
+	await _drive(75, Vector2(0, 1), 0, PI)
+	check(p.position.z > ruins.z + 8.2, "and ends on the far side")
+
+	await _place(ruins + Vector3(-3.0, 0.3, 2.6)) # facing the low gap
+	await _drive(90, Vector2(0, 1))
+	check(p.position.z > ruins.z + 0.9, "standing does not fit the low gap")
+	await _drive(110, Vector2(0, 1), PlayerCommand.CROUCH)
+	await _place_check_gap(ruins)
+
+	await _place(Vector3(TerrainField.LAKE.x, 0.5, TerrainField.LAKE.y))
+	await _drive(90, Vector2.ZERO)
+	check(p.state == Player.State.SWIM, "swims in the lake")
+	check(absf(p.position.y + Player.SWIM_DEPTH) < 0.3, "floats with the head above water (feet %.2f)" % p.position.y)
+	var worst := 0.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	await _place(main.world.spawn_point())
+	for i in 40: # wander; must never fall through the world
+		await _drive(30, Vector2(0, 1), PlayerCommand.SPRINT | (PlayerCommand.JUMP if i % 3 == 0 else 0), rng.randf() * TAU)
+		worst = minf(worst, p.position.y - main.world.field.height(p.position.x, p.position.z))
+	check(worst > -0.3, "20 s of random running stays above ground (worst %.2f)" % worst)
+
+
+func _place_check_gap(ruins: Vector3) -> void:
+	check(p.position.z < ruins.z - 0.6, "crouching passes under it")
+	p.position = ruins + Vector3(-3.0, 0.2, 0.2)
+	await _drive(20, Vector2.ZERO, PlayerCommand.CROUCH)
+	await _drive(20, Vector2.ZERO)
+	check(p.crouching, "cannot stand up into the slab")
+
+
+func _finger(index: int, at: Vector2, pressed: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = index
+	e.position = at
+	e.pressed = pressed
+	main.touch._input(e)
+
+
+func _slide(index: int, at: Vector2, relative: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = index
+	e.position = at
+	e.relative = relative
+	main.touch._input(e)
+
+
+func _touch() -> void:
+	print("Touch")
+	main.touch.visible = true
+	await _place(main.world.spawn_point())
+	p.controlled = true
+	var t := main.touch
+	var s := t.size
+	check(s.x > 1000.0 and s.y > 500.0, "overlay fills the screen %s" % s)
+	var start := p.position
+	var stick := s * Vector2(0.15, 0.7)
+	_finger(0, stick, true)
+	_slide(0, stick + Vector2(0, -90), Vector2(0, -90))
+	var yaw := InputHub.yaw
+	_finger(1, s * Vector2(0.6, 0.4), true)
+	_slide(1, s * Vector2(0.7, 0.4), Vector2(120, 0))
+	check(InputHub.yaw < yaw - 0.3, "second finger turns the camera right while moving")
+	await _frames(30)
+	check(p.position.distance_to(start) > 1.0, "stick walks the character %.1f m" % p.position.distance_to(start))
+	_finger(2, t.button_position("jump"), true)
+	_finger(2, t.button_position("jump"), false)
+	await _frames(4)
+	check(p.state == Player.State.AIR or p.state == Player.State.VAULT, "a tap shorter than one tick still jumps")
+	_finger(0, stick, false)
+	check(InputHub.touch_move == Vector2.ZERO, "releasing the stick stops")
+	_finger(3, t.button_position("pause"), true)
+	check(main.mode == Main.Mode.PAUSED, "pause button pauses")
+	var frozen := p.position
+	await _frames(10)
+	check(p.position == frozen, "the world is frozen while paused")
+	main.resume()
+	t.visible = true
+	t.editing = true
+	_finger(0, t.button_position("jump"), true)
+	_slide(0, s * Vector2(0.5, 0.5), Vector2.ZERO)
+	_finger(0, s * Vector2(0.5, 0.5), false)
+	t.editing = false
+	check(t.button_position("jump").distance_to(s * 0.5) < 2.0, "buttons can be moved")
+	t.reset_layout()
+	check(t.button_position("jump").distance_to(s * TouchControls.BUTTONS.jump[0]) < 1.0, "and reset")
