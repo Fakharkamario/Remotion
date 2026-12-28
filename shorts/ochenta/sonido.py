@@ -117,9 +117,20 @@ def musica():
         q=tramo(m,b-a+.35);q=q/np.sqrt((q**2).mean())*.25;i=int(a*SR);q=q[:len(y)-i];y[i:i+len(q)]+=q;print(round(a,1),m)
     a,b=int((L[204]['start']-.3)*SR),int((L[206]['start'])*SR);y[a:b]*=.12 # hush when the door opens
     sf.write('out/musica.wav',np.tanh(y),SR)
+def bajar(fx,y,margen=11):
+    # effects stay `margen` dB under the voice while someone speaks
+    w=int(.12*SR);k=np.ones(w)/w
+    from scipy.signal import fftconvolve as fc
+    ev=np.sqrt(np.maximum(fc(y**2,k,'same'),1e-10));ef=np.sqrt(np.maximum(fc(fx.mean(1)**2,k,'same'),1e-10))
+    from scipy.ndimage import minimum_filter1d,maximum_filter1d,uniform_filter1d
+    ev=uniform_filter1d(maximum_filter1d(ev,int(.7*SR)),int(.2*SR)) # hold across the gaps between words
+    habla=np.clip((ev-.012)/.02,0,1);g=np.minimum(1,ev*10**(-margen/20)/ef);g=1-habla*(1-g)
+    g=uniform_filter1d(minimum_filter1d(g,int(.1*SR)),int(.08*SR));return fx*g[:,None]
 if __name__=='__main__':
     if sys.argv[1]=='musica':musica()
     elif sys.argv[1]=='prueba':
         for k,f in S.FX.items():
             x=f();print(k,round(len(x)/SR,2),'pico',round(float(np.abs(x).max()),2),'rms',round(float(np.sqrt((x**2).mean())),3))
-    else:sys.argv=['sound.py','.','--music','out/musica.wav'];S.main()
+    else:
+        sys.argv=['sound.py','.','--music','out/musica.wav'];f='kit/scripts/sound.py';q=open(f).read();m="    m=np.zeros_like(fx)\n";assert m in q
+        S.bajar=bajar;exec(compile(q[q.index('def main'):q.index("if __name__")].replace(m,'    fx=bajar(fx,y)\n'+m),f,'exec'),S.__dict__);S.main()
