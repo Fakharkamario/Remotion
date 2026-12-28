@@ -70,3 +70,4 @@ export const overlays={
   tacha2:(g,W,H,t,o)=>{const u=ease.out(clamp(t/.14));g.strokeStyle='#e0302f';g.lineWidth=H*.032;g.lineCap='round';g.beginPath();g.moveTo(W*.26,H*.27);g.lineTo(W*lerp(.26,.74,u),H*lerp(.27,.13,u));g.stroke();},
   negro:(g,W,H)=>{g.fillStyle='#0d0620';g.fillRect(0,0,W,H);}
 };
+export {pop,pup,grad,ink,letrero,nube};

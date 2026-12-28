@@ -1,0 +1,252 @@
+0 2.9 N Te acuestas a las once. Pones la alarma a las siete.
+1 1.2 N Suena. Abres los ojos.
+2 1.8 N Y cuarenta desconocidos te aplauden.
+3 1.2 turista ¡Se movió! ¡Mamá, se movió!
+4 2.9 N Hay una cuerda roja alrededor de tu cama. Y un cartel.
+5 1.4 N No dar de comer al durmiente.
+6 2.6 N No dormiste ocho horas. Dormiste ochenta años.
+7 2.6 N Hoy vas a descubrir que estás legalmente muerto...
+8 2.6 N que tu música favorita ahora es música clásica...
+9 2.4 N y que le debes veintiocho mil dólares al gimnasio.
+10 1.1 N Pero eso no es lo más raro.
+11 2.5 N Lo más raro es el vaso de agua que hay junto a tu cama.
+12 3.0 N Alguien lo ha dejado ahí cada noche. Durante ochenta años.
+13 1.0 N Y todavía está frío.
+14 0.5 tu ¿Quién fue?
+15 4.6 pepa ¡Buenos días! Soy Pepa, su guía. ¿Cómo valora su siesta, del uno al cinco?
+16 0.6 tu ¿Qué año es?
+17 1.1 pepa Dos mil ciento seis.
+18 3.3 N Haz la cuenta. Son veintinueve mil doscientos veinte días.
+19 1.5 N Setecientas mil horas de sueño.
+20 1.2 N Y te sigue doliendo el cuello.
+21 3.4 N Pero eres famoso. Eres la exposición más visitada del país.
+22 2.9 N Venden tazas con tu cara. Y una almohada con tu baba.
+23 1.1 pepa Edición limitada.
+24 1.6 N Intentas levantarte como un héroe.
+25 0.3 N No.
+26 5.0 N Un cuerpo en la cama empieza a perder músculo en pocos días. Tú llevas ochenta años.
+27 3.5 N ¿Cómo sigues vivo? Los mejores médicos del mundo tienen una teoría.
+28 1.5 doctora Ninguna. No tenemos ninguna.
+29 3.9 N Pero sí tienen un problema. Tus defensas conocen los virus de tu época.
+30 2.0 N A los de ahora, nadie te los ha presentado.
+31 3.1 N Así que el futuro te recibe con un regalo. Catorce vacunas.
+32 1.1 doctora Esto no le va a doler nada.
+33 0.4 tu ¡Ay!
+34 1.9 doctora En ochenta años, eso no lo hemos arreglado.
+35 2.4 N ¿Crees que ochenta años no es tanto? Dale la vuelta.
+36 4.7 N Imagina a alguien que se durmió en mil novecientos cuarenta y seis. Y se despierta hoy.
+37 1.1 abuelo ¿Quién ganó el partido?
+38 3.7 N Cuando cerró los ojos, nadie había ido al espacio. Ni un perro.
+39 1.9 N Nadie sabía qué forma tenía el ADN.
+40 3.5 N Y la computadora más famosa del mundo pesaba treinta toneladas.
+41 3.2 N Tú llevas una mejor en el bolsillo. Y la usas para ver gatos.
+42 1.7 abuelo ¿Todo eso... para ver gatos?
+43 3.3 N Intenta explicarle qué es una contraseña. O un influencer.
+44 1.0 abuelo ¿Y eso es un trabajo?
+45 1.6 N Pobre hombre. No entiende nada.
+46 1.2 N Pues hoy, ese hombre eres tú.
+47 4.1 N Pepa abre la puerta. Tú cierras los ojos, y esperas ver coches voladores.
+48 2.3 pepa Ah, sí. Los probamos. Duraron un martes.
+49 2.3 N Lo que ves es más raro. Es que no oyes nada.
+50 4.2 N Ni motores. Ni bocinas. Ni un solo señor gritando en un semáforo.
+51 2.5 N Donde había autos estacionados, ahora hay árboles.
+52 1.5 N Y todo el mundo te mira las manos.
+53 2.5 nino Mamá, ¿por qué ese señor habla solo con un rectángulo?
+54 2.7 N Entonces un joven se te acerca, con una sonrisa enorme.
+55 3.0 joven ¡Epa, fósil! ¡Qué nublado andas! ¿Ya floreaste?
+56 0.5 tu ¿Perdón?
+57 1.3 pepa Le ha dicho buenas tardes.
+58 4.7 N Tranquilo. Sigue siendo español. Pero los idiomas no se quedan quietos mientras duermes.
+59 5.6 N Hoy hay unos siete mil. Y según un estudio, mil quinientos podrían desaparecer antes de dos mil cien.
+60 2.6 N Son palabras para decir te quiero que ya nadie va a decir.
+61 3.4 N El tuyo sobrevivió. Pero tú ahora hablas como un pergamino.
+62 1.9 joven ¡Di algo antiguo! ¡Di algo antiguo!
+63 0.9 tu Eh... ¿Qué onda?
+64 0.7 joven ¡Qué elegante!
+65 6.3 N Desde un café sale una melodía. Violines. Un piano. La gente escucha en silencio, con los ojos cerrados.
+66 1.6 N Y la reconoces. Es reguetón.
+67 2.6 pepa Es un clásico. Mi abuela lloraba con el perreo.
+68 1.2 tu ¿Los robots tienen abuela?
+69 1.0 pepa Era una licuadora.
+70 3.1 N Lo único que no ha cambiado está en un cable, justo encima de ti.
+71 0.5 paloma Cu, cu.
+72 1.2 N Ellas ya lo sabían todo.
+73 3.3 N Necesitas un café. Llevas ochenta años sin tomar uno.
+74 1.1 camarero Son veintiún dólares.
+75 0.6 tu ¿Por un café?
+76 2.0 N No te están robando. Es matemática.
+77 4.5 N Si los precios suben un tres por ciento cada año, no lo notas. Es casi nada.
+78 3.5 N Pero casi nada, durante ochenta años, se multiplica por diez.
+79 2.9 N Un café de dos dólares se convierte en uno de veintiuno.
+80 1.4 tu Entonces deme solo una banana.
+81 0.5 camarero ¿Una qué?
+82 6.1 N No sería la primera vez. La banana que comían tus abuelos era otra, más dulce. Se llamaba Gros Michel.
+83 3.0 N En los años cincuenta, un hongo casi la borró del mercado.
+84 2.6 N Y la que comes hoy ya tiene a otro hongo persiguiéndola.
+85 3.5 camarero Tenemos helado sabor banana. Nadie vivo sabe si sabe a eso.
+86 2.6 N Corres al banco. Dejaste mil dólares en tu cuenta.
+87 3.3 banquero Señor, tengo una buena noticia. Su dinero se ha duplicado.
+88 0.6 tu ¡Soy rico!
+89 1.8 banquero Le alcanza para ciento cuatro cafés.
+90 1.6 N Antes te alcanzaba para quinientos.
+91 3.2 N Tu dinero también se durmió. Y mientras dormía, se encogió.
+92 1.4 banquero Ah. Y hay otro pequeño detalle.
+93 0.8 banquero Usted está muerto.
+94 0.6 tu ¿Cómo que muerto?
+95 5.6 N En España, por ejemplo, si llevas diez años desaparecido, un juez puede declararte fallecido.
+96 5.7 N Tú no estabas desaparecido. Estabas dormido. Pero en el formulario no había casilla para eso.
+97 2.7 funcionario Si quiere estar vivo, es en la ventanilla siete.
+98 0.9 tu ¿Y cuál es la siete?
+99 0.9 funcionario Está cerrada.
+100 3.3 N Ochenta años de tecnología. Y la ventanilla sigue cerrada.
+101 2.1 N Parece un chiste. Pero pasó de verdad.
+102 6.2 N En la India, un hombre llamado Lal Bihari fue a pedir un préstamo, y descubrió que en los papeles estaba muerto.
+103 3.6 N Un pariente lo había declarado difunto para quedarse con sus tierras.
+104 4.6 N Tardó casi veinte años en resucitar. Y fundó una asociación de muertos vivos.
+105 3.6 funcionario Para probar que respira, necesito la firma de un familiar.
+106 2.3 N Un familiar. Ochenta años después.
+107 1.3 tu No... no me queda nadie.
+108 6.3 funcionario Qué raro. Aquí hay alguien que paga la luz de su cuarto. Todos los meses. Desde el primer día.
+109 2.4 funcionario Solo firma con una letra. Una uve.
+110 1.3 N Y entonces, se abre la puerta.
+111 1.4 gimnasio ¡Por fin! ¡Lo estábamos buscando!
+112 3.1 N Resulta que alguien sí sabía que estabas vivo. El gimnasio.
+113 1.8 gimnasio Novecientas sesenta cuotas. ¡Y fue dos veces!
+114 0.5 tu ¡Corre, Pepa!
+115 3.2 N Te escondes. Sacas tu celular. Ahí está toda tu vida.
+116 1.2 N Batería, cero por ciento.
+117 2.9 N Y solo queda un lugar en el mundo donde guardan cargadores.
+118 2.2 profesora Bienvenidos a la sala del siglo veintiuno.
+119 5.7 profesora Este es el Rectángulo Sagrado. Lo adoraban varias horas al día, con la cabeza inclinada.
+120 1.2 N No va tan desencaminada.
+121 4.6 profesora Estos son los cables. Todos distintos. Ningún experto sabe por qué.
+122 5.9 profesora Y esta es la silla ceremonial. En ella dejaban la ropa que no estaba limpia, pero tampoco sucia.
+123 0.9 tu ¡Esa es mi silla!
+124 2.1 profesora Por favor, que alguien se lleve al fósil.
+125 3.8 N Enchufas el teléfono. La pantalla se enciende. Tu corazón también.
+126 2.2 N Buscas tus fotos. Cuarenta mil fotos.
+127 1.5 N Cuenta eliminada por inactividad.
+128 5.1 N No es ciencia ficción. Hoy, Google puede borrar una cuenta que lleva dos años sin usarse.
+129 7.1 N Y unos investigadores de Oxford calcularon que, hacia dos mil setenta, Facebook podría tener más perfiles de muertos que de vivos.
+130 2.8 N Guardaste toda tu vida en una nube. Y las nubes se van.
+131 2.3 N Metes las manos en los bolsillos. Vacíos.
+132 3.4 N Abres la mochila. Y al fondo, doblado en cuatro, hay un papel.
+133 1.5 N Un dibujo. Con crayones.
+134 3.8 N Tú, sin pelo. Una niña con un moño rojo. Y una torre de panqueques.
+135 1.8 N Abajo, una sola letra. Una uve.
+136 1.9 N Y de pronto, recuerdas tu última noche.
+137 1.5 vera ¿Mañana me haces panqueques?
+138 1.8 tu Estoy muy cansado, Vera. Mañana.
+139 1.0 vera ¿Me lo prometes?
+140 1.3 tu Te lo prometo. Mañana.
+141 2.7 N Vera. Tu hermana pequeña. Tenía seis años.
+142 1.9 N Y ese mañana fue hace ochenta años.
+143 1.7 tu Pepa. Encuéntrala. Por favor.
+144 3.3 pepa Buscando. Hay diez mil millones de personas. Deme una hora.
+145 4.7 N Una hora. Y mientras tanto, alguien quiere conocerte. Son veinte, y no tienen piedad.
+146 1.7 nina ¿Es verdad que ustedes mismos manejaban los autos?
+147 0.5 tu Sí, claro.
+148 0.7 nina ¿Con las manos?
+149 4.8 N Te parece normal. Pero cada año, más de un millón de personas mueren en las carreteras.
+150 1.4 nino ¿Y dejaban manejar a cualquiera?
+151 1.2 tu Había... un examen.
+152 1.1 nina ¿Es verdad que tiraban comida?
+153 2.2 N Más de mil millones de platos. Al día.
+154 3.4 N Nadie se ríe. Y entonces, una niña del fondo levanta la mano.
+155 1.1 alumna ¿Ustedes sabían lo del clima?
+156 0.8 N Podrías mentir.
+157 1.1 tu Sí. Lo sabíamos.
+158 0.6 alumna ¿Y qué hicieron?
+159 3.7 N Miras por la ventana. El mar está más cerca de lo que recordabas.
+160 5.6 N Para finales de siglo podría subir entre treinta centímetros y un metro. Depende de lo que hagamos ahora.
+161 2.8 N Medio metro no parece mucho. Hasta que entra en tu cocina.
+162 3.0 N Buscas algo bueno que contarles. Lo que sea. Y lo encuentras.
+163 2.4 tu Una vez, el cielo se rompió. Y lo arreglamos.
+164 4.3 N Es verdad. En los años ochenta descubrimos un agujero en la capa de ozono.
+165 4.5 N Y casi todos los países del mundo hicieron algo rarísimo. Se pusieron de acuerdo.
+166 4.2 N Dejaron de usar los gases que la rompían. Y el cielo empezó a cerrarse solo.
+167 4.7 N Si seguimos así, sobre la Antártida estará curado hacia dos mil sesenta y seis.
+168 1.5 alumna Entonces sí sabían arreglar cosas.
+169 1.2 tu Sí. Cuando queríamos.
+170 1.7 alumna Pues qué lástima que no quisieran más veces.
+171 3.1 N Tiene siete años. Y acaba de ganarte el debate del siglo.
+172 1.2 pepa Señor. La encontré.
+173 3.2 N El tren sale de noche. No hace ruido. Nadie lo conduce.
+174 3.9 pepa Vive lejos. En una casa, frente al mar. Tiene ochenta y seis años.
+175 0.6 tu ¿Está sola?
+176 0.9 pepa Está despierta.
+177 1.9 pepa ¿A qué se dedicaba usted, señor? Antes.
+178 0.9 tu Iba a reuniones.
+179 0.5 pepa ¿Para qué?
+180 1.9 tu Para... preparar otras reuniones.
+181 1.6 pepa Entiendo. Un oficio religioso.
+182 2.5 N Miras el cielo. Al menos eso no ha cambiado.
+183 0.8 pepa Sí ha cambiado.
+184 5.5 N La Luna se aleja de nosotros casi cuatro centímetros al año. Lo mismo que crecen tus uñas.
+185 3.6 N Mientras dormías, se fue tres metros más lejos. Sin despedirse.
+186 4.6 N Y te perdiste algo más. En dos mil sesenta y uno, el cometa Halley cruzó el cielo.
+187 4.1 N Pasa una vez cada setenta y seis años, más o menos. Una vez en la vida.
+188 3.1 N Todo el mundo salió a la calle a mirarlo. Tú roncabas.
+189 2.6 pepa Roncaba muy fuerte. Está en la audioguía.
+190 0.8 tu ¿Y cuándo vuelve?
+191 1.6 pepa En dos mil ciento treinta y cuatro.
+192 0.8 tu Pon una alarma.
+193 1.4 pepa Usted y las alarmas, señor.
+194 1.8 N Pero hay algo que todavía no te has perdido.
+195 3.6 N Cerca de Oslo hay un bosque pequeño. Lo plantaron en dos mil catorce.
+196 3.1 N Cada año, un escritor entrega un libro que nadie puede leer.
+197 6.0 N En dos mil ciento catorce cortarán esos árboles, para hacer el papel. Y entonces, por fin, se abrirán.
+198 2.6 N Quienes plantaron ese bosque sabían que no iban a leerlos.
+199 1.9 N Lo hicieron igual. Para alguien como tú.
+200 3.7 N Eso también es el futuro. Algo que alguien hizo por ti, sin conocerte.
+201 3.6 N El tren se detiene. Hay una sola casa. Y una sola luz encendida.
+202 4.6 N Subes la colina. Ensayas un discurso. Ochenta años caben mal en una frase.
+203 2.5 N Levantas la mano. Pero no te atreves a tocar.
+204 1.1 N Y la puerta se abre sola.
+205 0.8 anciana Llegas tarde.
+206 3.4 N Tiene el pelo blanco. Las manos arrugadas. Y un moño rojo.
+207 0.3 tu ¿Vera?
+208 2.6 anciana Ochenta años. Y ni una sola llamada.
+209 0.8 tu Estaba dormido.
+210 0.8 anciana Excusas.
+211 3.6 N Y entonces lo ves. Detrás de ella, una bandeja. Y un vaso de agua.
+212 1.5 tu Eras tú. Todas las noches.
+213 4.0 anciana De pequeña, cuando yo tenía pesadillas, tú me traías agua.
+214 2.8 anciana Pensé que algún día ibas a despertar con sed.
+215 5.5 N Los médicos le dijeron que no volverías. A los diez años. A los veinte. A los cincuenta.
+216 1.7 N Y ella, cada noche, llenaba el vaso.
+217 1.0 tu ¿Por qué no te rendiste?
+218 3.1 anciana Porque dijiste mañana. Y tú nunca me mentías.
+219 1.3 anciana Solo llegabas tarde.
+220 5.2 anciana Te lo conté todo, ¿sabes? Mi primer beso. Mis exámenes. Mi boda.
+221 3.7 anciana Mi divorcio te lo conté dos veces. Era muy bueno.
+222 0.8 tu ¿Y yo qué decía?
+223 2.5 anciana Roncabas. Pero en el momento justo.
+224 3.0 N Te enseña las fotos. De papel. Una pared entera.
+225 5.0 N Vera con quince años. Vera con treinta. Vera flotando en una nave, camino de la Luna.
+226 2.3 anciana No es para tanto. Mucho polvo.
+227 3.5 N Y en cada cumpleaños, una silla vacía a su lado. Con tu nombre.
+228 1.0 tu Me perdí toda tu vida.
+229 1.6 anciana Tú te la perdiste dormido.
+230 2.0 anciana Hay gente que se la pierde despierta.
+231 3.2 N No sabes qué decir. Así que haces lo único que puedes hacer.
+232 0.7 tu ¿Tienes harina?
+233 2.7 N Tiene harina. Tiene huevos. Y tiene la misma sartén.
+234 4.3 N El primero se te quema. El segundo cae al suelo. El tercero parece un mapa.
+235 2.9 N Pones el plato en la mesa. Ella lo mira. Da un bocado.
+236 0.9 anciana Está horrible.
+237 2.1 anciana Es el mejor que he probado en mi vida.
+238 2.0 N Y por un segundo, vuelve a tener seis años.
+239 0.7 N Ahora, vuelve.
+240 3.1 N Porque tú no has dormido ochenta años. Hoy sigue siendo hoy.
+241 3.2 N Tu teléfono tiene batería. El café cuesta dos dólares.
+242 3.2 N Y esa persona que irías a buscar dentro de ochenta años...
+243 2.4 N quizá esté ahora mismo en la habitación de al lado.
+244 2.8 N Seguro que alguien te pidió algo, y le dijiste mañana.
+245 3.5 N Mañana es una palabra muy larga. A veces dura ochenta años.
+246 1.4 vera ¿Hoy sí me haces panqueques?
+247 0.5 tu Hoy sí.
+248 6.6 N Y ahora dime. Si despertaras dentro de ochenta años, ¿a quién buscarías primero? Escríbelo en los comentarios.
+249 2.3 N Y pon la alarma. Pero esta vez, ponla bien.
+250 2.9 N Ah. Y una última cosa. Están tocando a la puerta.
+251 2.6 gimnasio ¡Buenos días! ¿Tiene un minuto para hablar de su cuota?

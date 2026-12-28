@@ -1,0 +1,1293 @@
+{
+ "title": "¿Y si despertaras dentro de 80 años?",
+ "names": {
+  "N": "Narrator",
+  "turista": "Turista",
+  "tu": "Tu",
+  "pepa": "Pepa",
+  "doctora": "Doctora",
+  "abuelo": "Abuelo",
+  "nino": "Nino",
+  "joven": "Joven",
+  "paloma": "Paloma",
+  "camarero": "Camarero",
+  "banquero": "Banquero",
+  "funcionario": "Funcionario",
+  "gimnasio": "Gimnasio",
+  "profesora": "Profesora",
+  "vera": "Vera",
+  "nina": "Nina",
+  "alumna": "Alumna",
+  "anciana": "Anciana"
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Te acuestas a las once. Pones la alarma a las siete.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Suena. Abres los ojos.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y cuarenta desconocidos te aplauden.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "turista",
+   "text": "¡Se movió! ¡Mamá, se movió!",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Hay una cuerda roja alrededor de tu cama. Y un cartel.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "No dar de comer al durmiente.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "No dormiste ocho horas. Dormiste ochenta años.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Hoy vas a descubrir que estás legalmente muerto...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "que tu música favorita ahora es música clásica...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "y que le debes veintiocho mil dólares al gimnasio.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Pero eso no es lo más raro.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Lo más raro es el vaso de agua que hay junto a tu cama.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Alguien lo ha dejado ahí cada noche. Durante ochenta años.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y todavía está frío.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "tu",
+   "text": "¿Quién fue?",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "pepa",
+   "text": "¡Buenos días! Soy Pepa, su guía. ¿Cómo valora su siesta, del uno al cinco?",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "tu",
+   "text": "¿Qué año es?",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "pepa",
+   "text": "Dos mil ciento seis.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Haz la cuenta. Son veintinueve mil doscientos veinte días.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Setecientas mil horas de sueño.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Y te sigue doliendo el cuello.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Pero eres famoso. Eres la exposición más visitada del país.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Venden tazas con tu cara. Y una almohada con tu baba.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "pepa",
+   "text": "Edición limitada.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Intentas levantarte como un héroe.",
+   "sec": "2 El museo",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "No.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Un cuerpo en la cama empieza a perder músculo en pocos días. Tú llevas ochenta años.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "¿Cómo sigues vivo? Los mejores médicos del mundo tienen una teoría.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "doctora",
+   "text": "Ninguna. No tenemos ninguna.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Pero sí tienen un problema. Tus defensas conocen los virus de tu época.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "A los de ahora, nadie te los ha presentado.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Así que el futuro te recibe con un regalo. Catorce vacunas.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "doctora",
+   "text": "Esto no le va a doler nada.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "tu",
+   "text": "¡Ay!",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "doctora",
+   "text": "En ochenta años, eso no lo hemos arreglado.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "¿Crees que ochenta años no es tanto? Dale la vuelta.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Imagina a alguien que se durmió en mil novecientos cuarenta y seis. Y se despierta hoy.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "abuelo",
+   "text": "¿Quién ganó el partido?",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Cuando cerró los ojos, nadie había ido al espacio. Ni un perro.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Nadie sabía qué forma tenía el ADN.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Y la computadora más famosa del mundo pesaba treinta toneladas.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Tú llevas una mejor en el bolsillo. Y la usas para ver gatos.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "abuelo",
+   "text": "¿Todo eso... para ver gatos?",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Intenta explicarle qué es una contraseña. O un influencer.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "abuelo",
+   "text": "¿Y eso es un trabajo?",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Pobre hombre. No entiende nada.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Pues hoy, ese hombre eres tú.",
+   "sec": "2 El museo"
+  },
+  {
+   "who": "N",
+   "text": "Pepa abre la puerta. Tú cierras los ojos, y esperas ver coches voladores.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "pepa",
+   "text": "Ah, sí. Los probamos. Duraron un martes.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Lo que ves es más raro. Es que no oyes nada.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Ni motores. Ni bocinas. Ni un solo señor gritando en un semáforo.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Donde había autos estacionados, ahora hay árboles.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Y todo el mundo te mira las manos.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "nino",
+   "text": "Mamá, ¿por qué ese señor habla solo con un rectángulo?",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Entonces un joven se te acerca, con una sonrisa enorme.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "joven",
+   "text": "¡Epa, fósil! ¡Qué nublado andas! ¿Ya floreaste?",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "tu",
+   "text": "¿Perdón?",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "pepa",
+   "text": "Le ha dicho buenas tardes.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Tranquilo. Sigue siendo español. Pero los idiomas no se quedan quietos mientras duermes.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Hoy hay unos siete mil. Y según un estudio, mil quinientos podrían desaparecer antes de dos mil cien.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Son palabras para decir te quiero que ya nadie va a decir.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "El tuyo sobrevivió. Pero tú ahora hablas como un pergamino.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "joven",
+   "text": "¡Di algo antiguo! ¡Di algo antiguo!",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "tu",
+   "text": "Eh... ¿Qué onda?",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "joven",
+   "text": "¡Qué elegante!",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Desde un café sale una melodía. Violines. Un piano. La gente escucha en silencio, con los ojos cerrados.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Y la reconoces. Es reguetón.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "pepa",
+   "text": "Es un clásico. Mi abuela lloraba con el perreo.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "tu",
+   "text": "¿Los robots tienen abuela?",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "pepa",
+   "text": "Era una licuadora.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Lo único que no ha cambiado está en un cable, justo encima de ti.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "paloma",
+   "text": "Cu, cu.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Ellas ya lo sabían todo.",
+   "sec": "3 La calle"
+  },
+  {
+   "who": "N",
+   "text": "Necesitas un café. Llevas ochenta años sin tomar uno.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "camarero",
+   "text": "Son veintiún dólares.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "¿Por un café?",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "No te están robando. Es matemática.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Si los precios suben un tres por ciento cada año, no lo notas. Es casi nada.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Pero casi nada, durante ochenta años, se multiplica por diez.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Un café de dos dólares se convierte en uno de veintiuno.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "Entonces deme solo una banana.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "camarero",
+   "text": "¿Una qué?",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "No sería la primera vez. La banana que comían tus abuelos era otra, más dulce. Se llamaba Gros Michel.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "En los años cincuenta, un hongo casi la borró del mercado.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Y la que comes hoy ya tiene a otro hongo persiguiéndola.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "camarero",
+   "text": "Tenemos helado sabor banana. Nadie vivo sabe si sabe a eso.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Corres al banco. Dejaste mil dólares en tu cuenta.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "banquero",
+   "text": "Señor, tengo una buena noticia. Su dinero se ha duplicado.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "¡Soy rico!",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "banquero",
+   "text": "Le alcanza para noventa y cinco cafés.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Antes te alcanzaba para quinientos.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Tu dinero también se durmió. Y mientras dormía, se encogió.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "banquero",
+   "text": "Ah. Y hay otro pequeño detalle.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "banquero",
+   "text": "Usted está muerto.",
+   "sec": "4 El dinero",
+   "gap": 0.7
+  },
+  {
+   "who": "tu",
+   "text": "¿Cómo que muerto?",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "En España, por ejemplo, si llevas diez años desaparecido, un juez puede declararte fallecido.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Tú no estabas desaparecido. Estabas dormido. Pero en el formulario no había casilla para eso.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "funcionario",
+   "text": "Si quiere estar vivo, es en la ventanilla siete.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "¿Y cuál es la siete?",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "funcionario",
+   "text": "Está cerrada.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Ochenta años de tecnología. Y la ventanilla sigue cerrada.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Parece un chiste. Pero pasó de verdad.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "En la India, un hombre llamado Lal Bihari fue a pedir un préstamo, y descubrió que en los papeles estaba muerto.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Un pariente lo había declarado difunto para quedarse con sus tierras.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Tardó casi veinte años en resucitar. Y fundó una asociación de muertos vivos.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "funcionario",
+   "text": "Para probar que respira, necesito la firma de un familiar.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Un familiar. Ochenta años después.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "No... no me queda nadie.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "funcionario",
+   "text": "Qué raro. Aquí hay alguien que paga la luz de su cuarto. Todos los meses. Desde el primer día.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "funcionario",
+   "text": "Solo firma con una letra. Una uve.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces, se abre la puerta.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "gimnasio",
+   "text": "¡Por fin! ¡Lo estábamos buscando!",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Resulta que alguien sí sabía que estabas vivo. El gimnasio.",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "gimnasio",
+   "text": "Novecientas sesenta cuotas. ¡Y fue dos veces!",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "tu",
+   "text": "¡Corre, Pepa!",
+   "sec": "4 El dinero"
+  },
+  {
+   "who": "N",
+   "text": "Te escondes. Sacas tu celular. Ahí está toda tu vida.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Batería, cero por ciento.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Y solo queda un lugar en el mundo donde guardan cargadores.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "profesora",
+   "text": "Bienvenidos a la sala del siglo veintiuno.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "profesora",
+   "text": "Este es el Rectángulo Sagrado. Lo adoraban varias horas al día, con la cabeza inclinada.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "No va tan desencaminada.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "profesora",
+   "text": "Estos son los cables. Todos distintos. Ningún experto sabe por qué.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "profesora",
+   "text": "Y esta es la silla ceremonial. En ella dejaban la ropa que no estaba limpia, pero tampoco sucia.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "tu",
+   "text": "¡Esa es mi silla!",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "profesora",
+   "text": "Por favor, que alguien se lleve al fósil.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Enchufas el teléfono. La pantalla se enciende. Tu corazón también.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Buscas tus fotos. Cuarenta mil fotos.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Cuenta eliminada por inactividad.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "No es ciencia ficción. Hoy, Google puede borrar una cuenta que lleva dos años sin usarse.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Y unos investigadores de Oxford calcularon que, hacia dos mil setenta, Facebook podría tener más perfiles de muertos que de vivos.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Guardaste toda tu vida en una nube. Y las nubes se van.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Metes las manos en los bolsillos. Vacíos.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Abres la mochila. Y al fondo, doblado en cuatro, hay un papel.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Un dibujo. Con crayones.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Tú, sin pelo. Una niña con un moño rojo. Y una torre de panqueques.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Abajo, una sola letra. Una uve.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Y de pronto, recuerdas tu última noche.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "vera",
+   "text": "¿Mañana me haces panqueques?",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "tu",
+   "text": "Estoy muy cansado, Vera. Mañana.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "vera",
+   "text": "¿Me lo prometes?",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "tu",
+   "text": "Te lo prometo. Mañana.",
+   "sec": "5 Los recuerdos",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Vera. Tu hermana pequeña. Tenía seis años.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "N",
+   "text": "Y ese mañana fue hace ochenta años.",
+   "sec": "5 Los recuerdos"
+  },
+  {
+   "who": "tu",
+   "text": "Pepa. Encuéntrala. Por favor.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "pepa",
+   "text": "Buscando. Hay diez mil millones de personas. Deme una hora.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Una hora. Y mientras tanto, alguien quiere conocerte. Son veinte, y no tienen piedad.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "nina",
+   "text": "¿Es verdad que ustedes mismos manejaban los autos?",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "tu",
+   "text": "Sí, claro.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "nina",
+   "text": "¿Con las manos?",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Te parece normal. Pero cada año, más de un millón de personas mueren en las carreteras.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "nino",
+   "text": "¿Y dejaban manejar a cualquiera?",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "tu",
+   "text": "Había... un examen.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "nina",
+   "text": "¿Es verdad que tiraban comida?",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Más de mil millones de platos. Al día.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Nadie se ríe. Y entonces, una niña del fondo levanta la mano.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "alumna",
+   "text": "¿Ustedes sabían lo del clima?",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Podrías mentir.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "tu",
+   "text": "Sí. Lo sabíamos.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "alumna",
+   "text": "¿Y qué hicieron?",
+   "sec": "6 La escuela",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Miras por la ventana. El mar está más cerca de lo que recordabas.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Para finales de siglo podría subir entre treinta centímetros y un metro. Depende de lo que hagamos ahora.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Medio metro no parece mucho. Hasta que entra en tu cocina.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Buscas algo bueno que contarles. Lo que sea. Y lo encuentras.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "tu",
+   "text": "Una vez, el cielo se rompió. Y lo arreglamos.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Es verdad. En los años ochenta descubrimos un agujero en la capa de ozono.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Y casi todos los países del mundo hicieron algo rarísimo. Se pusieron de acuerdo.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Dejaron de usar los gases que la rompían. Y el cielo empezó a cerrarse solo.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Si seguimos así, sobre la Antártida estará curado hacia dos mil sesenta y seis.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "alumna",
+   "text": "Entonces sí sabían arreglar cosas.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "tu",
+   "text": "Sí. Cuando queríamos.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "alumna",
+   "text": "Pues qué lástima que no quisieran más veces.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Tiene siete años. Y acaba de ganarte el debate del siglo.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "pepa",
+   "text": "Señor. La encontré.",
+   "sec": "6 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "El tren sale de noche. No hace ruido. Nadie lo conduce.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Vive lejos. En una casa, frente al mar. Tiene ochenta y seis años.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "tu",
+   "text": "¿Está sola?",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Está despierta.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "¿A qué se dedicaba usted, señor? Antes.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "tu",
+   "text": "Iba a reuniones.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "¿Para qué?",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "tu",
+   "text": "Para... preparar otras reuniones.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Entiendo. Un oficio religioso.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Miras el cielo. Al menos eso no ha cambiado.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Sí ha cambiado.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "La Luna se aleja de nosotros casi cuatro centímetros al año. Lo mismo que crecen tus uñas.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Mientras dormías, se fue tres metros más lejos. Sin despedirse.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Y te perdiste algo más. En dos mil sesenta y uno, el cometa Halley cruzó el cielo.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Pasa una vez cada setenta y seis años, más o menos. Una vez en la vida.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Todo el mundo salió a la calle a mirarlo. Tú roncabas.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Roncaba muy fuerte. Está en la audioguía.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "tu",
+   "text": "¿Y cuándo vuelve?",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "En dos mil ciento treinta y cuatro.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "tu",
+   "text": "Pon una alarma.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "pepa",
+   "text": "Usted y las alarmas, señor.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Pero hay algo que todavía no te has perdido.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Cerca de Oslo hay un bosque pequeño. Lo plantaron en dos mil catorce.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Cada año, un escritor entrega un libro que nadie puede leer.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "En dos mil ciento catorce cortarán esos árboles, para hacer el papel. Y entonces, por fin, se abrirán.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Quienes plantaron ese bosque sabían que no iban a leerlos.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Lo hicieron igual. Para alguien como tú.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Eso también es el futuro. Algo que alguien hizo por ti, sin conocerte.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "El tren se detiene. Hay una sola casa. Y una sola luz encendida.",
+   "sec": "7 El viaje"
+  },
+  {
+   "who": "N",
+   "text": "Subes la colina. Ensayas un discurso. Ochenta años caben mal en una frase.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Levantas la mano. Pero no te atreves a tocar.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Y la puerta se abre sola.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Llegas tarde.",
+   "sec": "8 Vera",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "Tiene el pelo blanco. Las manos arrugadas. Y un moño rojo.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "¿Vera?",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Ochenta años. Y ni una sola llamada.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "Estaba dormido.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Excusas.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces lo ves. Detrás de ella, una bandeja. Y un vaso de agua.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "Eras tú. Todas las noches.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "De pequeña, cuando yo tenía pesadillas, tú me traías agua.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Pensé que algún día ibas a despertar con sed.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Los médicos le dijeron que no volverías. A los diez años. A los veinte. A los cincuenta.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Y ella, cada noche, llenaba el vaso.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "¿Por qué no te rendiste?",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Porque dijiste mañana. Y tú nunca me mentías.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Solo llegabas tarde.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Te lo conté todo, ¿sabes? Mi primer beso. Mis exámenes. Mi boda.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Mi divorcio te lo conté dos veces. Era muy bueno.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "¿Y yo qué decía?",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Roncabas. Pero en el momento justo.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Te enseña las fotos. De papel. Una pared entera.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Vera con quince años. Vera con treinta. Vera flotando en una nave, camino de la Luna.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "No es para tanto. Mucho polvo.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Y en cada cumpleaños, una silla vacía a su lado. Con tu nombre.",
+   "sec": "8 Vera",
+   "gap": 0.7
+  },
+  {
+   "who": "tu",
+   "text": "Me perdí toda tu vida.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Tú te la perdiste dormido.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Hay gente que se la pierde despierta.",
+   "sec": "8 Vera",
+   "gap": 0.7
+  },
+  {
+   "who": "N",
+   "text": "No sabes qué decir. Así que haces lo único que puedes hacer.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "tu",
+   "text": "¿Tienes harina?",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Tiene harina. Tiene huevos. Y tiene la misma sartén.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "El primero se te quema. El segundo cae al suelo. El tercero parece un mapa.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Pones el plato en la mesa. Ella lo mira. Da un bocado.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "anciana",
+   "text": "Está horrible.",
+   "sec": "8 Vera",
+   "gap": 0.7
+  },
+  {
+   "who": "anciana",
+   "text": "Es el mejor que he probado en mi vida.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Y por un segundo, vuelve a tener seis años.",
+   "sec": "8 Vera"
+  },
+  {
+   "who": "N",
+   "text": "Ahora, vuelve.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Porque tú no has dormido ochenta años. Hoy sigue siendo hoy.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Tu teléfono tiene batería. El café cuesta dos dólares.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y esa persona que irías a buscar dentro de ochenta años...",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "quizá esté ahora mismo en la habitación de al lado.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Seguro que alguien te pidió algo, y le dijiste mañana.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Mañana es una palabra muy larga. A veces dura ochenta años.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "vera",
+   "text": "¿Hoy sí me haces panqueques?",
+   "sec": "9 Final"
+  },
+  {
+   "who": "tu",
+   "text": "Hoy sí.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y ahora dime. Si despertaras dentro de ochenta años, ¿a quién buscarías primero? Escríbelo en los comentarios.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y pon la alarma. Pero esta vez, ponla bien.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Ah. Y una última cosa. Están tocando a la puerta.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "gimnasio",
+   "text": "¡Buenos días! ¿Tiene un minuto para hablar de su cuota?",
+   "sec": "9 Final"
+  }
+ ]
+}

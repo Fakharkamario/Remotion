@@ -151,3 +151,4 @@ function dogHead(g,c,p,t){const col=c.col,x=(p.yaw||0)*7,fl=Math.sin(t*2)*.04;
 function catHead(g,c,p,t){const col=c.col,x=(p.yaw||0)*6;for(const s of[-1,1])ear(g,s*11,-9,s*.3,15,6.6,col,'#f3a9b0');const h=ell(g,0,0,18.5,16);shp(g,h,col,18);inside(g,h,()=>{flat(g,ell(g,x,9,9.6,7),c.col2);if(c.rayas){g.strokeStyle=c.rayas;g.lineWidth=2.2;g.lineCap='round';for(const i of[-1,0,1]){g.beginPath();g.moveTo(i*4.4,-16);g.lineTo(i*3.6,-10+Math.abs(i));g.stroke();}for(const s of[-1,1])for(const i of[0,1]){g.beginPath();g.moveTo(s*19,1+i*4.4);g.lineTo(s*14.6,2+i*3.6);g.stroke();}}});
   nose(g,x,4.6,2.4,'#e8788a');whisk(g,x,7);face(g,c,p,t,{s:.88,gap:9,ey:-2.6,my:11.4});}
 export function drawAnimal(g,c,p,t){g.save();const sq=1+(p.squash||0),fl=c.flip||p.flip?-1:1;g.scale(fl/Math.sqrt(sq),sq);if(p.lean&&!['dolphin'].includes(c.animal))g.rotate(p.lean*Math.PI/180);K[c.animal](g,c,fl<0?{...p,yaw:-(p.yaw||0)}:p,t);g.restore();}
+export {shp,ell,pts,flat,tube,face};
