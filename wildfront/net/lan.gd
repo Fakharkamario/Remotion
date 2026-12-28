@@ -14,6 +14,7 @@ const PORT := 47811
 const CALL_PORT := 47812
 const CALL := "WILDFRONT?"
 const MAX_PEERS := 16
+const KNOCK := 6.0
 
 var hosting := false
 var active := false
@@ -28,6 +29,7 @@ var _voice: PacketPeerUDP # guest: calls out
 var _call_wait := 0.0
 var _sweep := 0
 var _targets: Array[String] = []
+var _knock := 0.0 # guest: how long the door has not been answered
 var _was := MultiplayerPeer.CONNECTION_DISCONNECTED
 
 
@@ -55,6 +57,7 @@ func join(address: String, port := PORT) -> Error:
 		_peer = null
 		return err
 	active = true
+	_knock = 0.0
 	_was = MultiplayerPeer.CONNECTION_CONNECTING
 	_wire()
 	return OK
@@ -142,6 +145,11 @@ func _process(delta: float) -> void:
 			var from := _peer.get_packet_peer()
 			received.emit(from, _peer.get_packet())
 		if _peer and not hosting and _peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+			close()
+			failed.emit()
+	if _peer and not hosting and _peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTING:
+		_knock += delta
+		if _knock > KNOCK: # start afresh sooner than the protocol would give up
 			close()
 			failed.emit()
 	if _ear:

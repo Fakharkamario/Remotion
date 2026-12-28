@@ -202,6 +202,20 @@ func _fight_arena(mode: String, map: String, seconds: float) -> void:
 	p = main.player
 	p.controlled = false
 	check(s.bodies.size() == 4, "and stand in the world")
+	s._slots[9] = {"peer": 0, "key": "x", "queue": [], "newest": 0, "ack": 0, "ready": true, "gone": 0.0, "kept": {}, "dry": 0}
+	s.roster[9] = {"name": "Visitor", "ping": 0, "here": true, "look": [-1, -1, -1]}
+	s.score[9] = Session._blank()
+	s._arrive(9)
+	s.bodies[9].vitals.damage(9999.0)
+	s._links[77] = 9
+	s._on_left(77)
+	s._slots[9].gone = 0.0
+	s._arrive(9)
+	var back: Vitals = s.bodies[9].vitals
+	check(not back.alive if mode == "last" else back.alive and back.health >= 100.0, "a friend who lost the connection while down %s" % ("waits for the next round" if mode == "last" else "comes back whole"))
+	s._remove_body(9)
+	for d: Dictionary in [s._slots, s.roster, s.score]:
+		d.erase(9)
 	var z := s.arena.zone(0.0)
 	check(z.r > 150.0 and s.everyone().values().all(func(b: Player) -> bool: return s.arena.outside(b.position) <= 0.0), "everyone starts inside a circle of %.0f m" % z.r)
 	var ended := []

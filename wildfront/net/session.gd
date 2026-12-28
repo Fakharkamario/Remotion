@@ -63,6 +63,8 @@ var _key := ""
 var _address := ""
 var _port := 0
 var _retry := 0
+var _quiet := 0.0 # guest: seconds in a fight without a word from the host
+const QUIET := 8.0
 var _retry_in := -1.0
 var _rigs := {}
 var _wait_ready := 0.0
@@ -201,7 +203,7 @@ func _on_left(peer: int) -> void:
 	s.gone = 45.0 # their place is kept this long
 	if bodies.has(id):
 		var p: Player = bodies[id]
-		s.kept = {"health": p.vitals.health, "quiver": p.arms.quiver.duplicate(), "medkits": p.arms.medkits, "bombs": p.arms.bombs, "at": p.position}
+		s.kept = {"health": p.vitals.health, "quiver": p.arms.quiver.duplicate(), "medkits": p.arms.medkits, "bombs": p.arms.bombs, "at": p.position, "down": not p.vitals.alive}
 	_remove_body(id)
 	roster[id].here = false
 	_tell(["note", "%s lost the connection" % roster[id].name, false])
@@ -399,6 +401,7 @@ func _on_packet(peer: int, data: PackedByteArray) -> void:
 	if role == Role.HOST:
 		_from_guest(peer, kind, data)
 	elif role == Role.GUEST:
+		_quiet = 0.0
 		_from_host(kind, data)
 
 
@@ -483,11 +486,12 @@ func _arrive(id: int) -> void:
 	var s: Dictionary = _slots[id]
 	var p := Player.new()
 	var where: Array = main._approach(hunt, true if s.kept else false, id)
-	p.position = s.kept.at if s.kept else main.world.field.ground(where[0]) + Vector3.UP * 0.1
+	var down: bool = s.kept.get("down", false) # left while felled: they stand up afresh, or wait for the round
+	p.position = s.kept.at if s.kept and not down else main.world.field.ground(where[0]) + Vector3.UP * 0.1
 	p.facing = where[1]
 	_dress(id, p)
 	if s.kept:
-		p.vitals.health = s.kept.health
+		p.vitals.health = p.vitals.health if down else s.kept.health
 		p.arms.quiver = s.kept.quiver
 		p.arms.medkits = s.kept.medkits
 		p.arms.bombs = s.kept.bombs
@@ -495,7 +499,7 @@ func _arrive(id: int) -> void:
 	_judge_body(id, p)
 	p.ward = WARD if dueling() else 0.0
 	p.reset_physics_interpolation()
-	if arena.mode() == "last" and dueling() and arena.clock() > 25.0: # wait for the next round
+	if arena.mode() == "last" and dueling() and (down or arena.clock() > 25.0): # wait for the next round
 		p.vitals.damage(9999.0, "wait")
 		_fallen.erase(id)
 	var h := main.hunts
@@ -1307,4 +1311,11 @@ func _physics_process(delta: float) -> void:
 			_retry_in -= delta
 			if _retry_in <= 0.0:
 				lan.join(_address, _port)
+				_quiet = 0.0
+		elif hunt != "" and main.hunts.running and lan.active:
+			_quiet += delta
+			if _quiet > QUIET: # joined on paper, but nothing comes: knock again
+				_quiet = 0.0
+				lan.close()
+				_on_failed()
 		_guest_tick(delta)

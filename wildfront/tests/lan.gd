@@ -126,6 +126,8 @@ func _host() -> void:
 	p.controlled = false
 	check(await until(func() -> bool: return s.bodies.values().filter(func(b: Player) -> bool: return not s.arena.bots.values().any(func(r: Rival) -> bool: return r.me == b)).size() == guests, 25.0), "their hunters stand in the world")
 	for i in 600: # let them run, slide, jump and glide undisturbed
+		for b: Player in s.bodies.values():
+			b.ward = maxf(b.ward, 3.0)
 		await step()
 	check(s.bodies.values().any(func(b: Player) -> bool: return b.position.distance_to(p.position) > 12.0), "the host sees a friend move")
 	await _fight(LIMIT)
@@ -166,7 +168,8 @@ func _guest() -> void:
 	var worst := 0.0
 	var sum := 0.0
 	var yaw := main.spawn_yaw()
-	var from := p.position
+	var walked := 0.0
+	var last := p.position
 	for i in 480:
 		var b := 0
 		if i < 200:
@@ -178,14 +181,23 @@ func _guest() -> void:
 		if i in [430, 431]:
 			b |= PlayerCommand.DODGE
 		await step(Vector2(0, 1), b, yaw + sin(i * 0.02) * 0.4)
+		walked += p.position.distance_to(last) if p.position.distance_to(last) < 2.0 else 0.0 # a jump by correction is not walking
+		last = p.position
 		worst = maxf(worst, s.correction)
 		sum += s.correction
-	check(p.position.distance_to(from) > 30.0, "runs, slides, leaps and glides %.0f m" % p.position.distance_to(from))
+	check(walked > 35.0, "runs, slides, leaps and glides %.0f m" % walked)
 	check(s.compared > 120 and sum / 480.0 < 0.12 and s.snaps <= 1, "over %d comparisons the host agrees to within %.3f m on average, %.2f m at worst, %d jumps, ping %d ms" % [s.compared, sum / 480.0, worst, s.snaps, s.lan.ping()])
 	if args.size() > 3 and args[3] == "drop": # pull the plug without a goodbye
+		var pulled := Time.get_ticks_msec()
+		var log := func(what: String) -> void: print("    %.1f s after the cut: %s" % [(Time.get_ticks_msec() - pulled) / 1000.0, what])
+		s.lan.connected.connect(log.bind("connected"))
+		s.lan.failed.connect(log.bind("failed"))
+		s.wavering.connect(func(on: bool) -> void: log.call("wavering" if on else "welcome"))
 		s.lan.close()
 		s._on_failed()
+		s._reports.clear() # only fresh ones count
 		check(await until(func() -> bool: return s.lan.active and s._reports.size() >= 2 and main.hunts.running and s.bodies.size() >= 1, 20.0), "comes back after losing the connection")
+		log.call("playing: reports %d running %s bodies %d trip %d hunt %s offset %.1f clock %.1f pos %s" % [s._reports.size(), main.hunts.running, s.bodies.size(), s.trip, s.hunt, s._offset, s._clock, main.player.position])
 		p = main.player
 		p.controlled = false
 	await _fight(LIMIT)
