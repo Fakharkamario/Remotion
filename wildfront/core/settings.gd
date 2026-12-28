@@ -12,6 +12,7 @@ const DEFAULTS := {
 	"camera_sensitivity": 1.0,
 	"aim_sensitivity": 0.6,
 	"invert_y": false,
+	"hunter_name": "",
 	"difficulty": 1, # 0 easy, 1 normal, 2 hard
 	"volume": 0.9,
 	"screen_shake": 1.0,

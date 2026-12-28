@@ -11,6 +11,8 @@ var rig: SurvivorRig
 var camera: CameraRig
 var combat: Combat
 var hunts := Hunts.new()
+var session := Session.new()
+var lobby: Lobby
 var hud := Hud.new()
 var touch := TouchControls.new()
 
@@ -29,7 +31,7 @@ var _results: Control
 var _loading: Label
 var _beds := {} # looping ambience
 var _fallen := 0.0
-var _roar := 0.0
+var _table: Array = [] # last co-op standings
 
 const SLOW := 0.32 # time while focused
 const RESPAWN := 4.5
@@ -45,6 +47,12 @@ func _ready() -> void:
 	_on_setting("volume")
 	_on_setting("difficulty")
 	add_child(hunts)
+	session.main = self
+	add_child(session)
+	session.travel.connect(func(id: String, map: String) -> void: hunt(id, map))
+	session.closed.connect(_on_closed)
+	session.standings.connect(func(list: Array) -> void: _table = list)
+	session.wavering.connect(func(on: bool) -> void: hud.tip("Connection lost. Trying again…" if on else "Connected", 12.0 if on else 1.5))
 	hunts.message.connect(hud.note)
 	hunts.finished.connect(_on_finished)
 	_menu_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -64,6 +72,8 @@ func _ready() -> void:
 	touch.pause_pressed.connect(pause)
 	_menu = _build_menu()
 	_hunt_list = _build_hunts()
+	lobby = Lobby.new(self)
+	_ui.add_child(lobby)
 	_results = _screen(620)
 	_results.visible = false
 	_pause = _build_pause()
@@ -115,6 +125,8 @@ func open_world(map: String) -> void:
 		combat.effects.wingburst(player.global_position)
 		Sounds.play("wing", player.global_position, 2.0))
 	player.vitals.died.connect(func(_by: Object, _part: String) -> void: _fallen = 0.0)
+	hud.friends = session.bodies
+	hud.names = session.names
 	hud.follow(player, hunts, camera.camera)
 	hud.map_texture = load(world.field.dir + "map.png")
 
@@ -132,8 +144,10 @@ func _build_lens() -> void:
 
 
 func show_menu() -> void:
+	session.close()
 	_set_mode(Mode.MENU)
 	hunts.stop()
+	combat.authority = true
 	combat.clear()
 	player.vitals.revive()
 	player.position = world.spawn_point()
@@ -152,6 +166,9 @@ func hunt(id: String, map := "") -> void:
 	var to: String = Hunts.LIST[id].map if Hunts.LIST[id].map != "" else (map if map != "" else world.map)
 	_hunt_list.visible = false
 	_results.visible = false
+	lobby.visible = false
+	if session.role == Session.Role.HOST:
+		session.begin(id, to)
 	if world.map != to:
 		_loading.text = "Travelling to %s…" % TerrainField.MAPS[to].title
 		_fade.color.a = 1.0
@@ -161,17 +178,21 @@ func hunt(id: String, map := "") -> void:
 		open_world(to)
 		_loading.text = ""
 	player.arms.reset()
-	_place(_approach(id), true)
+	combat.clear()
+	_place(_approach(id, false, session.me), true)
 	play()
-	hunts.start(id, combat, world.field)
+	session.enter()
+	if not session.guest(): # a guest hears from the host when the hunt starts
+		hunts.party = maxi(session.roster.size(), 1)
+		hunts.start(id, combat, world.field)
 
 
 ## Hunts begin a short walk from the quarry; on the summit, at the leap.
 ## Where a hunter starts. After a fall they come back near the fight, not on the summit.
-func _approach(id: String, again := false) -> Array:
+func _approach(id: String, again := false, seat := 1) -> Array:
 	var info: Dictionary = Hunts.LIST[id]
 	if info.place == "" or (world.field.snowy and not again):
-		return [world.field.spawn, spawn_yaw()]
+		return [world.field.spawn + _seat(seat), spawn_yaw()]
 	var goal: Vector3 = world.field.places[info.place].at
 	var best := world.field.spawn
 	for trail in world.field.info.trails: # the trail point about 55 m short of it
@@ -179,14 +200,23 @@ func _approach(id: String, again := false) -> Array:
 			var q := Vector2(p[0], p[1])
 			if absf(q.distance_to(Vector2(goal.x, goal.z)) - 55.0) < absf(best.distance_to(Vector2(goal.x, goal.z)) - 55.0):
 				best = q
-	return [best, atan2(best.x - goal.x, best.y - goal.z)]
+	return [best + _seat(seat), atan2(best.x - goal.x, best.y - goal.z)]
+
+
+## Friends stand beside each other, not inside each other.
+func _seat(n: int) -> Vector2:
+	return Vector2.from_angle(n * 2.4) * (1.6 if n > 1 else 0.0)
 
 
 func _place(where: Array, revive := false) -> void:
-	player.position = world.field.ground(where[0]) + Vector3.UP * 0.1
+	_put(world.field.ground(where[0]) + Vector3.UP * 0.1, where[1], revive)
+
+
+func _put(at: Vector3, yaw: float, revive: bool) -> void:
+	player.position = at
 	player.velocity = Vector3.ZERO
-	player.facing = where[1]
-	InputHub.yaw = where[1]
+	player.facing = yaw
+	InputHub.yaw = yaw
 	player.state = Player.State.AIR
 	if revive:
 		player.vitals.revive()
@@ -195,6 +225,9 @@ func _place(where: Array, revive := false) -> void:
 
 
 func _on_finished(won: bool, reward: Dictionary) -> void:
+	if session.role == Session.Role.HOST:
+		session.finish(won)
+		_table = session.table()
 	await get_tree().create_timer(2.5).timeout
 	if mode != Mode.PLAYING:
 		return
@@ -213,11 +246,24 @@ func _show_results(won: bool, reward: Dictionary) -> void:
 	column.add_child(UiTheme.label("Machines felled   %d" % reward.kills, 24))
 	column.add_child(UiTheme.label("Experience   +%d" % reward.xp, 24))
 	column.add_child(UiTheme.label(("Level up!   " if reward.rose else "") + "Hunter level %d" % reward.level, 24, UiTheme.ACCENT if reward.rose else UiTheme.TEXT))
+	if session.on():
+		column.add_child(_gap(8))
+		for row in _table:
+			column.add_child(UiTheme.label("%s     %d damage   ·   %d felled   ·   fell %d×" % row, 21, UiTheme.MUTED))
 	column.add_child(_gap(20))
 	var again := hunts.id
-	column.add_child(UiTheme.button("Hunt again", func() -> void: hunt(again)))
-	column.add_child(UiTheme.button("Choose another hunt", open_hunts))
+	if session.guest():
+		column.add_child(UiTheme.label("Waiting for the host to choose the next hunt…", 21, UiTheme.ACCENT))
+	else:
+		column.add_child(UiTheme.button("Hunt again", func() -> void: hunt(again, world.map)))
+		column.add_child(UiTheme.button("Choose another hunt", lobby.open_room if session.on() else open_hunts))
 	column.add_child(UiTheme.button("Leave to menu", show_menu))
+
+
+func _on_closed(reason: String) -> void:
+	show_menu()
+	_menu.visible = false
+	lobby.say(reason)
 
 
 func _on_step(at: Vector3, speed: float) -> void:
@@ -236,7 +282,7 @@ func _on_setting(key: String) -> void:
 ## Focus: holding the button, or drawing the bow in the air, slows the world
 ## while the energy lasts. Solo only; nobody can slow a shared clock.
 func _tick_focus(real: float) -> void:
-	var want: bool = mode == Mode.PLAYING and player.vitals.alive and hud.focus > 0.0 \
+	var want: bool = mode == Mode.PLAYING and not session.on() and player.vitals.alive and hud.focus > 0.0 \
 			and (player.command.has(PlayerCommand.FOCUS) or (player.airborne() and player.arms.drawing))
 	if hud.focusing and not want or not hud.focusing and want and hud.focus > 0.15:
 		hud.focusing = want
@@ -244,7 +290,7 @@ func _tick_focus(real: float) -> void:
 	hud.focus = clampf(hud.focus + real * (-0.22 if hud.focusing else 0.11), 0.0, 1.0)
 	var pace := 1.0
 	if mode == Mode.PLAYING:
-		pace = 0.12 if InputHub.wheel else (SLOW if hud.focusing else 1.0)
+		pace = 1.0 if session.on() else 0.12 if InputHub.wheel else (SLOW if hud.focusing else 1.0)
 	Engine.time_scale = lerpf(Engine.time_scale, pace, 1.0 - exp(-14.0 * real)) if absf(Engine.time_scale - pace) > 0.01 else pace
 
 
@@ -253,7 +299,7 @@ func _tick_hunt(delta: float, real: float) -> void:
 	hud.wheel_at = InputHub.wheel_at
 	var boss := hunts.boss()
 	camera.fighting = boss != null and boss.global_position.distance_to(player.global_position) < 40.0
-	if not player.vitals.alive:
+	if not player.vitals.alive and not session.on(): # in company the host brings people back
 		_fallen += delta
 		if _fallen > RESPAWN:
 			_fallen = 0.0
@@ -375,11 +421,12 @@ func _set_mode(next: Mode) -> void:
 	mode = next
 	InputHub.enabled = mode == Mode.PLAYING
 	get_tree().paused = false
-	world.process_mode = Node.PROCESS_MODE_DISABLED if mode == Mode.PAUSED else Node.PROCESS_MODE_INHERIT
+	world.process_mode = Node.PROCESS_MODE_DISABLED if mode == Mode.PAUSED and not session.on() else Node.PROCESS_MODE_INHERIT
 	_menu.visible = mode == Mode.MENU
 	_pause.visible = mode == Mode.PAUSED
 	_results.visible = mode == Mode.RESULTS
 	_hunt_list.visible = false
+	lobby.visible = false
 	hud.visible = mode == Mode.PLAYING
 	Engine.time_scale = 1.0
 	touch.visible = mode == Mode.PLAYING and uses_touch()
@@ -433,6 +480,8 @@ func _back() -> void:
 		pause()
 	elif mode == Mode.PAUSED:
 		resume()
+	elif lobby.visible:
+		lobby.back()
 	elif _hunt_list.visible:
 		_hunt_list.visible = false
 		_menu.visible = true
@@ -450,10 +499,8 @@ func _build_menu() -> Control:
 	column.add_child(UiTheme.label("The world grew back. So did its hunters.", 22, UiTheme.MUTED))
 	column.add_child(_gap(26))
 	column.add_child(UiTheme.button("Hunt", open_hunts))
-	for pending in ["Host Local Game", "Join Local Game", "Character"]:
-		var b := UiTheme.button(pending + "   ·   in development", Callable(self, "show_menu"))
-		b.disabled = true
-		column.add_child(b)
+	column.add_child(UiTheme.button("Host Local Game", func() -> void: lobby.open_host()))
+	column.add_child(UiTheme.button("Join Local Game", func() -> void: lobby.open_join()))
 	column.add_child(UiTheme.button("Settings", open_settings))
 	column.add_child(UiTheme.button("Exit", func() -> void:
 		Settings.save()

@@ -32,6 +32,8 @@ var home := Vector3.ZERO
 var state := State.ROAM
 var move := ""
 var target: Player
+var uid := 0 # its number on every screen
+var puppet := false # moved by the host, not by its own brain
 var armor := {} # part -> {hp, radius, kind}
 var gauge := {"frost": 0.0, "burn": 0.0, "shock": 0.0}
 var status := {"frost": 0.0, "burn": 0.0, "shock": 0.0} # seconds left
@@ -77,6 +79,8 @@ func setup(id: String, referee: Combat, ground: TerrainField, at: Vector3, seed 
 	rotation.y = _rng.randf() * TAU
 	_heading = -basis.z
 	combat.machines.append(self)
+	combat.born += 1
+	uid = combat.born
 	combat.noise.connect(_hear)
 	_tint(CALM)
 	combat.effects.eyes(rig, kind == "ravager")
@@ -191,32 +195,51 @@ func _lose(amount: float, by: Player) -> void:
 
 
 func _shed(part: String, dir: Vector3, by: Player) -> void:
+	combat.relayed.emit(["shed", uid, part, dir], null)
 	var info: Dictionary = armor[part]
 	armor.erase(part)
 	var node := rig.shed(part)
 	var at := node.global_position
 	if info.kind == "tank":
 		node.queue_free()
-		combat.effects.blast(at, 0.85)
-		Sounds.play("blast", at, 3.0)
+		combat.cast("blast", [at, 0.85])
+		combat.say("blast", at, 3.0)
 		_lose(float(spec.health) * 0.09, by)
 		_afflict("burn")
 		_stagger(1.6)
 	else:
-		combat.effects.debris(node, (dir * 0.35 + (at - centre()).normalized()).normalized() * _rng.randf_range(6.0, 9.0) + Vector3.UP * 4.5)
-		combat.effects.hit(at, (at - centre()).normalized(), Color(1.0, 0.75, 0.4), "", true)
-		Sounds.play("rip", at, 4.0)
+		_toss(node, dir)
+		combat.cast("hit", [at, (at - centre()).normalized(), Color(1.0, 0.75, 0.4), "", true])
+		combat.say("rip", at, 4.0)
 		_lose(float(spec.health) * 0.03, by)
 		if not spec.boss or part.begins_with("shield"):
 			_stagger(0.8)
 
 
+func _toss(node: Node3D, dir: Vector3) -> void:
+	combat.effects.debris(node, (dir * 0.35 + (node.global_position - centre()).normalized()).normalized() * randf_range(6.0, 9.0) + Vector3.UP * 4.5)
+
+
+## The host says this part came off. Blasts and sparks arrive on their own.
+func lose_part(part: String, dir: Vector3, quiet := false) -> void:
+	if not armor.has(part):
+		return
+	var tank: bool = armor[part].kind == "tank"
+	armor.erase(part)
+	var node := rig.shed(part)
+	if tank or quiet:
+		node.queue_free()
+	else:
+		_toss(node, dir)
+
+
 func _afflict(element: String) -> void:
 	gauge[element] = 0.0
 	status[element] = {"frost": 11.0, "burn": 9.0, "shock": 5.0}[element]
-	combat.effects.burst(centre(), element, rig.data.scale)
+	combat.cast("burst", [centre(), element, rig.data.scale])
 	combat.effects.aura(self, element, status[element])
-	Sounds.play({"frost": "freeze", "burn": "ignite", "shock": "zap"}[element], centre(), 4.0)
+	combat.relayed.emit(["aura", uid, element, status[element]], null)
+	combat.say({"frost": "freeze", "burn": "ignite", "shock": "zap"}[element], centre(), 4.0)
 	if element == "shock":
 		_enter(State.STUN)
 		_hold = status.shock
@@ -232,16 +255,16 @@ func _stagger(time: float) -> void:
 func _die(by: Player) -> void:
 	_enter(State.DEAD)
 	rig.limp = _side
-	combat.effects.blast(centre(), 0.9 if spec.boss else 0.5)
-	combat.effects.shook.emit(centre(), 1.0)
-	Sounds.play("powerdown", centre(), 5.0)
+	combat.cast("blast", [centre(), 0.9 if spec.boss else 0.5])
+	combat.cast("shake", [centre(), 1.0])
+	combat.say("powerdown", centre(), 5.0)
 	fell.emit(self, by)
 
 
 # ---- senses ---------------------------------------------------------------
 
 func _hear(at: Vector3, loud: float, by: Player) -> void:
-	if state == State.ROAM and centre().distance_to(at) < loud * 1.6:
+	if not puppet and state == State.ROAM and centre().distance_to(at) < loud * 1.6:
 		target = by
 		_enter(State.ALERT)
 		_hold = 1.6
@@ -303,7 +326,7 @@ func _enter(next: State) -> void:
 	if next in [State.ALERT, State.WINDUP]:
 		rig.jaw = 1.0 if next == State.ALERT else 0.6
 	if next == State.ALERT:
-		Sounds.play("roar_big" if spec.boss else "roar_small", rig.point("head"), 6.0 if spec.boss else 0.0)
+		combat.say("roar_big" if spec.boss else "roar_small", rig.point("head"), 6.0 if spec.boss else 0.0)
 	_tint(CALM if state == State.ROAM else (WARY if state == State.ALERT else ANGRY))
 
 
@@ -314,6 +337,9 @@ func _tint(c: Color) -> void:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
+	if puppet:
+		_follow(delta)
+		return
 	_hold -= delta
 	for key in _shown.keys():
 		_shown[key] -= delta
@@ -379,10 +405,38 @@ func _elements(delta: float) -> void:
 			if e == "burn" and vitals.alive:
 				_lose(float(spec.health) * 0.006 * delta + 9.0 * delta, target)
 		gauge[e] = maxf(gauge[e] - 3.0 * delta, 0.0)
-		var level: float = clampf(status[e], 0.0, 1.0) if status[e] > 0.0 else gauge[e] / 100.0 * 0.45
-		if absf(_shown.get("_" + e, -1.0) - 99.0 - level) > 0.02:
-			_shown["_" + e] = 99.0 + level # far above zero, so the flash timer never clears it
-			rig.paint(e, level)
+		_show_element(e, clampf(status[e], 0.0, 1.0) if status[e] > 0.0 else gauge[e] / 100.0 * 0.45)
+
+
+func _show_element(e: String, level: float) -> void:
+	if absf(_shown.get("_" + e, -1.0) - 99.0 - level) > 0.02:
+		_shown["_" + e] = 99.0 + level # far above zero, so the flash timer never clears it
+		rig.paint(e, level)
+
+
+## On a guest's screen: the host sends where it stands and how it holds itself
+## (net/session.gd); this only adds what follows from that.
+func _follow(delta: float) -> void:
+	rig.jolt = lerpf(rig.jolt, 0.0, 1.0 - exp(-6.0 * delta))
+	for e in status:
+		status[e] = maxf(status[e] - delta, 0.0)
+		_show_element(e, clampf(status[e], 0.0, 1.0) if status[e] > 0.0 else gauge[e] / 100.0 * 0.45)
+	if state == State.ATTACK and move == "breath":
+		combat.effects.breath(rig.point("jaw") - basis.z * 0.6, (-basis.z + Vector3.DOWN * 0.12).normalized(), delta)
+	elif state == State.WINDUP:
+		combat.effects.mood(rig, ANGRY, 1.0 + 2.5 * clampf(_time / _pace(0), 0.0, 1.0))
+	elif state == State.DEAD:
+		rig.paint("dead", minf(_time * 0.8, 1.0))
+		if _time > (45.0 if spec.boss else 25.0):
+			queue_free()
+	rig.advance(delta)
+
+
+func become(next: State) -> void:
+	if next != state:
+		state = next
+		_time = 0.0
+		_tint(CALM if state == State.ROAM else (WARY if state == State.ALERT else ANGRY))
 
 
 func _slow() -> float:
@@ -499,7 +553,7 @@ func _windup(delta: float) -> void:
 			rig.gaze.y = 0.5 * t if move == "volley" else rig.gaze.y
 	if _done == 0:
 		_done = 1
-		Sounds.play("growl_big" if spec.boss else "growl_small", rig.point("head"), 3.0)
+		combat.say("growl_big" if spec.boss else "growl_small", rig.point("head"), 3.0)
 	if t >= 1.0:
 		_enter(State.ATTACK)
 		if target:
@@ -569,7 +623,7 @@ func _attack(delta: float) -> void:
 			rig.jaw = 1.0
 			if _done == 0:
 				_done = 1
-				Sounds.play("breath", mouth, 4.0)
+				combat.say("breath", mouth, 4.0)
 			for p in combat.hunters:
 				var to := p.global_position + Vector3.UP * 0.9 - mouth
 				if to.length() < 17.0 and dir.dot(to.normalized()) > 0.955 and not _hit.has(p) and combat.world_ray(mouth, mouth + to).is_empty() and combat.hurt(p, bite * 0.75, mouth, 5.0):

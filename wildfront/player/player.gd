@@ -5,6 +5,7 @@ extends CharacterBody3D
 
 enum State { GROUND, AIR, DODGE, VAULT, SWIM, SLIDE, GLIDE, PLUNGE, KNOCK }
 
+signal acted(cmd: PlayerCommand) # after each simulated tick
 signal burst # the wing fires
 signal landed_hard(at: Vector3)
 signal slid_out
@@ -78,7 +79,8 @@ func _init() -> void:
 
 func _physics_process(delta: float) -> void:
 	if controlled:
-		simulate(InputHub.sample(delta), delta)
+		# What a host would receive, so both sides move by exactly the same numbers.
+		simulate(PlayerCommand.decode(InputHub.sample(delta).encode()), delta)
 
 
 func state_time() -> float:
@@ -98,6 +100,7 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 		velocity = velocity.move_toward(Vector3(0, velocity.y, 0), 12.0 * delta)
 		velocity.y -= GRAVITY * delta
 		move_and_slide()
+		acted.emit(cmd)
 		return
 	if state != State.AIR and state != State.GLIDE and state != State.PLUNGE:
 		wing = minf(wing + delta / WING_REFILL, 1.0)
@@ -122,6 +125,7 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 			_tick_locomotion(cmd, wish, pressed, delta)
 	arms.tick(cmd, pressed, delta)
 	vitals.tick(delta)
+	acted.emit(cmd)
 
 
 func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: float) -> void:

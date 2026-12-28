@@ -1,0 +1,181 @@
+extends Node
+## Friends on one network, as separate programs on this machine.
+##   godot --headless res://tests/lan.tscn -- host PORT GUESTS HUNT
+##   godot --headless res://tests/lan.tscn -- guest PORT|find NAME [leave]
+## Runs in real time. tests/lan.sh starts the whole party.
+
+const LIMIT := 170.0
+
+var main: Main
+var s: Session
+var p: Player
+var failures := 0
+var checks := 0
+var args: PackedStringArray
+var _tick := 0
+var _travel := []
+var _end := {}
+
+
+func _ready() -> void:
+	args = OS.get_cmdline_user_args()
+	Settings.path = "user://test_lan_%d.json" % OS.get_process_id()
+	Settings.reload()
+	main = Main.new()
+	main.hunts = Hunts.new("user://test_lan_record_%d.json" % OS.get_process_id())
+	add_child(main)
+	s = main.session
+	Settings.set_value("hunter_name", args[2] if args[0] == "guest" else "Host")
+	main.hunts.finished.connect(func(won: bool, reward: Dictionary) -> void: _end = {"won": won, "reward": reward})
+	if args[0] == "host":
+		await _host()
+	else:
+		await _guest()
+	for f in [Settings.path, main.hunts._path]:
+		for x in ["", ".bak"]:
+			DirAccess.remove_absolute(f + x)
+	print("%s: %d checks, %d failed" % [Session.my_name(), checks, failures])
+	get_tree().quit(1 if failures else 0)
+
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	failures += 0 if ok else 1
+	print(("  ok   " if ok else "  FAIL ") + Session.my_name() + ": " + what)
+
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func until(test: Callable, seconds: float) -> bool:
+	var end := Time.get_ticks_msec() + int(seconds * 1000)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await get_tree().process_frame
+	return false
+
+
+func step(move := Vector2.ZERO, buttons := 0, yaw := 0.0, pitch := 0.0, slot := 0) -> void:
+	await get_tree().physics_frame
+	if not is_instance_valid(p):
+		return
+	var c := PlayerCommand.new()
+	InputHub._tick += 1 # one count, as in the game: the host ignores numbers it has passed
+	_tick = InputHub._tick
+	c.tick = _tick
+	c.move = move
+	c.buttons = buttons
+	c.yaw = wrapf(yaw, -PI, PI)
+	c.pitch = pitch
+	c.slot = slot
+	p.simulate(PlayerCommand.decode(c.encode()), 1.0 / 60.0)
+
+
+## Fights whatever is nearest until the hunt ends.
+func _fight(seconds: float) -> void:
+	var clock := 0
+	var stuck := 0
+	var begun := Time.get_ticks_msec()
+	while _end.is_empty() and s.on() and Time.get_ticks_msec() - begun < seconds * 1000.0:
+		clock += 1
+		var m: Machine = main.hunts.nearest(p.position) if p.vitals.alive else null
+		if m == null:
+			await step()
+			continue
+		var to := m.centre() - p.eye()
+		var d := Vector2(to.x, to.z).length()
+		var yaw := atan2(-to.x, -to.z)
+		var move := Vector2(0, 1)
+		var buttons := PlayerCommand.SPRINT
+		if m.state == Machine.State.ATTACK and d < 14.0 and clock % 40 < 2:
+			move = Vector2(1, 0)
+			buttons = PlayerCommand.DODGE
+		elif m.stunned() and d < 5.0:
+			buttons = PlayerCommand.MELEE if clock % 14 < 2 else 0
+		elif d < 34.0:
+			move = Vector2(sin(clock * 0.012), -0.6 if d < 9.0 else 0.0)
+			buttons = PlayerCommand.AIM | (0 if p.arms.draw >= 1.0 or p.arms._wait > 0.0 else PlayerCommand.FIRE)
+		stuck = stuck + 1 if move.y > 0.5 and Vector2(p.velocity.x, p.velocity.z).length() < 1.5 else maxi(stuck - 1, 0)
+		if stuck > 30:
+			yaw += 1.4 * (1 if (clock / 240) % 2 == 0 else -1)
+		await step(move, buttons, yaw, atan2(to.y, d), (1 + randi() % 5) if p.arms.count() == 0 else 0)
+
+
+func _host() -> void:
+	var guests := int(args[2])
+	check(s.host("Test room", 4, int(args[1])) == OK, "opens a room")
+	check(await until(func() -> bool: return s.roster.size() == guests + 1, 25.0), "%d friends arrive" % guests)
+	main.hunt(args[3])
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await until(func() -> bool: return main.world.map == Hunts.LIST[args[3]].map and main.hunts.running, 20.0)
+	p = main.player
+	p.controlled = false
+	check(await until(func() -> bool: return s.bodies.size() == guests, 25.0), "their hunters stand in the world")
+	for i in 600: # let them run, slide, jump and glide undisturbed
+		await step()
+	check(s.bodies.values().any(func(b: Player) -> bool: return b.position.distance_to(p.position) > 12.0), "the host sees a friend move")
+	await _fight(LIMIT)
+	check(_end.get("won", false), "the hunt is won together: %d felled in %.0f s" % [main.hunts.kills, main.hunts.elapsed])
+	print("  table ", s.table())
+	check(s.score.values().filter(func(x: Dictionary) -> bool: return x.damage > 30.0).size() >= 2, "more than one hunter's arrows counted")
+	await wait(4.0)
+	s.close()
+	await wait(0.5)
+
+
+func _guest() -> void:
+	var port := int(args[1])
+	var address := "127.0.0.1"
+	if args[1] == "find":
+		s.lan.search(true)
+		check(await until(func() -> bool: return s.lan.rooms.size() > 0, 12.0), "finds the room by itself")
+		if s.lan.rooms.is_empty():
+			return
+		var r: Dictionary = s.lan.rooms.values()[0]
+		check(r.name == "Test room" and r.host == "Host" and r.max == 4, "and reads its name, host and size (%s, %d ms)" % [r.address, r.ping])
+		address = r.address
+		port = r.port
+		s.lan.search(false)
+	else:
+		await wait(2.0)
+	check(s.join(address, port) == OK and await until(func() -> bool: return s.me > 1, 10.0), "joins as hunter %d" % s.me)
+	check(await until(func() -> bool: return s.hunt != "" and main.world.map == s.map and main.hunts.running, 45.0), "is taken to the hunt")
+	p = main.player
+	p.controlled = false
+	check(await until(func() -> bool: return s.bodies.size() >= 1 and main.combat.machines.size() > 0, 10.0), "sees %d friends and %d machines" % [s.bodies.size(), main.combat.machines.size()])
+	# Every way of moving, while measuring how far the host disagrees.
+	s.snaps = 0
+	s.compared = 0
+	var worst := 0.0
+	var sum := 0.0
+	var yaw := main.spawn_yaw()
+	var from := p.position
+	for i in 480:
+		var b := 0
+		if i < 200:
+			b = PlayerCommand.SPRINT
+		if i in [120, 121]:
+			b |= PlayerCommand.CROUCH
+		if i in [215, 216, 232, 233]:
+			b |= PlayerCommand.JUMP
+		if i in [430, 431]:
+			b |= PlayerCommand.DODGE
+		await step(Vector2(0, 1), b, yaw + sin(i * 0.02) * 0.4)
+		worst = maxf(worst, s.correction)
+		sum += s.correction
+	check(p.position.distance_to(from) > 30.0, "runs, slides, leaps and glides %.0f m" % p.position.distance_to(from))
+	check(s.compared > 120 and sum / 480.0 < 0.12 and s.snaps <= 1, "over %d comparisons the host agrees to within %.3f m on average, %.2f m at worst, %d jumps, ping %d ms" % [s.compared, sum / 480.0, worst, s.snaps, s.lan.ping()])
+	if args.size() > 3 and args[3] == "drop": # pull the plug without a goodbye
+		s.lan.close()
+		s._on_failed()
+		check(await until(func() -> bool: return s.lan.active and s._reports.size() >= 2 and main.hunts.running and s.bodies.size() >= 1, 20.0), "comes back after losing the connection")
+		p = main.player
+		p.controlled = false
+	await _fight(LIMIT)
+	check(not _end.is_empty() and _end.won, "hears that the hunt is won (%d felled)" % main.hunts.kills)
+	check(main._table.size() >= 2, "and sees everyone's result")
+	check(main.hunts.record.xp > 0, "keeps the experience (%d)" % main.hunts.record.xp)
+	check(await until(func() -> bool: return not s.on(), 15.0), "is told when the host closes the game")

@@ -58,8 +58,9 @@ static func _soft() -> GradientTexture2D:
 		_dot.width = 64
 		_dot.height = 64
 		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-		g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+		# Fades out well inside the quad, so no square edge shows.
+		g.offsets = PackedFloat32Array([0.0, 0.25, 0.55, 0.86])
+		g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.62), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
 		_dot.gradient = g
 	return _dot
 
@@ -466,6 +467,10 @@ func sheet(points: Array) -> void:
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(m)
 	_brief.append({"node": m, "left": 0.03, "life": 0.03})
+
+
+func shake(at: Vector3, strength: float) -> void:
+	shook.emit(at, strength)
 
 
 ## The wing's first beat.

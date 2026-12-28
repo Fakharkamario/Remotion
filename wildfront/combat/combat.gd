@@ -3,6 +3,7 @@ extends Node3D
 ## Referee: moves every arrow and settles every hit on machines and hunters.
 ## On a LAN match only the host's copy decides damage.
 
+signal relayed(event: Array, by: Player) # something every screen should show; `by` has already seen it
 signal noise(at: Vector3, radius: float, by: Player)
 
 const BLAST_RADIUS := 6.5
@@ -11,7 +12,9 @@ const MELEE_REACH := 2.7
 
 var hunters: Array[Player] = []
 var machines: Array[Machine] = []
+var authority := true # false on a guest: it draws, the host decides
 var pain := 1.0 # difficulty: scales what machines deal
+var born := 0 # machines so far, so each has a number
 var effects := Effects.new()
 var _bombs: Array[Dictionary] = []
 var _arrows: Array[Dictionary] = []
@@ -26,6 +29,19 @@ func _ready() -> void:
 func enlist(p: Player) -> void:
 	hunters.append(p)
 	p.arms.combat = self
+
+
+## An effect or a sound that friends must see and hear too.
+func cast(effect: String, args: Array, by: Player = null) -> void:
+	effects.callv(effect, args)
+	if authority:
+		relayed.emit(["fx", effect, args], by)
+
+
+func say(sound: String, at: Vector3, db := 0.0, by: Player = null) -> void:
+	Sounds.play(sound, at, db)
+	if authority:
+		relayed.emit(["say", sound, at, db], by)
 
 
 func world_ray(from: Vector3, to: Vector3) -> Dictionary:
@@ -47,9 +63,15 @@ func loose(by: Player, kind: String, power: float, eye: Vector3, dir: Vector3) -
 	var flight := hand.distance_to(seen) / speed
 	# Lifts the shot just enough to land where the reticle is.
 	var v := (seen - hand).normalized() * speed + Vector3.UP * 0.5 * Arrows.GRAVITY * minf(flight, 0.8)
+	fly(by, kind, power, hand, v)
+	noise.emit(hand, 14.0, by)
+
+
+func fly(by: Player, kind: String, power: float, hand: Vector3, v: Vector3) -> void:
 	_arrows.append({"at": hand, "v": v, "by": by, "kind": kind, "power": power, "life": 4.0, "node": effects.arrow(kind)})
 	Sounds.play("loose", hand, -2.0)
-	noise.emit(hand, 14.0, by)
+	if authority:
+		relayed.emit(["loose", by, kind, power, hand, v], by)
 
 
 func _physics_process(delta: float) -> void:
@@ -72,7 +94,8 @@ func _physics_process(delta: float) -> void:
 		b.node.rotate_x(delta * 11.0)
 		if struck:
 			_bombs.erase(b)
-			explode(b.node.global_position, b.by)
+			if authority:
+				explode(b.node.global_position, b.by)
 			b.node.queue_free()
 
 
@@ -95,13 +118,17 @@ func _fly(a: Dictionary, delta: float) -> void:
 	if is_instance_valid(a.node):
 		a.node.global_transform = Transform3D(Basis.looking_at(a.v.normalized(), Vector3.UP if absf(a.v.normalized().y) < 0.99 else Vector3.RIGHT), a.at)
 	var spec: Dictionary = Arrows.LIST[a.kind]
-	if target != null:
+	if target != null and not authority:
+		if is_instance_valid(a.node):
+			effects.stick(a.node, best.node)
+		_arrows.erase(a)
+	elif target != null:
 		var out: Dictionary = target.strike(best, spec.damage * a.power, spec.tear * a.power, spec.element, spec.build * a.power, a.by, a.v.normalized())
 		a.by.arms.struck.emit(best.at, out.damage, out.critical, out.killed)
-		effects.hit(best.at, -a.v.normalized(), spec.color, spec.element, out.critical)
+		cast("hit", [best.at, -a.v.normalized(), spec.color, spec.element, out.critical])
 		if a.kind == "breaker":
-			effects.pulse(best.at, spec.color)
-		Sounds.play("clang", best.at, 0.0 if not out.critical else 3.0)
+			cast("pulse", [best.at, spec.color])
+		say("clang", best.at, 0.0 if not out.critical else 3.0)
 		if is_instance_valid(a.node):
 			effects.stick(a.node, best.node)
 		_arrows.erase(a)
@@ -118,7 +145,9 @@ func _fly(a: Dictionary, delta: float) -> void:
 func melee(by: Player, amount: float, heavy: bool) -> void:
 	var ahead := Basis(Vector3.UP, by.command.yaw) * Vector3.FORWARD
 	var from := by.global_position + Vector3.UP * 1.15
-	Sounds.play("swing", from, -2.0)
+	say("swing", from, -2.0, by)
+	if not authority:
+		return
 	for m in machines:
 		var hit := {}
 		for turn: float in [0.0, 0.5, -0.5, 0.95, -0.95]: # the blade sweeps an arc
@@ -135,37 +164,45 @@ func melee(by: Player, amount: float, heavy: bool) -> void:
 			power *= 4.5
 		var out: Dictionary = m.strike(hit, power, 30.0 if heavy else 14.0, "", 0.0, by, ahead, finish)
 		by.arms.struck.emit(hit.at, out.damage, out.critical or finish, out.killed)
-		effects.hit(hit.at, -ahead, Color(0.75, 0.90, 1.0), "", heavy or finish)
+		cast("hit", [hit.at, -ahead, Color(0.75, 0.90, 1.0), "", heavy or finish])
 		if finish:
-			effects.pulse(hit.at, Color(1.0, 0.35, 0.2))
-		Sounds.play("clang", hit.at, 4.0)
-		effects.shook.emit(hit.at, 0.35 if heavy else 0.15)
+			cast("pulse", [hit.at, Color(1.0, 0.35, 0.2)])
+		say("clang", hit.at, 4.0)
+		cast("shake", [hit.at, 0.35 if heavy else 0.15])
 
 
 func slam(by: Player, force: float) -> void:
 	var at := by.global_position
-	effects.ring(at, Color(0.45, 0.75, 1.0), 5.5)
-	effects.kick(at, 2.0)
-	effects.shook.emit(at, 0.5)
-	Sounds.play("thud", at, 5.0)
+	cast("ring", [at, Color(0.45, 0.75, 1.0), 5.5], by)
+	cast("kick", [at, 2.0], by)
+	cast("shake", [at, 0.5], by)
+	say("thud", at, 5.0, by)
+	if not authority:
+		return
 	for m in machines:
 		var hit: Dictionary = m.trace(at + Vector3.UP * 1.0, m.centre())
 		if not hit.is_empty() and hit.distance < 4.2:
 			var out: Dictionary = m.strike(hit, 90.0 * force, 60.0 * force, "", 0.0, by, Vector3.DOWN, m.stunned())
 			by.arms.struck.emit(hit.at, out.damage, true, out.killed)
-			effects.hit(hit.at, Vector3.UP, Color(0.6, 0.85, 1.0), "", true)
+			cast("hit", [hit.at, Vector3.UP, Color(0.6, 0.85, 1.0), "", true])
 
 
 func throw(by: Player, v: Vector3) -> void:
+	lob(by, by.global_position + Vector3.UP * 1.55 + v.normalized() * 0.4, v)
+	if authority:
+		relayed.emit(["lob", by, by.global_position + Vector3.UP * 1.55 + v.normalized() * 0.4, v], by)
+
+
+func lob(by: Player, at: Vector3, v: Vector3) -> void:
 	var node := effects.bomb()
 	add_child(node)
-	node.global_position = by.global_position + Vector3.UP * 1.55 + v.normalized() * 0.4
+	node.global_position = at
 	_bombs.append({"node": node, "v": v, "fuse": 3.0, "by": by})
 
 
 func explode(at: Vector3, by: Player, size := 1.0) -> void:
-	effects.blast(at, size)
-	Sounds.play("blast", at, 4.0)
+	cast("blast", [at, size])
+	say("blast", at, 4.0)
 	noise.emit(at, 120.0, by)
 	for m in machines.duplicate():
 		var hit: Dictionary = m.trace(at, m.centre())
@@ -180,14 +217,15 @@ func explode(at: Vector3, by: Player, size := 1.0) -> void:
 
 ## A machine's blow lands on a hunter.
 func hurt(p: Player, amount: float, from: Vector3, push := 0.0) -> bool:
-	if p.untouchable() or not p.vitals.alive:
+	if p.untouchable() or not p.vitals.alive or not authority:
 		return false
+	relayed.emit(["hurt", p, amount * pain, from, push], null)
 	p.vitals.damage(amount * pain, "torso", from)
 	var away := ((p.global_position - from) * Vector3(1, 0, 1)).normalized()
 	if push > 0.0:
 		p.knock(away * push + Vector3.UP * push * 0.45)
-	effects.hit(p.global_position + Vector3.UP, away, Color(1.0, 0.3, 0.2), "", false)
-	Sounds.play("hurt", p.global_position, 0.0)
+	cast("hit", [p.global_position + Vector3.UP, away, Color(1.0, 0.3, 0.2), "", false])
+	say("hurt", p.global_position, 0.0)
 	return true
 
 
@@ -195,6 +233,8 @@ func hurt(p: Player, amount: float, from: Vector3, push := 0.0) -> bool:
 func spit(at: Vector3, v: Vector3, amount: float, color: Color, drop := 0.0) -> void:
 	_bolts.append({"at": at, "v": v, "damage": amount, "drop": drop, "life": 4.0, "color": color, "node": effects.bolt(color)})
 	Sounds.play("spit", at, -1.0)
+	if authority:
+		relayed.emit(["spit", at, v, color, drop], null)
 
 
 func _fly_bolt(b: Dictionary, delta: float) -> void:
@@ -207,7 +247,8 @@ func _fly_bolt(b: Dictionary, delta: float) -> void:
 		to = wall.position
 	for p in hunters:
 		var chest := p.global_position + Vector3.UP * p.height() * 0.55
-		if p.vitals.alive and Geometry3D.get_closest_point_to_segment(chest, b.at, to).distance_to(chest) < 0.75 and hurt(p, b.damage, b.at, 0.0):
+		if p.vitals.alive and Geometry3D.get_closest_point_to_segment(chest, b.at, to).distance_to(chest) < 0.75 \
+				and (hurt(p, b.damage, b.at, 0.0) or (not authority and not p.untouchable())):
 			done = true
 	b.at = to
 	b.node.global_position = to
@@ -224,10 +265,10 @@ func _fly_bolt(b: Dictionary, delta: float) -> void:
 
 ## A ring racing outwards along the ground. Jump over it.
 func quake(at: Vector3, reach: float, amount: float, color: Color) -> void:
-	effects.ring(at, color, reach, reach / 13.0)
-	effects.kick(at, 3.0)
-	effects.shook.emit(at, 1.0)
-	Sounds.play("quake", at, 5.0)
+	cast("ring", [at, color, reach, reach / 13.0])
+	cast("kick", [at, 3.0])
+	cast("shake", [at, 1.0])
+	say("quake", at, 5.0)
 	_quakes.append({"at": at, "r": 0.0, "reach": reach, "damage": amount, "hit": []})
 
 

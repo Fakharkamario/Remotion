@@ -5,6 +5,8 @@ extends Node
 
 signal changed
 signal finished(won: bool, reward: Dictionary)
+signal felled(m: Machine)
+signal spawned(m: Machine)
 signal message(text: String, big: bool)
 
 const PATH := "user://hunter.json"
@@ -33,6 +35,9 @@ var elapsed := 0.0
 var centre := Vector3.ZERO
 var record := {"xp": 0, "best": {}, "felled": {}}
 var difficulty := "normal"
+
+var mirror := false # a guest follows the host's hunt
+var party := 1
 
 var _gap := 0.0
 var _left: Array[Machine] = []
@@ -76,7 +81,9 @@ func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> vo
 	elapsed = 0.0
 	running = true
 	centre = field.places[info.place].at if info.place != "" else field.ground(field.spawn)
-	if info.get("roam", false):
+	if mirror:
+		pass
+	elif info.get("roam", false):
 		_scatter()
 		message.emit(info.title, true)
 	else:
@@ -175,10 +182,11 @@ func _spawn(kind: String, about: Vector3, spread: float) -> Machine:
 	var m := Machine.new()
 	combat.add_child(m)
 	m.setup(kind, combat, field, at, _rng.randi())
-	m.vitals.health *= DIFFICULTY[difficulty][1]
+	m.vitals.health *= DIFFICULTY[difficulty][1] * (1.0 + (0.55 if m.spec.boss else 0.25) * (party - 1))
 	m.full = m.vitals.health
 	m.fell.connect(_on_fell)
 	_left.append(m)
+	spawned.emit(m)
 	return m
 
 
@@ -208,9 +216,11 @@ func _scatter() -> void:
 func _on_fell(m: Machine, _by: Player) -> void:
 	_left.erase(m)
 	kills += 1
+	felled.emit(m)
 	record.felled[m.kind] = int(record.felled.get(m.kind, 0)) + 1
 	record.xp += 90 if m.spec.boss else 15
-	message.emit("%s felled" % String(m.spec.title).capitalize(), false)
+	if not mirror:
+		message.emit("%s felled" % String(m.spec.title).capitalize(), false)
 	for p in combat.hunters: # salvage from the wreck
 		p.arms.refill(0.5 if m.spec.boss else 0.15)
 	_gap = 5.0
@@ -221,6 +231,8 @@ func _physics_process(delta: float) -> void:
 	if not running:
 		return
 	elapsed += delta
+	if mirror:
+		return
 	if _left.is_empty() and not info.get("roam", false):
 		_gap -= delta
 		if _gap <= 0.0:

@@ -14,6 +14,8 @@ var focusing := false
 var wheel := false
 var wheel_at := Vector2.ZERO # pointer offset from the wheel's centre
 var map_texture: Texture2D
+var friends := {} # seat -> Player
+var names := {} # Player -> name
 
 var _time := 0.0
 var _marks: Array[Dictionary] = [] # {at, text, color, left, size}
@@ -141,6 +143,7 @@ func _draw() -> void:
 		if camera and not camera.is_position_behind(m.at):
 			var k: float = m.left / 0.9
 			_text(camera.unproject_position(m.at) + Vector2(0, -46.0 * (1.0 - k)), m.text, int(m.size * (1.0 + 0.35 * maxf(k - 0.8, 0.0) * 5.0)), Color(m.color, minf(k * 2.0, 1.0)))
+	_draw_friends()
 	_draw_reticle(mid)
 	_draw_status()
 	_draw_boss()
@@ -155,6 +158,27 @@ func _draw() -> void:
 	if not player.vitals.alive:
 		_text(mid + Vector2(0, -20), "YOU FELL", 64, Color(0.95, 0.30, 0.20))
 	_draw_wheel(mid)
+
+
+## Names and health over friends, and a short list under the task.
+func _draw_friends() -> void:
+	var row := 0
+	for id in friends:
+		var p: Player = friends[id]
+		if not is_instance_valid(p):
+			continue
+		var tint: Color = Session.COLORS[(id - 1) % Session.COLORS.size()].lightened(0.45)
+		var share := p.vitals.health / Vitals.MAX if p.vitals.alive else 0.0
+		var at := Vector2(48, 150 + row * 44)
+		row += 1
+		_text(at, String(names.get(p, "")) + ("" if p.vitals.alive else "   down"), 20, tint, HORIZONTAL_ALIGNMENT_LEFT)
+		_bar(at + Vector2(0, 8), 130, 7, share, tint)
+		var over := p.get_global_transform_interpolated().origin + Vector3.UP * 2.25
+		if camera and camera.is_position_in_frustum(over):
+			var far := over.distance_to(camera.global_position)
+			var spot := camera.unproject_position(over)
+			_text(spot, String(names.get(p, "")) + ("   %d m" % far if far > 25.0 else ""), 18, Color(tint, 0.9))
+			_bar(spot + Vector2(-28, 6), 56, 5, share, tint)
 
 
 func _draw_edges() -> void:
@@ -270,6 +294,11 @@ func _draw_map() -> void:
 				d = d.limit_length(r - 6.0)
 				var calm: bool = m.state == Machine.State.ROAM
 				draw_colored_polygon(diamond(c + d, (9.0 if m.spec.boss else 6.0) * (0.8 if edge else 1.0)), Color(1.0, 0.75, 0.3) if calm else Color(1.0, 0.22, 0.12))
+	for id in friends:
+		var p: Player = friends[id]
+		if is_instance_valid(p):
+			var d := Vector2(p.global_position.x - player.global_position.x, p.global_position.z - player.global_position.z).rotated(yaw) / span * r
+			draw_circle(c + d.limit_length(r - 6.0), 5.5, Session.COLORS[(id - 1) % Session.COLORS.size()].lightened(0.45))
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -9), c + Vector2(6, 7), c + Vector2(0, 3), c + Vector2(-6, 7)]), Color.WHITE)
 
 
