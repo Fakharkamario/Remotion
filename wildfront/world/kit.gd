@@ -83,6 +83,8 @@ static func raise(made: Dictionary, skins: Dictionary) -> Node3D:
 			node.visibility_range_end = 190.0
 		else:
 			node.material_override = skins[name]
+			if name == "rust": # thin bars nobody can see from afar
+				node.visibility_range_end = 130.0
 		root.add_child(node)
 	var body := StaticBody3D.new()
 	body.collision_layer = 1

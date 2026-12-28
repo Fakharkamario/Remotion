@@ -14,6 +14,7 @@ var _nocked: MeshInstance3D
 var _tip_glow: MeshInstance3D
 var _spear := Node3D.new()
 var _wing := MeshInstance3D.new()
+var _board := MeshInstance3D.new()
 var _nock := Vector3.ZERO # skeleton space
 var _grip := Vector3.ZERO
 var _spear_hands := [Vector3.ZERO, Vector3.ZERO]
@@ -80,10 +81,20 @@ func build(rig: SurvivorRig) -> void:
 	_wing.material_override = wm
 	_wing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_wing)
+	var deck := CapsuleMesh.new() # the board is made of the same light as the wing
+	deck.radius = 0.20
+	deck.height = 1.50
+	deck.radial_segments = 20
+	deck.rings = 4
+	_board.mesh = deck
+	_board.material_override = wm.duplicate()
+	(_board.material_override as ShaderMaterial).set_shader_parameter("open", 1.0)
+	_board.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_board)
 	rig.player.arms.swung.connect(func(_n: int) -> void: _sheet.clear())
 
 
-func pose(rig: SurvivorRig, chest: Basis, pitch: float, run: float, drop: float) -> void:
+func pose(rig: SurvivorRig, chest: Basis, pitch: float, run: float, drop: float, swing := 0.0, sprint := 0.0) -> void:
 	var arms := rig.player.arms
 	var mid: Vector3 = rig._now.chest.origin
 	var left: Vector3 = mid + chest * (rig._rest["upperarm.L"].origin - rig._rest.chest.origin)
@@ -92,11 +103,11 @@ func pose(rig: SurvivorRig, chest: Basis, pitch: float, run: float, drop: float)
 	# --- bow -------------------------------------------------------------
 	var up_at := left + aim * Vector3(-0.16, 0.05, 0.53 - 0.03 * rig._recoil)
 	var up_turn := (aim * Basis(Vector3.BACK, -0.22)).get_rotation_quaternion()
-	var low_at := left + chest * Vector3(0.12, -0.46 + 0.02 * run, 0.12 + 0.10 * run)
-	var low_turn := (chest * Basis.from_euler(Vector3(1.15, 0.15, 0.25))).get_rotation_quaternion()
+	var low_at := left + chest * Vector3(0.12, -0.46 + 0.06 * run + 0.05 * absf(swing) * run + rig._dip * 0.3, 0.12 + 0.10 * run - swing * lerpf(0.10, 0.24, run) - 0.05 * swing * sprint)
+	var low_turn := (chest * Basis.from_euler(Vector3(1.15 + 0.30 * swing * run, 0.15, 0.25))).get_rotation_quaternion()
 	var at := low_at.lerp(up_at, rig._aim)
 	var turn := low_turn.slerp(up_turn, rig._aim)
-	var sheathed := maxf(rig._melee, clampf(rig._glide - rig._aim, 0.0, 1.0))
+	var sheathed := maxf(maxf(rig._melee, rig._emote), clampf(rig._glide - rig._aim, 0.0, 1.0))
 	if sheathed > 0.5: # slung across the back while both hands are busy
 		at = mid + chest * Vector3(0.04, 0.02, -0.27)
 		turn = (chest * Basis.from_euler(Vector3(0, PI / 2, 0.75))).get_rotation_quaternion()
@@ -162,6 +173,9 @@ func pose(rig: SurvivorRig, chest: Basis, pitch: float, run: float, drop: float)
 		var open := smoothstep(0.0, 0.8, rig._glide)
 		_wing.transform = Transform3D(Basis(Vector3.BACK, rig.player.bank * 0.9) * Basis(Vector3.RIGHT, 0.22) * Basis.from_scale(Vector3(open, 0.62 * open, open * 0.82)), mid + Vector3(0, 0.62, 0.12))
 		(_wing.material_override as ShaderMaterial).set_shader_parameter("open", open)
+	_board.visible = rig._ride > 0.03
+	if _board.visible:
+		_board.transform = Transform3D(Basis(Vector3.BACK, -rig._lean.x * 1.3) * Basis(Vector3.RIGHT, PI / 2 - 0.05) * Basis.from_scale(Vector3(1.15, rig._ride, 0.22)), Vector3(rig._lean.x * 0.2, -0.035, 0))
 	if drop > 0.0:
 		_nocked.visible = false
 
@@ -181,7 +195,7 @@ func hand(rig: SurvivorRig, i: int, chest: Basis, shoulder: Vector3) -> Vector4:
 	elif arms.action == "heal" and i == 1:
 		at = shoulder + chest * Vector3(0.17, 0.10 + 0.02 * sin(rig._time * 9.0), 0.24)
 		firm = smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(0.85, 1.0, t))
-	elif i == 0 and rig._glide < 0.5 or i == 0 and rig._aim > 0.4:
+	elif i == 0 and rig._glide < 0.5 and rig._emote < 0.5 or i == 0 and rig._aim > 0.4:
 		at = _grip + _bow.transform.basis * Vector3(0, -0.02, 0.055)
 		firm = maxf(0.75, rig._aim)
 	elif i == 1 and rig._aim > 0.02:

@@ -1,7 +1,7 @@
 extends Node3D
 ## Machines on a plain floor: bench.tscn -- OUT.png [pose]
 func _ready() -> void:
-	for g in [["plain", 0.0], ["wet", 0.0], ["mist", Vector4.ZERO]]:
+	for g in [["plain", 0.0], ["lean", 0.0], ["mist", Vector4.ZERO]]:
 		RenderingServer.global_shader_parameter_set(g[0], g[1])
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()

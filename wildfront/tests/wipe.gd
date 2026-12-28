@@ -30,7 +30,7 @@ func _ready() -> void:
 	w.clock_running = false
 	w.weather_runs = false
 	w.time_of_day = 10.5
-	w.set_weather(World.Weather.STORM, true)
+	w.set_weather(World.Weather.CLEAR, true)
 	w.set_stage(stage)
 	main.camera.set_process(false)
 	# The spring arm rewrites its child's transform, so the film has its own.

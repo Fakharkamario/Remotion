@@ -40,7 +40,7 @@ plain={
 "type": "float",
 "value": 0.0
 }
-wet={
+lean={
 "type": "float",
 "value": 0.0
 }

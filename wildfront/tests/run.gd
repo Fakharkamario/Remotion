@@ -115,7 +115,7 @@ func _presets() -> void:
 		Settings.set_value("graphics_preset", i)
 		grass.append(main.world.vegetation.visible_undergrowth())
 		scales.append(get_viewport().scaling_3d_scale)
-		check(main.world.sun.shadow_enabled == (i > 0), "%s: shadows %s" % [Graphics.NAMES[i], "on" if i else "off"])
+		check(main.world.sun.shadow_enabled, "%s: shadows on" % Graphics.NAMES[i])
 	check(grass[0] < grass[1] and grass[1] < grass[2] and grass[2] < grass[3], "grass density rises: %s" % [grass])
 	check(scales[0] < scales[1] and scales[1] < scales[2] and scales[2] < scales[3], "render scale rises: %s" % [scales])
 	Settings.set_value("battery_saver", true)
@@ -317,14 +317,12 @@ func _weather() -> void:
 	print("Weather and stages")
 	var w := main.world
 	w.weather_runs = false
-	w.set_weather(World.Weather.STORM, true)
-	check(w._rain.visible and w.rain == 1.0, "storm rains")
+	check(World.Weather.keys() == ["CLEAR", "CLOUDY"], "it never rains")
 	for stage in [World.Stage.PLAIN, World.Stage.TEXTURES, World.Stage.SKY]:
 		w.set_stage(stage)
-		check(not w._rain.visible and not w._env.glow_enabled and w.vegetation.visible == (stage >= World.Stage.FOREST), "stage %d shows nothing from later stages" % stage)
+		check(not w._env.glow_enabled and w.vegetation.visible == (stage >= World.Stage.FOREST), "stage %d shows nothing from later stages" % stage)
 	w.set_stage(World.Stage.FILM)
 	w.set_weather(World.Weather.CLEAR, true)
-	check(not w._rain.visible, "clear weather is dry")
 
 
 ## Backs the camera into trunks and slopes, and counts frames where it ends up

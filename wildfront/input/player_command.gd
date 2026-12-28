@@ -4,8 +4,9 @@ extends RefCounted
 ## later run from local input, on the LAN host, or during prediction replay.
 
 enum { JUMP = 1, CROUCH = 2, SPRINT = 4, DODGE = 8, AIM = 16, FIRE = 32, FOCUS = 64, HEAL = 128,
-		BOMB = 256, MELEE = 512, INTERACT = 1024 }
+		BOMB = 256, MELEE = 512, INTERACT = 1024, FLY = 2048, RIDE = 4096 }
 const SIZE := 13
+const EMOTES := 11 # slots from here on are emotes, not arrows
 
 var tick := 0
 var move := Vector2.ZERO # x = right, y = forward

@@ -25,6 +25,8 @@ func _ready() -> void:
 			await _weapons()
 		"duel":
 			await _duel()
+		"arena":
+			await _fight_arena(args[1], args[2], float(args[3]) if args.size() > 3 else 240.0)
 		"bot":
 			await _bot(args[1], float(args[2]) if args.size() > 2 else 240.0)
 	for f in [Settings.path, main.hunts._path]:
@@ -97,8 +99,8 @@ func _moves() -> void:
 	from = p.position
 	await step(Vector2(0, 1), PlayerCommand.JUMP)
 	await steps(14, Vector2(0, 1))
-	await step(Vector2(0, 1), PlayerCommand.JUMP)
-	check(p.state == Player.State.GLIDE and p.wing < 0.1, "a second press in the air opens the wing and spends its burst")
+	await step(Vector2(0, 1), PlayerCommand.FLY)
+	check(p.state == Player.State.GLIDE and p.wing < 0.6, "FLY opens the wing and the burst costs charge")
 	var peak := 0.0
 	ticks = 0
 	while p.state == Player.State.GLIDE and ticks < 900:
@@ -107,9 +109,9 @@ func _moves() -> void:
 		ticks += 1
 	check(peak > 3.0 and peak < 6.5, "the burst lifts %.1f m from flat ground" % peak)
 	check(p.position.distance_to(from) > 18.0, "and carries %.0f m in %.1f s" % [p.position.distance_to(from), ticks / 60.0])
-	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	await step(Vector2.ZERO, PlayerCommand.FLY)
 	await steps(14)
-	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	await step(Vector2.ZERO, PlayerCommand.FLY)
 	check(p.wing < 0.95, "the burst is not free: %.2f charge right after landing" % p.wing)
 	# From the summit.
 	p.position = main.world.spawn_point()
@@ -126,7 +128,7 @@ func _moves() -> void:
 			break
 	check(left, "the summit's edge can be run off")
 	await step(Vector2(0, 1), 0, yaw)
-	await step(Vector2(0, 1), PlayerCommand.JUMP, yaw)
+	await step(Vector2(0, 1), PlayerCommand.FLY, yaw)
 	ticks = 0
 	while p.state == Player.State.GLIDE and ticks < 3600:
 		await step(Vector2(0, 1), 0, yaw)
@@ -151,6 +153,88 @@ func _moves() -> void:
 	check(p.state == Player.State.KNOCK and p.untouchable(), "a heavy blow throws the hunter, who cannot be hit again mid-fall")
 	await steps(120)
 	check(p.state == Player.State.GROUND, "and they get back up")
+	print("New ways to move")
+	await steps(60)
+	ground = p.position.y
+	peak = 0.0
+	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	await steps(16)
+	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	check(p.state == Player.State.FLIP, "a second press in the air leaps again")
+	for i in 80:
+		await step()
+		peak = maxf(peak, p.position.y - ground)
+	check(peak > 2.2, "and reaches %.1f m" % peak)
+	await steps(180)
+	await steps(150, Vector2(0, 1), PlayerCommand.FLY, yaw)
+	check(p.position.y - ground > 6.0, "holding FLY climbs: %.0f m up" % (p.position.y - ground))
+	await steps(700)
+	from = p.position
+	await step(Vector2(0, 1), PlayerCommand.RIDE, yaw)
+	await steps(120, Vector2(0, 1), 0, yaw)
+	check(p.state == Player.State.RIDE and p.position.distance_to(from) > 14.0, "the board covers %.0f m in 2 s" % p.position.distance_to(from))
+	await step(Vector2.ZERO, PlayerCommand.RIDE, yaw)
+	await steps(90)
+	check(p.state == Player.State.GROUND, "and is stepped off")
+	await step(Vector2.ZERO, 0, 0.0, 0.0, PlayerCommand.EMOTES + 1)
+	await steps(20)
+	check(p.state == Player.State.EMOTE, "dancing")
+	await steps(3, Vector2(0, 1))
+	check(p.state == Player.State.GROUND, "ends with a step")
+	check(p.pads.size() >= 8, "%d launch pads on the map" % p.pads.size())
+	p.position = p.pads[0] + Vector3.UP * 0.1
+	peak = 0.0
+	for i in 90:
+		await step()
+		peak = maxf(peak, p.position.y - p.pads[0].y)
+	check(peak > 6.0, "a pad throws a hunter %.0f m up" % peak)
+
+
+## A whole fight against computer rivals, by the host's clock.
+func _fight_arena(mode: String, map: String, seconds: float) -> void:
+	print("Arena: %s on %s" % [mode, map])
+	var s := main.session
+	check(s.host("Test", 5, 47000 + randi() % 700) == OK, "a room opens")
+	s.arena.adopt({"mode": mode, "goal": {"free": 8, "teams": 8, "last": 2, "crown": 45}[mode], "bots": 4, "zone": "fast", "minutes": 8, "skill": 2})
+	s.arena.seat_bots()
+	check(s.roster.size() == 5, "rivals fill the seats")
+	await main.hunt("duel", map)
+	p = main.player
+	p.controlled = false
+	check(s.bodies.size() == 4, "and stand in the world")
+	var z := s.arena.zone(0.0)
+	check(z.r > 150.0 and s.everyone().values().all(func(b: Player) -> bool: return s.arena.outside(b.position) <= 0.0), "everyone starts inside a circle of %.0f m" % z.r)
+	var ended := []
+	main.hunts.finished.connect(func(won: bool, r: Dictionary) -> void: ended.append([won, r]))
+	var way := {}
+	var was := {}
+	var out := 0
+	var idle := 0
+	var n := 0
+	var states := {}
+	while ended.is_empty() and n < seconds * 60:
+		n += 1
+		await get_tree().physics_frame
+		p.simulate(PlayerCommand.new(), 1.0 / 60.0)
+		for id in s.bodies:
+			var b: Player = s.bodies[id]
+			states[Player.State.keys()[b.state]] = states.get(Player.State.keys()[b.state], 0) + 1
+			if was.has(id) and b.vitals.alive and b.position.distance_to(was[id]) < 3.0:
+				way[id] = way.get(id, 0.0) + b.position.distance_to(was[id])
+			was[id] = b.position
+			if b.vitals.alive:
+				out += int(s.arena.outside(b.position) > 0.0)
+				idle += int(b.velocity.length() < 0.3)
+	print("  after %.0f s: " % (n / 60.0), s.table(), "\n  states ", states)
+	var total := float(n * 4)
+	check(way.values().all(func(w: float) -> bool: return w > n / 60.0 * 0.7), "every rival keeps moving: %s m" % str(way.values().map(func(w: float) -> int: return int(w))))
+	check(out / total < 0.25, "they mind the zone: outside %.0f%% of the time" % (out / total * 100.0))
+	check(idle / total < 0.35, "standing still %.0f%% of the time" % (idle / total * 100.0))
+	check(s.score.values().any(func(x: Dictionary) -> bool: return x.felled > 0), "they fell each other")
+	var z2 := s.arena.zone()
+	check(z2.r < z.r * 0.8, "the circle has closed to %.0f m" % z2.r)
+	check(ended.size() > 0, "the fight ends with a winner")
+	s.close()
 
 
 ## Draws fully at a point, then looses.

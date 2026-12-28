@@ -54,7 +54,7 @@ void vertex() {
 	o += vec3(normalize(away.xz + 0.001) * 0.40, 0.0).xzy * up * (1.0 - smoothstep(0.25, 1.0, length(away))) * size;
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(base + v + o, 1.0)).xyz;
 	NORMAL = normalize(vec3(sl.x, 1.0, sl.y) + 0.25 * vec3(c, 0.0, s));
-	vec3 dry = vec3(1.35, 1.12, 0.62); vec3 lush = vec3(0.80, 1.05, 0.50);
+	vec3 dry = vec3(1.35, 1.12, 0.62); vec3 lush = vec3(0.92, 0.98, 0.52);
 	dry = mix(dry, vec3(1.55, 0.80, 0.46), snow); lush = mix(lush, vec3(1.95, 1.08, 0.74), snow);
 	tone = mix(dry, lush, smoothstep(0.25, 0.8, nm.w + (r2 - 0.5) * 0.35)) * mix(0.8, 1.15, r3 / max(density, 0.05)) * mix(0.6, 1.0, cover.a);
 }
@@ -68,13 +68,13 @@ void fragment() {
 	} else {
 		c = mix(vec3(0.105, 0.150, 0.045), vec3(0.200, 0.190, 0.085), UV.x * UV.x) * tone * mix(0.75, 1.25, UV.y);
 	}
-	ALBEDO = c * mix(0.34, 1.05, up) * mix(1.0, 0.82, wet);
+	ALBEDO = c * mix(0.34, 1.05, up);
 	ALBEDO = mix(ALBEDO, vec3(0.80, 0.84, 0.90), snow * smoothstep(0.10, 0.0, up - 0.06 * tone.r) * 0.9);
 	AO = mix(0.5, 1.0, up);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; } // undo the engine flip: both sides catch the sky
-	ROUGHNESS = mix(0.68, 0.42, wet);
+	ROUGHNESS = 0.68;
 	SPECULAR = 0.16;
-	BACKLIGHT = c * vec3(0.9, 0.95, 0.35) * up * 0.9;
+	BACKLIGHT = c * vec3(0.95, 0.88, 0.34) * up * 0.6;
 	if (plain > 0.5) { ALBEDO = vec3(0.20, 0.32, 0.10); BACKLIGHT = vec3(0.0); ROUGHNESS = 0.95; METALLIC = 0.0; SPECULAR = 0.2; }
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

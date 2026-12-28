@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Third-person character motor. simulate() advances one tick from a command and
 ## touches no input devices, cameras or UI.
 
-enum State { GROUND, AIR, DODGE, VAULT, SWIM, SLIDE, GLIDE, PLUNGE, KNOCK }
+enum State { GROUND, AIR, DODGE, VAULT, SWIM, SLIDE, GLIDE, PLUNGE, KNOCK, FLIP, RIDE, EMOTE }
 
 signal acted(cmd: PlayerCommand) # after each simulated tick
 signal burst # the wing fires
@@ -11,9 +11,11 @@ signal landed_hard(at: Vector3)
 signal slid_out
 signal cloaked(on: bool)
 signal scanned
+signal launched # thrown up by a pad
+signal mounted(on: bool)
 
 const WALK := 3.6
-const SPRINT := 6.8
+const SPRINT := 7.0
 const CROUCH := 1.9
 const AIM := 2.4
 const SWIM := 2.6
@@ -29,9 +31,20 @@ const CROUCH_HEIGHT := 1.2
 const SLIDE_SPEED := 10.5
 const SLIDE_TIME := 0.95
 const BURST_SPEED := 9.6 # lifts about 3 m from the ground, more on top of a jump
+const BURST_COST := 0.45
+const CLIMB_SPEED := 5.6 # while the button is held and the wing has charge
+const CLIMB_COST := 0.30 # a second
+const FLIP_SPEED := 6.8
+const FLIP_TIME := 0.52
+const PAD_SPEED := 17.5
+const PAD_REACH := 1.5
+const RIDE_SPEED := 13.5
+const RIDE_HEIGHT := 0.32
+const RIDE_WAIT := 4.0 # after being hit
+const LUNGE := [3.6, 3.4, 5.4] # metres a second into each spear blow
 const GLIDE_SPEED := 11.5
 const GLIDE_FALL := 1.9
-const WING_REFILL := 2.6 # seconds on the ground
+const WING_REFILL := 2.4 # seconds on the ground
 const PLUNGE_SPEED := 24.0
 const KNOCK_TIME := 1.05
 const CLOAK_COST := 0.5
@@ -52,17 +65,23 @@ var landing_speed := 0.0
 var vitals := Vitals.new()
 var arms := Arms.new()
 var team := 0
-var wing := 1.0 # charge for one burst per flight
+var wing := 1.0 # charge: a burst takes some, climbing drains it
 var bank := 0.0 # glide roll, for the animation
 var slide_dir := Vector3.FORWARD
+var pads: Array[Vector3] = [] # launch pads, the same on every device
 # Against friends.
 var dueling := false
 var power := 1.0
+var haste := 0.0 # seconds left of each find
+var might := 0.0
+var soar := 0.0
 var cloak := 0.0 # seconds left unseen
 var ward := 0.0 # safe just after arriving
 var chill := 0.0
 var burning := 0.0
 var _leapt := 0.0
+var _flips := 1
+var ride_wait := 0.0
 var _knock := Vector3.ZERO
 var _drop_from := 0.0
 
@@ -107,6 +126,11 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 	_state_time += delta
 	_dodge_wait = maxf(_dodge_wait - delta, 0.0)
 	_tick_powers(pressed, delta)
+	haste = maxf(haste - delta, 0.0)
+	might = maxf(might - delta, 0.0)
+	soar = maxf(soar - delta, 0.0)
+	if soar > 0.0:
+		wing = 1.0
 	var wish := Basis(Vector3.UP, cmd.yaw) * Vector3(cmd.move.x, 0, -cmd.move.y)
 	if not vitals.alive:
 		aiming = false
@@ -116,7 +140,9 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 		move_and_slide()
 		acted.emit(cmd)
 		return
-	if state != State.AIR and state != State.GLIDE and state != State.PLUNGE:
+	ride_wait = maxf(ride_wait - delta, 0.0)
+	if state != State.AIR and state != State.GLIDE and state != State.PLUNGE and state != State.FLIP:
+		_flips = 1
 		wing = minf(wing + delta / WING_REFILL, 1.0)
 	if state != State.VAULT and position.y < water_level - SWIM_DEPTH:
 		_enter(State.SWIM)
@@ -133,6 +159,10 @@ func simulate(cmd: PlayerCommand, delta: float) -> void:
 			_tick_plunge(delta)
 		State.KNOCK:
 			_tick_knock(delta)
+		State.RIDE:
+			_tick_ride(cmd, wish, pressed, delta)
+		State.EMOTE:
+			_tick_emote(cmd, delta)
 		State.SWIM:
 			_tick_swim(cmd, wish, pressed, delta)
 		_:
@@ -199,7 +229,7 @@ func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: fl
 		_start_slide()
 		return
 	_update_crouch(cmd.has(PlayerCommand.CROUCH))
-	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.35 and not aiming and not crouching and not arms.busy()
+	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.length() > 0.55 and not aiming and not crouching and not arms.busy()
 
 	if pressed & PlayerCommand.JUMP:
 		if _try_vault(wish, cmd.yaw):
@@ -209,8 +239,29 @@ func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: fl
 			_air_time = COYOTE
 			_leapt = 0.25
 			grounded = false
-		elif not grounded: # a second press opens the wing
+		elif not grounded and _flips > 0: # a second press leaps again
+			_flips -= 1
+			velocity.y = FLIP_SPEED
+			if wish.length() > 0.2:
+				var pace := maxf(Vector2(velocity.x, velocity.z).length(), WALK)
+				velocity.x = wish.x * pace
+				velocity.z = wish.z * pace
+			_enter(State.FLIP)
+		elif not grounded: # and a third opens the wing
 			_open_wing(wish, cmd.yaw)
+			return
+	if pressed & PlayerCommand.FLY:
+		_open_wing(wish, cmd.yaw, true)
+		return
+	if pressed & PlayerCommand.RIDE and ride_wait <= 0.0:
+		_mount()
+		return
+	if grounded:
+		if cmd.slot >= PlayerCommand.EMOTES and wish.length() < 0.1 and not crouching:
+			arms.step = clampi(cmd.slot - PlayerCommand.EMOTES, 0, 3)
+			_enter(State.EMOTE)
+			return
+		if _on_pad():
 			return
 	if not grounded and pressed & PlayerCommand.MELEE and position.y - _floor_below() > 2.2:
 		_drop_from = position.y
@@ -233,11 +284,19 @@ func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: fl
 		speed = SPRINT
 	if chill > 0.0:
 		speed *= 0.6
+	if haste > 0.0:
+		speed *= 1.35
 	var target := wish * speed
 	var flat := Vector3(velocity.x, 0, velocity.z)
 	if not grounded and flat.length() > speed: # leaps keep the speed they started with
 		target = wish * flat.length()
-	var rate := 6.0 if not grounded else (26.0 if wish.length() > 0.05 else 34.0)
+	var rate := 9.0 if not grounded else (22.0 if wish.length() > 0.05 else 26.0) # a little weight in starts and stops
+	if grounded and arms.action == "swing": # step into the blow, up to whoever is in the way
+		var t := arms.progress()
+		var drive: float = LUNGE[arms.step] * smoothstep(0.08, 0.22, t) * (1.0 - smoothstep(0.46, 0.60, t))
+		var ahead := Basis(Vector3.UP, cmd.yaw) * Vector3.FORWARD
+		target = wish * 1.4 + (ahead * drive if arms.combat == null or not arms.combat.close_ahead(self, ahead) else Vector3.ZERO)
+		rate = 48.0
 	flat = flat.move_toward(target, rate * delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
@@ -246,13 +305,13 @@ func _tick_locomotion(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: fl
 	_turn(cmd, flat, delta)
 
 	var fall := -velocity.y
-	var was_air := state == State.AIR
+	var was_air := state == State.AIR or state == State.FLIP
 	move_and_slide()
 	if is_on_floor():
 		if was_air:
 			landing_speed = fall
 		_enter(State.GROUND)
-	elif _air_time > COYOTE or velocity.y > 1.0:
+	elif (_air_time > COYOTE or velocity.y > 1.0) and (state != State.FLIP or _state_time > FLIP_TIME):
 		_enter(State.AIR)
 
 
@@ -272,7 +331,7 @@ func _tick_dodge(delta: float) -> void:
 
 func _tick_swim(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: float) -> void:
 	aiming = false
-	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.35
+	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.length() > 0.55
 	crouching = false
 	_set_height(STAND_HEIGHT)
 	if pressed & PlayerCommand.JUMP and _try_vault(wish, cmd.yaw):
@@ -389,11 +448,11 @@ func untouchable() -> bool:
 
 
 func airborne() -> bool:
-	return state in [State.AIR, State.GLIDE]
+	return state in [State.AIR, State.GLIDE, State.FLIP]
 
 
-func _floor_below() -> float:
-	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.2, global_position + Vector3.DOWN * 60.0, 1))
+func _floor_below(from := 0.2) -> float:
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * from, global_position + Vector3.DOWN * 60.0, 1))
 	return hit.position.y if not hit.is_empty() else -1000.0
 
 
@@ -430,10 +489,13 @@ func _tick_slide(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 		_enter(State.GROUND if is_on_floor() else State.AIR)
 
 
-func _open_wing(wish: Vector3, yaw: float) -> void:
+func _open_wing(wish: Vector3, yaw: float, off_ground := false) -> void:
 	var dir := wish.normalized() if wish.length() > 0.2 else Basis(Vector3.UP, yaw) * Vector3.FORWARD
-	if wing >= 1.0:
-		wing = 0.0
+	if wing < BURST_COST and off_ground and is_on_floor():
+		return # nothing left to lift off with yet
+	if wing >= BURST_COST:
+		wing -= BURST_COST
+		_leapt = 0.25
 		velocity = dir * maxf(Vector2(velocity.x, velocity.z).length(), 6.5) + Vector3.UP * BURST_SPEED
 		burst.emit()
 	facing = _yaw_of(dir)
@@ -458,18 +520,24 @@ func _tick_glide(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: float) 
 	var speed := GLIDE_SPEED * (0.42 if aiming else (0.55 + 0.45 * clampf(wish.length(), 0.0, 1.0)))
 	var flat := Vector3(velocity.x, 0, velocity.z).lerp(ahead * speed, 1.0 - exp(-2.4 * delta))
 	var fall := velocity.y - GRAVITY * delta
-	if not rising: # the wing bites
+	if cmd.buttons & (PlayerCommand.FLY | PlayerCommand.JUMP) and _state_time > 0.35 and wing > 0.0 and not aiming:
+		wing = maxf(wing - CLIMB_COST * delta, 0.0)
+		fall = lerpf(velocity.y, CLIMB_SPEED, 1.0 - exp(-4.0 * delta))
+	elif not rising: # the wing bites
 		fall = lerpf(velocity.y, -GLIDE_FALL * (0.55 if aiming else 1.0), 1.0 - exp(-5.0 * delta))
 	velocity = Vector3(flat.x, fall, flat.z)
 	move_and_slide()
-	if is_on_floor():
+	if is_on_floor() and _state_time > 0.2:
 		landing_speed = 2.5
 		bank = 0.0
 		_enter(State.GROUND)
 	elif pressed & PlayerCommand.MELEE:
 		_drop_from = position.y
 		_enter(State.PLUNGE)
-	elif pressed & (PlayerCommand.JUMP | PlayerCommand.CROUCH) and _state_time > 0.25:
+	elif pressed & PlayerCommand.RIDE and ride_wait <= 0.0:
+		bank = 0.0
+		_mount()
+	elif pressed & PlayerCommand.CROUCH and _state_time > 0.25:
 		_air_time = COYOTE
 		_enter(State.AIR)
 
@@ -489,6 +557,9 @@ func knock(push: Vector3) -> void:
 	if not vitals.alive or untouchable():
 		return
 	_knock = push
+	if state == State.RIDE:
+		mounted.emit(false)
+		ride_wait = RIDE_WAIT
 	velocity = push
 	facing = _yaw_of(-push * Vector3(1, 0, 1)) if Vector2(push.x, push.z).length() > 0.1 else facing
 	_set_height(CROUCH_HEIGHT)
@@ -506,4 +577,70 @@ func _tick_knock(delta: float) -> void:
 	if _state_time > KNOCK_TIME and is_on_floor():
 		crouching = true
 		_update_crouch(false)
+		_enter(State.GROUND)
+
+
+# ---- the hover board -----------------------------------------------------------------
+
+func _mount() -> void:
+	crouching = true
+	_update_crouch(false)
+	if crouching: # no room to stand on it
+		return
+	velocity.y = maxf(velocity.y, 3.0)
+	_leapt = 0.15
+	mounted.emit(true)
+	_enter(State.RIDE)
+
+
+## Skims land and water alike, drifts in turns, and can be shot from.
+func _tick_ride(cmd: PlayerCommand, wish: Vector3, pressed: int, delta: float) -> void:
+	_leapt = maxf(_leapt - delta, 0.0)
+	aiming = cmd.has(PlayerCommand.AIM)
+	sprinting = false
+	if pressed & (PlayerCommand.RIDE | PlayerCommand.CROUCH) or pressed & PlayerCommand.FLY:
+		mounted.emit(false)
+		if pressed & PlayerCommand.FLY:
+			_open_wing(wish, cmd.yaw)
+		else:
+			_air_time = COYOTE
+			_enter(State.AIR)
+		return
+	var speed := RIDE_SPEED * (1.25 if haste > 0.0 else 1.0) * (0.55 if aiming or arms.busy() else 1.0) * (0.6 if chill > 0.0 else 1.0)
+	var flat := Vector3(velocity.x, 0, velocity.z).move_toward(wish * speed, (15.0 if wish.length() > 0.05 else 9.0) * delta)
+	var gap := position.y - maxf(_floor_below(1.5), water_level) - RIDE_HEIGHT
+	velocity = Vector3(flat.x, velocity.y - GRAVITY * delta, flat.z)
+	if gap < 0.35 and _leapt <= 0.0:
+		velocity.y = clampf(-gap * 14.0, -6.0, 10.0)
+		if pressed & PlayerCommand.JUMP:
+			velocity.y = 8.6
+			_leapt = 0.3
+		elif _on_pad():
+			mounted.emit(false)
+			return
+	_turn(cmd, flat, delta)
+	move_and_slide()
+
+
+func _on_pad() -> bool:
+	for at in pads:
+		if absf(global_position.y - at.y) < 1.2 and Vector2(global_position.x - at.x, global_position.z - at.z).length() < PAD_REACH:
+			velocity.y = PAD_SPEED
+			wing = 1.0
+			_leapt = 0.3
+			_air_time = COYOTE
+			launched.emit()
+			_enter(State.AIR)
+			return true
+	return false
+
+
+func _tick_emote(cmd: PlayerCommand, delta: float) -> void:
+	aiming = false
+	sprinting = false
+	velocity = Vector3(0, velocity.y - GRAVITY * delta, 0)
+	move_and_slide()
+	if cmd.buttons or cmd.move.length() > 0.1 or vitals.last_hurt < 0.1 or not is_on_floor():
+		_enter(State.GROUND if is_on_floor() else State.AIR)
+	elif arms.step in [0, 2] and _state_time > 1.7:
 		_enter(State.GROUND)

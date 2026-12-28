@@ -13,7 +13,7 @@ signal wavering(on: bool) # connection lost, trying again
 
 enum Role { OFF, HOST, GUEST }
 
-const VERSION := "4"
+const VERSION := "5"
 const TICK := 1.0 / 60.0
 const EVERY := 2 # physics ticks between reports: 30 a second
 const LATE := 0.09 # seconds a guest draws others in the past
@@ -36,8 +36,7 @@ var roster := {} # id -> {name, ping, here}; the same on every device
 var bodies := {} # id -> Player (friends only)
 var names := {} # Player -> name
 var score := {} # host: id -> {damage, felled, falls}
-var goal := 10
-var minutes := 10
+var arena := Arena.new(self)
 var caches: Array[Dictionary] = [] # {at, node, wait}
 var hunt := "" # running or chosen
 var map := ""
@@ -71,10 +70,11 @@ var _wait_ready := 0.0
 
 func _ready() -> void:
 	add_child(lan)
+	add_child(arena)
 	lan.joined.connect(func(_peer: int) -> void: pass)
 	lan.left.connect(_on_left)
 	lan.received.connect(_on_packet)
-	lan.connected.connect(func() -> void: lan.send(_pack(HELLO, [VERSION, _key, my_name()]), true))
+	lan.connected.connect(func() -> void: lan.send(_pack(HELLO, [VERSION, _key, my_name(), my_look()]), true))
 	lan.failed.connect(_on_failed)
 
 
@@ -83,8 +83,13 @@ func settle_own() -> void:
 	_judge(table())
 
 
+static var sides := {} # id -> team, while there are teams
+
+
 ## The same colour for text and markers.
 static func bright(id: int) -> Color:
+	if sides.has(id):
+		return Arena.TEAM_TINT[sides[id]]
 	var c: Color = COLORS[(id - 1) % COLORS.size()]
 	return Color.from_hsv(c.h, minf(c.s, 0.62), 1.0)
 
@@ -100,6 +105,10 @@ func guest() -> bool:
 static func my_name() -> String:
 	var n := String(Settings.get_value("hunter_name")).strip_edges().left(16)
 	return n if n != "" else "Hunter"
+
+
+static func my_look() -> Array:
+	return Settings.get_value("look").map(func(x: Variant) -> int: return int(x))
 
 
 func _pack(kind: int, body: Variant) -> PackedByteArray:
@@ -119,16 +128,17 @@ func host(title: String, seats: int, port := Lan.PORT) -> Error:
 	room = title if title.strip_edges() != "" else my_name() + "'s hunt"
 	limit = clampi(seats, 2, 8)
 	me = 1
-	roster = {1: {"name": my_name(), "ping": 0, "here": true}}
+	roster = {1: {"name": my_name(), "ping": 0, "here": true, "look": my_look()}}
 	score = {}
 	_announce(port)
+	arena.seat_bots()
 	roster_changed.emit()
 	return OK
 
 
 func _announce(port := 0) -> void:
-	lan.room = {"key": lan.room.get("key", str(randi())), "name": room, "host": my_name(), "players": roster.size(), "max": limit, "version": VERSION,
-		"hunt": Hunts.LIST[hunt].title if hunt != "" else "Choosing", "port": port if port else lan.room.get("port", Lan.PORT)}
+	lan.room = {"key": lan.room.get("key", str(randi())), "name": room, "host": my_name(), "players": roster.values().filter(func(r: Dictionary) -> bool: return not r.get("bot", false)).size(), "max": limit, "version": VERSION,
+		"hunt": (Arena.MODES[arena.mode()].title if hunt == "duel" else Hunts.LIST[hunt].title) if hunt != "" else "Choosing", "port": port if port else lan.room.get("port", Lan.PORT)}
 
 
 func join(address: String, port := Lan.PORT) -> Error:
@@ -200,12 +210,27 @@ func _on_left(peer: int) -> void:
 
 
 func _send_roster() -> void:
+	_take_sides()
 	for id in roster:
 		if _slots.has(id) and _slots[id].peer:
 			roster[id].ping = lan.ping(_slots[id].peer)
-	lan.send(_pack(ROSTER, roster), true)
+	lan.send(_pack(ROSTER, [roster, arena.rules]), true)
 	_announce()
 	roster_changed.emit()
+
+
+## Rosters say who is on which side; everything else asks here.
+func _take_sides() -> void:
+	sides = {}
+	if arena.mode() == "teams":
+		if role == Role.HOST:
+			arena.share_sides()
+		for id: int in roster:
+			sides[id] = arena.team(id)
+	for id: int in bodies:
+		bodies[id].team = arena.team(id)
+	if main and is_instance_valid(main.player):
+		main.player.team = arena.team(me) if dueling() else 0
 
 
 # ---- journeys ------------------------------------------------------------------
@@ -216,18 +241,27 @@ func begin(id: String, to: String) -> void:
 	map = to
 	trip += 1
 	_forget_world()
+	arena.round_ = 1
+	arena.began = 0.0
+	arena.seat_bots()
+	_take_sides()
 	for s in _slots.values():
 		s.ready = false
 		s.queue.clear()
 		s.kept = {}
 	for i in roster:
-		score[i] = {"damage": 0.0, "felled": 0, "falls": 0}
+		score[i] = _blank()
+	lan.send(_pack(ROSTER, [roster, arena.rules]), true)
 	lan.send(_pack(EVENTS, [["travel", id, to, trip, _rules()]]), true)
 	_announce()
 
 
 func _rules() -> Dictionary:
-	return {"difficulty": main.hunts.difficulty, "goal": goal, "minutes": minutes}
+	return arena.rules.merged({"difficulty": main.hunts.difficulty})
+
+
+static func _blank() -> Dictionary:
+	return {"damage": 0.0, "felled": 0, "falls": 0, "wins": 0, "crown": 0}
 
 
 func dueling() -> bool:
@@ -235,6 +269,7 @@ func dueling() -> bool:
 
 
 func _forget_world() -> void:
+	arena.clear()
 	for x in caches:
 		if is_instance_valid(x.node):
 			x.node.queue_free()
@@ -261,8 +296,12 @@ func enter() -> void:
 	main.player.dueling = c.duel
 	main.player.power = 1.0
 	main.player.ward = WARD if c.duel else 0.0
-	main.hunts.goal = goal
-	main.hunts.minutes = minutes
+	main.hunts.minutes = arena.rules.minutes
+	main.player.team = arena.team(me) if c.duel else 0
+	main.player.haste = 0.0
+	main.player.might = 0.0
+	main.player.soar = 0.0
+	arena.enter()
 	if c.duel:
 		_lay_caches()
 		if not main.player.scanned.is_connected(_on_scan):
@@ -279,6 +318,8 @@ func enter() -> void:
 			main.player.vitals.died.connect(_on_fall.bind(1))
 			main.player.arms.struck.connect(_on_own_hit)
 			main.player.burst.connect(func() -> void: _tell(["burst", 1]))
+		if c.duel:
+			arena.field_bots()
 	else:
 		if not main.player.acted.is_connected(_on_acted):
 			main.player.acted.connect(_on_acted)
@@ -290,15 +331,32 @@ func _dress(id: int, p: Player) -> void:
 	p.water_level = main.player.water_level
 	bodies[id] = p
 	names[p] = roster[id].name if roster.has(id) else "Hunter"
+	p.team = arena.team(id) if dueling() else 0
+	p.pads = main.player.pads
 	main.world.add_child(p)
 	var rig := SurvivorRig.new()
 	rig.player = p
-	rig.style = {"scarf": COLORS[(id - 1) % COLORS.size()], "jacket": COLORS[(id - 1) % COLORS.size()].lerp(Color(0.22, 0.24, 0.21), 0.55), "coat": COLORS[(id - 1) % COLORS.size()].lerp(Color(0.21, 0.24, 0.2), 0.6)}
+	rig.style = outfit(roster.get(id, {}).get("look", [id, id, id]))
+	if sides.has(id): # sides must read at a glance
+		var cloth: Color = Arena.TEAM_TINT[sides[id]]
+		rig.style = {"scarf": cloth * 0.75, "jacket": (cloth * 0.42).lerp(Color(0.22, 0.24, 0.21), 0.25), "coat": (cloth * 0.42).lerp(Color(0.21, 0.24, 0.2), 0.25)}
 	main.world.add_child(rig)
 	rig.stepped.connect(main._on_step)
 	_rigs[id] = rig
 	p.dueling = dueling()
 	main.combat.enlist(p)
+
+
+## Three picks from COLORS: scarf, jacket, coat. -1 keeps the cloth as it is.
+static func outfit(look: Variant) -> Dictionary:
+	var out := {}
+	if look is Array and look.size() == 3:
+		for i in 3:
+			var n := int(look[i]) if look[i] is int or look[i] is float else -1
+			if n >= 0:
+				var c: Color = COLORS[n % COLORS.size()]
+				out[["scarf", "jacket", "coat"][i]] = c if i == 0 else c.lerp(Color(0.22, 0.24, 0.21), 0.35)
+	return out
 
 
 func _remove_body(id: int) -> void:
@@ -347,7 +405,7 @@ func _on_packet(peer: int, data: PackedByteArray) -> void:
 func _from_guest(peer: int, kind: int, data: PackedByteArray) -> void:
 	if kind == HELLO:
 		var said: Variant = bytes_to_var(data.slice(1)) if data.size() < 400 else null
-		if not (said is Array and said.size() == 3 and said[0] is String and said[1] is String and said[2] is String):
+		if not (said is Array and said.size() == 4 and said[0] is String and said[1] is String and said[2] is String and said[3] is Array and said[3].size() == 3):
 			lan.drop(peer)
 			return
 		_admit(peer, said)
@@ -393,13 +451,16 @@ func _admit(peer: int, said: Array) -> void:
 		return
 	if id == 0:
 		if roster.size() >= limit:
-			lan.send(_pack(REFUSE, "That game is full."), true, peer)
-			return
+			var spare := roster.keys().filter(func(i: int) -> bool: return roster[i].get("bot", false))
+			if spare.is_empty():
+				lan.send(_pack(REFUSE, "That game is full."), true, peer)
+				return
+			arena.dismiss(spare[-1]) # people before machines
 		id = 2
 		while roster.has(id):
 			id += 1
 		_slots[id] = {"peer": peer, "key": said[1], "queue": [], "newest": 0, "ack": 0, "ready": false, "gone": 0.0, "kept": {}, "dry": 0}
-		score[id] = {"damage": 0.0, "felled": 0, "falls": 0}
+		score[id] = _blank()
 	else:
 		if _slots[id].peer:
 			_links.erase(_slots[id].peer)
@@ -408,7 +469,8 @@ func _admit(peer: int, said: Array) -> void:
 		_slots[id].merge({"peer": peer, "queue": [], "newest": 0, "ack": 0, "ready": false, "gone": 0.0}, true)
 	_links[peer] = id
 	var who := String(said[2]).strip_edges().left(16)
-	roster[id] = {"name": who if who != "" else "Hunter %d" % id, "ping": 0, "here": true}
+	roster[id] = {"name": who if who != "" else "Hunter %d" % id, "ping": 0, "here": true, "look": said[3].map(func(x: Variant) -> int: return int(x) if x is int else -1)}
+	arena.seat_bots()
 	var travelling: Array = [hunt, map, trip, _rules()] if hunt != "" and main.hunts.running else []
 	lan.send(_pack(WELCOME, [id, room, limit, travelling]), true, peer)
 	main.hud.note("%s joined" % roster[id].name)
@@ -430,6 +492,33 @@ func _arrive(id: int) -> void:
 		p.arms.medkits = s.kept.medkits
 		p.arms.bombs = s.kept.bombs
 		s.kept = {}
+	_judge_body(id, p)
+	p.ward = WARD if dueling() else 0.0
+	p.reset_physics_interpolation()
+	if arena.mode() == "last" and dueling() and arena.clock() > 25.0: # wait for the next round
+		p.vitals.damage(9999.0, "wait")
+		_fallen.erase(id)
+	var h := main.hunts
+	var state := [["start", hunt, h.difficulty, h.wave, h.kills, h.elapsed], ["sky", main.world.time_of_day, main.world._weather_time], ["scores", _tally()], ["caches", caches.map(func(x: Dictionary) -> bool: return x.wait <= 0.0)], ["place", id, p.position, p.facing, false], ["supplies", p.arms.quiver, p.arms.medkits, p.arms.bombs]]
+	if dueling():
+		state.append(["clock", h.elapsed])
+		state.append(["round", arena.round_, arena.began])
+		state.append(["streak", arena.streak.duplicate()])
+		if arena.crown.has("node"):
+			state.append(["crown", arena.crown.holder, arena.crown.at])
+		if arena.drop.has("at"):
+			state.append(["drop", arena.drop.at])
+		for i in arena.orbs.size():
+			if not arena.orbs[i].node.visible:
+				state.append(["orb", i, false, 0])
+	for m in main.combat.machines:
+		state.append(_describe(m))
+	lan.send(_pack(EVENTS, state), true, s.peer)
+	h.party = roster.values().filter(func(r: Dictionary) -> bool: return r.here).size()
+
+
+## Listens to what a hunter of the host's world does and suffers.
+func _judge_body(id: int, p: Player) -> void:
 	p.arms.struck.connect(func(at: Vector3, amount: float, critical: bool, killed: bool) -> void:
 		score[id].damage += amount
 		score[id].felled += int(killed)
@@ -439,16 +528,10 @@ func _arrive(id: int) -> void:
 		main.combat.effects.wingburst(p.global_position)
 		Sounds.play("wing", p.global_position, 0.0)
 		_tell(["burst", id]))
+	p.launched.connect(func() -> void: main.combat.cast("ring", [p.global_position, Color(0.35, 0.8, 1.0), 5.0], p))
 	p.vitals.died.connect(_on_fall.bind(id))
 	p.scanned.connect(_on_scan.bind(p))
 	p.ward = WARD if dueling() else 0.0
-	p.reset_physics_interpolation()
-	var h := main.hunts
-	var state := [["start", hunt, h.difficulty, h.wave, h.kills, h.elapsed], ["sky", main.world.time_of_day, main.world._weather_time], ["scores", _tally()], ["caches", caches.map(func(x: Dictionary) -> bool: return x.wait <= 0.0)], ["place", id, p.position, p.facing, false], ["supplies", p.arms.quiver, p.arms.medkits, p.arms.bombs]]
-	for m in main.combat.machines:
-		state.append(_describe(m))
-	lan.send(_pack(EVENTS, state), true, s.peer)
-	h.party = roster.values().filter(func(r: Dictionary) -> bool: return r.here).size()
 
 
 func _describe(m: Machine) -> Array:
@@ -473,14 +556,26 @@ func _on_own_hit(_at: Vector3, amount: float, _critical: bool, killed: bool) -> 
 func _on_fall(by: Object, part: String, id: int) -> void:
 	if role != Role.HOST or not main.hunts.running:
 		return
-	_fallen[id] = DUEL_RESPAWN if dueling() else RESPAWN
+	if part == "wait":
+		return
+	if not (dueling() and arena.mode() == "last"):
+		_fallen[id] = DUEL_RESPAWN if dueling() else RESPAWN
 	score[id].falls += 1
 	var killer := _id_of(by) if by is Player else 0
-	var line := "%s fell" % roster[id].name
+	var line := "%s was caught outside the zone" % roster[id].name if part == "zone" else "%s fell" % roster[id].name
 	if killer and killer != id:
-		line = "%s felled %s%s" % [roster[killer].name, roster[id].name, "   ·   headshot" if part == "head" else ""]
-	_on_message(line, false)
-	main.hud.note(line)
+		line = "%s  →  %s%s" % [roster[killer].name, roster[id].name, "   headshot" if part == "head" else ""]
+	if dueling():
+		main.hud.feed(line, bright(killer if killer else id))
+		_tell(["feed", line, killer if killer else id])
+		arena.on_fall(killer, id)
+		if arena.mode() != "last" and int(roster[id].get("bot", false)) == 0 and id != me:
+			_tell(["fallen", id, line])
+		elif id == me and killer:
+			main.hud.fell_to = roster[killer].name
+	else:
+		_on_message(line, false)
+		main.hud.note(line)
 	_count.call_deferred() # `struck` credits the winner a moment after this
 
 
@@ -488,7 +583,7 @@ func _count() -> void:
 	if role != Role.HOST:
 		return
 	_tell(["scores", _tally()])
-	if dueling() and score.values().any(func(x: Dictionary) -> bool: return x.felled >= goal):
+	if dueling() and arena.reached():
 		_settle()
 
 
@@ -501,33 +596,8 @@ func _settle() -> void:
 func _tally() -> Dictionary:
 	var out := {}
 	for i in score:
-		out[i] = [score[i].felled, score[i].falls]
+		out[i] = [score[i].felled, score[i].falls, score[i].wins, score[i].crown]
 	return out
-
-
-## Where to arrive in a duel: a point on the trails far from everyone alive.
-func spot(id: int) -> Array:
-	var f := main.world.field
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([trip, id, score.get(id, {}).get("falls", 0), _tick / 60])
-	var best := f.spawn
-	var room_ := -1.0
-	for attempt in 40:
-		var trail: Array = f.info.trails[rng.randi() % f.info.trails.size()]
-		var pick: Array = trail[rng.randi() % trail.size()]
-		var at := Vector2(pick[0], pick[1])
-		if f.height(at.x, at.y) < TerrainField.WATER + 0.4 or f.normal(at.x, at.y).y < 0.85:
-			continue
-		var near := 400.0
-		for p in main.combat.hunters:
-			if p.vitals.alive and _id_of(p) != id:
-				near = minf(near, Vector2(p.position.x, p.position.z).distance_to(at))
-		# Far, but not a five-minute walk away.
-		var worth := near if near < 150.0 else 300.0 - near
-		if worth > room_:
-			room_ = worth
-			best = at
-	return [best, atan2(best.x, best.y)] # facing the middle of the map
 
 
 # ---- supplies hidden around the map ------------------------------------------------
@@ -535,7 +605,7 @@ func spot(id: int) -> Array:
 func _lay_caches() -> void:
 	var f := main.world.field
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([map, trip]) # the same places on every device
+	rng.seed = hash([main.world.map, trip]) # the same places on every device
 	var names_ := f.places.keys()
 	for i in 400:
 		if caches.size() >= CACHES:
@@ -633,16 +703,17 @@ func finish(won: bool) -> void:
 func _judge(list: Array) -> void:
 	for i in list.size():
 		if list[i][4] == me:
-			main.hunts.outcome = {"place": i + 1, "felled": list[i][2]}
+			main.hunts.outcome = {"place": i + 1 if list[i][5] == 0 or list[i][5] != list[0][5] else 1, "felled": list[i][2]}
 
 
 func table() -> Array:
 	var out := []
 	for id in score:
 		if roster.has(id):
-			out.append([roster[id].name, int(score[id].damage), score[id].felled, score[id].falls, id])
+			out.append([roster[id].name, int(score[id].damage), score[id].felled, score[id].falls, id, arena.team(id), arena.points(id) if dueling() else 0])
 	if dueling(): # most falls caused, then fewest suffered, then damage
-		out.sort_custom(func(a: Array, b: Array) -> bool: return [-a[2], a[3], -a[1]] < [-b[2], b[3], -b[1]])
+		var side := {0: 0, 1: arena.team_points(1), 2: arena.team_points(2)}
+		out.sort_custom(func(a: Array, b: Array) -> bool: return [-side[a[5]], -a[6], a[3], -a[1]] < [-side[b[5]], -b[6], b[3], -b[1]])
 	else:
 		out.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
 	return out
@@ -705,24 +776,31 @@ func _tend_fallen(delta: float) -> void:
 		_fallen.erase(id)
 		if not all.has(id):
 			continue
-		var p: Player = all[id]
-		var where: Array = main._approach(hunt, true, id)
-		p.arms.refill(0.25)
-		if id == me:
-			main._place(where, true)
-		else:
-			p.position = main.world.field.ground(where[0]) + Vector3.UP * 0.1
-			p.velocity = Vector3.ZERO
-			p.facing = where[1]
-			p.state = Player.State.AIR
-			p.vitals.revive()
-			p.reset_physics_interpolation()
-		p.chill = 0.0
-		p.burning = 0.0
-		p.ward = WARD if dueling() else 0.0
-		_tell(["place", id, p.position, where[1], true])
-		if id != me:
-			_tell(["supplies_of", id, p.arms.quiver, p.arms.medkits, p.arms.bombs])
+		bring_back(id)
+
+
+## Stands a fallen hunter up again somewhere safe.
+func bring_back(id: int, full := false) -> void:
+	var p: Player = everyone().get(id)
+	if p == null:
+		return
+	var where: Array = main._approach(hunt, true, id)
+	p.arms.refill(1.0 if full else 0.25)
+	if id == me:
+		main._place(where, true)
+	else:
+		p.position = main.world.field.ground(where[0]) + Vector3.UP * 0.1
+		p.velocity = Vector3.ZERO
+		p.facing = where[1]
+		p.state = Player.State.AIR
+		p.vitals.revive()
+		p.reset_physics_interpolation()
+	p.chill = 0.0
+	p.burning = 0.0
+	p.ward = WARD if dueling() else 0.0
+	_tell(["place", id, p.position, where[1], true])
+	if id != me:
+		_tell(["supplies_of", id, p.arms.quiver, p.arms.medkits, p.arms.bombs])
 
 
 func _flush() -> void:
@@ -760,6 +838,8 @@ static func _put_player(b: StreamPeerBuffer, id: int, p: Player) -> void:
 	b.put_u8(roundi(p.wing * 255))
 	b.put_8(clampi(roundi(p.bank * 100), -127, 127))
 	b.put_u8(ceili(clampf(p.vitals.health, 0, Vitals.MAX) * 2.55))
+	b.put_u8(clampi(roundi(p.vitals.armor), 0, 255))
+	b.put_u8(int(p.haste > 0.0) | int(p.might > 0.0) << 1 | int(p.soar > 0.0) << 2)
 
 
 static func _get_player(b: StreamPeerBuffer) -> Dictionary:
@@ -774,6 +854,8 @@ static func _get_player(b: StreamPeerBuffer) -> Dictionary:
 	d.wing = b.get_u8() / 255.0
 	d.bank = b.get_8() / 100.0
 	d.health = b.get_u8() / 2.55
+	d.armor = float(b.get_u8())
+	d.boosts = b.get_u8()
 	return d
 
 
@@ -853,8 +935,10 @@ func _from_host(kind: int, data: PackedByteArray) -> void:
 				_depart(said[3][0], said[3][1], said[3][2], said[3][3])
 			roster_changed.emit()
 		ROSTER:
-			if said is Dictionary:
-				roster = said
+			if said is Array and said.size() == 2 and said[0] is Dictionary and said[1] is Dictionary:
+				roster = said[0]
+				arena.adopt(said[1])
+				_take_sides()
 				for id in bodies:
 					if roster.has(id):
 						names[bodies[id]] = roster[id].name
@@ -875,9 +959,11 @@ func _depart(id: String, to: String, journey: int, rules: Dictionary) -> void:
 	map = to
 	trip = journey
 	main.hunts.difficulty = str(rules.get("difficulty", "normal"))
-	goal = clampi(int(rules.get("goal", 10)), 1, 99)
-	minutes = clampi(int(rules.get("minutes", 10)), 1, 60)
 	_forget_world()
+	arena.adopt(rules)
+	arena.round_ = 1
+	arena.began = 0.0
+	_take_sides()
 	travel.emit(id, to)
 
 
@@ -897,7 +983,7 @@ func _play(e: Array) -> void:
 			main.world._weather_time = e[2]
 		"scores":
 			for i in e[1]:
-				score[i] = {"damage": 0.0, "felled": e[1][i][0], "falls": e[1][i][1]}
+				score[i] = {"damage": 0.0, "felled": e[1][i][0], "falls": e[1][i][1], "wins": e[1][i][2], "crown": e[1][i][3]}
 		"caches":
 			for i in mini(e[1].size(), caches.size()):
 				caches[i].node.visible = e[1][i]
@@ -919,6 +1005,13 @@ func _play(e: Array) -> void:
 			_build(e)
 		"note":
 			main.hud.note(e[1], e[2])
+		"feed":
+			main.hud.feed(e[1], bright(e[2]))
+		"fallen":
+			if e[1] == me:
+				main.hud.fell_to = str(e[2]).get_slice("  →  ", 0) if "→" in str(e[2]) else ""
+		"orb", "drop", "opened", "crown", "streak", "clock", "round":
+			arena.play(e)
 		"wave":
 			main.hunts.wave = e[1]
 			main.hunts.kills = e[2]
@@ -1050,6 +1143,7 @@ func _correct(d: Dictionary, ack: int) -> void:
 		p.vitals.damage(9999.0)
 	elif p.vitals.alive:
 		p.vitals.health = d.health
+		p.vitals.armor = d.armor
 	if not _past.has(ack):
 		return
 	var then: Array = _past[ack]
@@ -1143,6 +1237,10 @@ func _move_friend(id: int, a: Dictionary, b: Dictionary, k: float) -> void:
 	p.sprinting = a.flags & 4
 	p.vitals.alive = a.flags & 8
 	p.vitals.health = a.health
+	p.vitals.armor = a.armor
+	p.haste = float(a.boosts & 1)
+	p.might = float(a.boosts >> 1 & 1)
+	p.soar = float(a.boosts >> 2 & 1)
 	p.arms.drawing = a.flags & 16
 	p.arms.raised = 0.2 if a.flags & 32 else 0.0
 	p.arms.draw = lerpf(a.draw, b.draw, k) if b.draw >= a.draw else a.draw

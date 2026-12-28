@@ -32,18 +32,19 @@ void fragment() {
 	float lod = textureQueryLod(color_map, UV).x;
 	// Break the smeared mips back up into leaf-sized flecks.
 	vec2 leaf = UV * 512.0 / exp2(clamp(lod, 0.0, 3.2) + 1.6);
-	float fleck = mist_noise(leaf + spot.xz * 3.0) * 0.6 + mist_noise(leaf * 2.3 + spot.zy * 5.0) * 0.4;
+	float fleck = mist_noise(leaf + spot.xz * 3.0);
+	if (lean < 0.5) { fleck = fleck * 0.6 + mist_noise(leaf * 2.3 + spot.zy * 5.0) * 0.4; }
 	float blur = clamp(lod * 0.40, 0.0, 1.0);
 	ALPHA = clamp(t.a * (1.0 + max(lod, 0.0) * 0.16) - blur * (0.62 - fleck) * 0.95, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	t.rgb *= mix(1.0, 0.42 + 1.16 * fleck, blur); // lit and shaded leaves
 	vec3 c = t.rgb * gain * tint * mix(vec3(0.86, 0.95, 0.82), vec3(1.08, 1.02, 0.86), vary);
-	ALBEDO = c * mix(0.48, 1.0, occ) * mix(1.0, 0.82, wet);
+	ALBEDO = c * mix(0.48, 1.0, occ);
 	AO = mix(0.45, 1.0, occ);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
-	ROUGHNESS = mix(0.62, 0.37, wet);
+	ROUGHNESS = 0.62;
 	SPECULAR = 0.18;
-	BACKLIGHT = c * vec3(0.72, 0.95, 0.30) * occ * 0.55; // sun glowing through leaves
+	BACKLIGHT = c * vec3(0.86, 0.84, 0.28) * occ * 0.46; // sun glowing through leaves
 	if (snowed) { BACKLIGHT = vec3(0.02, 0.03, 0.04); }
 	if (snow > 0.0 && !snowed) { // boughs carry clumps on top; needles stay dark beneath
 		float clump = mist_noise(wpos.xz * 1.5 + wpos.y * 1.1) * 0.55 + mist_noise(wpos.xz * 4.3 + wpos.y * 3.1) * 0.45;

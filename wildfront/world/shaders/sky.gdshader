@@ -1,12 +1,12 @@
 shader_type sky;
 #include "look.gdshaderinc"
 uniform bool empty_sky = false; // build stages before the sky step
-uniform sampler2D storm_map : filter_linear, repeat_enable; // sqrt-coded, 4x range
-uniform float storm = 0.0;
-uniform float storm_u = 0.0; // turns the best clouds to face the trail
-uniform float storm_light = 1.0;
+uniform sampler2D photo_map : filter_linear, repeat_enable; // sqrt-coded, 4x range
+uniform float photo = 0.0;
+uniform float photo_u = 0.0; // turns the photographed sun to the real one
+uniform float photo_light = 1.0;
 uniform float lift = 1.0; // keeps the visible sky bright when exposure is held down
-uniform float photo_sun = 0.0; // the photo is a clear day: show the moving sun through it
+uniform vec3 bounce = vec3(0.55, 0.62, 0.72);
 // Gradient atmosphere plus photographed clouds re-lit for the time of day.
 uniform sampler2D clouds : filter_linear, repeat_enable;
 uniform vec3 zenith : source_color;
@@ -39,16 +39,15 @@ void sky() {
 	c = mix(c, cl, cover * 0.94);
 	if (!AT_CUBEMAP_PASS) { c += sun_color * smoothstep(0.99965, 0.99985, s) * 9.0 * (1.0 - cover); }
 	c = mix(c, horizon * 0.8, smoothstep(0.02, -0.12, d.y));
-	if (storm > 0.0) {
-		vec2 suv = vec2(atan(d.x, -d.z) / TAU + storm_u + TIME * 0.0002, 1.0 - 2.0 * asin(clamp(d.y, 0.0, 1.0)) / PI);
+	if (photo > 0.0) {
+		vec2 suv = vec2(atan(d.x, -d.z) / TAU + photo_u + TIME * 0.0002, 1.0 - 2.0 * asin(clamp(d.y, 0.0, 1.0)) / PI);
 		suv.y = min(suv.y, 0.995);
-		vec3 s = textureLod(storm_map, suv, 0.0).rgb; s = s * s * 4.0;
-		s = mix(s, s * vec3(0.30, 0.29, 0.26), smoothstep(0.0, -0.3, d.y)); // dark ground bounce
+		vec3 s = textureLod(photo_map, suv, 0.0).rgb; s = s * s * 4.0;
 		// The visible sky sits below the light it gives, so clouds keep their shape.
 		if (!AT_CUBEMAP_PASS) { s = pow(s, vec3(1.18)) * 0.70; }
-		s += sun_color * photo_sun * (pow(max(dot(d, sun_dir), 0.0), 60.0) * 0.35 + (AT_CUBEMAP_PASS ? 0.0 : smoothstep(0.99965, 0.99985, dot(d, sun_dir)) * 12.0));
-		if (photo_sun > 0.5) { s = mix(s, vec3(0.55, 0.62, 0.72), smoothstep(0.02, -0.25, d.y)); } // snow throws light back
-		c = mix(c, s * storm_light, storm);
+		s += sun_color * (pow(max(dot(d, sun_dir), 0.0), 60.0) * 0.35 + (AT_CUBEMAP_PASS ? 0.0 : smoothstep(0.99965, 0.99985, dot(d, sun_dir)) * 12.0));
+		s = mix(s, bounce, smoothstep(0.02, -0.25, d.y)); // the ground throws light back
+		c = mix(c, s * photo_light, photo);
 	}
 	if (!AT_CUBEMAP_PASS && mist.x > 0.0) { c = mix(c, mist_tint(vec3(d.x, 0.0, d.z)), clamp(mist.x * 45.0, 0.0, 1.0) * smoothstep(0.30, -0.02, d.y)); }
 	if (empty_sky) { c = vec3(0.42, 0.55, 0.68); }

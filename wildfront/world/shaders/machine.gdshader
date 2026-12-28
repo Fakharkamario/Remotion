@@ -65,8 +65,8 @@ void fragment() {
 	glow += vec3(0.50, 0.24, 1.0) * shock * (arc * 9.0 + 0.10);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
 	glow += vec3(1.0, 0.16, 0.08) * flash * (0.5 + rim * 2.0) + vec3(0.42, 0.20, 1.0) * mark * (rim * 2.6 + 0.12);
-	ALBEDO = c * mix(1.0, 0.78, wet) * mix(1.0, 0.42, dead * 0.6);
-	METALLIC = metal; ROUGHNESS = clamp(rough * mix(1.0, 0.7, wet), 0.05, 1.0); SPECULAR = 0.5;
+	ALBEDO = c * mix(1.0, 0.42, dead * 0.6);
+	METALLIC = metal; ROUGHNESS = clamp(rough, 0.05, 1.0); SPECULAR = 0.5;
 	EMISSION = glow;
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

@@ -13,6 +13,12 @@ const DEFAULTS := {
 	"aim_sensitivity": 0.6,
 	"invert_y": false,
 	"hunter_name": "",
+	"look": [-1, -1, -1], # colours of scarf, jacket and coat
+	"arena": {}, # the rules last chosen for a fight
+	"aim_assist": true,
+	"gyro": false,
+	"auto_sprint": true,
+	"music": 0.6,
 	"prepared": "", # version and graphics chip whose first start is behind us
 	"last_map": "summit", # opened first next time
 	"difficulty": 1, # 0 easy, 1 normal, 2 hard

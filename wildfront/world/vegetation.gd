@@ -4,6 +4,7 @@ extends Node3D
 ## the camera-following grass.
 
 const CELL := 64.0
+const WIDE := 256.0 # far trees are drawn in patches this size
 const STRIDE := 7 # x y z yaw scale tilt_x tilt_z
 const TREES := {
 	"broadleaf": [Color(1.0, 1.08, 0.72), 1.9, 0.72], "fir": [Color(0.86, 1.0, 0.86), 1.5, 0.27],
@@ -14,6 +15,8 @@ const TREES := {
 var field: TerrainField
 var trunk_count := 0
 var _lods := {0: [], 1: [], 2: []}
+var _wide: Array[MultiMeshInstance3D] = [] # far trees in big patches
+var _rocks := {0: [], 1: []} # [node, where its near model ends]
 var _under: Array[MultiMeshInstance3D] = []
 var _under_materials: Array[ShaderMaterial] = []
 var _grass: Array[Dictionary] = []
@@ -148,9 +151,29 @@ func _trees(kind: String, cells: Array) -> void:
 		if lod < 2:
 			mesh.surface_set_material(1, cards)
 		meshes.append(mesh)
+	var wide := {}
+	for cell in cells:
+		var id := Vector2i(floori(cell[0].x / WIDE), floori(cell[0].z / WIDE))
+		wide.get_or_add(id, []).append(cell)
+	for id: Vector2i in wide:
+		var centre := Vector3((id.x + 0.5) * WIDE, 0, (id.y + 0.5) * WIDE)
+		var all := PackedFloat32Array()
+		for cell in wide[id]:
+			var floats: PackedFloat32Array = cell[2].duplicate()
+			var off: Vector3 = cell[0] - centre
+			for i in range(0, floats.size(), 12):
+				floats[i + 3] += off.x
+				floats[i + 11] += off.z
+			all.append_array(floats)
+		var node := _batch(meshes[2], all, centre, false)
+		_wide.append(node)
+		for cell in wide[id]: # these hide while their big patch stands in for them
+			cell.append(node)
 	for cell in cells:
 		for lod in 3:
-			_lods[lod].append(_batch(meshes[lod], cell[2], cell[0], lod < 2))
+			var node := _batch(meshes[lod], cell[2], cell[0], lod < 2)
+			_lods[lod].append(node)
+			node.visibility_parent = node.get_path_to(cell[3])
 		var body := _body(cell[0])
 		for i in cell[2].size() / 12:
 			var at := transform_at(cell[2], i)
@@ -173,8 +196,7 @@ func _solid(path: String, cells: Array, moss: float, split: float) -> void:
 			made[part] = pair + [pair[1].create_trimesh_shape()]
 		for lod in 2:
 			var node := _batch(made[part][lod], cell[2], cell[0], true)
-			node.visibility_range_begin = split if lod else 0.0
-			node.visibility_range_end = 0.0 if lod else split
+			_rocks[lod].append([node, split])
 		var body := _body(cell[0])
 		for i in cell[2].size() / 12:
 			_hit(body, made[part][2], transform_at(cell[2], i))
@@ -301,7 +323,14 @@ func apply_preset(p: Dictionary) -> void:
 		node.visibility_range_end = p.tree_lod * 2.4
 	for node in _lods[2]:
 		node.visibility_range_begin = p.tree_lod * 2.4
-		node.visibility_range_end = p.tree_distance
+	for node in _wide: # its nearest tree is up to 181 m closer than its middle
+		node.visibility_range_begin = p.tree_lod * 2.4 + WIDE * 0.72
+		node.visibility_range_end = p.tree_distance + WIDE * 0.72
+	for lod in 2:
+		for pair: Array in _rocks[lod]:
+			var near: float = pair[1] * p.rock_near
+			pair[0].visibility_range_begin = near if lod else 0.0
+			pair[0].visibility_range_end = (0.0 if pair[1] > 150.0 else pair[1] * p.rock_far) if lod else near
 	for node in _under:
 		node.multimesh.visible_instance_count = ceili(node.multimesh.instance_count * p.grass)
 		node.visibility_range_end = p.under_distance + 24.0

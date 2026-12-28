@@ -52,13 +52,15 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = true
 	get_tree().quit_on_go_back = false
 	Sounds.attach(self)
-	for bed in ["wind", "rain", "leaves", "birds", "glide"]:
+	for bed in ["wind", "leaves", "birds", "glide"]:
 		_beds[bed] = Sounds.loop(self, bed)
 	Settings.changed.connect(_on_setting)
 	_on_setting("volume")
 	_on_setting("difficulty")
 	add_child(hunts)
 	session.main = self
+	hunts.arena = session.arena
+	session.arena.adopt(Settings.get_value("arena"))
 	add_child(session)
 	session.travel.connect(func(id: String, map: String) -> void: hunt(id, map))
 	session.closed.connect(_on_closed)
@@ -78,6 +80,7 @@ func _ready() -> void:
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.theme = UiTheme.make()
 	layer.add_child(_ui)
+	hud.name = "Hud"
 	_ui.add_child(hud)
 	_ui.add_child(touch)
 	touch.pause_pressed.connect(pause)
@@ -285,9 +288,16 @@ func open_world(map: String, ready_made: World = null) -> void:
 	player.water_level = TerrainField.WATER if not world.field.snowy else -INF
 	player.position = world.spawn_point()
 	combat.enlist(player)
+	player.pads = world.build_pads()
 	world.add_child(player)
+	touch.player = player
+	player.launched.connect(func() -> void:
+		combat.cast("ring", [player.global_position, Color(0.35, 0.8, 1.0), 5.0], player)
+		Sounds.play("wing", player.global_position, 4.0))
+	player.mounted.connect(func(on: bool) -> void: Sounds.ui("focus" if on else "unfocus", -10.0))
 	rig = SurvivorRig.new()
 	rig.player = player
+	rig.style = Session.outfit(Session.my_look())
 	world.add_child(rig)
 	rig.stepped.connect(_on_step)
 	camera = CameraRig.new()
@@ -373,7 +383,7 @@ func hunt(id: String, map := "") -> void:
 func _approach(id: String, again := false, seat := 1) -> Array:
 	var info: Dictionary = Hunts.LIST[id]
 	if info.has("duel"):
-		return session.spot(seat)
+		return session.arena.spot(seat)
 	if info.place == "" or (world.field.snowy and not again):
 		return [world.field.spawn + _seat(seat), spawn_yaw()]
 	var goal: Vector3 = world.field.places[info.place].at
@@ -423,8 +433,8 @@ func _show_results(won: bool, reward: Dictionary) -> void:
 		c.queue_free()
 	var duel: bool = hunts.info.has("duel")
 	if duel:
-		column.add_child(UiTheme.label("You win!" if won else "%s wins" % (_table[0][0] if _table.size() else "Nobody"), 60, UiTheme.ACCENT if won else UiTheme.TEXT))
-		column.add_child(UiTheme.label("%s   ·   %s" % [hunts.info.title, TerrainField.MAPS[world.map].title], 24, UiTheme.MUTED))
+		column.add_child(UiTheme.label(("Your side wins!" if session.arena.mode() == "teams" else "You win!") if won else "%s wins" % (("Team " + Arena.TEAM_NAMES[_table[0][5]] if _table[0][5] else _table[0][0]) if _table.size() else "Nobody"), 60, UiTheme.ACCENT if won else UiTheme.TEXT))
+		column.add_child(UiTheme.label("%s   ·   %s" % [Arena.MODES[session.arena.mode()].title, TerrainField.MAPS[world.map].title], 24, UiTheme.MUTED))
 	else:
 		column.add_child(UiTheme.label("Hunt complete" if won else "The hunt is over", 60))
 		column.add_child(UiTheme.label(hunts.info.title, 26, UiTheme.ACCENT))
@@ -432,13 +442,15 @@ func _show_results(won: bool, reward: Dictionary) -> void:
 	if duel:
 		for i in _table.size():
 			var row: Array = _table[i]
-			column.add_child(UiTheme.label("%d     %s     %d felled   ·   fell %d×   ·   %d damage" % [i + 1, row[0], row[2], row[3], row[1]], 26, Session.bright(row[4])))
+			column.add_child(UiTheme.label("%d     %s     %s%d felled   ·   fell %d×   ·   %d damage" % [i + 1, row[0], "" if session.arena.mode() in ["free", "teams"] else "%d %s   ·   " % [row[6], Arena.MODES[session.arena.mode()].unit], row[2], row[3], row[1]], 24, Session.bright(row[4])))
 		column.add_child(_gap(8))
 	else:
 		column.add_child(UiTheme.label("Time   %d:%02d" % [int(reward.time) / 60, int(reward.time) % 60] + ("     new best" if reward.record else ""), 24))
 		column.add_child(UiTheme.label("Machines felled   %d" % reward.kills, 24))
 	column.add_child(UiTheme.label("Experience   +%d" % reward.xp, 24))
 	column.add_child(UiTheme.label(("Level up!   " if reward.rose else "") + "Hunter level %d" % reward.level, 24, UiTheme.ACCENT if reward.rose else UiTheme.TEXT))
+	for t in reward.get("trophies", []):
+		column.add_child(UiTheme.label("Trophy:  " + t, 24, UiTheme.ACCENT))
 	column.add_child(_gap(20))
 	var again := hunts.id
 	if session.guest():
@@ -457,7 +469,7 @@ func _on_closed(reason: String) -> void:
 
 func _on_step(at: Vector3, speed: float) -> void:
 	world.footfall(at, speed)
-	var kind := "step_snow" if world.field.snowy else ("step_mud" if world.field.cover_at(Vector2(at.x, at.z)).g > 0.7 or world.rain > 0.5 else "step_grass")
+	var kind := "step_snow" if world.field.snowy else ("step_mud" if world.field.cover_at(Vector2(at.x, at.z)).g > 0.7 else "step_grass")
 	Sounds.play(kind, at, -14.0 + minf(speed, 7.0) * 1.2)
 
 
@@ -483,9 +495,51 @@ func _tick_focus(real: float) -> void:
 	Engine.time_scale = lerpf(Engine.time_scale, pace, 1.0 - exp(-14.0 * real)) if absf(Engine.time_scale - pace) > 0.01 else pace
 
 
+## Touch and gamepad: the view slows over a target and leans towards it while
+## the bow is drawn. Never towards anyone hidden.
+func _assist(real: float) -> void:
+	InputHub.ease = 1.0
+	if not Settings.get_value("aim_assist") or not (uses_touch() or Input.get_connected_joypads().size()) or not (player.aiming or player.arms.drawing):
+		return
+	var eye := camera.camera.global_position
+	var ahead := -camera.camera.global_basis.z
+	var best := Vector3.INF
+	var near := 0.13
+	for m in combat.machines:
+		if m.vitals.alive and m.centre().distance_to(eye) < 70.0:
+			var a := ahead.angle_to(m.centre() - eye)
+			if a < near:
+				near = a
+				best = m.centre()
+	if session.dueling():
+		for id in session.bodies:
+			var p: Player = session.bodies[id]
+			var chest := p.global_position + Vector3.UP * p.height() * 0.7
+			if p.vitals.alive and p.cloak <= 0.0 and not (p.team and p.team == player.team) and chest.distance_to(eye) < 60.0:
+				var a := ahead.angle_to(chest - eye)
+				if a < near and combat.world_ray(eye, chest).is_empty():
+					near = a
+					best = chest
+	if best == Vector3.INF:
+		return
+	InputHub.ease = lerpf(0.45, 1.0, near / 0.13)
+	if player.arms.drawing:
+		var to := best - eye
+		var k := (1.0 - exp(-2.4 * real)) * (1.0 - near / 0.13)
+		InputHub.yaw = lerp_angle(InputHub.yaw, atan2(-to.x, -to.z), k)
+		InputHub.pitch = lerpf(InputHub.pitch, atan2(to.y, Vector2(to.x, to.z).length()), k)
+
+
 func _tick_hunt(delta: float, real: float) -> void:
 	hud.wheel = InputHub.wheel
 	hud.wheel_at = InputHub.wheel_at
+	_assist(real)
+	var watch := player
+	if not player.vitals.alive and session.dueling() and session.arena.mode() == "last" and hud._down > 2.0:
+		for id in session.arena.standing(): # the fallen follow whoever still stands
+			watch = session.everyone()[id]
+			break
+	camera.target = watch
 	var boss := hunts.boss()
 	camera.fighting = boss != null and boss.global_position.distance_to(player.global_position) < 40.0
 	if not player.vitals.alive and not session.on(): # in company the host brings people back
@@ -504,9 +558,8 @@ func _tick_hunt(delta: float, real: float) -> void:
 			p.play()
 		p.volume_db = linear_to_db(maxf(lerpf(db_to_linear(p.volume_db), to, 1.0 - exp(-3.0 * real)), 0.0001))
 	level.call("wind", (0.34 if world.field.snowy else 0.14) + (0.35 if glide else 0.0))
-	level.call("rain", 0.0 if world.field.snowy else 0.30 * world.rain)
 	level.call("leaves", 0.0 if world.field.snowy else 0.13)
-	level.call("birds", 0.0 if world.field.snowy else 0.10 * (1.0 - world.rain))
+	level.call("birds", 0.0 if world.field.snowy else 0.10)
 	level.call("glide", 0.22 if glide else 0.0)
 
 
@@ -617,6 +670,7 @@ func _set_mode(next: Mode) -> void:
 	_hunt_list.visible = false
 	lobby.visible = false
 	hud.visible = mode == Mode.PLAYING
+	hud.big_map = false
 	Engine.time_scale = 1.0
 	touch.duel = session.dueling()
 	touch.visible = mode == Mode.PLAYING and uses_touch()
@@ -664,8 +718,11 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_ESCAPE:
-		_back()
+	if event.is_pressed() and not event.is_echo():
+		if event.physical_keycode == KEY_ESCAPE:
+			_back()
+		elif event.physical_keycode == KEY_M and mode == Mode.PLAYING:
+			hud.big_map = not hud.big_map
 
 
 func _back() -> void:
@@ -675,12 +732,16 @@ func _back() -> void:
 		_finish_edit()
 	elif _settings:
 		_settings.closed.emit()
+	elif mode == Mode.PLAYING and hud.big_map:
+		hud.big_map = false
 	elif mode == Mode.PLAYING:
 		pause()
 	elif mode == Mode.PAUSED:
 		resume()
 	elif lobby.visible:
 		lobby.back()
+	elif _page and _page.visible:
+		_close_page()
 	elif _hunt_list.visible:
 		_hunt_list.visible = false
 		_menu.visible = true
@@ -696,15 +757,89 @@ func _build_menu() -> Control:
 	var column: VBoxContainer = root.get_meta("column")
 	column.add_child(UiTheme.label("WILDFRONT", 84))
 	column.add_child(UiTheme.label("The world grew back. So did its hunters.", 22, UiTheme.MUTED))
-	column.add_child(_gap(26))
+	column.add_child(_gap(12))
 	column.add_child(UiTheme.button("Hunt", open_hunts))
-	column.add_child(UiTheme.button("Fight Friends: Host", func() -> void: lobby.open_host()))
-	column.add_child(UiTheme.button("Fight Friends: Join", func() -> void: lobby.open_join()))
+	column.add_child(UiTheme.button("Fight friends: host", func() -> void: lobby.open_host()))
+	column.add_child(UiTheme.button("Fight friends: join", func() -> void: lobby.open_join()))
+	column.add_child(UiTheme.button("Fight the computer", func() -> void: lobby.practise()))
+	var pair := HBoxContainer.new()
+	pair.add_theme_constant_override("separation", 9)
+	for b: Button in [UiTheme.button("Hunter", open_hunter), UiTheme.button("Trophies", open_trophies)]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pair.add_child(b)
+	column.add_child(pair)
 	column.add_child(UiTheme.button("Settings", open_settings))
 	column.add_child(UiTheme.button("Exit", func() -> void:
 		Settings.save()
 		get_tree().quit()))
 	return root
+
+
+var _page: Control
+
+
+func _open_page(title: String) -> VBoxContainer:
+	if _page:
+		_page.queue_free()
+	_page = _screen(620)
+	_ui.move_child(_page, _menu.get_index() + 1)
+	_menu.visible = false
+	var column: VBoxContainer = _page.get_meta("column")
+	column.add_child(UiTheme.label(title, 44))
+	return column
+
+
+func _close_page() -> void:
+	_page.queue_free()
+	_page = null
+	_menu.visible = true
+
+
+## Colours for the hunter, shown on the live figure beside the list. Friends see them too.
+func open_hunter() -> void:
+	var column := _open_page("Your hunter")
+	var level: int = Hunts.level_of(hunts.record.xp)[0]
+	column.add_child(UiTheme.label("Level %d. New colours open as you rise." % level, 20, UiTheme.MUTED))
+	var parts := ["Scarf", "Jacket", "Coat"]
+	for part in 3:
+		column.add_child(UiTheme.label(parts[part], 20, UiTheme.ACCENT))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var group := ButtonGroup.new()
+		for i in range(-1, Session.COLORS.size()):
+			var b := Button.new()
+			b.custom_minimum_size = Vector2(60, 58)
+			b.toggle_mode = true
+			b.button_group = group
+			var needs := maxi(i - 2, 1)
+			b.disabled = level < needs
+			b.text = "–" if i < 0 else (str(needs) if b.disabled else "")
+			if i >= 0:
+				var c: Color = Color(Session.COLORS[i] * 1.7, 0.25 if b.disabled else 1.0)
+				for state in ["normal", "hover", "disabled"]:
+					b.add_theme_stylebox_override(state, UiTheme._box(c, Color(c, 0.0), 4))
+				b.add_theme_stylebox_override("pressed", UiTheme._box(c, UiTheme.TEXT, 4))
+			b.button_pressed = Session.my_look()[part] == i
+			b.pressed.connect(func() -> void:
+				var look := Session.my_look()
+				look[part] = i
+				Settings.set_value("look", look)
+				Settings.save()
+				rig.restyle(Session.outfit(look)))
+			row.add_child(b)
+		column.add_child(row)
+	column.add_child(_gap(16))
+	column.add_child(UiTheme.button("Done", _close_page))
+
+
+func open_trophies() -> void:
+	var column := _open_page("Trophies")
+	var won := hunts.trophies()
+	column.add_child(UiTheme.label("%d of %d     hunter level %d     %d fights won" % [won.count(true), won.size(), Hunts.level_of(hunts.record.xp)[0], hunts.record.won], 20, UiTheme.MUTED))
+	for i in won.size():
+		column.add_child(UiTheme.label("%s   %s     %s" % ["●" if won[i] else "○", Hunts.TROPHIES[i][0], Hunts.TROPHIES[i][1]], 20, UiTheme.ACCENT if won[i] else UiTheme.MUTED))
+	column.add_child(_gap(8))
+	column.add_child(UiTheme.button("Done", _close_page))
 
 
 func _build_pause() -> Control:

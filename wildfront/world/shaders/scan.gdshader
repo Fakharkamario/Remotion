@@ -24,10 +24,10 @@ void fragment() {
 	vec3 d = texture(detail_map, UV * tiling).rgb;
 	float m = smoothstep(0.45, 0.8, wn.y + (0.45 - c.g) * 0.5) * moss;
 	vec3 mc = texture(moss_map, wp.xz * 0.45).rgb * vec3(0.55, 0.78, 0.32);
-	ALBEDO = mix(c.rgb * tint, mc, m) * mix(1.0, 0.68, wet);
+	ALBEDO = mix(c.rgb * tint, mc, m);
 	NORMAL_MAP = vec3(d.xy, 1.0);
 	NORMAL_MAP_DEPTH = 1.0;
-	ROUGHNESS = mix(d.b, 0.95, m) * mix(1.0, 0.6, wet);
+	ROUGHNESS = mix(d.b, 0.95, m);
 	METALLIC = metal * (1.0 - d.b) * (1.0 - m);
 	SPECULAR = 0.4;
 	float sn = snow_on(wp, wn.y, 0.0);

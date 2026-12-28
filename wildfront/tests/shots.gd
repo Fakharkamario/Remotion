@@ -30,7 +30,7 @@ func _ready() -> void:
 	var only := args.slice(2)
 	main = Main.new()
 	add_child(main)
-	Settings.set_value("graphics_preset", 2)
+	Settings.set_value("graphics_preset", int(OS.get_environment("PRESET")) if OS.has_environment("PRESET") else 2)
 	main._fade.visible = false
 	var f := main.world.field
 	var c: Dictionary = f.places
@@ -49,7 +49,7 @@ func _ready() -> void:
 	}
 	# The same frame on the forest trail at every build stage.
 	var spot := trail_point(main.world, WALK_FROM + 14.0)
-	for i in 7:
+	for i in World.Stage.size():
 		shots["step%d" % i] = [10.5, spot[0], spot[1], -0.10, Vector2(0, 1), 0]
 	for id in shots:
 		if not only.is_empty() and not id in only:
@@ -58,7 +58,7 @@ func _ready() -> void:
 		main.world.clock_running = false
 		main.world.time_of_day = s[0]
 		main.world.weather_runs = false
-		main.world.set_weather(World.Weather.CLEAR if id in ["run", "falls", "mesa", "city", "menu", "settings"] else World.Weather.STORM, true)
+		main.world.set_weather(World.Weather.CLEAR, true)
 		main.world.set_stage(int(id.right(1)) if id.begins_with("step") else World.Stage.FILM)
 		main.touch.modulate.a = 0.0 if id.begins_with("step") else 1.0
 		if s.size() > 1:

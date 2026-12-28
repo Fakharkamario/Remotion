@@ -11,7 +11,7 @@ func _ready() -> void:
 	Settings.path = "user://stage_%d.json" % OS.get_process_id()
 	Settings.reload()
 	Settings.set_value("dynamic_resolution", false)
-	Settings.set_value("graphics_preset", 2)
+	Settings.set_value("graphics_preset", int(OS.get_environment("PRESET")) if OS.has_environment("PRESET") else 2)
 	var args := OS.get_cmdline_user_args()
 	get_viewport().disable_3d = true # stage without drawing the world
 	main = Main.new()
@@ -292,3 +292,69 @@ func graded() -> void:
 				best = [at, atan2(-to.x, -to.y)]
 	main.world._env.adjustment_enabled = true
 	await _begin(best[0], best[1], -0.02)
+
+
+## A real fight against computer rivals, some seconds in.
+func arena() -> void:
+	await _fight("free", 26.0)
+
+
+func bigmap() -> void:
+	await _fight("free", 40.0)
+	main.hud.big_map = true
+
+
+func outside() -> void:
+	await _fight("last", 8.0)
+	var z := main.session.arena.zone()
+	var at: Vector2 = z.at + Vector2(0, z.r + 9.0)
+	main._place([at, 0.0], false)
+	InputHub.yaw = 0.35
+	await _ticks(30)
+
+
+func crown() -> void:
+	await _fight("crown", 1.0)
+	var c: Vector3 = main.session.arena.crown.at
+	main._place([Vector2(c.x, c.z + 9.0), 0.0], false)
+	main.player.ward = 9.0
+	await _ticks(40)
+
+
+func pad() -> void:
+	await _begin(main.world.field.spawn, 0.0, -0.05)
+	var c: Vector3 = main.player.pads[1]
+	main._place([Vector2(c.x + 1.0, c.z + 8.0), 0.0], false)
+	await _ticks(30)
+
+
+func board() -> void:
+	await _begin(_arena(), 2.2, -0.10)
+	InputHub.touch_move = Vector2(0.25, 1)
+	InputHub.press(PlayerCommand.RIDE)
+	await _ticks(70)
+
+
+func hunter() -> void:
+	main.show_menu()
+	main.open_hunter()
+	main._fade.visible = false
+	await _ticks(20)
+
+
+func practise() -> void:
+	main.show_menu()
+	main.lobby.practise()
+	main._fade.visible = false
+	await _ticks(20)
+
+
+func _fight(mode: String, seconds: float) -> void:
+	var s := main.session
+	s.host("Test", 5, 48000 + randi() % 900)
+	s.arena.adopt({"mode": mode, "bots": 4, "zone": "fast"})
+	s.arena.seat_bots()
+	await main.hunt("duel", main.world.map)
+	main._fade.visible = false
+	main.player.ward = 999.0
+	await _ticks(int(seconds * 60))

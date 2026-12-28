@@ -4,6 +4,7 @@ extends Control
 
 var main: Main
 var _body: VBoxContainer
+var _scroll: ScrollContainer
 var _title: Label
 var _foot: HBoxContainer
 var _page := ""
@@ -29,6 +30,7 @@ func _ready() -> void:
 	_title.position = Vector2(80, 44)
 	add_child(_title)
 	var scroll := ScrollContainer.new()
+	_scroll = scroll
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 80
 	scroll.offset_right = -80
@@ -56,6 +58,7 @@ func _ready() -> void:
 
 
 func _show(page: String, title: String) -> void:
+	var stay: int = _scroll.scroll_vertical if page == _page else 0
 	_page = page
 	main.session.lan.search(page == "join")
 	main._menu.visible = false
@@ -66,6 +69,7 @@ func _show(page: String, title: String) -> void:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
+	_scroll.set_deferred.call_deferred("scroll_vertical", stay)
 
 
 func _button(text: String, action: Callable, wide := 240) -> Button:
@@ -132,20 +136,71 @@ func open_room() -> void:
 		var r: Dictionary = s.roster[id]
 		var state := "host" if id == 1 else ("%d ms" % r.ping if r.here else "reconnecting…")
 		var tint: Color = Session.bright(int(id))
-		_body.add_child(UiTheme.label("%s     %s%s" % [r.name, state, "     you" if id == s.me else ""], 24, tint))
+		if r.get("bot", false):
+			state = "computer"
+		var line := "%s     %s%s" % [r.name, state, "     you" if id == s.me else ""]
+		if hosting and s.arena.mode() == "teams":
+			var b := UiTheme.button(line + "     %s     tap to switch sides" % Arena.TEAM_NAMES[s.arena.team(id)], func() -> void:
+				r.team = 3 - s.arena.team(id)
+				r.chosen = true
+				s._send_roster())
+			b.add_theme_color_override("font_color", tint)
+			b.custom_minimum_size.y = 46
+			_body.add_child(b)
+		else:
+			_body.add_child(UiTheme.label(line, 24, tint))
+	var a := s.arena
 	if hosting:
+		var keep := func(key: String, redo := false) -> Callable:
+			return func(v: Variant) -> void:
+				a.rules[key] = v
+				Settings.set_value("arena", a.rules.duplicate())
+				Settings.save()
+				if key in ["bots", "mode"]:
+					a.seat_bots()
+				if key == "mode":
+					a.rules.goal = Arena.MODES[v].goals[1]
+				s._send_roster()
+				if redo:
+					open_room()
+		var modes := {}
+		for m: String in Arena.MODES:
+			modes[m] = Arena.MODES[m].title
+		_choices("The game", modes, a.mode(), keep.call("mode", true), 260)
+		_body.add_child(UiTheme.label(Arena.MODES[a.mode()].brief, 19, UiTheme.MUTED))
 		_choices("The map", {"valley": TerrainField.MAPS.valley.title, "summit": TerrainField.MAPS.summit.title}, _map, func(v: Variant) -> void: _map = v, 300)
-		_choices("First to", {5: "5", 10: "10", 15: "15", 25: "25"}, s.goal, func(v: Variant) -> void: s.goal = v, 90)
-		_choices("Time", {5: "5 min", 10: "10 min", 15: "15 min", 30: "30 min"}, s.minutes, func(v: Variant) -> void: s.minutes = v, 130)
+		var goals := {}
+		for g: int in Arena.MODES[a.mode()].goals:
+			goals[g] = str(g)
+		_choices("To win (%s)" % Arena.MODES[a.mode()].unit, goals, a.rules.goal, keep.call("goal"), 90)
+		_choices("Time", {5: "5 min", 10: "10 min", 15: "15 min", 30: "30 min"}, a.rules.minutes, keep.call("minutes"), 130)
+		_choices("Closing zone: keeps everyone together", {"off": "Off", "slow": "Slow", "normal": "Normal", "fast": "Fast"}, a.rules.zone, keep.call("zone"), 130)
+		_choices("Marks showing where friends are", {"far": "When far away", "always": "Always", "never": "Never"}, a.rules.marks, keep.call("marks"), 200)
+		_choices("Computer rivals", {0: "None", 1: "1", 2: "2", 3: "3", 5: "5", 7: "7"}, a.rules.bots, keep.call("bots", true), 90)
+		_choices("Their skill", {0: "Gentle", 1: "Fair", 2: "Sharp"}, a.rules.skill, keep.call("skill"), 130)
+		_choices("Power crystals and supply drops", {true: "On", false: "Off"}, a.rules.orbs, keep.call("orbs"), 110)
 	else:
+		_body.add_child(UiTheme.label("%s     to %d     zone: %s" % [Arena.MODES[a.mode()].title, a.rules.goal, a.rules.zone], 24, UiTheme.ACCENT))
+		_body.add_child(UiTheme.label(Arena.MODES[a.mode()].brief, 19, UiTheme.MUTED))
 		_body.add_child(UiTheme.label("Waiting for the host to start…", 22, UiTheme.MUTED))
-	_body.add_child(UiTheme.label("Everyone for themselves, no machines. Cloak to vanish, scan to find others, search the map for supplies.", 19, UiTheme.MUTED))
 	_foot.add_child(_button("Leave", back))
 	if hosting:
 		var start := _button("Start the fight", func() -> void: main.hunt("duel", _map), 320)
 		start.disabled = s.roster.size() < 2
 		start.text = "Start the fight" if s.roster.size() > 1 else "Waiting for a friend…"
 		_foot.add_child(start)
+
+
+## Straight into a fight against the computer, no friends or Wi-Fi needed.
+func practise() -> void:
+	var err := main.session.host("Practice", 4)
+	if err != OK:
+		say("The practice room could not be opened (%s)." % error_string(err))
+		return
+	if main.session.arena.rules.bots == 0:
+		main.session.arena.rules.bots = 3
+		main.session.arena.seat_bots()
+	open_room()
 
 
 func _choices(caption: String, options: Dictionary, now: Variant, pick: Callable, wide: int) -> void:

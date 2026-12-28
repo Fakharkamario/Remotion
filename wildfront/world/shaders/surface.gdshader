@@ -35,8 +35,8 @@ void fragment() {
 	vec2 t = (d.xy * 2.0 - 1.0);
 	vec3 bump = a.y > max(a.x, a.z) ? vec3(t.x, 0.0, -t.y) : tx * t.x + vec3(0.0, t.y, 0.0);
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n + bump), 0.0)).xyz);
-	ALBEDO = c * mix(1.0, 0.66, wet);
-	ROUGHNESS = mix(d.b, 0.95, m) * mix(1.0, 0.6, wet);
+	ALBEDO = c;
+	ROUGHNESS = mix(d.b, 0.95, m);
 	METALLIC = metal * (1.0 - m);
 	SPECULAR = 0.35;
 	float sn = snow_on(wp, wn.y, 0.05); ALBEDO = mix(ALBEDO, vec3(0.80, 0.85, 0.91), sn); METALLIC *= 1.0 - sn; ROUGHNESS = mix(ROUGHNESS, 0.72, sn);

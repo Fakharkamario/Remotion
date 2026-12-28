@@ -77,8 +77,6 @@ save("breath", band(noise(2.2), 500, 5200) * np.minimum(t(2.2) / .25, 1) * np.mi
 x = sum(np.sin(sweep(2.4, f, f * .12, .7)) / (i + 1) for i, f in enumerate((240, 363, 548, 905))) * np.minimum((2.4 - t(2.4)) / 1.2, 1) * (.7 + .3 * np.sign(np.sin(sweep(2.4, 34, 5)))); save("powerdown", valley(np.tanh(x * 1.5) + .4 * band(noise(2.4), 60, 900) * decay(2.4, 2), .6, 1.6), 0.85)
 for i in range(4): g = np.convolve(rng.random(int(.34 * SR)) > .985, np.hanning(80), "same"); save(f"step_snow{i}", band(noise(.34), 700, 4200) * g * np.exp(-((t(.34) - .10) / .075) ** 2) * 1.6 + band(noise(.34), 90, 500) * decay(.34, 26, .008) * .7, 0.5)
 L = 7.0
-drops = np.convolve(rng.random(int(L * SR)) > 0.9975, np.r_[np.zeros(1), np.exp(-np.arange(90) / 14) * np.sin(np.arange(90) * 0.9)], "same")
-loop("rain", band(noise(L), 900, 9000) * 0.5 + band(noise(L), 200, 900) * 0.35 + band(drops, 700, 9000) * 1.6)
 slow = lambda k: 0.55 + 0.45 * np.interp(t(L), np.linspace(0, L, k), np.r_[rng.random(k - 1), 0.5])
 loop("wind", band(noise(L), 80, 420) * slow(7) + 0.35 * band(noise(L), 420, 1500) * slow(9))
 loop("leaves", band(noise(L), 1800, 7000) * slow(11) ** 2)

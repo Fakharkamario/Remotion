@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 	_roll = lerpf(_roll, target.bank * 0.30 if target.state == Player.State.GLIDE else 0.0, 1.0 - exp(-4.0 * delta))
 	global_basis = Basis.from_euler(Vector3(InputHub.pitch + hand.y, InputHub.yaw + hand.x, _roll + sin(_time * 53.0) * s))
 	var blend := 1.0 - exp(-11.0 * delta)
-	_arm.spring_length = lerpf(_arm.spring_length, 2.35 if aim else (6.6 if target.state == Player.State.GLIDE else (5.6 if fighting else DISTANCE)), blend)
+	_arm.spring_length = lerpf(_arm.spring_length, 2.35 if aim else (6.6 if target.state in [Player.State.GLIDE, Player.State.RIDE] else (5.6 if fighting else DISTANCE)), blend)
 	# The shoulder offset must not poke through walls either.
 	var side := 0.78 if aim else 0.35
 	var from := global_position
@@ -81,7 +81,7 @@ func _process(delta: float) -> void:
 	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		side = 0.0
 	_arm.position.x = lerpf(_arm.position.x, side, blend)
-	var fov := 48.0 if aim else (80.0 if target.state in [Player.State.GLIDE, Player.State.PLUNGE] else (74.0 if target.state == Player.State.SLIDE else (69.0 if target.sprinting else FOV)))
+	var fov := 48.0 if aim else (80.0 if target.state in [Player.State.GLIDE, Player.State.PLUNGE, Player.State.RIDE] else (74.0 if target.state == Player.State.SLIDE else (69.0 if target.sprinting else FOV)))
 	fov -= 7.0 * target.arms.draw
 	camera.fov = lerpf(camera.fov, fov, 1.0 - exp(-7.0 * delta))
 	var look := Vector2(InputHub.yaw, InputHub.pitch)

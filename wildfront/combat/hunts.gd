@@ -23,6 +23,9 @@ const LIST := {
 	"duel": {"title": "Hunters' Duel", "map": "", "place": "", "brief": "Friends against friends. No machines.", "waves": [], "xp": 0, "duel": true},
 	"wander": {"title": "Free Roam", "map": "", "place": "", "brief": "No task. Machines roam the whole map; pick your own fights.", "waves": [], "xp": 60, "roam": true},
 }
+const TROPHIES := [["First iron", "Fell a machine"], ["Pack breaker", "Fell 25 stalkers"], ["Core striker", "Bring down a ravager"], ["Giant killer", "Bring down 10 ravagers"],
+	["Keeper of the valley", "Finish every hunt in the valley"], ["Keeper of the snow", "Finish every hunt on the summit"], ["Winter's guest", "Reach wave 5 of The Long Winter"], ["Winter's end", "Reach wave 10 of The Long Winter"],
+	["Good company", "Finish a fight with friends or rivals"], ["Champion", "Win a fight"], ["Undisputed", "Win 10 fights"], ["Seasoned", "Reach hunter level 5"], ["Legend", "Reach hunter level 10"]]
 const DIFFICULTY := {"easy": [0.6, 0.75], "normal": [1.0, 1.0], "hard": [1.45, 1.35]} # damage taken, machine health
 const LEVEL := 400 # xp for the first level, growing by half that each time
 
@@ -40,8 +43,8 @@ var difficulty := "normal"
 
 var mirror := false # a guest follows the host's hunt
 var party := 1
-var goal := 10 # a duel ends at this many falls caused
 var minutes := 10
+var arena: Arena
 var outcome := {} # duel: {place, felled} of this device's hunter
 
 var _gap := 0.0
@@ -72,6 +75,19 @@ static func for_map(map: String) -> Array:
 	return LIST.keys().filter(func(k: String) -> bool: return LIST[k].map in [map, ""] and not LIST[k].has("duel"))
 
 
+## Which of TROPHIES are earned, in their order.
+func trophies() -> Array:
+	var f: Dictionary = record.felled
+	var all := func(map: String) -> bool:
+		return LIST.keys().filter(func(k: String) -> bool: return LIST[k].map == map and not LIST[k].get("endless", false)).all(func(k: String) -> bool: return record.best.has(k))
+	var stalkers := int(f.get("stalker", 0))
+	var ravagers := int(f.get("ravager", 0))
+	var wave_ := int(record.best.get("winter", 0))
+	var level: int = level_of(record.xp)[0]
+	return [stalkers + ravagers > 0, stalkers >= 25, ravagers > 0, ravagers >= 10, all.call("valley"), all.call("summit"), wave_ >= 5, wave_ >= 10,
+		record.duels > 0, record.won > 0, record.won >= 10, level >= 5, level >= 10]
+
+
 func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> void:
 	id = hunt
 	info = LIST[hunt]
@@ -90,7 +106,7 @@ func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> vo
 	if mirror:
 		pass
 	elif info.has("duel"):
-		message.emit("Hunt each other", true)
+		message.emit(Arena.MODES[arena.mode()].title if arena else info.title, true)
 	elif info.get("roam", false):
 		_scatter()
 		message.emit(info.title, true)
@@ -132,8 +148,7 @@ func objective() -> String:
 	if not running:
 		return ""
 	if info.has("duel"):
-		var rest := maxi(minutes * 60 - int(elapsed), 0)
-		return "First to %d     %d:%02d left" % [goal, rest / 60, rest % 60]
+		return arena.objective() if arena else ""
 	if info.get("roam", false):
 		return "Machines felled: %d" % kills
 	if _left.is_empty():
@@ -262,6 +277,7 @@ func finish(won: bool) -> void:
 		return
 	running = false
 	var before: int = level_of(record.xp)[0]
+	var had := trophies()
 	var earned: int = info.xp if won else (info.xp * maxi(wave - 1, 0) if info.get("endless", false) else 0)
 	if info.has("duel"):
 		won = outcome.get("place", 2) == 1
@@ -277,7 +293,7 @@ func finish(won: bool) -> void:
 		record.best[id] = wave
 		better = true
 	save()
-	finished.emit(won, {"xp": earned, "time": elapsed, "kills": kills, "wave": wave, "record": better, "level": level_of(record.xp)[0], "rose": level_of(record.xp)[0] > before})
+	finished.emit(won, {"xp": earned, "time": elapsed, "kills": kills, "wave": wave, "record": better, "level": level_of(record.xp)[0], "rose": level_of(record.xp)[0] > before, "trophies": range(TROPHIES.size()).filter(func(i: int) -> bool: return trophies()[i] and not had[i]).map(func(i: int) -> String: return TROPHIES[i][0])})
 
 
 func save() -> void:

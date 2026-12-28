@@ -79,7 +79,7 @@ func tick(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	raised = maxf(raised - delta, 0.0)
 	_chain = maxf(_chain - delta, 0.0)
 	var S := Player.State
-	var loose: bool = owner.state in [S.GROUND, S.AIR, S.SLIDE, S.GLIDE]
+	var loose: bool = owner.state in [S.GROUND, S.AIR, S.SLIDE, S.GLIDE, S.FLIP, S.RIDE]
 	if not loose:
 		drawing = false
 		draw = 0.0

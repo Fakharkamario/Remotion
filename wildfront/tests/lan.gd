@@ -113,8 +113,8 @@ func _host() -> void:
 	var guests := int(args[2])
 	check(s.host("Test room", 4, int(args[1])) == OK, "opens a room")
 	check(await until(func() -> bool: return s.roster.size() == guests + 1, 25.0), "%d friends arrive" % guests)
-	s.goal = 3
-	s.minutes = 2
+	s.arena.adopt({"mode": OS.get_environment("DUEL_MODE") if OS.has_environment("DUEL_MODE") else "free", "goal": 3, "minutes": 2, "zone": "fast", "bots": 1})
+	s.arena.seat_bots()
 	if args[3] == "duel":
 		main.hunt("duel", OS.get_environment("DUEL_MAP") if OS.has_environment("DUEL_MAP") else "summit")
 	else:
@@ -124,7 +124,7 @@ func _host() -> void:
 	await until(func() -> bool: return main.world.map in [Hunts.LIST[args[3]].map, OS.get_environment("DUEL_MAP") if OS.has_environment("DUEL_MAP") else "summit"] and main.hunts.running, 20.0)
 	p = main.player
 	p.controlled = false
-	check(await until(func() -> bool: return s.bodies.size() == guests, 25.0), "their hunters stand in the world")
+	check(await until(func() -> bool: return s.bodies.values().filter(func(b: Player) -> bool: return not s.arena.bots.values().any(func(r: Rival) -> bool: return r.me == b)).size() == guests, 25.0), "their hunters stand in the world")
 	for i in 600: # let them run, slide, jump and glide undisturbed
 		await step()
 	check(s.bodies.values().any(func(b: Player) -> bool: return b.position.distance_to(p.position) > 12.0), "the host sees a friend move")
@@ -204,7 +204,7 @@ var _found := 0
 func _check_duel() -> void:
 	check(not _end.is_empty(), "the duel ends after %.0f s" % main.hunts.elapsed)
 	check(main.combat.machines.is_empty() and main.combat.born == 0, "no machine ever appeared")
-	check(main._table.size() >= 2 and (main._table[0][2] >= s.goal or main.hunts.elapsed >= 118.0), "the winner is %s with %d" % [main._table[0][0], main._table[0][2]] if main._table.size() else "no table")
+	check(main._table.size() >= 2 and (main._table[0][6] >= s.arena.rules.goal or s.arena.team_points(main._table[0][5]) >= s.arena.rules.goal or main.hunts.elapsed >= 118.0), "the winner is %s with %d" % [main._table[0][0], main._table[0][2]] if main._table.size() else "no table")
 	check(_end.get("won", false) == (main._table.size() > 0 and main._table[0][4] == s.me), "this hunter %s" % ("won" if _end.get("won", false) else "did not win"))
 	check(main.hunts.record.duels == 1, "the duel is on record")
 	print("  %s cloaks %d scans %d caches %d" % [Session.my_name(), Sounds.played.get("focus", 0), main.hud.revealed.size(), _found])

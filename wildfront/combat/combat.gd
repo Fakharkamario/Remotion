@@ -59,7 +59,7 @@ func trace_rival(by: Player, from: Vector3, to: Vector3) -> Dictionary:
 	if not duel:
 		return best
 	for p in hunters:
-		if p == by or not p.vitals.alive or p.untouchable():
+		if p == by or not p.vitals.alive or p.untouchable() or (p.team and p.team == by.team):
 			continue
 		var hit := p.trace(from, to, _seen_at(p, by) - p.global_position)
 		if not hit.is_empty() and (best.is_empty() or hit.distance < best.distance):
@@ -79,9 +79,9 @@ func wound(by: Player, hit: Dictionary, amount: float, element := "", push := 0.
 	if not authority:
 		return
 	var p: Player = hit.rival
-	if p.untouchable() or not p.vitals.alive:
+	if p.untouchable() or not p.vitals.alive or (p != by and p.team and p.team == by.team):
 		return
-	var dealt := amount * (HEADSHOT if hit.head else 1.0)
+	var dealt := amount * (1.5 if by.might > 0.0 else 1.0) * (HEADSHOT if hit.head else 1.0)
 	var from: Vector3 = by.global_position if by != p else hit.at
 	p.unveil()
 	relayed.emit(["hurt", p, dealt, from, push], null)
@@ -264,6 +264,21 @@ func melee(by: Player, amount: float, heavy: bool) -> void:
 			cast("pulse", [hit.at, Color(1.0, 0.35, 0.2)])
 		say("clang", hit.at, 4.0)
 		cast("shake", [hit.at, 0.35 if heavy else 0.15])
+
+
+## Someone within arm's length in front, so a lunge stops there.
+func close_ahead(by: Player, ahead: Vector3) -> bool:
+	var chest := by.global_position + Vector3.UP
+	if duel:
+		for p in hunters:
+			var to := p.global_position - by.global_position
+			if p != by and p.vitals.alive and not (p.team and p.team == by.team) and to.length() < 1.35 and to.dot(ahead) > 0.0:
+				return true
+	for m in machines:
+		var hit: Dictionary = m.trace(chest, chest + ahead * 1.5)
+		if not hit.is_empty():
+			return true
+	return false
 
 
 func slam(by: Player, force: float) -> void:

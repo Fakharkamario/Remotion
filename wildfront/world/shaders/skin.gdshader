@@ -17,7 +17,7 @@ void fragment() {
 	c *= mix(0.55, 1.0, smoothstep(0.3, 0.8, COLOR.r));
 	if (eye) { c = vec3(0.62, 0.58, 0.55); }
 	ALBEDO = plain > 0.5 ? tone : c;
-	ROUGHNESS = eye ? 0.12 : mix(0.52 + pore * 0.2, 0.30, wet);
+	ROUGHNESS = eye ? 0.12 : 0.52 + pore * 0.2;
 	SPECULAR = 0.45;
 	BACKLIGHT = eye ? vec3(0.0) : vec3(0.05, 0.015, 0.01);
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);

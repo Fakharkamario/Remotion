@@ -24,6 +24,7 @@ func _ready() -> void:
 	list.add_child(UiTheme.label("GAME", 18, UiTheme.ACCENT))
 	_choice(list, "Difficulty", "difficulty", ["Easy", "Normal", "Hard"], [0, 1, 2])
 	_slider(list, "Volume", "volume", 0.0, 1.0)
+	_slider(list, "Music", "music", 0.0, 1.0)
 	_slider(list, "Screen shake", "screen_shake", 0.0, 1.0)
 	list.add_child(UiTheme.label("GRAPHICS", 18, UiTheme.ACCENT))
 	var names: Array[String] = ["Auto (%s)" % Graphics.NAMES[Graphics.recommended()]]
@@ -37,6 +38,9 @@ func _ready() -> void:
 	_slider(list, "Camera sensitivity", "camera_sensitivity", 0.2, 3.0)
 	_slider(list, "Aim sensitivity", "aim_sensitivity", 0.1, 2.0)
 	_toggle(list, "Invert vertical look", "invert_y")
+	_toggle(list, "Aim assist (touch and gamepad)", "aim_assist")
+	_toggle(list, "Tilt the phone to aim", "gyro")
+	_toggle(list, "Run by pushing the stick further", "auto_sprint")
 	_slider(list, "Button size", "controls_scale", 0.7, 1.5)
 	_slider(list, "Button opacity", "controls_opacity", 0.2, 1.0)
 	list.add_child(UiTheme.button("Move buttons…", func() -> void: edit_controls.emit()))
