@@ -264,3 +264,31 @@ func uncloak() -> void:
 	await _ticks(4)
 	await _draw_some(3)
 	print("off")
+
+
+## The forest trail, without the colour grade and with it.
+func ungraded() -> void:
+	await graded()
+	main.world._env.adjustment_enabled = false
+	await _ticks(1)
+
+
+func graded() -> void:
+	var f := main.world.field
+	var best: Array = []
+	var most := -1
+	for trail: Array in f.info.trails: # the stretch with most trees close by
+		for i in range(4, trail.size() - 6, 4):
+			var at := Vector2(trail[i][0], trail[i][1])
+			var to := Vector2(trail[i + 4][0], trail[i + 4][1]) - at
+			var n := 0
+			for a in 12:
+				var q := at + to.normalized() * (12.0 + a * 4.0)
+				n += int(f.height(q.x, q.y) > TerrainField.WATER + 1.0)
+			for name: String in f.places:
+				n -= 6 * int(Vector2(f.places[name].at.x, f.places[name].at.z).distance_to(at) < 110.0)
+			if n > most:
+				most = n
+				best = [at, atan2(-to.x, -to.y)]
+	main.world._env.adjustment_enabled = true
+	await _begin(best[0], best[1], -0.02)
