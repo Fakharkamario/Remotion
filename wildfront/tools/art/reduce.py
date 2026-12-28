@@ -4,9 +4,9 @@ import argparse, bpy
 from mathutils import Matrix, Vector
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("lods")
 ap.add_argument("--index", type=int, default=0); ap.add_argument("--all", action="store_true"); ap.add_argument("--join", action="store_true")
-ap.add_argument("--match", default=""); ap.add_argument("--center", action="store_true"); A = ap.parse_args()
+ap.add_argument("--match", default=""); ap.add_argument("--skip", default="\0"); ap.add_argument("--center", action="store_true"); A = ap.parse_args()
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=A.src)
-obs = sorted((o for o in bpy.data.objects if o.type == "MESH" and any(m in o.name for m in A.match.split(","))), key=lambda o: o.name)
+obs = sorted((o for o in bpy.data.objects if o.type == "MESH" and any(m in o.name for m in A.match.split(",")) and A.skip not in o.name), key=lambda o: o.name)
 if A.join:
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs: o.select_set(True)

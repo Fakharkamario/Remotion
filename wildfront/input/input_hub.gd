@@ -4,10 +4,12 @@ extends Node
 const PITCH_LIMIT := 1.35
 const KEYS := {
 	KEY_SPACE: PlayerCommand.JUMP, KEY_SHIFT: PlayerCommand.SPRINT, KEY_ALT: PlayerCommand.DODGE,
+	KEY_F: PlayerCommand.MELEE, KEY_G: PlayerCommand.BOMB, KEY_H: PlayerCommand.HEAL, KEY_Q: PlayerCommand.FOCUS,
 }
 const PAD := {
 	JOY_BUTTON_A: PlayerCommand.JUMP, JOY_BUTTON_B: PlayerCommand.DODGE,
-	JOY_BUTTON_LEFT_STICK: PlayerCommand.SPRINT,
+	JOY_BUTTON_LEFT_STICK: PlayerCommand.SPRINT, JOY_BUTTON_X: PlayerCommand.MELEE, JOY_BUTTON_Y: PlayerCommand.HEAL,
+	JOY_BUTTON_RIGHT_SHOULDER: PlayerCommand.BOMB, JOY_BUTTON_DPAD_UP: PlayerCommand.FOCUS,
 }
 
 var enabled := false:
@@ -23,6 +25,10 @@ var touch_buttons := 0
 
 var crouch := false
 var aim := false
+var fire := false
+var slot := 0 # arrow kind to nock with the next command
+var wheel := false
+var wheel_at := Vector2.ZERO
 var _pulses := 0 # presses shorter than a physics tick still count once
 var _tick := 0
 
@@ -33,6 +39,9 @@ func reset() -> void:
 	_pulses = 0
 	crouch = false
 	aim = false
+	fire = false
+	slot = 0
+	wheel = false
 
 
 func press(button: int) -> void:
@@ -40,7 +49,10 @@ func press(button: int) -> void:
 
 
 func look(radians: Vector2) -> void:
-	var s: float = Settings.get_value("aim_sensitivity" if aim else "camera_sensitivity")
+	if wheel:
+		wheel_at = (wheel_at + radians * 400.0).limit_length(120.0)
+		return
+	var s: float = Settings.get_value("aim_sensitivity" if aim or touch_buttons & PlayerCommand.AIM else "camera_sensitivity")
 	yaw = wrapf(yaw - radians.x * s, -PI, PI)
 	var dy := radians.y * s * (-1.0 if Settings.get_value("invert_y") else 1.0)
 	pitch = clampf(pitch - dy, -PITCH_LIMIT, PITCH_LIMIT)
@@ -54,7 +66,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT \
 			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		aim = event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT \
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		fire = event.pressed
+	elif event is InputEventKey and event.physical_keycode == KEY_TAB and not event.echo:
+		open_wheel(event.pressed)
+	elif event is InputEventJoypadButton and event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+		open_wheel(event.pressed)
 	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_5:
+			slot = event.physical_keycode - KEY_0
 		if event.physical_keycode == KEY_C:
 			crouch = not crouch
 		elif KEYS.has(event.physical_keycode):
@@ -64,6 +85,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			crouch = not crouch
 		elif PAD.has(event.button_index):
 			press(PAD[event.button_index])
+
+
+## Closing the wheel nocks whatever it points at.
+func open_wheel(on: bool) -> void:
+	if wheel and not on and wheel_at.length() >= 34.0:
+		slot = 1 + posmod(roundi((wheel_at.angle() + PI / 2) / (TAU / Arrows.ORDER.size())), Arrows.ORDER.size())
+	wheel = on
+	wheel_at = Vector2.ZERO
 
 
 func sample(delta: float) -> PlayerCommand:
@@ -89,6 +118,12 @@ func sample(delta: float) -> PlayerCommand:
 					c.buttons |= PAD[button]
 			if Input.get_joy_axis(id, JOY_AXIS_TRIGGER_LEFT) > 0.4:
 				c.buttons |= PlayerCommand.AIM
+			if Input.get_joy_axis(id, JOY_AXIS_TRIGGER_RIGHT) > 0.4:
+				c.buttons |= PlayerCommand.FIRE
+		if fire:
+			c.buttons |= PlayerCommand.FIRE
+		c.slot = slot
+		slot = 0
 		if aim:
 			c.buttons |= PlayerCommand.AIM
 		if crouch:

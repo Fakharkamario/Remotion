@@ -39,6 +39,7 @@ void fragment() {
 	ROUGHNESS = mix(d.b, 0.95, m) * mix(1.0, 0.6, wet);
 	METALLIC = metal * (1.0 - m);
 	SPECULAR = 0.35;
+	float sn = snow_on(wp, wn.y, 0.05); ALBEDO = mix(ALBEDO, vec3(0.80, 0.85, 0.91), sn); METALLIC *= 1.0 - sn; ROUGHNESS = mix(ROUGHNESS, 0.72, sn);
 	if (plain > 0.5) { ALBEDO = tint * vec3(0.42, 0.41, 0.39); NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz); ROUGHNESS = 0.95; METALLIC = 0.0; SPECULAR = 0.2; }
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

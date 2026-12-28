@@ -8,9 +8,11 @@ enum Stage { PLAIN, FOREST, TEXTURES, SKY, RAIN, MIST, FILM }
 
 const WEATHER_PLAN := [[Weather.STORM, 240.0], [Weather.CLOUDY, 110.0], [Weather.CLEAR, 420.0], [Weather.CLOUDY, 90.0]]
 
+const SNOW_PLAN := [[Weather.CLEAR, 540.0], [Weather.CLOUDY, 150.0]]
 const DAY_SECONDS := 1500.0
 
-var field := TerrainField.new()
+var map := "valley"
+var field: TerrainField
 var terrain := Terrain.new()
 var vegetation := Vegetation.new()
 var sites := Sites.new()
@@ -38,19 +40,40 @@ var _rain_material := ShaderMaterial.new()
 var _splashes: Array[GPUParticles3D] = []
 var _next_splash := 0
 var _sky_wait := 0.0
+var _snowfall := MultiMeshInstance3D.new()
+var _snowfall_material := ShaderMaterial.new()
+var _prints: MultiMesh
+var _next_print := 0
+var _cold: GradientTexture1D
 var _tone := GradientTexture1D.new()
 
 
+func _init(id := "valley") -> void:
+	map = id
+	field = TerrainField.new(id)
+
+
 func _ready() -> void:
+	RenderingServer.global_shader_parameter_set("snow", float(field.snowy))
+	if field.snowy:
+		time_of_day = 10.2
+		set_weather(Weather.CLEAR)
+		_overcast = 0.0
+		_storm = 0.0
+		rain = 0.0
 	_build_light()
 	terrain.build(field)
 	add_child(terrain)
 	add_child(vegetation)
 	vegetation.build(terrain)
 	add_child(sites)
-	sites.build(field)
-	_build_water()
-	_build_waterfall()
+	if field.snowy:
+		_build_snowfall()
+		_build_prints()
+	else:
+		sites.build(field)
+		_build_water()
+		_build_waterfall()
 	_build_rain()
 	_build_splashes()
 	Graphics.preset_applied.connect(_apply_preset)
@@ -85,6 +108,8 @@ func track(eye: Vector3, player_position: Vector3) -> void:
 	vegetation.track(eye, player_position)
 	_ground = lerpf(_ground, field.height(player_position.x, player_position.z), 0.02) if absf(_ground - player_position.y) < 30.0 else player_position.y
 	_rain.global_position = eye
+	if _snowfall.is_inside_tree(): # only a snowy map plants it
+		_snowfall.global_position = eye
 	_rain_material.set_shader_parameter("hero", player_position + Vector3.UP * 0.95)
 
 
@@ -98,10 +123,11 @@ func _process(delta: float) -> void:
 	if weather_runs:
 		_weather_time += delta
 		var span := 0.0
-		for step in WEATHER_PLAN:
+		var plan := SNOW_PLAN if field.snowy else WEATHER_PLAN
+		for step in plan:
 			span += step[1]
 		var t := fposmod(_weather_time, span)
-		for step in WEATHER_PLAN:
+		for step in plan:
 			if t < step[1]:
 				weather = step[0]
 				break
@@ -126,8 +152,9 @@ func _build_light() -> void:
 	add_child(sun)
 	_sky.shader = preload("res://world/shaders/sky.gdshader")
 	_sky.set_shader_parameter("clouds", preload("res://assets/sky/clouds.png"))
-	_sky.set_shader_parameter("storm_map", preload("res://assets/sky/storm.png"))
-	_storm_info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sky/storm.json"))
+	var photo := "day" if field.snowy else "storm"
+	_sky.set_shader_parameter("storm_map", load("res://assets/sky/%s.png" % photo))
+	_storm_info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sky/%s.json" % photo))
 	_sky.set_shader_parameter("storm_u", _storm_info.bright_u - _storm_yaw / TAU)
 	var sky := Sky.new()
 	sky.sky_material = _sky
@@ -205,6 +232,9 @@ func refresh_sky() -> void:
 	var storm_haze := Color(ring[0], ring[1], ring[2]) * gloom * 0.86
 	var storm_glow := Color(hot[0] * 1.55, hot[1] * 1.38, hot[2] * 1.14) * gloom
 	var clear_glow := haze.lerp(warm, 0.45) * 1.1
+	if field.snowy:
+		_snow_light(elevation, toward, sky_sun, warm, golden, day, haze)
+		return
 	RenderingServer.global_shader_parameter_set("mist_color", haze.lerp(storm_haze, storm).linear_to_srgb())
 	RenderingServer.global_shader_parameter_set("mist_glow", clear_glow.lerp(storm_glow, storm).linear_to_srgb())
 	var glow_dir := Vector3(sky_sun.x, 0, sky_sun.z).normalized().lerp(Vector3(sin(_storm_yaw), 0, -cos(_storm_yaw)), storm).normalized()
@@ -218,6 +248,101 @@ func refresh_sky() -> void:
 	_haze = lerpf(lerpf(0.0011, 0.0034, _overcast) + golden * 0.0008, 0.0135, storm)
 	_set_mist()
 	vegetation.set_sun(toward, warm, (0.05 + 0.13 * golden) * day * clear * clear * (1.0 - storm))
+
+
+## Sunlit snow: a photographed sky by day, blue haze, and light thrown back up.
+func _snow_light(elevation: float, toward: Vector3, sky_sun: Vector3, warm: Color, golden: float, day: float, haze: Color) -> void:
+	var photo := smoothstep(0.12, 0.42, elevation) * (1.0 - _overcast * 0.75) if stage >= Stage.SKY else 0.0
+	_sky.set_shader_parameter("storm", photo)
+	_sky.set_shader_parameter("storm_light", lerpf(0.75, 1.0, day))
+	_sky.set_shader_parameter("photo_sun", 1.0)
+	_sky.set_shader_parameter("storm_u", _storm_info.bright_u - atan2(sky_sun.x, -sky_sun.z) / TAU)
+	sun.light_color = sun.light_color.lerp(Color(1.0, 0.965, 0.93), 0.9 * day * (1.0 - golden))
+	sun.light_energy *= 0.80
+	_env.tonemap_exposure = 0.70
+	_sky.set_shader_parameter("lift", 1.45)
+	sun.shadow_blur = 1.0
+	_env.ambient_light_energy = lerpf(lerpf(0.65, 0.8, day), 0.58, photo)
+	var blue := haze.lerp(Color(0.30, 0.47, 0.76) * lerpf(0.06, 1.0, day), 0.85 * (1.0 - golden * 0.6))
+	RenderingServer.global_shader_parameter_set("mist_color", blue.linear_to_srgb())
+	RenderingServer.global_shader_parameter_set("mist_glow", blue.lerp(warm, 0.22).linear_to_srgb())
+	_glow_dir = Vector3(sky_sun.x, 0, sky_sun.z).normalized()
+	RenderingServer.global_shader_parameter_set("wet", 0.0)
+	_rain.visible = false
+	_snowfall.visible = stage >= Stage.RAIN
+	_snowfall_material.set_shader_parameter("strength", lerpf(0.16, 1.0, _overcast / 0.55))
+	_env.adjustment_enabled = stage >= Stage.FILM
+	_env.adjustment_color_correction = _cold_tone()
+	_env.adjustment_saturation = 1.10
+	_env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	_haze = lerpf(0.0010, 0.0052, _overcast / 0.55)
+	_set_mist()
+	vegetation.set_sun(toward, warm, 0.0)
+
+
+## Blue shadows and clean white highlights, with a firmer curve than the valley.
+func _cold_tone() -> GradientTexture1D:
+	if _cold == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.12, 0.35, 0.65, 0.88, 1.0])
+		g.colors = PackedColorArray([Color(0.004, 0.008, 0.016), Color(0.080, 0.100, 0.130), Color(0.300, 0.330, 0.372), Color(0.620, 0.650, 0.690), Color(0.862, 0.886, 0.915), Color(0.985, 0.992, 1.0)])
+		_cold = GradientTexture1D.new()
+		_cold.gradient = g
+		_cold.width = 256
+	return _cold
+
+
+func _build_snowfall() -> void:
+	var quad := QuadMesh.new()
+	_snowfall_material.shader = preload("res://world/shaders/snowfall.gdshader")
+	quad.material = _snowfall_material
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = quad
+	mm.instance_count = 3600
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6
+	for i in mm.instance_count:
+		mm.set_instance_transform(i, Transform3D.IDENTITY)
+		mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+	_snowfall.multimesh = mm
+	_snowfall.custom_aabb = AABB(Vector3(-14, -8, -14), Vector3(28, 16, 28))
+	_snowfall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_snowfall.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(_snowfall)
+
+
+func _build_prints() -> void:
+	var quad := PlaneMesh.new()
+	quad.size = Vector2.ONE
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://world/shaders/print.gdshader")
+	quad.material = m
+	_prints = MultiMesh.new()
+	_prints.transform_format = MultiMesh.TRANSFORM_3D
+	_prints.use_custom_data = true
+	_prints.mesh = quad
+	_prints.instance_count = 320
+	for i in 320:
+		_prints.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3(0, -50, 0)))
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = _prints
+	node.custom_aabb = AABB(Vector3(-512, -50, -512), Vector3(1024, 300, 1024))
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+## A print pressed into the snow; size in metres along the stride.
+func press(at: Vector3, yaw: float, size: Vector2) -> void:
+	if _prints == null or field.cover_at(Vector2(at.x, at.z)).b > 0.5 or absf(at.y - field.height(at.x, at.z)) > 0.4:
+		return
+	var up := field.normal(at.x, at.z)
+	var ahead := Vector3(-sin(yaw), 0, -cos(yaw))
+	ahead = (ahead - up * ahead.dot(up)).normalized()
+	_prints.set_instance_transform(_next_print, Transform3D(Basis(ahead.cross(up) * size.x, up, -ahead * size.y), field.ground(Vector2(at.x, at.z)) + up * 0.025))
+	_prints.set_instance_custom_data(_next_print, Color(_drift, 0, 0, 0))
+	_next_print = (_next_print + 1) % _prints.instance_count
 
 
 func _set_mist() -> void:
@@ -369,6 +494,9 @@ func _build_splashes() -> void:
 
 ## A boot came down; wet ground answers.
 func footfall(at: Vector3, speed: float) -> void:
+	if field.snowy:
+		press(at, _print_yaw(at), Vector2(0.20, 0.42))
+		return
 	if rain < 0.3 or stage < Stage.RAIN:
 		return
 	var p := _splashes[_next_splash]
@@ -376,6 +504,14 @@ func footfall(at: Vector3, speed: float) -> void:
 	p.global_position = at + Vector3.UP * 0.02
 	p.amount_ratio = clampf(speed / 5.0, 0.35, 1.0) * rain
 	p.restart()
+
+
+var _last_step := Vector3.INF
+
+func _print_yaw(at: Vector3) -> float:
+	var d := at - _last_step if _last_step != Vector3.INF else Vector3.FORWARD
+	_last_step = at
+	return atan2(-d.x, -d.z)
 
 
 static func _fade_curve() -> CurveTexture:

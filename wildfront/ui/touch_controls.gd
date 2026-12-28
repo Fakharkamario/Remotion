@@ -9,10 +9,16 @@ const STICK_RADIUS := 95.0
 const LOOK_SPEED := 0.0042 # radians per canvas unit
 # id: [default position (normalized), radius, label]
 const BUTTONS := {
-	"jump": [Vector2(0.925, 0.80), 58.0, "JUMP"],
-	"dodge": [Vector2(0.835, 0.88), 48.0, "DODGE"],
-	"crouch": [Vector2(0.755, 0.90), 44.0, "CROUCH"],
-	"aim": [Vector2(0.935, 0.54), 52.0, "AIM"],
+	"draw": [Vector2(0.865, 0.62), 66.0, "BOW"],
+	"melee": [Vector2(0.945, 0.47), 50.0, "SPEAR"],
+	"jump": [Vector2(0.940, 0.82), 54.0, "JUMP"],
+	"dodge": [Vector2(0.850, 0.88), 46.0, "ROLL"],
+	"crouch": [Vector2(0.772, 0.90), 42.0, "SLIDE"],
+	"aim": [Vector2(0.785, 0.70), 40.0, "AIM"],
+	"wheel": [Vector2(0.870, 0.38), 42.0, "ARROWS"],
+	"bomb": [Vector2(0.955, 0.30), 38.0, "BOMB"],
+	"focus": [Vector2(0.785, 0.50), 38.0, "FOCUS"],
+	"heal": [Vector2(0.150, 0.42), 38.0, "HEAL"],
 	"sprint": [Vector2(0.055, 0.42), 46.0, "SPRINT"],
 	"pause": [Vector2(0.965, 0.08), 32.0, "II"],
 }
@@ -27,6 +33,8 @@ var _touches := {} # finger -> "stick", "look" or a button id
 var _stick_origin := Vector2.ZERO
 var _stick_at := Vector2.ZERO
 var _sprint := false
+const HELD := {"jump": PlayerCommand.JUMP, "dodge": PlayerCommand.DODGE, "melee": PlayerCommand.MELEE, "bomb": PlayerCommand.BOMB,
+	"heal": PlayerCommand.HEAL, "focus": PlayerCommand.FOCUS}
 
 
 func _ready() -> void:
@@ -109,21 +117,24 @@ func _end(finger: int) -> void:
 			InputHub.touch_move = Vector2.ZERO
 			_sprint = false
 			_sync_sprint()
-		"jump":
-			InputHub.touch_buttons &= ~PlayerCommand.JUMP
-		"dodge":
-			InputHub.touch_buttons &= ~PlayerCommand.DODGE
+		"draw": # letting go looses the arrow
+			InputHub.touch_buttons &= ~(PlayerCommand.FIRE | PlayerCommand.AIM)
+		"wheel":
+			InputHub.open_wheel(false)
+		_:
+			InputHub.touch_buttons &= ~int(HELD.get(role, 0))
 	queue_redraw()
 
 
 func _press(id: String) -> void:
+	if HELD.has(id):
+		InputHub.press(HELD[id])
+		InputHub.touch_buttons |= HELD[id]
 	match id:
-		"jump":
-			InputHub.press(PlayerCommand.JUMP)
-			InputHub.touch_buttons |= PlayerCommand.JUMP
-		"dodge":
-			InputHub.press(PlayerCommand.DODGE)
-			InputHub.touch_buttons |= PlayerCommand.DODGE
+		"draw":
+			InputHub.touch_buttons |= PlayerCommand.FIRE | PlayerCommand.AIM
+		"wheel":
+			InputHub.open_wheel(true)
 		"crouch":
 			InputHub.crouch = not InputHub.crouch
 		"aim":

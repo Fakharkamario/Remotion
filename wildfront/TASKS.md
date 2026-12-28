@@ -24,14 +24,17 @@
 - [x] Planted-foot walk and run
 - [~] All of it at a playable frame rate on a phone (never measured)
 
-## Phase 2: core combat
-- [ ] Weapons, shooting, recoil, reload, hit detection, headshots, hit markers
-- [ ] Melee, grenades, health, armor, healing
-- [ ] Inventory, loot rarity, pickups, attachments
-- [ ] Enemy AI: soldiers, robots; navigation, sight, cover, search, retreat
-- [ ] Death and respawn, combat animation, sound
-- [ ] First-person aim, gyroscope, aim assist
-- [ ] Fire, reload, weapon, inventory, interact, grenade, heal buttons; minimap
+## Phase 2: the hunt (client direction, 2026-12-28: no guns; bow, spear, gliding, machines, snow)
+- [x] Bow with five arrows (hunter, frost, ember, volt, breaker), draw, drop, weak points
+- [x] Spear chain, finishing blow on stunned machines, plunge strike, bombs, medkits, focus slow motion
+- [x] Slide, energy wing with one burst per flight, glide, knock-down
+- [x] Machines: Ravager (boss), Stalker (pack); armour that tears off, bursting canisters, frost/burn/shock
+- [x] Eight hunts with waves, results, death and respawn, levels, records, three difficulties
+- [x] Whitefall Summit snow map
+- [x] Reticle, hit marks, damage numbers, boss bar, minimap, arrow wheel; synthesised sound
+- [~] Touch buttons for all of it (laid out and checked in software, never held in a hand)
+- [ ] More machine kinds; scan highlight; loot and crafting; first-person aim, gyroscope, aim assist
+- Superseded by the client: guns, ammunition, attachments, human soldiers with firearms
 
 ## Phase 3: LAN multiplayer
 - [ ] Host, join, discovery, manual IP, lobby, authoritative host, prediction

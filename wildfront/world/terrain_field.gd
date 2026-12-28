@@ -8,8 +8,14 @@ const HALF := SIZE / 2.0
 const STEP := 2.0
 const CELLS := int(SIZE / STEP)
 const WATER := 0.0
-const DIR := "res://assets/world/"
+const MAPS := {
+	"valley": {"dir": "res://assets/world/", "title": "The Green Valley", "snow": false},
+	"summit": {"dir": "res://assets/summit/", "title": "Whitefall Summit", "snow": true},
+}
 
+var id := "valley"
+var dir := ""
+var snowy := false
 var heights: PackedFloat32Array # (CELLS + 1)^2, row-major by z
 var info: Dictionary
 var spawn: Vector2
@@ -19,16 +25,19 @@ var places := {} # name -> {at: Vector3, radius: float}
 var cover: Image # r forest, g path, b red rock, a ambient occlusion
 
 
-func _init() -> void:
-	heights = FileAccess.get_file_as_bytes(DIR + "height.bin").to_float32_array()
-	info = JSON.parse_string(FileAccess.get_file_as_string(DIR + "world.json"))
+func _init(map := "valley") -> void:
+	id = map
+	dir = MAPS[map].dir
+	snowy = MAPS[map].snow
+	heights = FileAccess.get_file_as_bytes(dir + "height.bin").to_float32_array()
+	info = JSON.parse_string(FileAccess.get_file_as_string(dir + "world.json"))
 	spawn = Vector2(info.spawn[0], info.spawn[1])
 	lake = Vector2(info.lake[0], info.lake[1])
 	fall = Vector2(info.fall[0], info.fall[1])
-	for id in info.poi:
-		var p: Array = info.poi[id]
-		places[id] = {"at": Vector3(p[0], p[3], p[1]), "radius": p[2]}
-	cover = (load(DIR + "cover.png") as Texture2D).get_image()
+	for name in info.poi:
+		var p: Array = info.poi[name]
+		places[name] = {"at": Vector3(p[0], p[3], p[1]), "radius": p[2]}
+	cover = (load(dir + "cover.png") as Texture2D).get_image()
 	if cover.is_compressed():
 		cover.decompress()
 

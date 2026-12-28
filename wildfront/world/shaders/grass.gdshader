@@ -42,7 +42,8 @@ void vertex() {
 	keep *= smoothstep(1.7, 2.7, (1.0 - cover.g) * 6.0 + r2 * 0.7) * step(nm.z, 0.4) * smoothstep(0.7, 1.5, y);
 	keep *= 1.0 - smoothstep(outer * 0.78, outer, d + r1 * 3.0);
 	keep *= smoothstep(inner - 3.0, inner, d + r2 * 3.0 + step(inner, 0.1) * 10.0);
-	float size = keep * mix(0.75, 1.45, hash(id + 5.3)) * mix(0.7, 1.15, nm.w) * mix(0.85, 1.1, patchy);
+	keep *= mix(1.0, step(r2 * 0.75 + 0.28 + 0.3 * step(0.93, r1), nm.w), snow); // only where the wind has bared the ground
+	float size = keep * mix(0.75, 1.45, hash(id + 5.3)) * mix(0.7, 1.15, nm.w) * mix(1.0, 1.35, snow) * mix(0.85, 1.1, patchy);
 	up = card ? 1.0 - UV.y : UV.y;
 	float s = sin(r1 * 6.283); float c = cos(r1 * 6.283);
 	vec3 v = vec3(c * VERTEX.x - s * VERTEX.z, VERTEX.y, s * VERTEX.x + c * VERTEX.z) * size;
@@ -54,6 +55,7 @@ void vertex() {
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(base + v + o, 1.0)).xyz;
 	NORMAL = normalize(vec3(sl.x, 1.0, sl.y) + 0.25 * vec3(c, 0.0, s));
 	vec3 dry = vec3(1.35, 1.12, 0.62); vec3 lush = vec3(0.80, 1.05, 0.50);
+	dry = mix(dry, vec3(1.55, 0.80, 0.46), snow); lush = mix(lush, vec3(1.95, 1.08, 0.74), snow);
 	tone = mix(dry, lush, smoothstep(0.25, 0.8, nm.w + (r2 - 0.5) * 0.35)) * mix(0.8, 1.15, r3 / max(density, 0.05)) * mix(0.6, 1.0, cover.a);
 }
 
@@ -62,11 +64,12 @@ void fragment() {
 	if (card) {
 		vec4 t = texture(color_map, UV);
 		ALPHA = t.a * (1.0 + 0.22 * max(textureQueryLod(color_map, UV).x, 0.0)); ALPHA_SCISSOR_THRESHOLD = 0.38;
-		c = clamp(t.rgb * tone * 3.0, vec3(0.035, 0.050, 0.015), vec3(0.5));
+		c = clamp(t.rgb * tone * 3.0, vec3(0.035, 0.050, 0.015), mix(vec3(0.5), vec3(0.42, 0.29, 0.14), snow));
 	} else {
 		c = mix(vec3(0.105, 0.150, 0.045), vec3(0.200, 0.190, 0.085), UV.x * UV.x) * tone * mix(0.75, 1.25, UV.y);
 	}
 	ALBEDO = c * mix(0.34, 1.05, up) * mix(1.0, 0.82, wet);
+	ALBEDO = mix(ALBEDO, vec3(0.80, 0.84, 0.90), snow * smoothstep(0.10, 0.0, up - 0.06 * tone.r) * 0.9);
 	AO = mix(0.5, 1.0, up);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; } // undo the engine flip: both sides catch the sky
 	ROUGHNESS = mix(0.68, 0.42, wet);

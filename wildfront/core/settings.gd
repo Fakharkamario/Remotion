@@ -12,6 +12,9 @@ const DEFAULTS := {
 	"camera_sensitivity": 1.0,
 	"aim_sensitivity": 0.6,
 	"invert_y": false,
+	"difficulty": 1, # 0 easy, 1 normal, 2 hard
+	"volume": 0.9,
+	"screen_shake": 1.0,
 	"controls_opacity": 0.75,
 	"controls_scale": 1.0,
 	"controls_layout": {}, # button id -> [x, y], normalized to the screen

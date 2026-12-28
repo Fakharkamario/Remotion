@@ -1,0 +1,254 @@
+class_name Hunts
+extends Node
+## Runs one hunt: brings out the machines wave by wave, follows the hunters'
+## fortunes, and keeps the record.
+
+signal changed
+signal finished(won: bool, reward: Dictionary)
+signal message(text: String, big: bool)
+
+const PATH := "user://hunter.json"
+## place = a named spot of the map; waves = lists of [machine, how many].
+const LIST := {
+	"first": {"title": "First Tracks", "map": "valley", "place": "camp", "brief": "Three stalkers have followed the river to the old camp. Bring them down.", "waves": [[["stalker", 3]]], "xp": 120},
+	"street": {"title": "Teeth in the Ruins", "map": "valley", "place": "city", "brief": "A pack nests in the overgrown city. Expect a second one.", "waves": [[["stalker", 3]], [["stalker", 4]]], "xp": 240},
+	"ravager": {"title": "Ravager of the Valley", "map": "valley", "place": "outpost", "brief": "It walks where the outpost fell. Tear off its armour and strike the core.", "waves": [[["ravager", 1]]], "xp": 500},
+	"pale": {"title": "The Pale Pack", "map": "summit", "place": "clearing", "brief": "Four stalkers circle the clearing below the summit. Leap, glide, strike.", "waves": [[["stalker", 4]]], "xp": 160},
+	"whitefall": {"title": "Whitefall Ravager", "map": "summit", "place": "clearing", "brief": "The great machine of the snowfield. Fire slows its frost; the glow under its belly is its heart.", "waves": [[["ravager", 1]]], "xp": 600},
+	"icebound": {"title": "Icebound", "map": "summit", "place": "lake", "brief": "On open ice there is nowhere to hide. A pack first, then its master.", "waves": [[["stalker", 4]], [["ravager", 1], ["stalker", 2]]], "xp": 850},
+	"winter": {"title": "The Long Winter", "map": "summit", "place": "clearing", "brief": "Wave after wave until you fall. How long can you last?", "waves": [], "xp": 90, "endless": true},
+	"wander": {"title": "Free Roam", "map": "", "place": "", "brief": "No task. Machines roam the whole map; pick your own fights.", "waves": [], "xp": 60, "roam": true},
+}
+const DIFFICULTY := {"easy": [0.6, 0.75], "normal": [1.0, 1.0], "hard": [1.45, 1.35]} # damage taken, machine health
+const LEVEL := 400 # xp for the first level, growing by half that each time
+
+var combat: Combat
+var field: TerrainField
+var id := ""
+var info := {}
+var wave := 0
+var kills := 0
+var running := false
+var elapsed := 0.0
+var centre := Vector3.ZERO
+var record := {"xp": 0, "best": {}, "felled": {}}
+var difficulty := "normal"
+
+var _gap := 0.0
+var _left: Array[Machine] = []
+var _rng := RandomNumberGenerator.new()
+var _path := PATH
+
+
+func _init(path := PATH) -> void:
+	_path = path
+	var saved := SaveStore.read(path)
+	for key in record:
+		if saved.has(key) and (typeof(saved[key]) == typeof(record[key]) or (record[key] is int and saved[key] is float)):
+			record[key] = int(saved[key]) if record[key] is int else saved[key]
+
+
+static func level_of(xp: int) -> Array: # level, xp into it, xp it needs
+	var n := 1
+	var need := LEVEL
+	while xp >= need:
+		xp -= need
+		n += 1
+		need += LEVEL / 2
+	return [n, xp, need]
+
+
+static func for_map(map: String) -> Array:
+	return LIST.keys().filter(func(k: String) -> bool: return LIST[k].map in [map, ""])
+
+
+func start(hunt: String, referee: Combat, ground: TerrainField, seed := 0) -> void:
+	id = hunt
+	info = LIST[hunt]
+	combat = referee
+	field = ground
+	combat.clear()
+	combat.pain = DIFFICULTY[difficulty][0]
+	_left.clear()
+	_rng.seed = seed if seed else int(Time.get_ticks_usec())
+	wave = 0
+	kills = 0
+	elapsed = 0.0
+	running = true
+	centre = field.places[info.place].at if info.place != "" else field.ground(field.spawn)
+	if info.get("roam", false):
+		_scatter()
+		message.emit(info.title, true)
+	else:
+		_next_wave()
+	changed.emit()
+
+
+func stop() -> void:
+	running = false
+	_left.clear()
+
+
+func alive() -> int:
+	return _left.size()
+
+
+func boss() -> Machine:
+	for m: Variant in _left:
+		if is_instance_valid(m) and m.spec.boss and m.state != Machine.State.ROAM:
+			return m
+	return null
+
+
+## Nearest machine still to be felled, for the marker on the map.
+func nearest(to: Vector3) -> Machine:
+	var best: Machine
+	for m in _left:
+		if is_instance_valid(m) and (best == null or m.global_position.distance_to(to) < best.global_position.distance_to(to)):
+			best = m
+	return best
+
+
+func _process(_delta: float) -> void:
+	_left = _left.filter(func(m: Variant) -> bool: return is_instance_valid(m))
+
+
+func objective() -> String:
+	if not running:
+		return ""
+	if info.get("roam", false):
+		return "Machines felled: %d" % kills
+	if _left.is_empty():
+		return "Something else is coming…"
+	var what := "Bring down the Ravager" if boss() or _left[0].spec.boss else "Bring down the pack"
+	var count := "   %d left" % _left.size() if _left.size() > 1 else ""
+	return ("Wave %d   ·   " % wave if info.get("endless", false) else "") + what + count
+
+
+func _next_wave() -> void:
+	wave += 1
+	var list: Array
+	if info.get("endless", false):
+		list = [["stalker", mini(1 + wave, 7)]]
+		if wave % 3 == 0:
+			list = [["ravager", 1 + wave / 9], ["stalker", wave / 3]]
+	else:
+		list = info.waves[wave - 1]
+	var group: Array[Machine] = []
+	for entry in list:
+		for i in entry[1]:
+			group.append(_spawn(entry[0], centre, 10.0 if entry[0] == "stalker" else 4.0))
+	for m in group:
+		m.pack = group.filter(func(x: Machine) -> bool: return not x.spec.boss)
+		if wave > 1: # later waves already know where the noise is
+			m.target = _closest_hunter(m.position)
+			if m.target:
+				m._enter(Machine.State.HUNT)
+				m._hold = 2.0
+	message.emit(info.title if wave == 1 else ("Wave %d" % wave if info.get("endless", false) else "Another pack!"), true)
+	changed.emit()
+
+
+func _closest_hunter(at: Vector3) -> Player:
+	var best: Player
+	for p in combat.hunters:
+		if p.vitals.alive and (best == null or p.position.distance_to(at) < best.position.distance_to(at)):
+			best = p
+	return best
+
+
+func _spawn(kind: String, about: Vector3, spread: float) -> Machine:
+	var at := about
+	for attempt in 40:
+		var a := _rng.randf() * TAU
+		var p := Vector2(about.x, about.z) + Vector2(cos(a), sin(a)) * (_rng.randf() * spread + (0.0 if wave <= 1 else 26.0))
+		at = field.ground(p)
+		var room := PhysicsShapeQueryParameters3D.new()
+		var ball := SphereShape3D.new()
+		ball.radius = 2.6 if kind == "ravager" else 1.0
+		room.shape = ball
+		room.collision_mask = 1
+		room.transform.origin = at + Vector3.UP * (ball.radius + 0.9)
+		var free := combat.get_world_3d().direct_space_state.intersect_shape(room, 1).is_empty()
+		if at.y > TerrainField.WATER + 0.4 and field.normal(p.x, p.y).y > 0.93 and free and not _crowded(at, ball.radius * 2.0):
+			break
+	var m := Machine.new()
+	combat.add_child(m)
+	m.setup(kind, combat, field, at, _rng.randi())
+	m.vitals.health *= DIFFICULTY[difficulty][1]
+	m.full = m.vitals.health
+	m.fell.connect(_on_fell)
+	_left.append(m)
+	return m
+
+
+func _crowded(at: Vector3, room: float) -> bool:
+	for m in _left:
+		if is_instance_valid(m) and m.position.distance_to(at) < room + 1.0:
+			return true
+	return false
+
+
+func _scatter() -> void:
+	var spots := field.places.keys()
+	for i in spots.size():
+		var at: Vector3 = field.places[spots[i]].at
+		if Vector2(at.x, at.z).distance_to(field.spawn) < 50.0:
+			continue
+		var group: Array[Machine] = []
+		if i % 3 == 2:
+			_spawn("ravager", at, 5.0)
+		else:
+			for k in 3:
+				group.append(_spawn("stalker", at, 12.0))
+			for m in group:
+				m.pack = group
+
+
+func _on_fell(m: Machine, _by: Player) -> void:
+	_left.erase(m)
+	kills += 1
+	record.felled[m.kind] = int(record.felled.get(m.kind, 0)) + 1
+	record.xp += 90 if m.spec.boss else 15
+	message.emit("%s felled" % String(m.spec.title).capitalize(), false)
+	for p in combat.hunters: # salvage from the wreck
+		p.arms.refill(0.5 if m.spec.boss else 0.15)
+	_gap = 5.0
+	changed.emit()
+
+
+func _physics_process(delta: float) -> void:
+	if not running:
+		return
+	elapsed += delta
+	if _left.is_empty() and not info.get("roam", false):
+		_gap -= delta
+		if _gap <= 0.0:
+			if info.get("endless", false) or wave < info.waves.size():
+				_next_wave()
+			else:
+				finish(true)
+
+
+func finish(won: bool) -> void:
+	if not running:
+		return
+	running = false
+	var before: int = level_of(record.xp)[0]
+	var earned: int = info.xp if won else (info.xp * maxi(wave - 1, 0) if info.get("endless", false) else 0)
+	record.xp += earned
+	var better := false
+	if won and (not record.best.has(id) or elapsed < record.best[id]):
+		record.best[id] = snappedf(elapsed, 0.1)
+		better = true
+	elif info.get("endless", false) and wave > int(record.best.get(id, 0)):
+		record.best[id] = wave
+		better = true
+	save()
+	finished.emit(won, {"xp": earned, "time": elapsed, "kills": kills, "wave": wave, "record": better, "level": level_of(record.xp)[0], "rose": level_of(record.xp)[0] > before})
+
+
+func save() -> void:
+	var err := SaveStore.write(_path, record)
+	if err != OK:
+		push_error("The hunter's record could not be saved: " + error_string(err))

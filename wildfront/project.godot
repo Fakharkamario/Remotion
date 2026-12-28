@@ -66,6 +66,11 @@ wind={
 "value": Vector4(0.42, 0, 0.26, 0.8)
 }
 
+snow={
+"type": "float",
+"value": 0.0
+}
+
 [rendering]
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"

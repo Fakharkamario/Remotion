@@ -7,9 +7,12 @@ uniform sampler2D color_map : source_color, filter_linear_mipmap, repeat_disable
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float gain = 1.6;
 uniform float swing = 1.0;
+uniform bool snowed = false; // the picture already shows its snow
 varying float vary;
 varying float occ;
 varying vec3 spot;
+varying vec3 wpos;
+varying float top;
 
 void vertex() {
 	vec3 base = MODEL_MATRIX[3].xyz;
@@ -19,6 +22,8 @@ void vertex() {
 	vary = fract(sin(dot(base.xz, vec2(12.98, 78.23))) * 437.5);
 	occ = COLOR.b;
 	spot = VERTEX;
+	wpos = w;
+	top = normalize(mat3(MODEL_MATRIX) * NORMAL).y;
 }
 
 void fragment() {
@@ -39,6 +44,13 @@ void fragment() {
 	ROUGHNESS = mix(0.62, 0.37, wet);
 	SPECULAR = 0.18;
 	BACKLIGHT = c * vec3(0.72, 0.95, 0.30) * occ * 0.55; // sun glowing through leaves
+	if (snowed) { BACKLIGHT = vec3(0.02, 0.03, 0.04); }
+	if (snow > 0.0 && !snowed) { // boughs carry clumps on top; needles stay dark beneath
+		float clump = mist_noise(wpos.xz * 1.5 + wpos.y * 1.1) * 0.55 + mist_noise(wpos.xz * 4.3 + wpos.y * 3.1) * 0.45;
+		float sn = snow * smoothstep(0.60, 0.78, clump + (abs(top) - 0.5) * 0.60 + (occ - 0.66) * 0.45);
+		ALBEDO = mix(ALBEDO * vec3(0.50, 0.62, 0.66), vec3(0.66, 0.74, 0.85) * mix(0.55, 1.0, fleck), sn);
+		BACKLIGHT *= 1.0 - sn * 0.85; ROUGHNESS = mix(ROUGHNESS, 0.75, sn);
+	}
 	if (plain > 0.5) { ALBEDO = vec3(0.13, 0.24, 0.08); BACKLIGHT = vec3(0.0); ROUGHNESS = 0.95; METALLIC = 0.0; SPECULAR = 0.2; }
 	FOG = mist_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 }

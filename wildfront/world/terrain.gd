@@ -7,8 +7,8 @@ const CHUNK := 32 # cells per side (64 m)
 var field: TerrainField
 var material := ShaderMaterial.new()
 var height_map: ImageTexture
-var normal_map: Texture2D = preload("res://assets/world/normal.png")
-var cover_map: Texture2D = preload("res://assets/world/cover.png")
+var normal_map: Texture2D
+var cover_map: Texture2D
 
 
 func build(source: TerrainField) -> void:
@@ -16,13 +16,16 @@ func build(source: TerrainField) -> void:
 	var side := TerrainField.CELLS + 1
 	var image := Image.create_from_data(side, side, false, Image.FORMAT_RF, field.heights.to_byte_array())
 	height_map = ImageTexture.create_from_image(image)
-	material.shader = preload("res://world/shaders/terrain.gdshader")
+	normal_map = load(field.dir + "normal.png")
+	cover_map = load(field.dir + "cover.png")
+	material.shader = preload("res://world/shaders/snowfield.gdshader") if field.snowy else preload("res://world/shaders/terrain.gdshader")
 	material.set_shader_parameter("height_map", height_map)
 	material.set_shader_parameter("normal_map", normal_map)
 	material.set_shader_parameter("cover_map", cover_map)
-	for id in ["grass", "forest", "mud", "strata", "rock"]:
+	var sets := ["snow", "thaw", "grass", "rock"] if field.snowy else ["grass", "forest", "mud", "strata", "rock"]
+	for id: String in sets:
 		material.set_shader_parameter(id + "_c", load("res://assets/ground/%s_c.jpg" % id))
-	for id in ["grass", "forest", "mud", "strata", "rock"]:
+	for id: String in sets:
 		material.set_shader_parameter(id + "_n", load("res://assets/ground/%s_n.png" % id))
 	var lods := [[_grid(1), 0.0, 150.0], [_grid(2), 150.0, 330.0], [_grid(4), 330.0, 0.0]]
 	for cz in range(0, TerrainField.CELLS, CHUNK):

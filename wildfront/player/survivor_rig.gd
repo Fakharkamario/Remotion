@@ -19,6 +19,7 @@ const COAT := ["coatL", "coatB", "coatR"]
 const SIDES := ["L", "R"]
 
 var player: Player
+var style := {} # outfit part -> tint, for other factions
 var phase := 0.0 # one full cycle = two steps
 var skeleton: Skeleton3D
 var stance := [true, true] # which boots carry weight, for tests and footsteps
@@ -46,6 +47,18 @@ var _carry := Vector3.ZERO
 var _last := Vector3.INF
 var _time := 0.0
 var _leg := 0.0
+var gear: HunterGear
+var _recoil := 0.0
+var _draw := 0.0
+var _slide := 0.0
+var _glide := 0.0
+var _plunge := 0.0
+var _knock := 0.0
+var _melee := 0.0
+var _dead := 0.0
+var _fall := -1.0 # -1 backwards, +1 forwards
+var _flinch := 0.0
+var _slope := 0.0
 
 
 func _ready() -> void:
@@ -60,16 +73,22 @@ func _ready() -> void:
 		mesh.visibility_range_begin = 26.0 if far else 0.0
 		mesh.visibility_range_end = 0.0 if far else 26.0
 		for i in mesh.mesh.get_surface_count():
-			mesh.set_surface_override_material(i, _material(SLOTS[i]))
+			mesh.set_surface_override_material(i, _material(SLOTS[i], style))
 	for i in skeleton.get_bone_count():
 		var n := skeleton.get_bone_name(i).replace("_", ".")
 		_id[n] = i
 		_rest[n] = skeleton.get_bone_global_rest(i)
+	if player:
+		player.arms.loosed.connect(func(_k: String, _p: float) -> void: _recoil = 1.0)
+		gear = HunterGear.new()
+		skeleton.add_child(gear)
+		gear.build(self)
+		player.vitals.hurt.connect(_on_hurt)
 	_leg = _bone_length("thigh.L", "shin.L") + _bone_length("shin.L", "foot.L")
 	_reset()
 
 
-static func _material(id: String) -> ShaderMaterial:
+static func _material(id: String, tints := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	if id in ["skin", "eye"]:
 		m.shader = preload("res://world/shaders/skin.gdshader")
@@ -79,7 +98,7 @@ static func _material(id: String) -> ShaderMaterial:
 	m.shader = preload("res://world/shaders/person.gdshader")
 	m.set_shader_parameter("color_map", load("res://assets/ground/%s_c.jpg" % spec[0]))
 	m.set_shader_parameter("detail_map", load("res://assets/ground/%s_n.png" % spec[0]))
-	m.set_shader_parameter("tint", spec[1])
+	m.set_shader_parameter("tint", tints.get(id, spec[1]))
 	m.set_shader_parameter("mean", MEANS[spec[0]])
 	m.set_shader_parameter("gloss", spec[2])
 	return m
@@ -117,9 +136,18 @@ func _process(delta: float) -> void:
 		var k := 1.0 - exp(-10.0 * delta)
 		global_transform = Transform3D(Basis(Vector3.UP, player.facing), player.get_global_transform_interpolated().origin)
 		_crouch = lerpf(_crouch, float(player.crouching), k)
-		_air = lerpf(_air, float(player.state == Player.State.AIR), k)
+		_air = lerpf(_air, float(player.state in [Player.State.AIR, Player.State.PLUNGE, Player.State.KNOCK, Player.State.GLIDE]), k)
 		_swim = lerpf(_swim, float(player.state == Player.State.SWIM), 1.0 - exp(-5.0 * delta))
-		_aim = lerpf(_aim, float(player.aiming), k)
+		var S := Player.State
+		var up := (player.aiming or player.arms.raised > 0.0 or player.arms.drawing) and player.arms.action == ""
+		_aim = lerpf(_aim, float(up), 1.0 - exp(-14.0 * delta))
+		_draw = player.arms.draw if player.arms.drawing else lerpf(_draw, 0.0, 1.0 - exp(-40.0 * delta))
+		_slide = lerpf(_slide, float(player.state == S.SLIDE), 1.0 - exp(-13.0 * delta))
+		_glide = lerpf(_glide, float(player.state == S.GLIDE), 1.0 - exp(-8.0 * delta))
+		_plunge = lerpf(_plunge, float(player.state == S.PLUNGE), 1.0 - exp(-13.0 * delta))
+		_knock = lerpf(_knock, float(player.state == S.KNOCK), 1.0 - exp(-12.0 * delta))
+		_melee = lerpf(_melee, float(player.arms.action == "swing" or player.state == S.PLUNGE), 1.0 - exp(-24.0 * delta))
+		_dead = move_toward(_dead, float(not player.vitals.alive), delta / 0.62) if not player.vitals.alive else 0.0
 		_land = maxf(_land, clampf(player.landing_speed / 12.0, 0.0, 1.0))
 	advance(delta)
 
@@ -139,6 +167,8 @@ func advance(delta: float) -> void:
 	var was := _speed
 	_speed = lerpf(_speed, velocity.length(), 1.0 - exp(-14.0 * delta))
 	_land = lerpf(_land, 0.0, 1.0 - exp(-7.0 * delta))
+	_recoil = lerpf(_recoil, 0.0, 1.0 - exp(-16.0 * delta))
+	_flinch = lerpf(_flinch, 0.0, 1.0 - exp(-9.0 * delta))
 	var local := global_basis.inverse() * velocity
 	_lean = _lean.lerp(Vector2(clampf(local.x * 0.02, -0.12, 0.12), clampf((_speed - was) / delta * 0.012, -0.16, 0.16)), 1.0 - exp(-6.0 * delta))
 	phase = fposmod(phase + travel.length() / stride(_speed), 1.0)
@@ -200,7 +230,7 @@ func _idle_step(i: int, delta: float) -> void:
 func _build(delta: float) -> void:
 	var t := _time
 	var to_model := skeleton.global_transform.affine_inverse()
-	var ground_state := (1.0 - _air) * (1.0 - _swim)
+	var ground_state := (1.0 - _air) * (1.0 - _swim) * (1.0 - _slide)
 	var gait := clampf(_speed / 1.6, 0.0, 1.0) * ground_state
 	var run := clampf((_speed - 2.2) / 2.6, 0.0, 1.0) * gait
 	var sprint := clampf((_speed - 4.4) / 2.2, 0.0, 1.0) * gait
@@ -225,7 +255,17 @@ func _build(delta: float) -> void:
 		hips_at.y = lerpf(hips_at.y, 0.46, tuck)
 	elif player and player.state == Player.State.VAULT:
 		vault = sin(clampf(state_t / 0.5, 0.0, 1.0) * PI)
-	hips = Basis(Vector3.RIGHT, roll + 1.05 * _swim + 0.35 * vault) * hips
+	var drop := _dead * _dead # topples slowly, then all at once
+	var topple := 0.0
+	if drop > 0.0:
+		var axis := global_basis.z * -_fall
+		_slope = atan2(_ground(global_position + axis * 0.8).y - _ground(global_position - axis * 0.4).y, 1.2)
+		topple = (1.50 - _slope) * drop * _fall
+		hips_at.y = lerpf(hips_at.y, 0.15, drop)
+		hips_at.z += 0.35 * _fall * drop
+	var tilt := -0.85 * _slide + 0.72 * _glide * (1.0 - 0.75 * _aim) + 0.30 * _plunge - 1.05 * _knock
+	hips_at.y = lerpf(hips_at.y, 0.40, _slide)
+	hips = Basis(Vector3.BACK, player.bank * _glide if player else 0.0) * Basis(Vector3.RIGHT, roll + topple + tilt + 1.05 * _swim + 0.35 * vault) * hips
 	hips_at.y += _swim * 0.10
 
 	# Never stretch a planted leg: the pelvis gives way instead.
@@ -235,7 +275,7 @@ func _build(delta: float) -> void:
 		var pose := _foot_pose(i, d, gait, run, sprint)
 		pitches.append(pose[1])
 		ankles.append(to_model * (pose[0] as Vector3) + _yawed(i, pose[1]) * (_rest["foot." + SIDES[i]].origin - _rest["toe." + SIDES[i]].origin))
-	if ground_state > 0.5 and tuck == 0.0 and vault == 0.0:
+	if ground_state > 0.5 and tuck == 0.0 and vault == 0.0 and drop == 0.0 and _slide < 0.1:
 		for i in 2:
 			var socket: Vector3 = hips * (_rest["thigh." + SIDES[i]].origin - _rest.hips.origin)
 			var flat := Vector2(ankles[i].x - hips_at.x - socket.x, ankles[i].z - hips_at.z - socket.z).length()
@@ -250,19 +290,21 @@ func _build(delta: float) -> void:
 		pitch = InputHub.pitch if player.controlled else player.command.pitch
 		look = clampf(wrapf(player.command.yaw - player.facing, -PI, PI), -1.0, 1.0)
 	var upright := Basis.from_euler(Vector3(0.03 * gait + 0.10 * run + 0.10 * sprint + 0.22 * _crouch + _land * 0.25 + _lean.y * 0.7, -swing * 0.05 * gait, -side * 0.015 * gait))
-	var spine := Basis(Vector3.RIGHT, roll + 0.75 * _swim + 0.5 * tuck + 0.4 * vault) * upright
+	var spine := Basis(Vector3.BACK, player.bank * 0.8 * _glide if player else 0.0) * Basis(Vector3.RIGHT, roll + topple - 0.38 * _slide * (1.0 - _aim) + 0.50 * _glide * (1.0 - 0.8 * _aim) + 0.45 * _plunge - 0.80 * _knock - 0.16 * _flinch * (1.0 - drop) + 0.75 * _swim + 0.5 * tuck + 0.4 * vault) * upright
 	_follow("spine", "hips", spine)
-	var chest := spine * Basis.from_euler(Vector3(0.03 + 0.05 * run + breath * 0.012 + 0.45 * tuck - clampf(pitch, -0.7, 0.7) * 0.6 * _aim, -swing * lerpf(0.08, 0.22, run) * gait - 0.30 * _aim, 0))
+	var chest := spine * Basis.from_euler(Vector3(0.03 + 0.05 * run + breath * 0.012 + 0.45 * tuck - clampf(pitch, -0.7, 0.7) * 0.6 * _aim, -swing * lerpf(0.08, 0.22, run) * gait - 0.95 * _aim + _swing_turn(), 0))
 	_follow("chest", "spine", chest)
 	# The head holds its gaze and arrives a moment after the chest.
-	var gaze := Basis.from_euler(Vector3(0.05 * run - clampf(pitch, -0.7, 0.7) * 0.65 + 0.35 * tuck + 0.15 * _swim, look * 0.75, 0))
-	var goal := (Basis(Vector3.RIGHT, roll) * gaze).get_rotation_quaternion()
+	var gaze := Basis.from_euler(Vector3(0.05 * run - clampf(pitch, -0.7, 0.7) * 0.65 + 0.35 * tuck + 0.15 * _swim, look * 0.75 * (1.0 - _aim) + _twist() * _aim, 0))
+	var goal := (Basis(Vector3.RIGHT, roll + topple) * gaze).get_rotation_quaternion()
 	_head_turn = _head_turn.slerp(goal, 1.0 - exp(-(11.0 if tuck == 0.0 else 60.0) * delta)).normalized()
 	_head_bob = lerpf(_head_bob, bob, 1.0 - exp(-13.0 * delta))
 	var head := Basis(_head_turn) * Basis(Vector3.RIGHT, (bob - _head_bob) * 1.6)
 	_follow("neck", "chest", Basis(chest.get_rotation_quaternion().slerp(head.get_rotation_quaternion(), 0.5)))
 	_follow("head", "neck", head)
 
+	if gear:
+		gear.pose(self, chest, pitch, run, drop)
 	for i in 2:
 		_pose_leg(i, ankles[i], pitches[i], hips, tuck, vault)
 		_pose_arm(i, chest, swing * (1.0 if i == 0 else -1.0), gait, run, sprint, breath, tuck, vault, pitch)
@@ -300,12 +342,18 @@ func _pose_leg(i: int, ankle: Vector3, pitch: float, hips: Basis, tuck: float, v
 	var hip: Vector3 = _now.hips.origin + hips * (_rest["thigh." + s].origin - _rest.hips.origin)
 	var foot := _yawed(i, pitch)
 	var down: float = -_leg
-	var free := maxf(_air, _swim)
+	var free := maxf(maxf(maxf(_air, _swim), _slide), smoothstep(0.0, 0.7, _dead))
 	if free > 0.01:
 		var kick := sin(_time * 7.0 + i * PI)
 		var loose: Vector3 = Vector3(0, -0.70, 0.22 if i == 0 else -0.16).lerp(Vector3(0, down * 0.94 + absf(kick) * 0.03, kick * 0.16), _swim)
+		# Slide: lead leg out, the other folded under. Glide: legs trail together.
+		loose = loose.lerp(Vector3(0.0, -0.56, 0.62) if i == 0 else Vector3(-0.10, -0.52, -0.10), _slide)
+		loose = loose.lerp(Vector3(0.05 if i == 0 else -0.05, down * (0.97 if i == 0 else 0.90), -0.12 - 0.16 * i + 0.04 * sin(_time * 2.2 + i)), _glide)
+		loose = loose.lerp(Vector3(0.06 if i == 0 else -0.06, -0.48, 0.10 - 0.55 * i), _plunge)
+		loose = loose.lerp(Vector3(0.16 if i == 0 else -0.16, -0.66, 0.34 - 0.2 * i), _knock)
+		loose = loose.lerp(Vector3(0.10 if i == 0 else -0.16, down * (0.96 if i == 0 else 0.88), 0.03 + 0.10 * i), _dead)
 		ankle = ankle.lerp(hip + hips * loose, free)
-		foot = Basis(foot.get_rotation_quaternion().slerp((hips * Basis(Vector3.RIGHT, 0.45 + 0.6 * _swim)).get_rotation_quaternion(), free))
+		foot = Basis(foot.get_rotation_quaternion().slerp((hips * Basis(Vector3.RIGHT, 0.45 + 0.6 * _swim + 0.6 * _glide - 0.5 * _slide)).get_rotation_quaternion(), free))
 	if tuck > 0.0 or vault > 0.0:
 		var k := maxf(tuck, vault)
 		var curled := Vector3(0, -0.36, 0.20) if tuck > 0.0 else Vector3(0, -0.42 - 0.2 * i, 0.30 - 0.45 * i)
@@ -337,10 +385,24 @@ func _pose_arm(i: int, chest: Basis, swing: float, gait: float, run: float, spri
 	var pole := -(chest * Vector3(-out * 0.35, 0.25, 1.0))
 	var hold := Vector3.INF
 	var weight := 0.0
-	if _aim > 0.01: # ready position; weapons refine these targets
-		hold = shoulder + Basis(Vector3.RIGHT, -pitch) * Vector3(-out * (0.10 if i == 1 else 0.24), -0.02, 0.36 if i == 1 else 0.50)
-		weight = _aim
-		pole = pole.lerp(Vector3(out * 0.5, -1.0, 0), _aim)
+	if gear:
+		var grip := gear.hand(self, i, chest, shoulder)
+		if grip.w > 0.0:
+			hold = Vector3(grip.x, grip.y, grip.z)
+			weight = grip.w
+			pole = pole.lerp(gear.elbow(i, out, _aim, chest), weight)
+	if _slide > 0.01 and weight < 0.5 and i == 1: # a hand down for balance
+		hold = shoulder + Vector3(-0.30, -0.42, -0.22)
+		weight = _slide
+	if _glide > 0.01 and _aim < 0.5: # hanging from the wing
+		hold = shoulder + chest * Vector3(-out * 0.06, 0.50, 0.12)
+		weight = maxf(weight * (1.0 - _glide), _glide)
+	if _knock > 0.01:
+		hold = shoulder + chest * Vector3(out * 0.34, 0.16, 0.30)
+		weight = _knock
+	if _dead > 0.0:
+		hold = shoulder + chest * Vector3(out * 0.40, -0.30 + 0.25 * i, 0.04 * _fall)
+		weight = _dead
 	if _swim > 0.01:
 		var c := _time * 3.4
 		hold = shoulder + chest * Vector3(out * (0.22 + 0.24 * sin(c)), 0.22 + 0.1 * cos(c), 0.10 + 0.0 * c)
@@ -358,6 +420,31 @@ func _pose_arm(i: int, chest: Basis, swing: float, gait: float, run: float, spri
 	var curl := Basis(wrist * across, lerpf(0.75, 1.25, run))
 	_follow("fingers." + s, "hand." + s, curl * wrist)
 	_follow("thumb." + s, "hand." + s, wrist)
+
+
+func _on_hurt(_amount: float, _part: String, from: Vector3, _by: Player) -> void:
+	_flinch = 1.0
+	if not player.vitals.alive and from != Vector3.INF:
+		_fall = 1.0 if (from - player.global_position).dot(Basis(Vector3.UP, player.facing) * Vector3.FORWARD) < 0.0 else -1.0
+
+
+## How far the aim is turned from the body.
+func _twist() -> float:
+	return clampf(wrapf(player.command.yaw - player.facing, -PI, PI), -1.2, 1.2) if player else 0.0
+
+
+## Shoulders wind up and follow through with the spear.
+func _swing_turn() -> float:
+	if player == null or player.arms.action != "swing":
+		return 0.0
+	var t := player.arms.progress()
+	var sweep := smoothstep(0.18, 0.62, t)
+	match player.arms.step:
+		0:
+			return lerpf(-0.85, 0.75, sweep) * _melee
+		1:
+			return lerpf(0.75, -0.75, sweep) * _melee
+	return lerpf(-0.55, 0.45, sweep) * _melee
 
 
 ## Coat tails: three hanging chains with their own momentum.
@@ -390,6 +477,8 @@ func _pose_coat(delta: float, hips: Basis) -> void:
 				var gap := local - near
 				if gap.length() < 0.155:
 					local = near + gap.normalized() * 0.155
+			if _dead > 0.2:
+				local.y = maxf(local.y, 0.04 + 0.0 * _slope)
 			local = from + (local - from).normalized() * along.length()
 			var pushed := to_world * local
 			_cloth[k][1] = v + (pushed - p) / h * 0.35

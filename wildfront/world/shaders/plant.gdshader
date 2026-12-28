@@ -30,6 +30,8 @@ void fragment() {
 	if (max(raw.r, raw.g) < 0.006) { discard; } // black marks empty texture
 	vec3 c = raw * tint * mix(vec3(0.85, 0.95, 0.8), vec3(1.15, 1.08, 0.9), vary);
 	ALBEDO = c * mix(0.38, 1.0, up) * mix(1.0, 0.82, wet);
+	ALBEDO = mix(ALBEDO, c * vec3(1.9, 0.42, 0.30) * mix(0.45, 1.0, up), snow * 0.85); // winter red
+	ALBEDO = mix(ALBEDO, vec3(0.80, 0.85, 0.92), snow * smoothstep(0.62, 0.85, vary * 0.35 + up * 0.62 + (raw.g - 0.2) * 0.5));
 	AO = mix(0.5, 1.0, up);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
 	ROUGHNESS = mix(0.7, 0.42, wet);

@@ -21,6 +21,10 @@ func _ready() -> void:
 	scroll.add_child(list)
 	list.add_child(UiTheme.label("Settings", 40))
 
+	list.add_child(UiTheme.label("GAME", 18, UiTheme.ACCENT))
+	_choice(list, "Difficulty", "difficulty", ["Easy", "Normal", "Hard"], [0, 1, 2])
+	_slider(list, "Volume", "volume", 0.0, 1.0)
+	_slider(list, "Screen shake", "screen_shake", 0.0, 1.0)
 	list.add_child(UiTheme.label("GRAPHICS", 18, UiTheme.ACCENT))
 	var names: Array[String] = ["Auto (%s)" % Graphics.NAMES[Graphics.recommended()]]
 	names.append_array(Graphics.NAMES)

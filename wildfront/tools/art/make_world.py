@@ -3,25 +3,9 @@ Everything is seeded; the game only loads the results.   make_world.py OUT_DIR""
 import sys, json, numpy as np
 from scipy import ndimage as nd
 from PIL import Image
-out = sys.argv[1]; N = 1025; SIZE = 1024.0; rng = np.random.default_rng(77)
-ax = np.linspace(-SIZE / 2, SIZE / 2, N); X, Z = np.meshgrid(ax, ax)
-def sm(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
-def noise(period, seed, warp=None):
-    r = np.random.default_rng(seed); n = int(SIZE / period) + 6; g = r.uniform(-1, 1, (n, n))
-    u, v = (X + SIZE / 2) / period + 2, (Z + SIZE / 2) / period + 2
-    if warp is not None: u, v = u + warp[0] / period, v + warp[1] / period
-    return nd.map_coordinates(g, [v, u], order=3, mode="reflect")
-def fbm(p, s, o=5, w=None): return sum(noise(p / 2 ** i, s + i, w) * 0.5 ** i for i in range(o))
-def ridged(p, s, o=5, w=None): return sum((1 - np.abs(noise(p / 2 ** i, s + i, w)) * 1.6) * 0.5 ** i for i in range(o))
+out = sys.argv[1]; rng = np.random.default_rng(77)
+from land import *
 warp = (fbm(170, 1, 3) * 34, fbm(170, 9, 3) * 34)
-
-def curve(points, step=2.0):
-    p = np.array(points, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-    from scipy.interpolate import PchipInterpolator
-    t = np.arange(0, d[-1], step); return np.c_[PchipInterpolator(d, p[:, 0])(t), PchipInterpolator(d, p[:, 1])(t)]
-def distance(line):
-    m = np.ones((N, N), bool); q = np.round((line + SIZE / 2)).astype(int); q = q[((q >= 0) & (q < N)).all(1)]; m[q[:, 1], q[:, 0]] = False
-    return nd.gaussian_filter(nd.distance_transform_edt(m), 1.5)
 
 FALL = np.array([30.0, -300.0]); LAKE = np.array([110.0, 205.0]); SPAWN = np.array([-64.0, -66.0])
 POI = {"city": (-215, 120, 92, 9.0), "outpost": (238, -92, 44, 24.0), "lab": (-262, -216, 50, 31.0), "temple": (28, 392, 34, 16.0), "camp": (120, 20, 22, 7.0)}
@@ -40,11 +24,6 @@ st = 11.0; q = bulk / st; bulk = (np.floor(q) + sm(0.62, 0.98, q - np.floor(q)))
 edge = FALL[1] + fbm(110, 60, 4) * 24 * sm(18, 90, np.abs(X - FALL[0])) - sm(60, 260, np.abs(X - FALL[0])) * 26
 plate = sm(5, -5, Z - edge) * sm(300, 200, np.abs(X - FALL[0])); h = np.maximum(h, plate * (47 + fbm(120, 66, 4) * 5) + (1 - plate) * -50)
 
-def erode(h, n):  # thermal slumping plus light flow carving
-    for _ in range(n):
-        for a, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
-            d = h - np.roll(h, s, a); m = np.clip(d - 1.15, 0, None) * 0.18; h = h - m + np.roll(m, -s, a)
-    return h
 keep = h.copy(); h = erode(h, 45); steep = np.maximum(mesa, plate) ; h = h * (1 - 0.75 * np.clip(steep, 0, 1)) + keep * 0.75 * np.clip(steep, 0, 1)
 
 dr = np.minimum(distance(river), distance(outflow)); wide = 8 + 3 * noise(60, 70)

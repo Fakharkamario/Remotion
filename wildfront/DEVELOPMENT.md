@@ -30,7 +30,7 @@ brief. Moving to Unreal later means rewriting gameplay code and scenes; textures
 | `ui/` | Theme, touch overlay, settings |
 | `tests/` | Headless checks and screenshot tool |
 
-The motor reads only a `PlayerCommand` (11 bytes on the wire). Phase 3 sends the same commands to
+The motor reads only a `PlayerCommand` (13 bytes on the wire). Phase 3 sends the same commands to
 the host and replays them for prediction.
 
 ## Build and test
@@ -38,6 +38,7 @@ the host and replays them for prediction.
     godot --headless --import
     godot --headless --fixed-fps 60 res://tests/run.tscn     # exits 1 on failure; "-- basics|movement|camera|touch" runs a part
     godot --headless res://tests/gait.tscn -- x 3.6          # foot slide, knees, hip travel at a speed
+    godot --headless --fixed-fps 60 res://tests/hunt.tscn -- moves | weapons | bot HUNT [seconds]
     tools/build_apk.sh                                       # -> build/wildfront.apk
 
 Install with `adb install build/wildfront.apk`, or open the file on the phone.
@@ -59,6 +60,13 @@ needs no depth read, which is slow on phone GPUs.
 
 Found and fixed late: the fir and pine scans were 12 m and 6 m off centre, so their colliders stood
 away from the visible trunks. `centre_tree.py` corrects this and the checks now read the models.
+
+## Combat
+
+`combat/combat.gd` is the only judge of hits. Weapons are driven by commands and seeds, so a host can
+own them. Machines (`machines/machine.gd`) are rigid parts on a jointed skeleton with planted feet;
+arrows are traced against the parts. The bot in `tests/hunt.gd` plays whole hunts through encoded
+commands. It is a crude player: it shows hunts can be finished, not that they are well balanced.
 
 ## Phase 1: verified and not verified
 

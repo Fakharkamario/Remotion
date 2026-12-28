@@ -100,9 +100,10 @@ func _protocol() -> void:
 	c.move = Vector2(-0.5, 0.8)
 	c.yaw = 4.2
 	c.pitch = -0.7
-	c.buttons = 21
+	c.buttons = 21 | PlayerCommand.BOMB
+	c.slot = 3
 	var d := PlayerCommand.decode(c.encode())
-	check(d.tick == c.tick and d.buttons == 21 and d.move.distance_to(c.move) < 0.01 and absf(d.yaw - 4.2) < 0.001 and absf(d.pitch + 0.7) < 0.001, "round trip through 11 bytes")
+	check(d.tick == c.tick and d.buttons == c.buttons and d.slot == 3 and d.move.distance_to(c.move) < 0.01 and absf(d.yaw - 4.2) < 0.001 and absf(d.pitch + 0.7) < 0.001, "round trip through %d bytes" % PlayerCommand.SIZE + "")
 	check(PlayerCommand.decode(PackedByteArray([1, 2])) == null, "malformed packets are rejected")
 
 
@@ -148,7 +149,7 @@ func _movement() -> void:
 	for i in 50:
 		await _drive(1, Vector2.ZERO)
 		peak = maxf(peak, p.position.y)
-	check(peak - y > 0.75 and peak - y < 1.15, "jump apex %.2f m" % (peak - y))
+	check(peak - y > 1.05 and peak - y < 1.40, "jump apex %.2f m" % (peak - y))
 	check(p.state == Player.State.GROUND, "lands again")
 	start = p.position
 	await _drive(1, Vector2(0, 1), PlayerCommand.DODGE)
@@ -269,7 +270,7 @@ func _obstacle_course() -> Vector3:
 func _placement() -> void:
 	print("Planting")
 	var f := main.world.field
-	var data := FileAccess.get_file_as_bytes(TerrainField.DIR + "instances.bin").to_float32_array()
+	var data := FileAccess.get_file_as_bytes(TerrainField.MAPS.valley.dir + "instances.bin").to_float32_array()
 	var trees := PackedVector2Array()
 	var grid := {}
 	var models := 0
@@ -334,7 +335,7 @@ func _camera() -> void:
 	var f := main.world.field
 	var trail: Array = f.info.trails[1]
 	var trees := PackedVector2Array()
-	var data := FileAccess.get_file_as_bytes(TerrainField.DIR + "instances.bin").to_float32_array()
+	var data := FileAccess.get_file_as_bytes(TerrainField.MAPS.valley.dir + "instances.bin").to_float32_array()
 	var offset := 0
 	for kind in f.info.counts:
 		if Vegetation.TREES.has(kind):

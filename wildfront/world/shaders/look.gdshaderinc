@@ -1,6 +1,7 @@
 // Shared by every outdoor material: plain-colour stage, wetness and mist.
 global uniform float plain;     // 1 = flat colours (used to compare build stages)
 global uniform float wet;       // 0 dry .. 1 soaked
+global uniform float snow;      // 1 on the snow map
 global uniform vec4 mist;       // density, reference height, drift time, glow
 global uniform vec4 mist_color : source_color;
 global uniform vec4 mist_glow : source_color;
@@ -30,4 +31,10 @@ vec4 mist_at(vec3 world, vec3 eye) {
 	float bank = mist_noise(mid * 0.055 + drift) * 0.6 + mist_noise(world.xz * 0.13 + vec2(world.y * 0.10) + drift * 1.9) * 0.4;
 	float amount = 1.0 - exp(-path * mist.x * (0.30 + 1.25 * min(low, 2.5) * mix(0.35, 1.65, bank)));
 	return vec4(mist_tint(ray), min(amount, 0.985));
+}
+
+// How much snow lies on a surface: `up` is its world normal's height.
+float snow_on(vec3 world, float up, float bias) {
+	float n = mist_noise(world.xz * 1.7 + world.y * 1.3) * 0.6 + mist_noise(world.xz * 6.1 - world.y * 4.0) * 0.4;
+	return snow * smoothstep(0.34, 0.62, up + bias + (n - 0.5) * 0.75);
 }

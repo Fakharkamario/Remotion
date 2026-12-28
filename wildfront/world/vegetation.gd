@@ -8,7 +8,7 @@ const STRIDE := 7 # x y z yaw scale tilt_x tilt_z
 const TREES := {
 	"broadleaf": [Color(1.0, 1.08, 0.72), 1.9, 0.72], "fir": [Color(0.86, 1.0, 0.86), 1.5, 0.27],
 	"pine": [Color(0.86, 1.0, 0.78), 1.5, 0.19], "island": [Color(0.98, 1.05, 0.72), 1.4, 0.42],
-	"olive": [Color(0.95, 1.05, 0.72), 1.35, 0.14], "thicket": [Color(1.05, 1.0, 0.8), 1.35, 0.38],
+	"spruce": [Color(0.62, 0.86, 0.78), 1.25, 0.17], "olive": [Color(0.95, 1.05, 0.72), 1.35, 0.14], "thicket": [Color(1.05, 1.0, 0.8), 1.35, 0.38],
 }
 
 var field: TerrainField
@@ -23,14 +23,14 @@ var _shafts := ShaderMaterial.new()
 
 func build(terrain: Terrain) -> void:
 	field = terrain.field
-	var data := FileAccess.get_file_as_bytes(TerrainField.DIR + "instances.bin").to_float32_array()
+	var data := FileAccess.get_file_as_bytes(field.dir + "instances.bin").to_float32_array()
 	var offset := 0
 	for kind in field.info.counts:
 		var count := int(field.info.counts[kind])
 		var cells := _group(data, offset, count, 32.0 if kind in ["fern", "flowers", "shrub", "nettle", "branches"] else CELL)
 		offset += count * STRIDE
 		match kind:
-			"broadleaf", "fir", "olive", "thicket", "pine", "island":
+			"broadleaf", "fir", "spruce", "olive", "thicket", "pine", "island":
 				_trees(kind, cells)
 			"fern":
 				_undergrowth("plants/fern", ["P1_LOD1", "P2_LOD1"], cells, Color(0.72, 0.95, 0.42), 0.4)
@@ -49,7 +49,8 @@ func build(terrain: Terrain) -> void:
 			"cliffs":
 				_solid("rocks/cliff", [""], cells, 0.5, 220.0)
 	_build_grass(terrain)
-	_build_shafts(data)
+	if not field.snowy:
+		_build_shafts(data)
 
 
 func _group(data: PackedFloat32Array, offset: int, count: int, size: float) -> Dictionary:
@@ -67,9 +68,12 @@ func _group(data: PackedFloat32Array, offset: int, count: int, size: float) -> D
 
 func _trees(kind: String, cells: Dictionary) -> void:
 	var spec: Array = TREES[kind]
-	var bark := Scans.scan("trees/%s_bark" % kind, 0.0, Color(0.9, 0.86, 0.8))
+	var bark := Scans.scan("trees/%s_bark" % ("fir" if kind == "spruce" else kind), 0.0, Color(0.9, 0.86, 0.8))
 	var cards := Scans.leaves("trees/%s_cards" % kind, spec[0], spec[1])
 	var far := Scans.leaves("trees/%s_far" % kind, spec[0], spec[1])
+	if kind == "spruce": # its picture was taken with the snow on
+		far = Scans.leaves("trees/spruce_far", Color(0.94, 0.98, 1.02), 1.25)
+		far.set_shader_parameter("snowed", true)
 	var shape := CylinderShape3D.new()
 	shape.radius = spec[2]
 	shape.height = 5.0 # model units, like the radius; each tree scales it

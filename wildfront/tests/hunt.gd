@@ -1,0 +1,329 @@
+extends Node
+## Combat checks and a bot that plays whole hunts through the same commands a
+## person sends.   godot --headless --fixed-fps 60 res://tests/hunt.tscn -- moves | weapons | bot HUNT [seconds]
+
+var main: Main
+var p: Player
+var failures := 0
+var checks := 0
+var _tick := 0
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	Settings.path = "user://test_hunt_%d.json" % OS.get_process_id()
+	Settings.reload()
+	main = Main.new()
+	main.hunts = Hunts.new("user://test_record_%d.json" % OS.get_process_id())
+	add_child(main)
+	match args[0]:
+		"moves":
+			await _moves()
+		"weapons":
+			await _weapons()
+		"bot":
+			await _bot(args[1], float(args[2]) if args.size() > 2 else 240.0)
+	for f in [Settings.path, main.hunts._path]:
+		for suffix in ["", ".bak"]:
+			DirAccess.remove_absolute(f + suffix)
+	print("%d checks, %d failed" % [checks, failures])
+	get_tree().quit(1 if failures else 0)
+
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	failures += 0 if ok else 1
+	print(("  ok   " if ok else "  FAIL ") + what)
+
+
+func step(move := Vector2.ZERO, buttons := 0, yaw := 0.0, pitch := 0.0, slot := 0) -> void:
+	await get_tree().physics_frame
+	var c := PlayerCommand.new()
+	_tick += 1
+	c.tick = _tick
+	c.move = move
+	c.buttons = buttons
+	c.yaw = wrapf(yaw, -PI, PI)
+	c.pitch = pitch
+	c.slot = slot
+	p.simulate(PlayerCommand.decode(c.encode()), 1.0 / 60.0) # exactly what a LAN peer would receive
+
+
+func steps(n: int, move := Vector2.ZERO, buttons := 0, yaw := 0.0, pitch := 0.0) -> void:
+	for i in n:
+		await step(move, buttons, yaw, pitch)
+
+
+func _arena(map: String, place: String) -> void:
+	main.open_world(map)
+	main.play()
+	p = main.player
+	p.controlled = false
+	p.position = main.world.field.places[place].at + Vector3.UP * 0.2
+	p.velocity = Vector3.ZERO
+	await steps(30)
+
+
+func _machine(kind: String, ahead: float) -> Machine:
+	var m := Machine.new()
+	main.combat.add_child(m)
+	m.setup(kind, main.combat, main.world.field, p.position + Vector3(0, 0, -ahead), 3)
+	m.rotation.y = PI
+	return m
+
+
+func _moves() -> void:
+	print("Movement of the hunt")
+	await _arena("summit", "clearing")
+	await steps(50, Vector2(0, 1), PlayerCommand.SPRINT)
+	await step(Vector2(0, 1), PlayerCommand.SPRINT | PlayerCommand.CROUCH)
+	check(p.state == Player.State.SLIDE, "crouching at a sprint slides")
+	var from := p.position
+	var fastest := 0.0
+	var ticks := 0
+	while p.state == Player.State.SLIDE and ticks < 120:
+		await step(Vector2(0, 1), PlayerCommand.AIM)
+		fastest = maxf(fastest, Vector2(p.velocity.x, p.velocity.z).length())
+		ticks += 1
+	check(fastest > 8.5 and p.position.distance_to(from) > 4.0 and ticks < 110, "a slide covers %.1f m at up to %.1f m/s" % [p.position.distance_to(from), fastest])
+	check(absf(p._shape.height - Player.STAND_HEIGHT) < 0.01, "and ends standing")
+	# Flat ground: jump, open the wing, burst, glide.
+	await steps(200)
+	var ground := p.position.y
+	from = p.position
+	await step(Vector2(0, 1), PlayerCommand.JUMP)
+	await steps(14, Vector2(0, 1))
+	await step(Vector2(0, 1), PlayerCommand.JUMP)
+	check(p.state == Player.State.GLIDE and p.wing < 0.1, "a second press in the air opens the wing and spends its burst")
+	var peak := 0.0
+	ticks = 0
+	while p.state == Player.State.GLIDE and ticks < 900:
+		await step(Vector2(0, 1))
+		peak = maxf(peak, p.position.y - ground)
+		ticks += 1
+	check(peak > 3.0 and peak < 6.5, "the burst lifts %.1f m from flat ground" % peak)
+	check(p.position.distance_to(from) > 18.0, "and carries %.0f m in %.1f s" % [p.position.distance_to(from), ticks / 60.0])
+	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	await steps(14)
+	await step(Vector2.ZERO, PlayerCommand.JUMP)
+	check(p.wing < 0.95, "the burst is not free: %.2f charge right after landing" % p.wing)
+	# From the summit.
+	p.position = main.world.spawn_point()
+	p.velocity = Vector3.ZERO
+	p.state = Player.State.AIR
+	await steps(200)
+	var yaw := main.spawn_yaw()
+	var left := false
+	from = p.position
+	for i in 260: # run until the ground falls away
+		await step(Vector2(0, 1), PlayerCommand.SPRINT, yaw)
+		if p.state == Player.State.AIR and p.position.y - p._floor_below() > 6.0:
+			left = true
+			break
+	check(left, "the summit's edge can be run off")
+	await step(Vector2(0, 1), 0, yaw)
+	await step(Vector2(0, 1), PlayerCommand.JUMP, yaw)
+	ticks = 0
+	while p.state == Player.State.GLIDE and ticks < 3600:
+		await step(Vector2(0, 1), 0, yaw)
+		ticks += 1
+	var way := Vector2(p.position.x - from.x, p.position.z - from.z).length()
+	check(way > 180.0, "gliding from the summit carries %.0f m, %.0f m down, in %.0f s" % [way, from.y - p.position.y, ticks / 60.0])
+	# Plunge.
+	await steps(30)
+	p.position.y += 12.0
+	p.state = Player.State.AIR
+	await steps(10)
+	var m := _machine("stalker", 1.5)
+	await step(Vector2.ZERO, PlayerCommand.MELEE)
+	check(p.state == Player.State.PLUNGE, "striking from height plunges")
+	ticks = 0
+	while p.state == Player.State.PLUNGE and ticks < 200:
+		await step()
+		ticks += 1
+	check(m.health_share() < 0.9, "the plunge hurts what it lands beside (%.0f%% left)" % (m.health_share() * 100.0))
+	m.queue_free()
+	p.knock(Vector3(0, 3, 9))
+	check(p.state == Player.State.KNOCK and p.untouchable(), "a heavy blow throws the hunter, who cannot be hit again mid-fall")
+	await steps(120)
+	check(p.state == Player.State.GROUND, "and they get back up")
+
+
+## Draws fully at a point, then looses.
+func _shoot(at: Vector3) -> void:
+	for i in 50:
+		var to := at - p.eye()
+		await step(Vector2.ZERO, PlayerCommand.AIM | PlayerCommand.FIRE, atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length()))
+	var to := at - p.eye()
+	await step(Vector2.ZERO, PlayerCommand.AIM, atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length()))
+	for i in 40:
+		await step(Vector2.ZERO, PlayerCommand.AIM, atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length()))
+
+
+func _still(m: Machine) -> void:
+	m._enter(Machine.State.STUN)
+	m._hold = 9999.0
+	m.rig.fallen = 0.0
+	m.set_physics_process(false)
+
+
+func _weapons() -> void:
+	print("Bow")
+	await _arena("summit", "clearing")
+	var m := _machine("ravager", 20.0)
+	_still(m)
+	var had: int = p.arms.quiver.hunter
+	var seen := []
+	p.arms.struck.connect(func(at: Vector3, amount: float, critical: bool, killed: bool) -> void: seen.append([at, amount, critical, killed]))
+	await _shoot(m.rig.point("head"))
+	check(p.arms.quiver.hunter == had - 1, "an arrow leaves the quiver")
+	check(seen.size() == 1, "and hits what the reticle was on, 20 m away")
+	var far := _machine("stalker", 62.0)
+	_still(far)
+	seen.clear()
+	await _shoot(far.centre())
+	await steps(40)
+	check(seen.size() == 1, "gravity is allowed for at 62 m")
+	far.queue_free()
+	seen.clear()
+	for i in 4:
+		await step(Vector2.ZERO, PlayerCommand.FIRE)
+	await steps(30)
+	check(seen.is_empty() and p.arms.quiver.hunter == had - 2, "a barely drawn string looses nothing")
+	print("Machines come apart")
+	var tank: Vector3 = m.rig.point("tank_L")
+	var before := m.health_share()
+	m.strike({"part": "tank_L", "at": tank, "distance": 5.0, "factor": 0.35, "node": m.rig.parts.chest}, 12.0, 200.0, "", 0.0, p, Vector3.FORWARD)
+	check(not m.armor.has("tank_L") and m.status.burn > 0.0 and before - m.health_share() > 0.08, "a canister bursts, burns and costs it %.0f%%" % ((before - m.health_share()) * 100.0))
+	var probe := m.rig.point("core") + Vector3.DOWN * 3.0
+	var shielded := m.trace(probe, m.rig.point("core"))
+	m.strike({"part": "guard_belly", "at": tank, "distance": 5.0, "factor": 0.35, "node": m.rig.parts.chest}, 12.0, 999.0, "", 0.0, p, Vector3.FORWARD)
+	var bare := m.trace(probe, m.rig.point("core"))
+	check(shielded.part == "guard_belly" and bare.part == "core" and bare.factor > 3.0, "the belly guard covers the core until it is torn off")
+	check(main.combat.effects._flying.size() >= 1, "torn plates fly off as debris")
+	print("Elements")
+	for e in ["frost", "burn", "shock"]:
+		var s := _machine("stalker", 9.0)
+		s.set_physics_process(false)
+		for i in 4:
+			s.strike({"part": "chest", "at": s.centre(), "distance": 9.0, "factor": 1.0, "node": s.rig.parts.chest}, 1.0, 0.0, e, 34.0, p, Vector3.FORWARD)
+		check(s.status[e] > 0.0, "%s takes hold after repeated hits" % e)
+		if e == "shock":
+			check(s.stunned(), "and shock stuns")
+		s.queue_free()
+	print("Spear")
+	await steps(5)
+	m.queue_free()
+	await steps(3)
+	var s := _machine("stalker", 2.0)
+	_still(s)
+	s.vitals.health = 2000.0
+	s.full = 2000.0
+	seen.clear()
+	for i in 130:
+		await step(Vector2.ZERO, PlayerCommand.MELEE if i % 12 < 2 else 0)
+	check(seen.size() >= 3, "pressing on chains %d blows" % seen.size())
+	check(seen.any(func(x: Array) -> bool: return x[2]), "a stunned machine takes a finishing blow (%.0f)" % (seen[0][1] if seen else 0.0))
+	s.queue_free()
+	print("Care")
+	await steps(70)
+	p.vitals.damage(60.0)
+	await steps(110, Vector2.ZERO, PlayerCommand.HEAL)
+	check(p.vitals.health > 90.0 and p.arms.medkits == 2, "a medkit heals to %.0f" % p.vitals.health)
+	await step(Vector2.ZERO, 0, 0.0, 0.0, 2)
+	check(p.arms.kind == "frost", "the wheel's choice travels in the command")
+	p.state = Player.State.DODGE
+	p._state_time = 0.2
+	check(not main.combat.hurt(p, 30.0, p.position + Vector3.FORWARD), "a roll passes through a blow")
+	print("Hunters fall and records last")
+	p.state = Player.State.GROUND
+	p.vitals.damage(500.0)
+	check(not p.vitals.alive, "health runs out")
+	main.hunts.record.xp = 1234
+	main.hunts.record.best["first"] = 61.5
+	main.hunts.save()
+	var again := Hunts.new(main.hunts._path)
+	check(again.record.xp == 1234 and again.record.best.first == 61.5, "the hunter's record survives a restart")
+	again.free()
+	check(Hunts.level_of(0)[0] == 1 and Hunts.level_of(400)[0] == 2 and Hunts.level_of(1000)[0] == 3, "levels grow with experience")
+
+
+## Plays like a careful person: keeps its distance, draws fully, rolls out of
+## wind-ups, heals when low, spears what is stunned.
+func _bot(id: String, limit: float) -> void:
+	print("Bot hunts: ", id)
+	var ended := []
+	main.hunts.finished.connect(func(won: bool, reward: Dictionary) -> void: ended.append([won, reward]))
+	main.open_world(Hunts.LIST[id].map)
+	main.play()
+	p = main.player
+	p.controlled = false
+	main._place(main._approach(id), true)
+	seed(5)
+	main.hunts.start(id, main.combat, main.world.field, 11)
+	var falls := 0
+	var moves := {}
+	var taken := [0.0]
+	var worst := 0.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2
+	p.vitals.hurt.connect(func(a: float, _part: String, _from: Vector3, _by: Object) -> void: taken[0] += a)
+	var clock := 0
+	var stuck := 0
+	while ended.is_empty() and clock < limit * 60:
+		clock += 1
+		if not p.vitals.alive:
+			falls += 1
+			await steps(20)
+			main._place(main._approach(id, true), true)
+			p.arms.refill(0.25)
+			continue
+		var m: Machine = main.hunts.nearest(p.position)
+		if m == null:
+			await step()
+			continue
+		for x in main.combat.machines:
+			if x.state == Machine.State.ATTACK:
+				moves[x.move] = moves.get(x.move, 0) + 1
+			worst = maxf(worst, absf(x.position.y - main.world.field.height(x.position.x, x.position.z)))
+		var aim := m.rig.point("head") if not m.spec.boss else (m.rig.point("core") if not m.armor.has("guard_belly") else m.centre())
+		var to := aim - p.eye()
+		var d := Vector2(to.x, to.z).length()
+		var yaw := atan2(-to.x, -to.z)
+		var pitch := atan2(to.y, d)
+		var buttons := 0
+		var move := Vector2.ZERO
+		var close: float = m.rig.data.length * 0.9 + 1.5
+		var danger := false
+		for x in main.combat.machines:
+			danger = danger or (x.state == Machine.State.ATTACK and x.global_position.distance_to(p.position) < x.rig.data.length + 6.0)
+		if m.stunned() and d < 14.0:
+			move = Vector2(0, 1)
+			buttons = PlayerCommand.SPRINT if d > close else (PlayerCommand.MELEE if clock % 14 < 2 else 0)
+		elif danger and clock % 40 < 2:
+			move = Vector2(1 if rng.randf() < 0.5 else -1, 0)
+			buttons = PlayerCommand.DODGE
+		elif p.vitals.health < 45.0 and p.arms.medkits > 0:
+			move = Vector2(0.4, -1)
+			buttons = PlayerCommand.HEAL if clock % 30 < 2 else 0
+		elif d > 38.0:
+			move = Vector2(0, 1)
+			buttons = PlayerCommand.SPRINT
+		else:
+			move = Vector2(sin(clock * 0.012), -0.6 if d < close + 5.0 else 0.0)
+			buttons = PlayerCommand.AIM | (0 if p.arms.draw >= 1.0 or p.arms._wait > 0.0 else PlayerCommand.FIRE)
+		stuck = stuck + 1 if move.y > 0.5 and Vector2(p.velocity.x, p.velocity.z).length() < 1.5 else maxi(stuck - 1, 0)
+		if stuck > 30: # walk round whatever is in the way, as anyone would
+			yaw += 1.4 * (1 if (clock / 240) % 2 == 0 else -1)
+		var slot := 0
+		if p.arms.count() == 0 or clock % 900 == 0:
+			slot = 1 + rng.randi() % 5
+		await step(move, buttons, yaw, pitch, slot)
+		if clock % 600 == 0:
+			print("  %3d s  me %s %s v%.1f | %s %s at %.0f m, health %.0f%%, armour %d, hunter %.0f, arrows %d" % [clock / 60, p.position.round(), Player.State.keys()[p.state], p.velocity.length(), m.kind, Machine.State.keys()[m.state], d, m.health_share() * 100.0, m.armor.size(), p.vitals.health, p.arms.count()])
+	check(not ended.is_empty() and ended[0][0], "%s won in %.0f s, falling %d times, %.0f damage taken" % [id, clock / 60.0, falls, taken[0]])
+	check(taken[0] > 0.0, "the machines landed blows")
+	check(moves.size() >= (3 if id in ["ravager", "whitefall"] else 2), "attacks seen: %s" % ", ".join(moves.keys()))
+	check(worst < 2.6, "machines keep to the ground (%.1f m at most, mid-leap)" % worst)
+	if ended.size():
+		print("  reward ", ended[0][1])

@@ -5,6 +5,8 @@ uniform sampler2D storm_map : filter_linear, repeat_enable; // sqrt-coded, 4x ra
 uniform float storm = 0.0;
 uniform float storm_u = 0.0; // turns the best clouds to face the trail
 uniform float storm_light = 1.0;
+uniform float lift = 1.0; // keeps the visible sky bright when exposure is held down
+uniform float photo_sun = 0.0; // the photo is a clear day: show the moving sun through it
 // Gradient atmosphere plus photographed clouds re-lit for the time of day.
 uniform sampler2D clouds : filter_linear, repeat_enable;
 uniform vec3 zenith : source_color;
@@ -44,9 +46,11 @@ void sky() {
 		s = mix(s, s * vec3(0.30, 0.29, 0.26), smoothstep(0.0, -0.3, d.y)); // dark ground bounce
 		// The visible sky sits below the light it gives, so clouds keep their shape.
 		if (!AT_CUBEMAP_PASS) { s = pow(s, vec3(1.18)) * 0.70; }
+		s += sun_color * photo_sun * (pow(max(dot(d, sun_dir), 0.0), 60.0) * 0.35 + (AT_CUBEMAP_PASS ? 0.0 : smoothstep(0.99965, 0.99985, dot(d, sun_dir)) * 12.0));
+		if (photo_sun > 0.5) { s = mix(s, vec3(0.55, 0.62, 0.72), smoothstep(0.02, -0.25, d.y)); } // snow throws light back
 		c = mix(c, s * storm_light, storm);
 	}
 	if (!AT_CUBEMAP_PASS && mist.x > 0.0) { c = mix(c, mist_tint(vec3(d.x, 0.0, d.z)), clamp(mist.x * 45.0, 0.0, 1.0) * smoothstep(0.30, -0.02, d.y)); }
 	if (empty_sky) { c = vec3(0.42, 0.55, 0.68); }
-	COLOR = c;
+	COLOR = AT_CUBEMAP_PASS ? c : c * lift;
 }
