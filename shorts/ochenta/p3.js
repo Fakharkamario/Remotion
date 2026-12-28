@@ -80,7 +80,7 @@ cua(s(191),'cometa',{texto:'2134',tt:en(191,'treinta')-.1,v:.1,u0:.35,fx:[[en(19
 go(s(192),'tren',{...tr('C','tu',-.75,.4),actors:[TU('sit serio 0',)]});
 go(s(193),'tren',{mood:'dusk',cam:W(0,1.1,-.8,2.8,{az:12}),actors:[PE('facepalm harto -.3'),TU('sit hola .4')]});
 go(s(194),'tren',{...tr('M','tu',-.75,.4),actors:[TU([[0,'sit curioso .5'],[1,'sit curioso 0']])]});
-cua(s(195),'bosque80',{a:.08,b:.34,t0:en(195,'plantaron')-.2,D:1.6,anos:[2014,2026],fx:[[en(195,'plantaron')-.2,'pio']]});
+cua(s(195),'bosque80',{a:0,b:.36,t0:.05,D:3.4,anos:[2014,2026],fx:[[en(195,'plantaron')-.2,'pio']]});
 cua(s(196),'libros',{fx:[[.1,'papel'],[1.2,'clics']]});
 go(w(196,'nadie')-.05,'tren',{...tr('C','tu',-.75,.4),actors:[TU('sit curioso .3')]});
 cua(s(197),'bosque80',{a:.34,b:1.05,t0:.2,D:1.8,anos:[2026,2114],fx:[[.2,'viento'],[2.0,'ding']]});

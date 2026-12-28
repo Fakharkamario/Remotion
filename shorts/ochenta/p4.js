@@ -27,7 +27,7 @@ go(e(212)-.05,'casaVera',{...CO,dof:5,cam:R('C'),actors:[AN(.75,-.05,[[0,'clasp 
 cua(w(213,'cuando')-.4,'recuerdoNoche',{fx:[[0,'arpa',.6]]});
 go(s(214),'casaVera',{...CO,dof:5,cam:R('F',{push:.12,zoom:1.15}),actors:[AN(.75,-.05,[[0,'idle closed -.2'],[1.2,'idle sweet -.3']])]});
 go(w(214,'despertar')-.1,'casaVera',{...CO,cam:W(-.05,1.1,-.1,2.7,{az:8}),props:[V1],actors:[TU(-.85,.05,'clasp triste .6'),AN(.75,-.05,'clasp sweet -.6')],fx:[[.4,'heart']]});
-go(s(215),'museo',{...no,cam:W(.6,1.15,-.6,3.0,{az:-8}),actors:[SL('idle relief 0'),A('doctora',1.75,-.2,[[0,'crossed serio -.3'],[1.2,'shrug worried -.5']]),A('vera',-1.0,-.3,'clasp triste .5')]});
+go(s(215),'museo',{props:[h.VA],...no,cam:W(.6,1.15,-.6,3.0,{az:-8}),actors:[SL('idle relief 0'),A('doctora',1.75,-.2,[[0,'crossed serio -.3'],[1.2,'shrug worried -.5']]),A('vera',-1.0,-.3,'clasp triste .5')]});
 [['diez','vera15','10 años'],['veinte','vera30','20 años'],['cincuenta','vera50','50 años']].forEach(([q,id,tx],i)=>go(w(215,q)-.3,'museo',{...no,dof:4,cam:W(.75,1.15,-1.0,2.5,{az:[6,-8,4][i]}),props:[h.VA],actors:[SL('idle relief 0'),A(id,1.45,-.55,[[0,'idle triste -.5'],[.4,'clasp hola -.6']])],over:[{type:'rotulo',t:.05,text:tx,x:.16,y:.14,f:84,bg:'#17132e',fg:'#ffc861'}],fx:[[.05,'pop',.7]]}));
 cua(s(216),'manos',{paso:.36,fx:[[.05,'pop'],[.42,'pop'],[.78,'pop'],[1.14,'pop'],[1.5,'pop']]});
 go(s(217),'casaVera',{...CO,dof:5,cam:T2('C'),actors:[TU(-.85,.05,'clasp triste .5')]});
