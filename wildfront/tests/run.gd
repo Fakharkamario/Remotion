@@ -258,10 +258,10 @@ func _obstacle_course() -> Vector3:
 	var at := Vector3(0, 150, 0)
 	var kit := Kit.new(1)
 	var skin := StandardMaterial3D.new()
-	kit.block(skin, Vector3(0, -0.5, 0), Vector3(40, 1, 40))
-	kit.block(skin, Vector3(-5.6, 0.5, 8.2), Vector3(6, 1.0, 0.35)) # vaultable wall
-	kit.block(skin, Vector3(-3.0, 2.0, 0.2), Vector3(4, 1.3, 1.5)) # crouch gap below 1.35 m
-	var node := kit.finish()
+	kit.block("skin", Vector3(0, -0.5, 0), Vector3(40, 1, 40))
+	kit.block("skin", Vector3(-5.6, 0.5, 8.2), Vector3(6, 1.0, 0.35)) # vaultable wall
+	kit.block("skin", Vector3(-3.0, 2.0, 0.2), Vector3(4, 1.3, 1.5)) # crouch gap below 1.35 m
+	var node := Kit.raise(kit.finish(Vector3.ZERO), {"skin": skin})
 	node.position = at
 	main.world.add_child(node)
 	return at

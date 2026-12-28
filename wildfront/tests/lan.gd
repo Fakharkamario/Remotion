@@ -23,7 +23,10 @@ func _ready() -> void:
 	Settings.reload()
 	main = Main.new()
 	main.hunts = Hunts.new("user://test_lan_record_%d.json" % OS.get_process_id())
+	main.paced = true # the loading path phones use
 	add_child(main)
+	while main.world == null or main._loading.visible:
+		await get_tree().process_frame
 	s = main.session
 	Settings.set_value("hunter_name", args[2] if args[0] == "guest" else "Host")
 	main.hunts.finished.connect(func(won: bool, reward: Dictionary) -> void: _end = {"won": won, "reward": reward})

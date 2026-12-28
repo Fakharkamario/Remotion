@@ -68,6 +68,22 @@ own them. Machines (`machines/machine.gd`) are rigid parts on a jointed skeleton
 arrows are traced against the parts. The bot in `tests/hunt.gd` plays whole hunts through encoded
 commands. It is a crude player: it shows hunts can be finished, not that they are well balanced.
 
+## Loading, and what goes into the APK
+
+First feedback from a real phone (0.2.0, 2026-12-28): unreadable text and long loading. Causes found:
+- Text relied on the phone's own fonts. Inter now ships in `assets/fonts`.
+- `height.bin` and `instances.bin` were never exported. `build_apk.sh` now fails if a needed file is missing.
+- Shaders were compiled on the phone. The export now bakes them, which needs a real renderer (`xvfb-run`, not `--headless`).
+- Maps were built instance by instance. `tools/bake_maps.tscn` stores the arrangement; run it after changing a map, Sites or Kit.
+
+`Main.travel` loads files on threads, builds in steps and lets the driver prepare while looking at empty sky.
+The menu prepares the other map meanwhile, and the map just left is kept (phones above 3.5 GB).
+
+    godot --resolution 96x44 res://tests/load.tscn -- summit,wait,valley,summit   # times and pipeline counts
+    COLLECT=1 godot --headless --fixed-fps 60 res://tests/hunt.tscn -- weapons    # save new code-made materials for baking
+
+Always unpack the APK and run its contents before sending it; the project running proves nothing about the package.
+
 ## Friends mode
 
 `net/lan.gd` finds and carries (ENet, UDP 47811; discovery on 47812 by broadcast and by asking the

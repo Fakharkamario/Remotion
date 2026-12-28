@@ -28,13 +28,24 @@ var _blur := ColorRect.new()
 var _grade := ColorRect.new()
 var _hunt_list: Control
 var _results: Control
-var _loading: Label
+var _loading: Loading
+var _trip := 0 # a newer journey, or going back to the menu, ends an older one
+var _kept: Array[Resource] = [] # files loaded early stay loaded
+var _ahead: Array = [] # files still to fetch while the menu is up
+var _spare: World # the other map, built or being built, not shown
+var _plan: Array[Callable] = [] # building steps it still needs
+var _samples: Array[RID] = []
+var _sampled := false
+var first_map := ""
+## Builds maps a little at a time behind a progress bar. Off for tests.
+@export var paced := false
 var _beds := {} # looping ambience
 var _fallen := 0.0
 var _table: Array = [] # last co-op standings
 
 const SLOW := 0.32 # time while focused
 const RESPAWN := 4.5
+const ROOMY := 3500000000 # bytes of memory
 
 
 func _ready() -> void:
@@ -82,24 +93,190 @@ func _ready() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_fade)
-	_loading = UiTheme.label("", 30, UiTheme.MUTED)
-	_loading.set_anchors_preset(Control.PRESET_CENTER)
-	_loading.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_loading = Loading.new()
 	_ui.add_child(_loading)
-	open_world("valley")
+	if not paced:
+		open_world(first_map if first_map != "" else "valley")
+		show_menu()
+		return
+	for control in [_menu, _pause, _results, _hunt_list, lobby, hud, touch]:
+		control.visible = false
+	var map: String = Settings.get_value("last_map")
+	if not TerrainField.MAPS.has(map):
+		map = "summit"
+	await travel(map, "")
 	show_menu()
+	for other: String in TerrainField.MAPS:
+		_ahead.append_array(_files(other).filter(func(f: String) -> bool: return not ResourceLoader.has_cached(f)))
+
+
+func _files(map: String) -> Array:
+	return JSON.parse_string(FileAccess.get_file_as_string(TerrainField.MAPS[map].dir + "files.json"))
+
+
+## Opens a map without freezing: files come in on other threads, the world goes
+## up step by step while the old one waits, and the graphics driver does its
+## one-off work in the background. False if something else was asked for meanwhile.
+func travel(map: String, caption: String) -> bool:
+	_trip += 1
+	var trip := _trip
+	if world and world.map == map:
+		return true
+	_fade.color.a = 1.0
+	if caption == "" and Settings.get_value("prepared") != _build_id():
+		caption = "Preparing graphics. Only the first start takes this long."
+	_loading.begin(caption)
+	if world:
+		world.process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var files := _files(map)
+	for f: String in files:
+		ResourceLoader.load_threaded_request(f)
+	for i in files.size():
+		while ResourceLoader.load_threaded_get_status(files[i]) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_loading.share = 0.3 * i / files.size()
+			await get_tree().process_frame
+		_kept.append(ResourceLoader.load_threaded_get(files[i]))
+	if trip != _trip:
+		return false
+	if _spare == null or _spare.map != map:
+		_forget_spare()
+		_spare = World.new(map)
+		_plan = _spare.steps()
+	var since := Time.get_ticks_msec()
+	var done := 0
+	while _plan:
+		_step()
+		done += 1
+		if Time.get_ticks_msec() - since > 30:
+			_loading.share = maxf(_loading.share, 0.3 + 0.2 * done / (done + _plan.size() + 1.0))
+			await get_tree().process_frame
+			since = Time.get_ticks_msec()
+			if trip != _trip: # what is built so far stays, for next time
+				return false
+	var next := _spare
+	_spare = null
+	open_world(map, next)
+	# Drawing the map now would freeze until the driver is ready. Looking at empty
+	# sky from far above lets it get ready for everything while nothing is needed.
+	var aside := Camera3D.new()
+	aside.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	aside.position = Vector3(0, 9000, 0)
+	aside.rotation.x = PI / 2
+	aside.far = 10.0
+	world.add_child(aside)
+	aside.make_current()
+	await _settled()
+	(_menu_camera if mode == Mode.MENU else camera.camera).make_current()
+	aside.queue_free()
+	if trip != _trip:
+		return false
+	_loading.share = 1.0
+	for i in 3:
+		await get_tree().process_frame
+	_release_samples()
+	Settings.set_value("last_map", map)
+	Settings.set_value("prepared", _build_id())
+	Settings.save()
+	if trip != _trip:
+		return false
+	_loading.end()
+	return true
+
+
+func _build_id() -> String:
+	return ProjectSettings.get_setting("application/config/version") + " " + RenderingServer.get_video_adapter_name()
+
+
+func _step() -> void:
+	(_plan.pop_front() as Callable).call()
+	_plan.append_array(_spare._later)
+	_spare._later.clear()
+
+
+func _forget_spare() -> void:
+	_release_samples()
+	_plan = []
+	if _spare:
+		_spare.free()
+		_spare = null
+
+
+## Waits until the driver has built what the new map needs to be drawn.
+func _settled() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var count := func() -> int: return int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH) + Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE))
+	var began := Time.get_ticks_msec()
+	var first: int = count.call()
+	var last := first
+	var quiet := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - quiet < 600 and Time.get_ticks_msec() - began < 45000:
+		await get_tree().process_frame
+		var now: int = count.call()
+		if now != last:
+			last = now
+			quiet = Time.get_ticks_msec()
+		_loading.share = 0.5 + 0.47 * (1.0 - exp(-(last - first) / 28.0))
+
+
+## While the menu is up: first the other map's files, then the map itself, then
+## the driver's work for it, a little per frame. Travelling is short after that.
+func _prepare_ahead() -> void:
+	if not paced or mode != Mode.MENU or _loading.visible or DisplayServer.get_name() == "headless":
+		return
+	if _ahead:
+		match ResourceLoader.load_threaded_get_status(_ahead[0]):
+			ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				ResourceLoader.load_threaded_request(_ahead[0])
+			ResourceLoader.THREAD_LOAD_LOADED:
+				_kept.append(ResourceLoader.load_threaded_get(_ahead.pop_front()))
+			ResourceLoader.THREAD_LOAD_FAILED:
+				_ahead.pop_front()
+	elif _spare == null:
+		if OS.get_memory_info().get("physical", 0) > ROOMY: # both maps are kept on phones with room for them
+			for map: String in TerrainField.MAPS:
+				if map != world.map:
+					_spare = World.new(map)
+					_plan = _spare.steps()
+	elif _plan:
+		_step()
+	elif not _sampled:
+		_sampled = true
+		for s: Array in _spare.samples():
+			var id := RenderingServer.instance_create2(s[0].get_rid(), world.get_world_3d().scenario)
+			if s[1]:
+				RenderingServer.instance_geometry_set_material_override(id, s[1].get_rid())
+			RenderingServer.instance_set_transform(id, Transform3D(Basis.IDENTITY, Vector3(0, -9000, 0))) # never in sight
+			_samples.append(id)
+
+
+func _release_samples() -> void:
+	for id in _samples:
+		RenderingServer.free_rid(id)
+	_samples.clear()
+	_sampled = false
+
+
+func _exit_tree() -> void:
+	_forget_spare()
 
 
 ## Builds a map with the hunter in it, replacing the current one.
-func open_world(map: String) -> void:
+func open_world(map: String, ready_made: World = null) -> void:
 	if world and world.map == map:
 		return
 	hunts.stop()
 	if world:
 		world.remove_child(_menu_camera)
 		remove_child(world)
-		world.free()
-	world = World.new(map)
+		if paced and _spare == null and OS.get_memory_info().get("physical", 0) > ROOMY:
+			world.strip()
+			_spare = world
+		else:
+			world.free()
+	world = ready_made if ready_made else World.new(map)
 	add_child(world)
 	move_child(world, 0)
 	combat = Combat.new()
@@ -145,6 +322,8 @@ func _build_lens() -> void:
 
 
 func show_menu() -> void:
+	_trip += 1
+	_loading.end()
 	session.close()
 	_set_mode(Mode.MENU)
 	hunts.stop()
@@ -171,13 +350,14 @@ func hunt(id: String, map := "") -> void:
 	if session.role == Session.Role.HOST:
 		session.begin(id, to)
 	if world.map != to:
-		_loading.text = "Travelling to %s…" % TerrainField.MAPS[to].title
-		_fade.color.a = 1.0
-		_fade.visible = true
-		await get_tree().process_frame
-		await get_tree().process_frame
-		open_world(to)
-		_loading.text = ""
+		if paced:
+			if not await travel(to, "Travelling to %s" % TerrainField.MAPS[to].title):
+				return
+		else:
+			_fade.color.a = 1.0
+			await get_tree().process_frame
+			await get_tree().process_frame
+			open_world(to)
 	player.arms.reset()
 	combat.clear()
 	_place(_approach(id, false, session.me), true)
@@ -447,6 +627,9 @@ func _set_mode(next: Mode) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if world == null: # still opening the first map
+		return
+	_prepare_ahead()
 	var real := delta / maxf(Engine.time_scale, 0.01)
 	_tick_focus(real)
 	if mode == Mode.PLAYING:
@@ -455,6 +638,8 @@ func _process(delta: float) -> void:
 	_blur.visible = mode == Mode.PLAYING and Graphics.active >= 2 and camera.swing.length() > 0.004
 	if _blur.visible: # copying the screen costs time, so only while it shows
 		_blur.material.set_shader_parameter("swing", camera.swing)
+	if get_viewport().get_camera_3d().position.y > 5000.0:
+		return
 	world.track(get_viewport().get_camera_3d().global_position, rig.global_position)
 	if mode == Mode.MENU:
 		# Slow drift that keeps the survivor on the right and the lake behind.
@@ -471,6 +656,8 @@ func _process(delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_back()
+	elif world == null:
+		pass
 	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if _pause != null:
 			pause()
@@ -482,6 +669,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _back() -> void:
+	if world == null or _loading.visible:
+		return
 	if touch.editing:
 		_finish_edit()
 	elif _settings:

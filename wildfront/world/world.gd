@@ -45,6 +45,9 @@ var _snowfall_material := ShaderMaterial.new()
 var _prints: MultiMesh
 var _next_print := 0
 var _cold: GradientTexture1D
+var _begun := false
+var _own: Array[Node] = []
+var _later: Array[Callable] = [] # known only once the arrangement is read
 var _tone := GradientTexture1D.new()
 
 
@@ -53,32 +56,66 @@ func _init(id := "valley") -> void:
 	field = TerrainField.new(id)
 
 
-func _ready() -> void:
+## Every part of the building work, in order. Runs outside the tree, so a
+## loading screen can take the steps one by one while the last map still stands.
+func steps() -> Array[Callable]:
+	_begun = true
+	var out: Array[Callable] = [_build_light, terrain.build.bind(field), func() -> void:
+		add_child(terrain)
+		add_child(vegetation)
+		add_child(sites)]
+	out.append(func() -> void: _later.append_array(vegetation.steps(terrain)))
+	if field.snowy:
+		out.append_array([_build_snowfall, _build_prints])
+	else:
+		out.append(func() -> void: _later.append_array(sites.steps(field)))
+		out.append_array([_build_water, _build_waterfall])
+	out.append_array([_build_rain, _build_splashes])
+	return out
+
+
+## The other map may be standing by, so this is said each time one is shown.
+func _enter_tree() -> void:
 	RenderingServer.global_shader_parameter_set("snow", float(field.snowy))
+
+
+## Leaves only what the map itself is made of, ready to be shown again.
+func strip() -> void:
+	for child in get_children():
+		if child not in _own:
+			remove_child(child)
+			child.queue_free()
+	process_mode = Node.PROCESS_MODE_INHERIT
+
+
+## One of each kind of thing that must be drawn: [mesh or multimesh, materials].
+func samples() -> Array:
+	var seen := {}
+	for n: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
+		var base: Resource = n.mesh if n is MeshInstance3D else (n.multimesh if n is MultiMeshInstance3D else null)
+		if base == null:
+			continue
+		var mesh: Mesh = n.multimesh.mesh if n is MultiMeshInstance3D else n.mesh
+		seen.get_or_add([mesh, n.material_override], [base, n.material_override])
+	return seen.values()
+
+
+func _ready() -> void:
+	if not _begun:
+		for step in steps():
+			step.call()
+		for step in _later:
+			step.call()
 	if field.snowy:
 		time_of_day = 10.2
 		set_weather(Weather.CLEAR)
 		_overcast = 0.0
 		_storm = 0.0
 		rain = 0.0
-	_build_light()
-	terrain.build(field)
-	add_child(terrain)
-	add_child(vegetation)
-	vegetation.build(terrain)
-	add_child(sites)
-	if field.snowy:
-		_build_snowfall()
-		_build_prints()
-	else:
-		sites.build(field)
-		_build_water()
-		_build_waterfall()
-	_build_rain()
-	_build_splashes()
 	Graphics.preset_applied.connect(_apply_preset)
 	_apply_preset(Graphics.current())
 	refresh_sky()
+	_own = get_children()
 
 
 func spawn_point() -> Vector3:

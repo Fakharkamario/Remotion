@@ -2,54 +2,33 @@ class_name Kit
 extends RefCounted
 ## Collects chamfered blocks, scans and vines into a few meshes per site.
 
-var root := Node3D.new()
+const VINES := "vines"
+
 var rng := RandomNumberGenerator.new()
-var _tools := {}
-var _body := StaticBody3D.new()
+var _tools := {} # material name -> SurfaceTool
+var _boxes := []
+var _scans := []
 var _vines := SurfaceTool.new()
 var _vine_count := 0
 
 
 func _init(seed_value: int) -> void:
 	rng.seed = seed_value
-	_body.collision_layer = 1
-	_body.collision_mask = 0
-	root.add_child(_body)
 	_vines.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 
-func block(material: Material, at: Vector3, size: Vector3, euler := Vector3.ZERO, solid := true) -> void:
+func block(material: String, at: Vector3, size: Vector3, euler := Vector3.ZERO, solid := true) -> void:
 	if not _tools.has(material):
 		_tools[material] = SurfaceTool.new()
 		_tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 	var xf := Transform3D(Basis.from_euler(euler), at)
 	_box(_tools[material], xf, size)
 	if solid:
-		var hit := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = size
-		hit.shape = box
-		hit.transform = xf
-		_body.add_child(hit)
+		_boxes.append([xf, size])
 
 
-func scan(path: String, at: Vector3, yaw := 0.0, scale := 1.0, moss := 0.3, part := "", euler := Vector3.ZERO, solid := true) -> Node3D:
-	var prefix := part + "_" if part != "" else ""
-	var xf := Transform3D(Basis.from_euler(euler + Vector3(0, yaw, 0)).scaled(Vector3.ONE * scale), at)
-	for lod in 2:
-		var node := MeshInstance3D.new()
-		node.mesh = Scans.mesh(path, prefix + "LOD%d" % lod)
-		node.material_override = Scans.scan(path, moss)
-		node.transform = xf
-		node.visibility_range_begin = 28.0 * scale if lod else 0.0
-		node.visibility_range_end = 160.0 * scale if lod else 28.0 * scale
-		root.add_child(node)
-	if solid:
-		var hit := CollisionShape3D.new()
-		hit.shape = Scans.mesh(path, prefix + "LOD1").create_convex_shape()
-		hit.transform = xf
-		_body.add_child(hit)
-	return root.get_child(root.get_child_count() - 1)
+func scan(path: String, at: Vector3, yaw := 0.0, scale := 1.0, moss := 0.3, part := "", euler := Vector3.ZERO, solid := true) -> void:
+	_scans.append([path, part + "_" if part != "" else "", Transform3D(Basis.from_euler(euler + Vector3(0, yaw, 0)).scaled(Vector3.ONE * scale), at), scale, moss, solid])
 
 
 ## Leaf cards spilling over an edge and thinning out as they hang.
@@ -78,18 +57,57 @@ func _card(p: Vector3, out: Vector3, size: float, low: float) -> void:
 	_vine_count += 1
 
 
-func finish() -> Node3D:
-	for material in _tools:
-		var node := MeshInstance3D.new()
-		node.mesh = _tools[material].commit()
-		node.material_override = material
-		root.add_child(node)
+## Plain data, so tools/bake_maps.gd can store it.
+func finish(at: Vector3) -> Dictionary:
+	var meshes := {}
+	for material: String in _tools:
+		_tools[material].index()
+		meshes[material] = _tools[material].commit_to_arrays()
 	if _vine_count:
+		_vines.index()
+		meshes[VINES] = _vines.commit_to_arrays()
+	return {"at": at, "meshes": meshes, "boxes": _boxes, "scans": _scans}
+
+
+## Makes a finished kit real. `skins`: material name -> Material.
+static func raise(made: Dictionary, skins: Dictionary) -> Node3D:
+	var root := Node3D.new()
+	root.position = made.at
+	for name: String in made.meshes:
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, made.meshes[name])
 		var node := MeshInstance3D.new()
-		node.mesh = _vines.commit()
-		node.material_override = Scans.leaves("trees/olive_cards", Color(0.8, 1.0, 0.55), 1.4)
-		node.visibility_range_end = 190.0
+		node.mesh = mesh
+		if name == VINES:
+			node.material_override = Scans.leaves("trees/olive_cards", Color(0.8, 1.0, 0.55), 1.4)
+			node.visibility_range_end = 190.0
+		else:
+			node.material_override = skins[name]
 		root.add_child(node)
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shapes := {}
+	for b: Array in made.boxes:
+		if not shapes.has(b[1]):
+			shapes[b[1]] = BoxShape3D.new()
+			shapes[b[1]].size = b[1]
+		Vegetation._hit(body, shapes[b[1]], b[0])
+	for s: Array in made.scans:
+		for lod in 2:
+			var node := MeshInstance3D.new()
+			node.mesh = Scans.mesh(s[0], s[1] + "LOD%d" % lod)
+			node.material_override = Scans.scan(s[0], s[4])
+			node.transform = s[2]
+			node.visibility_range_begin = 28.0 * s[3] if lod else 0.0
+			node.visibility_range_end = 160.0 * s[3] if lod else 28.0 * s[3]
+			root.add_child(node)
+		if s[5]:
+			var key: String = s[0] + s[1]
+			if not shapes.has(key):
+				shapes[key] = Scans.mesh(s[0], s[1] + "LOD1").create_convex_shape()
+			Vegetation._hit(body, shapes[key], s[2])
+	root.add_child(body)
 	return root
 
 

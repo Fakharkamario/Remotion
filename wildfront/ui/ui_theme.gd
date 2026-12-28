@@ -10,9 +10,7 @@ const ACCENT := Color(1.0, 0.69, 0.33)
 
 static func make() -> Theme:
 	var t := Theme.new()
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Roboto", "Inter", "Noto Sans", "sans-serif"])
-	t.default_font = font
+	t.default_font = preload("res://assets/fonts/Inter-Regular.otf") # never the device's: phones differ
 	t.default_font_size = 24
 	t.set_color("font_color", "Label", TEXT)
 	for kind in ["Button", "CheckButton", "OptionButton"]:

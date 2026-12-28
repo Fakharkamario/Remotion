@@ -6,6 +6,11 @@ static var _meshes := {}
 static var _materials := {}
 
 
+static func forget() -> void:
+	_meshes.clear()
+	_materials.clear()
+
+
 static func mesh(path: String, part := "LOD0") -> Mesh:
 	if not _meshes.has(path):
 		var parts := {}

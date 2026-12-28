@@ -27,3 +27,7 @@ Everything below ships in the game. Nothing here needs attribution, but sources 
 | Engine | Godot 4.8 | MIT | Notices needed in-app before release |
 
 There is no music yet. No model, map, name or sound comes from another game.
+
+## Font
+
+Inter Regular (assets/fonts), The Inter Project Authors, SIL Open Font License 1.1; licence text beside it. Final.

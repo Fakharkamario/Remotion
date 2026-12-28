@@ -13,6 +13,8 @@ const DEFAULTS := {
 	"aim_sensitivity": 0.6,
 	"invert_y": false,
 	"hunter_name": "",
+	"prepared": "", # version and graphics chip whose first start is behind us
+	"last_map": "summit", # opened first next time
 	"difficulty": 1, # 0 easy, 1 normal, 2 hard
 	"volume": 0.9,
 	"screen_shake": 1.0,

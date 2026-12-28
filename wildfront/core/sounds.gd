@@ -31,6 +31,10 @@ static func attach(root: Node) -> void:
 		_flat.append(p)
 
 
+static func forget() -> void:
+	_streams.clear()
+
+
 static func stream(id: String) -> AudioStream:
 	if not _streams.has(id):
 		_streams[id] = load("res://assets/sounds/%s.wav" % id)

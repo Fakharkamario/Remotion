@@ -8,6 +8,7 @@ const HALF := SIZE / 2.0
 const STEP := 2.0
 const CELLS := int(SIZE / STEP)
 const WATER := 0.0
+const COVER := 512 # pixels per side of the copy gameplay reads
 const MAPS := {
 	"valley": {"dir": "res://assets/world/", "title": "The Green Valley", "snow": false},
 	"summit": {"dir": "res://assets/summit/", "title": "Whitefall Summit", "snow": true},
@@ -30,6 +31,7 @@ func _init(map := "valley") -> void:
 	dir = MAPS[map].dir
 	snowy = MAPS[map].snow
 	heights = FileAccess.get_file_as_bytes(dir + "height.bin").to_float32_array()
+	assert(heights.size() == (CELLS + 1) * (CELLS + 1), "no heights in " + dir)
 	info = JSON.parse_string(FileAccess.get_file_as_string(dir + "world.json"))
 	spawn = Vector2(info.spawn[0], info.spawn[1])
 	lake = Vector2(info.lake[0], info.lake[1])
@@ -37,9 +39,19 @@ func _init(map := "valley") -> void:
 	for name in info.poi:
 		var p: Array = info.poi[name]
 		places[name] = {"at": Vector3(p[0], p[3], p[1]), "radius": p[2]}
-	cover = (load(dir + "cover.png") as Texture2D).get_image()
-	if cover.is_compressed():
-		cover.decompress()
+	# A copy of its own: reading a texture back depends on the phone's graphics chip.
+	if FileAccess.file_exists(dir + "cover.bin"):
+		cover = Image.create_from_data(COVER, COVER, false, Image.FORMAT_RGBA8, FileAccess.open_compressed(dir + "cover.bin", FileAccess.READ, FileAccess.COMPRESSION_ZSTD).get_var())
+	else:
+		cover = cover_source(dir)
+
+
+## From the picture itself, so only where the project's sources are.
+static func cover_source(from: String) -> Image:
+	var image := Image.load_from_file(ProjectSettings.globalize_path(from + "cover.png"))
+	image.convert(Image.FORMAT_RGBA8)
+	image.resize(COVER, COVER, Image.INTERPOLATE_BILINEAR)
+	return image
 
 
 func at_index(x: int, z: int) -> float:

@@ -21,39 +21,103 @@ var _tracked: Array[ShaderMaterial] = []
 var _shafts := ShaderMaterial.new()
 
 
-func build(terrain: Terrain) -> void:
+## Steps, so a loading screen can breathe between them.
+func steps(terrain: Terrain) -> Array[Callable]:
 	field = terrain.field
-	var data := FileAccess.get_file_as_bytes(field.dir + "instances.bin").to_float32_array()
+	var plan := layout(field)
+	var out: Array[Callable] = []
+	for kind: String in plan.kinds:
+		out.append(_plant.bind(kind, plan.kinds[kind]))
+	out.append(_build_grass.bind(terrain))
+	if not field.snowy:
+		out.append(_build_shafts.bind(plan.shafts))
+	return out
+
+
+func _plant(kind: String, cells: Array) -> void:
+	if TREES.has(kind):
+		_trees(kind, cells)
+		return
+	match kind:
+		"fern":
+			_undergrowth("plants/fern", cells, Color(0.72, 0.95, 0.42), 0.4)
+		"flowers":
+			_undergrowth("plants/flowers", cells, Color(1.15, 1.1, 0.9), 0.2)
+		"shrub":
+			_undergrowth("plants/shrub", cells, Color(1.1, 1.1, 0.8), 0.4)
+		"nettle":
+			_undergrowth("plants/nettle", cells, Color(0.95, 1.05, 0.6), 0.5)
+		"branches":
+			_litter("rocks/branches", cells)
+		"rocks":
+			_solid("rocks/mossy", cells, 0.85, 90.0)
+		"logs":
+			_solid("rocks/log", cells, 1.0, 70.0)
+		"cliffs":
+			_solid("rocks/cliff", cells, 0.5, 220.0)
+
+
+# ---- the arrangement: which copies stand together ----------------------------------
+
+const PARTS := {
+	"fern": ["P1_LOD1", "P2_LOD1"], "flowers": ["P0_LOD1", "P2_LOD1"], "shrub": ["P0_LOD1", "P1_LOD1"], "nettle": ["P0_LOD1", "P1_LOD1"],
+	"branches": ["P0", "P1", "P2"], "rocks": ["P0", "P1", "P2", "P3", "P4", "P5"], "logs": [""], "cliffs": [""],
+}
+
+
+## The arrangement baked by tools/bake_maps.gd, or worked out now without it.
+static func layout(field_: TerrainField) -> Dictionary:
+	var path := field_.dir + "layout.bin"
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+		return file.get_var()
+	return arrange(field_)
+
+
+## {kinds: {kind: [[centre, part, transforms as MultiMesh floats], …]}, shafts: floats}
+static func arrange(field_: TerrainField) -> Dictionary:
+	var data := FileAccess.get_file_as_bytes(field_.dir + "instances.bin").to_float32_array()
+	assert(not data.is_empty(), "no plants for " + field_.dir)
+	var kinds := {}
 	var offset := 0
-	for kind in field.info.counts:
-		var count := int(field.info.counts[kind])
+	for kind: String in field_.info.counts:
+		var count := int(field_.info.counts[kind])
 		var cells := _group(data, offset, count, 32.0 if kind in ["fern", "flowers", "shrub", "nettle", "branches"] else CELL)
 		offset += count * STRIDE
-		match kind:
-			"broadleaf", "fir", "spruce", "olive", "thicket", "pine", "island":
-				_trees(kind, cells)
-			"fern":
-				_undergrowth("plants/fern", ["P1_LOD1", "P2_LOD1"], cells, Color(0.72, 0.95, 0.42), 0.4)
-			"flowers":
-				_undergrowth("plants/flowers", ["P0_LOD1", "P2_LOD1"], cells, Color(1.15, 1.1, 0.9), 0.2)
-			"shrub":
-				_undergrowth("plants/shrub", ["P0_LOD1", "P1_LOD1"], cells, Color(1.1, 1.1, 0.8), 0.4)
-			"nettle":
-				_undergrowth("plants/nettle", ["P0_LOD1", "P1_LOD1"], cells, Color(0.95, 1.05, 0.6), 0.5)
-			"branches":
-				_litter("rocks/branches", ["P0", "P1", "P2"], cells)
-			"rocks":
-				_solid("rocks/mossy", ["P0", "P1", "P2", "P3", "P4", "P5"], cells, 0.85, 90.0)
-			"logs":
-				_solid("rocks/log", [""], cells, 1.0, 70.0)
-			"cliffs":
-				_solid("rocks/cliff", [""], cells, 0.5, 220.0)
-	_build_grass(terrain)
-	if not field.snowy:
-		_build_shafts(data)
+		var parts: Array = PARTS.get(kind, [""])
+		var out := []
+		for cell in cells.values():
+			for k in parts.size():
+				var items: Array[Transform3D] = []
+				for i in range(k, cell.items.size(), parts.size()):
+					items.append(cell.items[i])
+				if items:
+					out.append([cell.at, parts[k], _floats(items)])
+		kinds[kind] = out
+	var beams: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	for i in range(0, int(field_.info.counts.get("broadleaf", 0)), 3): # beams stand beside big trees
+		var p := Vector3(data[i * STRIDE], data[i * STRIDE + 1] - 1.0, data[i * STRIDE + 2]) + Vector3(rng.randf_range(-7, 7), 0, rng.randf_range(-7, 7))
+		beams.append(Transform3D(Basis.from_scale(Vector3(rng.randf_range(0.7, 2.4), rng.randf_range(13, 20), 1)), p))
+	return {"kinds": kinds, "shafts": _floats(beams)}
 
 
-func _group(data: PackedFloat32Array, offset: int, count: int, size: float) -> Dictionary:
+static func _floats(items: Array[Transform3D]) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	for t in items:
+		for row in 3:
+			out.append_array([t.basis.x[row], t.basis.y[row], t.basis.z[row], t.origin[row]])
+	return out
+
+
+static func transform_at(floats: PackedFloat32Array, i: int) -> Transform3D:
+	var o := i * 12
+	return Transform3D(Vector3(floats[o], floats[o + 4], floats[o + 8]), Vector3(floats[o + 1], floats[o + 5], floats[o + 9]),
+			Vector3(floats[o + 2], floats[o + 6], floats[o + 10]), Vector3(floats[o + 3], floats[o + 7], floats[o + 11]))
+
+
+static func _group(data: PackedFloat32Array, offset: int, count: int, size: float) -> Dictionary:
 	var cells := {}
 	for i in count:
 		var o := offset + i * STRIDE
@@ -66,7 +130,7 @@ func _group(data: PackedFloat32Array, offset: int, count: int, size: float) -> D
 	return cells
 
 
-func _trees(kind: String, cells: Dictionary) -> void:
+func _trees(kind: String, cells: Array) -> void:
 	var spec: Array = TREES[kind]
 	var bark := Scans.scan("trees/%s_bark" % ("fir" if kind == "spruce" else kind), 0.0, Color(0.9, 0.86, 0.8))
 	var cards := Scans.leaves("trees/%s_cards" % kind, spec[0], spec[1])
@@ -77,48 +141,54 @@ func _trees(kind: String, cells: Dictionary) -> void:
 	var shape := CylinderShape3D.new()
 	shape.radius = spec[2]
 	shape.height = 5.0 # model units, like the radius; each tree scales it
-	for cell in cells.values():
+	var meshes: Array[Mesh] = []
+	for lod in 3:
+		var mesh: Mesh = Scans.mesh("trees/" + kind, "LOD%d" % lod)
+		mesh.surface_set_material(0, bark if lod < 2 else far)
+		if lod < 2:
+			mesh.surface_set_material(1, cards)
+		meshes.append(mesh)
+	for cell in cells:
 		for lod in 3:
-			var mesh: Mesh = Scans.mesh("trees/" + kind, "LOD%d" % lod)
-			mesh.surface_set_material(0, bark if lod < 2 else far)
-			if lod < 2:
-				mesh.surface_set_material(1, cards)
-			var node := _batch(mesh, cell.items, cell.at, lod < 2)
-			_lods[lod].append(node)
-		var body := _body(cell.at)
-		for xf: Transform3D in cell.items:
-			var hit := CollisionShape3D.new()
-			hit.shape = shape
-			var size := xf.basis.x.length()
-			hit.transform = Transform3D(Basis.from_scale(Vector3.ONE * size), xf.origin + Vector3.UP * 2.3 * size)
-			body.add_child(hit)
+			_lods[lod].append(_batch(meshes[lod], cell[2], cell[0], lod < 2))
+		var body := _body(cell[0])
+		for i in cell[2].size() / 12:
+			var at := transform_at(cell[2], i)
+			var size := at.basis.x.length()
+			_hit(body, shape, Transform3D(Basis.from_scale(Vector3.ONE * size), at.origin + Vector3.UP * 2.3 * size))
 			trunk_count += 1
+		add_child(body)
 
 
-func _solid(path: String, parts: Array, cells: Dictionary, moss: float, split: float) -> void:
+func _solid(path: String, cells: Array, moss: float, split: float) -> void:
 	var material := Scans.scan(path, moss)
-	for cell in cells.values():
-		var sets := {}
-		for i in cell.items.size():
-			sets.get_or_add(parts[i % parts.size()], [] as Array[Transform3D]).append(cell.items[i])
-		var body := _body(cell.at)
-		for part in sets:
-			var prefix: String = part + "_" if part != "" else ""
-			for lod in 2:
-				var mesh := Scans.mesh(path, prefix + "LOD%d" % lod)
+	var made := {} # part -> [near, far, shape]
+	for cell in cells:
+		var part: String = cell[1]
+		if not made.has(part):
+			var prefix := part + "_" if part != "" else ""
+			var pair := [Scans.mesh(path, prefix + "LOD0"), Scans.mesh(path, prefix + "LOD1")]
+			for mesh: Mesh in pair:
 				mesh.surface_set_material(0, material)
-				var node := _batch(mesh, sets[part], cell.at, true)
-				node.visibility_range_begin = split if lod else 0.0
-				node.visibility_range_end = 0.0 if lod else split
-			var shape := Scans.mesh(path, prefix + "LOD1").create_trimesh_shape()
-			for xf: Transform3D in sets[part]:
-				var hit := CollisionShape3D.new()
-				hit.shape = shape
-				hit.transform = xf
-				body.add_child(hit)
+			made[part] = pair + [pair[1].create_trimesh_shape()]
+		for lod in 2:
+			var node := _batch(made[part][lod], cell[2], cell[0], true)
+			node.visibility_range_begin = split if lod else 0.0
+			node.visibility_range_end = 0.0 if lod else split
+		var body := _body(cell[0])
+		for i in cell[2].size() / 12:
+			_hit(body, made[part][2], transform_at(cell[2], i))
+		add_child(body)
 
 
-func _undergrowth(path: String, parts: Array, cells: Dictionary, tint: Color, tall: float) -> void:
+## A shape without a node of its own: there are thousands.
+static func _hit(body: StaticBody3D, shape: Shape3D, at: Transform3D) -> void:
+	var owner_ := body.create_shape_owner(body)
+	body.shape_owner_set_transform(owner_, at)
+	body.shape_owner_add_shape(owner_, shape)
+
+
+func _undergrowth(path: String, cells: Array, tint: Color, tall: float) -> void:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://world/shaders/plant.gdshader")
 	m.set_shader_parameter("color_map", load("res://assets/%s_c.jpg" % path))
@@ -126,30 +196,18 @@ func _undergrowth(path: String, parts: Array, cells: Dictionary, tint: Color, ta
 	m.set_shader_parameter("tall", tall)
 	_under_materials.append(m)
 	_tracked.append(m)
-	for cell in cells.values():
-		for k in parts.size():
-			var items: Array[Transform3D] = []
-			for i in range(k, cell.items.size(), parts.size()):
-				items.append(cell.items[i])
-			if not items.is_empty():
-				var mesh := Scans.mesh(path, parts[k])
-				mesh.surface_set_material(0, m)
-				_under.append(_batch(mesh, items, cell.at, false))
+	for cell in cells:
+		var mesh := Scans.mesh(path, cell[1])
+		mesh.surface_set_material(0, m)
+		_under.append(_batch(mesh, cell[2], cell[0], false))
 
 
 ## Fallen branches: instanced like plants, no collision, lying flat.
-func _litter(path: String, parts: Array, cells: Dictionary) -> void:
-	for cell in cells.values():
-		for k in parts.size():
-			var items: Array[Transform3D] = []
-			for i in range(k, cell.items.size(), parts.size()):
-				items.append(cell.items[i])
-			if items.is_empty():
-				continue
-			var mesh := Scans.mesh(path, parts[k] + "_LOD1")
-			mesh.surface_set_material(0, Scans.scan(path, 0.45, Color(0.85, 0.78, 0.7)))
-			var node := _batch(mesh, items, cell.at, false)
-			node.visibility_range_end = 60.0
+func _litter(path: String, cells: Array) -> void:
+	for cell in cells:
+		var mesh := Scans.mesh(path, cell[1] + "_LOD1")
+		mesh.surface_set_material(0, Scans.scan(path, 0.45, Color(0.85, 0.78, 0.7)))
+		_batch(mesh, cell[2], cell[0], false).visibility_range_end = 60.0
 
 
 func _build_grass(terrain: Terrain) -> void:
@@ -222,19 +280,11 @@ func _grass_ring(terrain: Terrain, mesh: ArrayMesh, texture: String, card: bool,
 	_grass.append({"root": root, "material": m, "spacing": spacing, "card": card, "outer": outer})
 
 
-func _build_shafts(data: PackedFloat32Array) -> void:
+func _build_shafts(beams: PackedFloat32Array) -> void:
 	_shafts.shader = preload("res://world/shaders/shaft.gdshader")
 	var quad := QuadMesh.new()
 	quad.material = _shafts
-	var items: Array[Transform3D] = []
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 12
-	for i in range(0, int(field.info.counts.broadleaf)): # beams stand beside big trees
-		if i % 3 == 0:
-			var p := Vector3(data[i * STRIDE], data[i * STRIDE + 1] - 1.0, data[i * STRIDE + 2]) + Vector3(rng.randf_range(-7, 7), 0, rng.randf_range(-7, 7))
-			items.append(Transform3D(Basis.from_scale(Vector3(rng.randf_range(0.7, 2.4), rng.randf_range(13, 20), 1)), p))
-	var node := _batch(quad, items, Vector3.ZERO, false)
-	node.custom_aabb = AABB(Vector3(-512, -10, -512), Vector3(1024, 160, 1024))
+	_batch(quad, beams, Vector3.ZERO, false).custom_aabb = AABB(Vector3(-512, -10, -512), Vector3(1024, 160, 1024))
 
 
 func set_sun(direction: Vector3, color: Color, strength: float) -> void:
@@ -285,17 +335,15 @@ func _body(at: Vector3) -> StaticBody3D:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	body.position = at
-	add_child(body)
-	return body
+	return body # the caller adds it once its shapes are on
 
 
-func _batch(mesh: Mesh, items: Array[Transform3D], at: Vector3, shadows: bool) -> MultiMeshInstance3D:
+func _batch(mesh: Mesh, floats: PackedFloat32Array, at: Vector3, shadows: bool) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
-	mm.instance_count = items.size()
-	for i in items.size():
-		mm.set_instance_transform(i, items[i])
+	mm.instance_count = floats.size() / 12
+	mm.buffer = floats
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
 	node.position = at

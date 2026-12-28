@@ -10,6 +10,8 @@ var _tick := 0
 
 
 func _ready() -> void:
+	if OS.has_environment("COLLECT"):
+		get_tree().node_added.connect(func(n: Node) -> void: _collect.call_deferred(n))
 	var args := OS.get_cmdline_user_args()
 	Settings.path = "user://test_hunt_%d.json" % OS.get_process_id()
 	Settings.reload()
@@ -333,6 +335,9 @@ func _bot(id: String, limit: float) -> void:
 
 ## Two hunters in one world, judged as a host would.
 func _duel() -> void:
+	for map: String in TerrainField.MAPS: # what ships must match what the maps say
+		var f := TerrainField.new(map)
+		check(Vegetation.layout(f) == Vegetation.arrange(f), map + "'s stored plants are up to date")
 	print("Hunter against hunter")
 	await _arena("summit", "clearing")
 	var c := main.combat
@@ -415,3 +420,40 @@ func _duel() -> void:
 	check(c.trace_rival(p, p.eye(), was + (was - p.eye()) * 0.1).is_empty(), "without that allowance it would have missed")
 	check(c.machines.is_empty(), "no machines anywhere")
 	check(not "duel" in Hunts.for_map("summit"), "and the duel is not offered in solo play")
+
+
+var _kinds := {}
+
+
+## Saves one of every material the code makes while running, so the export can
+## compile their shaders ahead of time: COLLECT=1 … tests/hunt.tscn -- weapons
+func _collect(n: Node) -> void:
+	if not is_instance_valid(n) or not n is GeometryInstance3D:
+		return
+	var found: Array[Material] = [n.material_override]
+	if n is GPUParticles3D:
+		found.append(n.process_material)
+		if n.draw_pass_1:
+			found.append(n.draw_pass_1.surface_get_material(0))
+	var mesh: Mesh = n.mesh if n is MeshInstance3D else (n.multimesh.mesh if n is MultiMeshInstance3D and n.multimesh else null)
+	if mesh:
+		for i in mesh.get_surface_count():
+			found.append(mesh.surface_get_material(i))
+	for m in found:
+		if m == null or m is ShaderMaterial or m.resource_path.begins_with("res://"):
+			continue
+		var key := m.get_class()
+		for p in m.get_property_list(): # what changes the shader: switches, modes, and which textures are there
+			if p.usage & PROPERTY_USAGE_STORAGE and p.name not in ["resource_name", "resource_path"]:
+				var v: Variant = m.get(p.name)
+				if v is bool or v is int:
+					key += "|%s=%s" % [p.name, v]
+				elif v is Object:
+					key += "|" + p.name
+				elif v is float:
+					key += "|%s:%s" % [p.name, v != 0.0]
+		var path := "res://assets/materials/made_%s.tres" % key.md5_text().left(10)
+		if not _kinds.has(key) and not FileAccess.file_exists(path):
+			ResourceSaver.save(m, path)
+			print("material ", path, " ", m.get_class())
+		_kinds[key] = true

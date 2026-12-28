@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds a sideloadable APK signed with a local development key.
-# Needs: godot 4.8 + export templates, a JDK, Android build-tools (apksigner).
+# Needs: godot 4.8 + export templates, a Vulkan driver (lavapipe will do), a JDK, Android build-tools (apksigner).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT=${GODOT:-godot}
@@ -36,5 +36,15 @@ for kind in DEBUG RELEASE; do
 	export "GODOT_ANDROID_KEYSTORE_${kind}_PATH=$KEY" "GODOT_ANDROID_KEYSTORE_${kind}_USER=androiddebugkey" "GODOT_ANDROID_KEYSTORE_${kind}_PASSWORD=android"
 done
 rm -f build/wildfront.apk
-"$GODOT" --headless --export-release Android build/wildfront.apk
+"$GODOT" --headless res://tools/bake_maps.tscn
+# Ready-made shaders save phones minutes of compiling, but the exporter can only
+# make them with a real renderer, so this must not be --headless.
+RUN=()
+[ -n "${DISPLAY:-}" ] || RUN=(xvfb-run -a)
+"${RUN[@]}" "$GODOT" --editor --audio-driver Dummy --resolution 640x360 --export-release Android build/wildfront.apk
+# Refuse to ship a package that cannot run: all of these have been missed before.
+LIST=$(unzip -l build/wildfront.apk)
+for need in world/height.bin world/layout.bin world/sites.bin world/files.json world/cover.bin summit/cover.bin summit/height.bin summit/layout.bin summit/files.json Inter-Regular; do
+	grep -q "$need" <<<"$LIST" || { echo "MISSING from the APK: $need" >&2; rm build/wildfront.apk; exit 1; }
+done
 ls -l build/wildfront.apk
