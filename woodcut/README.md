@@ -23,3 +23,13 @@
 Emu War, Nov-Dec 1932: about 20,000 emus; 9,860 rounds and 986 kills are Major Meredith's own claim.
 https://en.wikipedia.org/wiki/Emu_War , https://www.nationalgeographic.com/history/article/australian-emu-war-history
 "The birds won" is the popular verdict; the invoice's other lines are jokes.
+
+## Making a long film with voice, score and effects
+
+Example: `films/phone1975` ("Could You Build a Working Smartphone in 1975?", 14 min, 153 shots).
+
+1. `script.txt` -> `voice/make_film_voice.py` -> `voice.wav` + `timing.json` (the frame of every spoken word).
+2. Shots live in `c0.js` ... `c12.js`; `w('word')` gives the frame a word is spoken, so pictures and effects land on it.
+3. `node sound/export_cues.mjs films/phone1975`, then `python sound/make_audio.py films/phone1975` -> `mix.wav`. `score.json` says which music plays from which shot. All music and effects are synthesized, no samples. (`voice.mp3` is the committed copy of the narration; convert it to `voice.wav` first.)
+4. `node engine/render.js films/phone1975/film.js --out film.mp4`. Add `--only shot1,shot2` to redo some shots.
+5. `node films/phone1975/thumb.js` -> `thumbnail.png`; `youtube.md` has the description, chapters and sources.
