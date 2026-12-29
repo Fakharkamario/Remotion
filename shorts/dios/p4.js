@@ -4,7 +4,7 @@ const U=(x,z,a,o)=>A('tu',x,z,a,o),M=(x,z,a,o)=>A('mama2',x,z,a,o),PA=(x,z,a,o)=
 const um=(t,o)=>go(t,'umbral',{mood:'night',light:{hem:1.2},...o});
 const nota=(i,L,o={})=>cua(s(i),'papel',{esc:Math.max(14,L.join('').length/(e(i)-s(i))*1.05),L,boli:1,...o,fx:[[0,'papel'],[.2,'lapiz',.7],[1.3,'lapiz',.6]]});
 go(s(168),'sala',{mood:'night',cam:W(0,1.05,0,3.0),actors:[M(.6,0,[[0,'idle sweet -.4'],[.9,'idle worried .5']]),U(-.5,.1,[[0,'idle relief .4'],[.9,'idle curioso .6']])],fx:[[.7,'toctoc',1.3],[1.15,'toctoc',1.3]]});
-um(s(169),{cam:W(0,1.5,-1.0,3.9,{push:.12}),actors:[U(-1.1,.5,[[0,'panic panico .2']]),G(-.33,-1.55,'idle serio .1'),O(.36,-1.6,'crossed serio -.1')],fx:[[0,'door'],[.1,'coro',1.2],[.2,'campana']]});
+um(s(169),{cam:W(0,1.5,-1.0,3.9,{push:.12}),actors:[U(-1.1,.5,[[0,'panic panico .2']]),G(-.4,-1.15,'idle serio .1'),O(.5,-1.6,'crossed serio -.1')],fx:[[0,'door'],[.1,'coro',1.2],[.2,'campana']]});
 cua(w(169,'tienen')-.05,'cartel',{col:['#2a1a6a','#33207c'],pup:[{id:'diosa',x:.5,y:1.75,s:1.5,act:[{t:0,face:'serio'}]}],fx:[[0,'sparkle'],[.5,'sparkle']]});
 cua(w(169,'y',0)-.05,'noCaben',{fx:[[.2,'thud'],[.7,'crujido'],[1.0,'thud']]});
 um(s(170),{cam:cam('diosa',0,-1.0,'C'),actors:[G(0,-1.0,'pointR serio 0')],fx:[[0,'infra',.8]]});
@@ -31,7 +31,7 @@ co(s(182),{cam:cam('mama2',.3,1.0,'C'),actors:[M(.3,1.0,[[0,'idle serio 0'],[.6,
 cua(w(182,'hasta')-.2,'estira',{fx:[[0,'crujido'],[.4,'boing']]});
 co(s(183),{cam:cam('diosa',-.4,-.2,'F',{push:.14}),actors:[G(-.4,-.3,[[0,'idle alucina .2']])],fx:[[.2,'coro',.7]]});
 co(s(184),{cam:cam('mama2',.3,1.0,'C',{golpe:0}),actors:[M(.3,1.0,'shrug smug -.2')]});
-co(s(185),{cam:W(0,1.45,.4,3.7,{push:.08}),actors:[G(-.55,-.35,'armsOut sweet .1'),O(.75,-.35,'armsOut hola -.1'),U(.1,1.1,[[0,'idle alucina 0']])],over:[{type:'brillo',x:.5,y:.4,a:.4}],fx:[[.1,'arpa']]});
+co(s(185),{cam:W(0,1.45,.4,3.7,{push:.08}),actors:[G(-.55,-.35,'armsOut sweet .1'),O(.75,-.75,'armsOut hola -.1'),U(.1,1.1,[[0,'idle alucina 0']])],over:[{type:'brillo',x:.5,y:.4,a:.4}],fx:[[.1,'arpa']]});
 co(w(185,'y',0)-.05,{cam:cam('diosa',-.4,-.2,'C',{push:.1}),actors:[G(-.4,-.3,[[0,'think curioso .3']])],fx:[[.6,'bajon',.6]]});
 co(s(186),{cam:W(.1,1.4,.3,3.6),actors:[G(-1.0,.0,'pointR flat .4'),mesa('mama2',.2,'idle worried -.3'),mesa('papa2',.95,'idle worried -.3')]});
 co(w(186,'que',0)-.05,{cam:cam('diosa',-.4,-.2,'F'),actors:[G(-.4,-.3,'idle serio .3')]});
@@ -62,7 +62,7 @@ go(w(202,'y',0)-.05,'parque',{mood:'golden',cam:cam('mama',.55,-.1,'F',{push:.14
 co(s(203),{casa:{lata:0},cam:cam('tu',-.6,.95,'C'),actors:[U(-.6,.95,'clasp triste .3',{k:{tear:1}})]});
 co(s(204),{casa:{lata:0},cam:cam('mama2',.4,1.0,'C'),actors:[M(.4,1.0,'clasp triste -.3')]});
 co(s(205),{casa:{lata:0},cam:W(0,1.05,1.0,2.4,{push:.1}),actors:[M(.4,1.0,'clasp sweet -.4'),U(-.5,1.0,'idle triste .4')],fx:[[1.1,'heart'],[1.6,'heart']]});
-co(s(206),{casa:{lata:0},cam:W(.1,1.6,-.3,3.3,{push:.08}),actors:[G(-.45,-.35,[[0,'idle worried .1'],[1.0,'idle triste 0']]),O(.7,-.35,[[0,'crossed worried -.1'],[1.1,'idle flat 0']])],fx:[[.8,'grillo']]});
+co(s(206),{casa:{lata:0},cam:W(.1,1.6,-.3,3.3,{push:.08}),actors:[G(-.45,-.35,[[0,'idle worried .1'],[1.0,'idle triste 0']]),O(.75,-.75,[[0,'crossed worried -.1'],[1.1,'idle flat 0']])],fx:[[.8,'grillo']]});
 cua(w(206,'por',0)-.05,'callan',{fx:[[0,'viento',.7],[1.4,'campana',.5]]});
 cua(s(207),'lataI',{ab:-1,siempre:1,uno:1,z:1.15,bg:['#e8b070','#a85a3a'],fx:[[.5,'papel']]});
 co(w(207,'es',0)-.05,{casa:{lata:0},cam:cam('tu',-1.0,-.8,'C',{push:.1}),actors:[U(-1.0,-.8,[[0,'clasp curioso 0'],[1.4,'clasp worried 0']])],fx:[[.2,'papel'],[1.2,'gota']]});
@@ -116,7 +116,7 @@ co(s(234),{cam:W(-.7,1.1,-.5,2.9),actors:[U(-.9,-.6,[[0,'pointUp curioso 0'],[.9
 cua(w(234,'debajo')-.1,'lataI',{ab:.05,con:'papeles',siempre:1,vuelan:1,fx:[[.1,'papel'],[.5,'papel']]});
 cua(w(234,'en',0)+.0,'lataI',{ab:-1,con:'hilos',siempre:1,z:1.1,fx:[[.7,'coro',1.1],[.8,'sparkle']]});
 co(s(235)-.04,{casa:{lata:0},cam:cam('tu',0,1.0,'C',{golpe:0}),actors:[U(0,1.0,[[0,'cheer victoria 0',{jump:0}],[.3,'',{jump:.12}],[.6,'',{jump:0}]])],over:[{type:'lines',d:.8}],fx:[[0,'aplauso',.6]]});
-um(s(236)-.05,{cam:W(0,1.4,-1.0,3.2),props:[P('tupperS',.1,1.3,-.65,{size:1.5})],actors:[O(.4,-1.3,[[0,'wave worried -.1'],[1.2,'idle worried -.1',{hL:[-16,-30]}]]),G(-.45,-1.5,[[0,'idle worried .1'],[1.4,'facepalm flat .1']])],fx:[[0,'door'],[.1,'campana']]});
+um(s(236)-.05,{cam:W(0,1.4,-1.0,3.2),props:[P('tupperS',.1,1.3,-.65,{size:1.5})],actors:[O(.45,-1.1,[[0,'wave worried -.1'],[1.2,'idle worried -.1',{hL:[-16,-30]}]]),G(-.45,-1.5,[[0,'idle worried .1'],[1.4,'facepalm flat .1']])],fx:[[0,'door'],[.1,'campana']]});
 um(s(237)-.05,{cam:cam('mama2',0,.3,'F',{golpe:0,push:.14}),actors:[M(0,.3,'pointUp angry 0')],fx:[[.1,'infra'],[.5,'bajon']]});
 cua(e(237)+.12,'cartel',{col:['#ffb84a','#f28c2e'],texto:['¿Y si fueras un dios','criado por humanos?'],tf:120,tc:'#d3262c',tx:.5,ty:.24,pup:[{id:'mama2',x:.17,y:1.08,s:.66,t:.15,act:[{t:0,pose:'clasp',face:'sweet',yaw:.3}]},{id:'papa2',x:.83,y:1.08,s:.66,t:.25,act:[{t:0,pose:'wave',face:'happy',yaw:-.3}]},{id:'tuD',x:.5,y:1.14,s:.76,t:.05,act:[{t:0,pose:'cheer',face:'victoria'},{t:1.8,pose:'wave',face:'hola'}]}],over:[{type:'fade',t:h.dur-e(237)-.12-.6,d:.5,out:true}],fx:[[.05,'ding'],[.2,'pop'],[.3,'pop'],[.6,'coro']]});
 }
