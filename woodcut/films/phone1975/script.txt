@@ -1,0 +1,320 @@
+# COULD YOU BUILD A WORKING SMARTPHONE IN 1975?   "@name" starts a shot. "| s" = pause after the line.
+@@ 0 open
+@hookcall
+In nineteen seventy-three, a man stood on a New York street and made a call on a cell phone.
+@hooktouch
+A year earlier, students in Illinois were already poking at touch screens.
+@hookcam
+And in nineteen seventy-five, a young engineer at Kodak took a photo with a digital camera the size of a toaster.
+@hookparty
+So every big piece of your smartphone already existed. They'd just never met.
+@hookweight
+You're going to introduce them. You have one year. And by the end of it, your phone will weigh more than five thousand pounds. | 0.35
+@title
+Could you build a working smartphone in nineteen seventy-five? | 0.9
+@@ 1 wake
+@wake
+You wake up on the first of January, nineteen seventy-five, face down on a shag carpet.
+@orange
+The wallpaper is orange. The sofa is orange. The soup is, for some reason, orange.
+@pocket
+But you've brought something nobody here has ever seen. In your coat pocket is your phone. A real one, from the future.
+@nine
+It has nine percent battery.
+@nosignal
+And no signal, because the first public cell network in America doesn't open for another eight years.
+@billionaire
+Still. The plan is simple. Take it to the smartest people alive, let them copy it, and be a billionaire by lunch.
+@lab
+So you drive to Silicon Valley, and they put it under the best microscope they have.
+@eyepiece
+And they see nothing. A shiny black tile.
+@switches
+The main chip in there has nineteen billion tiny switches, and every one of them is too small for a light microscope to see.
+@fivek
+A good processor in nineteen seventy-five has about five thousand.
+@spoon
+It's like handing a jet engine to a man who has just invented the spoon.
+@dies
+And then it dies. | 0.7
+@cable
+The right charging cable will be along in about forty-eight years.
+@scratch
+So copying is out. You'll have to build one from scratch. | 0.25
+@magic
+Which should be fine. You've used a phone for thousands of hours. You draw what you know. A rectangle. A smaller rectangle. And an arrow that says magic. | 0.4
+@@ 2 dot
+@needdot
+What you need is somebody who can actually solder. Which is how you meet Dot.
+@dotfix
+Dot fixes televisions. She has fixed televisions for thirty years, and in all that time, she has never once been impressed.
+@explain
+You explain the smartphone. It makes calls. It takes photographs. It plays music. It gives you directions. And it knows every fact in the world.
+@points
+Dot thinks about this. Then she points at her wall. Her camera. Her radio. Her glove box. And her sister. | 0.35
+@wagon
+Just bolt it all in my station wagon, she says.
+@laugh
+You laugh. A phone the size of a car. Honestly.
+@rate
+She'll help you for ten dollars an hour, on one condition. You are never to say the word app.
+@list
+So, the shopping list. You need a brain. A memory. A screen you can touch. A camera. A radio. A battery. And something to actually run on it.
+@cash
+Luckily, there's fifteen thousand dollars in your other pocket. We won't be taking questions about that. | 0.35
+@@ 3 brain
+@altair
+First, the brain. In January, the most exciting computer in America is on the cover of a magazine. It's called the Altair.
+@kit
+It costs four hundred and thirty-nine dollars, and it comes as a bag of parts. No screen. No keyboard. No instructions your mother would understand.
+@switchflip
+You talk to it by flipping switches. It talks back by blinking.
+@fouranswer
+You flip switches for an hour. The lights blink. Dot asks what it said. | 0.3
+@four
+It said four. You'd asked it for two plus two. | 0.3
+@garage
+You are not alone, though. In March, about thirty people squeeze into a garage in Menlo Park to look at one, and call themselves the Homebrew Computer Club.
+@garagewoz
+One of the regulars is a young man named Steve Wozniak. He goes home and starts designing a computer of his own. You may have heard of the company.
+@pricey
+But chips like the Altair's brain still cost close to two hundred dollars. Until September.
+@wescon
+That's when a little outfit called MOS Technology arrives at a trade show in San Francisco, with a processor for twenty-five.
+@hotel
+The show won't let them sell it on the floor. So they rent a hotel room, and sell it out of a glass jar.
+@pickles
+Like pickles. Except this particular pickle will end up inside the Apple Two.
+@bottom
+The jars look wonderfully full. Which is the idea, because some of the chips at the bottom don't actually work. | 0.25
+@howmany
+So here's a question. How many of these would you need to match the phone in your pocket?
+@sum
+Each one has about three and a half thousand transistors. Your phone has nineteen billion. So you need five point four million chips.
+@onethirtyfive
+At twenty-five dollars each, that's a hundred and thirty-five million dollars.
+@highway
+Lay them end to end, and they'd run for a hundred and seventy miles.
+@dotno
+And then somebody would have to solder them together. You look at Dot. Dot looks at you. | 0.5
+@buyone
+You buy one. | 0.5
+@@ 4 memory
+@tabs
+Next, memory. Your phone has eight gigabytes of it, which is just enough to keep forty tabs open about a sofa you will never buy.
+@memcard
+In the summer of nineteen seventy-five, a memory card for the Altair costs ninety-seven dollars. It holds one kilobyte.
+@halfpage
+That is about half a page of typing. Not a good half, either.
+@eightmillion
+To get to eight gigabytes, you'd need eight million of them. That's more than eight hundred million dollars.
+@sofanice
+Dot asks if it was at least a nice sofa. | 0.35
+@buyfour
+You buy four. You now have four kilobytes. That's enough for one very small, very sad sofa.
+@storage
+Then there's storage. You need somewhere to put your music, your videos, and the four thousand screenshots you will never look at again.
+@ibm
+That July, I B M announces a magnificent new disk drive. It holds three hundred and seventeen megabytes, and it's built like a washing machine.
+@aisle
+To match an ordinary phone, you would need four hundred of them. That's not a pocket. That's a supermarket.
+@cassette
+So you use what ordinary people use. A cassette tape, a pencil, and hope.
+@polka
+It holds your software on side A. Side B is still Dot's polka collection. | 0.4
+@@ 5 screen
+@tubes
+Now for the good bit. The screen. In nineteen seventy-five, most screens are glass tubes, about as deep as they are wide.
+@tubepocket
+Put one in your pocket, and you'll need a bigger pocket. Then a bigger belt. Then a doctor.
+@plato
+But at the University of Illinois, there's a computer system for students, called Plato. And its screen is flat.
+@glow
+It glows orange. It's five hundred and twelve dots across. And you can touch it.
+@beams
+It works with beams of invisible light, criss-crossing just above the glass. Your finger blocks two of them, and the machine knows exactly where you are.
+@grid
+Well. Roughly. There are sixteen beams each way, so there are two hundred and fifty-six places to poke.
+@typing
+That's fine for big buttons. For typing, it means every message you send will be a surprise to both of you.
+@twelve
+One terminal costs about twelve thousand dollars. | 0.2
+@sitdown
+You buy it. Dot has to go and sit down.
+@matches
+Still, it's orange. It matches the sofa. And the soup.
+@labrador
+And it weighs about as much as a labrador, with none of the enthusiasm. | 0.4
+@@ 6 camera
+@lunch
+Now, a phone needs a camera. Otherwise, how will strangers know what you had for lunch?
+@sasson
+At Kodak, in Rochester, New York, a twenty-five-year-old engineer named Steve Sasson is building something odd in a back room.
+@recipe
+He takes the lens from a movie camera, a brand new electronic light sensor, sixteen batteries, and a cassette recorder. And he makes a camera that doesn't use film.
+@sellsfilm
+At Kodak. The company that sells the film. | 0.4
+@tenthousand
+It weighs eight pounds. It only sees in black and white. And each picture is made of ten thousand dots.
+@fortyeight
+Your phone uses about forty-eight million.
+@smile
+It also takes twenty-three seconds to save each photo. So if you're taking a selfie, hold that smile. | 1.7
+@keepsmile
+Keep holding. | 1.5
+@sortof
+And there you are. Sort of.
+@bosses
+Sasson shows it to the bosses. They cannot understand why anyone would ever want to look at their photos on a screen.
+@quiet
+So Kodak keeps it quiet. And you, who have seen the future, sit there trying not to scream.
+@copycam
+You sketch it from memory. Dot builds one in a biscuit tin. It works first time, and she is not surprised. | 0.4
+@@ 7 radio
+@partphone
+Which leaves the part that makes it a phone.
+@cooper
+Back in April of seventy-three, Martin Cooper of Motorola walked down a street in Manhattan, carrying a handset that weighed two and a half pounds.
+@rival
+And who did he ring first? His biggest rival, at Bell Labs. Just to mention what he was ringing from.
+@prank
+It may be the most expensive prank call ever made.
+@twentymin
+The battery lasted about twenty minutes. Cooper said that wasn't a problem, because nobody could hold it up for longer than that.
+@lonely
+So the handset exists. What doesn't exist is anything for it to talk to. | 0.3
+@towers
+A cell phone needs towers. Hundreds of them, passing your call along like a hot potato. In nineteen seventy-five, the public has none.
+@carphone
+What the public does have, is the car phone.
+@channels
+In New York City, two thousand customers share twelve radio channels. You can wait half an hour just for a free line.
+@twelvepeople
+So if twelve people are having a nice chat, everyone else is holding a very expensive paperweight.
+@trunk
+And the radio is so big, it has to live in the trunk of the car.
+@dontsay
+Dot looks at her station wagon. You ask her not to say it. | 0.45
+@saysit
+She says it. | 0.5
+@@ 8 battery
+@power
+Next, power. Your real phone runs on a battery as thin as a cracker, and that battery is made with lithium.
+@firemen
+In the nineteen seventies, lithium is mostly a way of meeting firemen.
+@exxon
+At Exxon, a chemist named Stanley Whittingham is inventing the rechargeable lithium battery. And it works beautifully, right up until the moment it doesn't.
+@bill
+The fire brigade turn up so often, they threaten to send the lab a bill for the special chemicals.
+@nobel
+He does win a Nobel Prize for it. In two thousand and nineteen. That's a long time to wait for something to charge.
+@lead
+You can't wait that long. So you need something that doesn't explode. You need lead.
+@forty
+A car battery weighs about forty pounds. And your lovely orange screen eats electricity like a toddler eats cake.
+@taketwo
+You take two. | 0.4
+@@ 9 software
+@nothing
+So you've got all the parts. Now they need to do something.
+@appstore
+There's no app store. There's barely an internet. There's a network with sixty-one stops on it, mostly universities and the military, and not one of them sells shoes.
+@gps
+There are no maps on it, either. The first G P S satellite won't go up until nineteen seventy-eight.
+@papermap
+So for directions, Dot hands you a road map. It never needs charging. It has also never once been folded correctly.
+@gates
+But that same spring, two young men named Bill Gates and Paul Allen write a programming language for the Altair. There's just one small issue. They've never touched an Altair.
+@plane
+Allen flies to New Mexico, with the whole program punched into a strip of paper tape. Nobody has ever tried it on the real machine.
+@itworks
+It works. And that's how Microsoft begins.
+@youtoo
+You do the same thing, except worse.
+@fourk
+You've got four kilobytes to play with. A single photo from your real phone would need about five hundred times that.
+@oneapp
+So you write one program. It dials. It takes a picture. It shows you the picture. It takes you four months.
+@snake
+And because you're only human, you also add a game about a snake. Dot is on level nine. | 0.4
+@@ 10 build
+@december
+December. Time to put it all together.
+@stack
+The brain. The memory. The screen. The camera. The cassette deck. The radio. And both of the car batteries.
+@onefifty
+It weighs a hundred and fifty pounds.
+@pocketrip
+And you did it. You've built a smartphone. All that's left is to put it in your pocket. | 0.6
+@trolley
+You put it in a shopping trolley.
+@execs
+Then you wheel it in front of the most important telephone people in America, and you press the button.
+@nothinghappens
+Nothing happens. You press it again, harder, because that has always worked before.
+@glorious
+And the screen lights up. The tape spins. The little lights blink. For eleven glorious seconds, it's nineteen seventy-five, and you are the owner of a working smartphone. | 0.35
+@rolls
+Then the trolley starts to roll. | 0.3
+@outdoor
+Out of the door. Past the receptionist. And down the steepest street in San Francisco.
+@fastest
+For a moment, you own the fastest computer in the world. | 0.9
+@crash
+And then you own a hundred and fifty pounds of parts. | 0.5
+@cord
+The telephone people only have one question. They'd like to know where the cord goes.
+@eleven
+It's the twenty-ninth of December. You've got two days left, eleven dollars, and a wheel. | 0.8
+@@ 11 wagon
+@dotopens
+Dot doesn't say anything. She just walks outside, and opens the back of her station wagon. | 0.4
+@seeit
+And finally, you see it.
+@heavy
+The radio's too heavy? The trunk was built for it. The battery runs out? There's one under the hood already, and the engine charges it while you drive.
+@fits
+The screen goes on the dashboard. The camera goes on the roof. The cassette deck goes right where a cassette deck goes.
+@seatbelts
+Nobody asks why it doesn't fit in your pocket. It has seat belts.
+@midnight
+New Year's Eve. Ten minutes to midnight. You turn the key. | 0.3
+@glowdash
+The dashboard glows orange. You touch a square, and up on the roof, something clicks.
+@photo
+Twenty-three seconds later, there you both are. Ten thousand dots, and one of them might be smiling. | 0.3
+@dial
+You touch another square. The radio hunts for a free channel. And it hunts. And it hunts. | 0.7
+@ring
+And then, in a kitchen on the other side of town, a telephone rings. | 0.4
+@sister
+It's Dot's sister. The one who knows every fact in the world. She'd like to know what time you think it is. | 0.3
+@itsaphone
+It makes calls. It takes pictures. It runs a program. You can touch the screen. It is nineteen seventy-five, and that is a smartphone.
+@fivethousand
+It weighs about five thousand, one hundred pounds. And the battery lasts for as long as there are gas stations. | 0.4
+@@ 12 answer
+@honest
+So, could you build a working smartphone in nineteen seventy-five? Honestly? Sort of.
+@ideas
+Because the ideas were already there. The touch screen, the mobile call and the digital camera all turned up within about three years of each other.
+@small
+What was missing was small. And nobody invents small. Small is thousands of people making the same thing a tiny bit tinier, over and over, for fifty years.
+@moore
+That very December, an engineer named Gordon Moore stood up and said so. The number of parts on a chip, he figured, would double about every two years.
+@doublings
+Twenty-two doublings later, five thousand switches had become nineteen billion. And your station wagon fits in your pocket.
+@simon
+The first smartphone you could actually buy turned up in nineteen ninety-four. It weighed more than a pound, and the battery lasted about an hour. Some traditions take a while to die.
+@slow
+So the next time your phone takes a second to load, be patient with it. It used to have a steering wheel. | 0.5
+@soup
+As for you, you leave it outside for five minutes, and go in to celebrate with some soup.
+@gone
+And when you come back out, it's gone. | 0.6
+@lost
+Which makes you the first person in history to lose their phone. | 0.5
+@towed
+It was parked in front of a fire hydrant. | 1.2
+@outro
+I'm Quincy. Tell me what we should try to build next. And check your pockets. | 1.6

@@ -2,3 +2,6 @@ node_modules
 *.parts/
 *.mp4
 *-sheet.jpg
+__pycache__/
+films/*/mix.wav
+films/phone1975/voice.wav
