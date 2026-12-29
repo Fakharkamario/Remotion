@@ -9,4 +9,5 @@ ln -sf "$A/reparto.js" kit/studio/reparto0.js;ln -sf "$B/reparto.js" kit/studio/
 for f in puppets mundos cuadros; do ln -sf "$A/$f.js" "kit/studio/${f}0.js"; ln -sf "$B/$f.js" "kit/studio/${f}1.js"; ln -sf "../../$f.js" "kit/studio/$f.js"; done
 python3 ../animales/patch_kit.py
 python3 ../ochenta/patch2.py
+python3 patch3.py
 bash kit/scripts/setup.sh
