@@ -1,0 +1,10 @@
+In nineteen thirty-two, Australia sent the army to fight twenty thousand birds. | 0.3
+The birds won. | 0.4
+I'm Quincy. | 0.12
+And I have questions. | 0.25
+What were they thinking? | 0.12
+What did it cost? | 0.12
+And what would you have done? | 0.3
+In every video, I drop you right inside the story. | 0.2
+Then something goes horribly wrong. | 0.3
+Usually, for me. | 0.8

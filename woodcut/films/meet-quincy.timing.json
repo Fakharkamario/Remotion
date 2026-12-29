@@ -1,0 +1,72 @@
+[
+ {
+  "text": "In nineteen thirty-two, Australia sent the army to fight twenty thousand birds.",
+  "start": 0.12,
+  "end": 5.231,
+  "f0": 3,
+  "f1": 126
+ },
+ {
+  "text": "The birds won.",
+  "start": 5.531,
+  "end": 6.498,
+  "f0": 133,
+  "f1": 156
+ },
+ {
+  "text": "I'm Quincy.",
+  "start": 6.898,
+  "end": 7.717,
+  "f0": 166,
+  "f1": 185
+ },
+ {
+  "text": "And I have questions.",
+  "start": 7.837,
+  "end": 9.107,
+  "f0": 188,
+  "f1": 219
+ },
+ {
+  "text": "What were they thinking?",
+  "start": 9.357,
+  "end": 10.435,
+  "f0": 225,
+  "f1": 250
+ },
+ {
+  "text": "What did it cost?",
+  "start": 10.555,
+  "end": 11.554,
+  "f0": 253,
+  "f1": 277
+ },
+ {
+  "text": "And what would you have done?",
+  "start": 11.674,
+  "end": 12.842,
+  "f0": 280,
+  "f1": 308
+ },
+ {
+  "text": "In every video, I drop you right inside the story.",
+  "start": 13.142,
+  "end": 16.253,
+  "f0": 315,
+  "f1": 390
+ },
+ {
+  "text": "Then something goes horribly wrong.",
+  "start": 16.453,
+  "end": 18.306,
+  "f0": 395,
+  "f1": 439
+ },
+ {
+  "text": "Usually, for me.",
+  "start": 18.606,
+  "end": 19.741,
+  "f0": 447,
+  "f1": 474
+ }
+]

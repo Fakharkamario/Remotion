@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// node timing.js script.txt [voice.mp3]   -> one line per sentence: start, end, frames, text.
+// With audio, sentence ends snap to real pauses. Without, assumes 165 words/min plus a breath.
+import fs from 'node:fs'; import { spawnSync } from 'node:child_process';
+const S = fs.readFileSync(process.argv[2], 'utf8').replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g).map(s => s.trim()).filter(Boolean), au = process.argv[3], w = S.map(s => s.split(' ').reduce((a, x) => a + 1 + x.length / 6, 0) + 1.6), sum = w.reduce((a, b) => a + b);
+let gaps = [], t0 = 0, dur;
+if (au) { const e = spawnSync('ffmpeg', ['-hide_banner', '-i', au, '-af', 'silencedetect=n=-34dB:d=0.18', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; const d = e.match(/Duration: (\d+):(\d+):([\d.]+)/); if (!d) throw Error('cannot read ' + au); dur = +d[1] * 3600 + +d[2] * 60 + +d[3]; const a = [...e.matchAll(/silence_start: (-?[\d.]+)/g)].map(m => +m[1]), b = [...e.matchAll(/silence_end: ([\d.]+)/g)].map(m => +m[1]); gaps = a.map((x, i) => ({ s: x, e: b[i] ?? dur })); if (gaps[0]?.s < .05) t0 = gaps.shift().e; if (gaps.at(-1)?.e >= dur - .05) dur = gaps.pop().s; } else dur = S.reduce((a, s) => a + s.split(' ').length / 165 * 60 + .35, 0);
+let t = t0, left = sum; const out = S.map((s, i) => { let e = t + (dur - t) * w[i] / left, n = e; if (i < S.length - 1 && gaps.length) { const g = gaps.filter(g => g.s > t + .3).map(g => ({ g, c: Math.abs(g.s - e) - (g.e - g.s) * 1.5 })).sort((a, b) => a.c - b.c)[0]; if (g && Math.abs(g.g.s - e) < Math.max(1.2, (e - t) * .4)) { e = g.g.s; n = g.g.e; } } const r = [t, e, s]; t = n; left -= w[i]; return r; });
+for (const [a, b, s] of out) console.log(`${a.toFixed(2).padStart(7)} ${b.toFixed(2).padStart(7)}  f${String(Math.round(a * 24)).padStart(5)}-${String(Math.round(b * 24)).padEnd(5)} ${s}`); console.log(`total ${dur.toFixed(2)}s`);
