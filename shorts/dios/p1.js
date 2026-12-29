@@ -30,7 +30,7 @@ go(w(11,'nunca')-.05,'cocina',{props:[P('lata',-1.75,1.86,-1.75)],cam:W(-1.4,1.3
 go(s(12),'sala',{cam:cam('tu',-.3,-.2,'F'),dof:6,actors:[A('tu',-.3,-.2,[[0,'idle worried 0'],[.6,'idle flat 0']])],fx:[[.95,'grillo']]});
 // ---- 2 la llegada
 go(s(13),'puerta',{mood:'night',cam:W(0,1.9,-1.4,6.2,{push:.1,up:.05}),actors:[],dof:0,fx:[[0,'grillo'],[.4,'viento',.6]]});
-cua(w(13,'a',0)-.05,'digital',{text:'03:00',fx:[[0,'tick']]});
+cua(w(13,'a',0)-.05,'digital',{text:'03:00',over:[{type:'ondas',x:.5,y:.5,col:'#ffc861',r:.9,v:.8}],fx:[[0,'tick']]});
 go(w(13,'lavadora')-.15,'lavadero',{mood:'night',dof:0,cam:W(0,.7,-1.4,2.4,{push:.1}),actors:[],shake:[{t:0,d:2,a:.03}],over:[{type:'brillo',x:.5,y:.58,r:.4,a:.5}],fx:[[0,'motor'],[.4,'thud'],[.8,'thud']]});
 go(s(14),'lavadero',{mood:'night',cam:cam('papa',-.9,-.3,'C',{golpe:.05}),actors:[A('papa',-.9,-.3,[[0,'idle curioso .4'],[.5,'idle panico .1']]),A('mama',.3,-.1,'idle harto -.3')],fx:[[.0,'motor',.5]]});
 go(w(14,'desenchufada')-.05,'lavadero',{mood:'night',cam:W(0,1.05,-.5,3.0),actors:[A('papa',-.95,-.4,'pointR panico .5'),A('mama',.95,-.3,[[0,'idle harto -.4'],[.5,'idle curioso -.5']])],over:[{type:'brillo',x:.5,y:.62,r:.35,a:.5}],fx:[[.4,'motor']]});
@@ -47,8 +47,8 @@ go(w(19,'ni')-.05,'sala',{cam:cam('papa',.8,-.5,'C'),actors:[A('papa',.8,-.5,[[0
 go(w(19,'pregunta',0)+1.9,'sala',{cam:cam('mama',.3,.1,'M',{push:.12}),actors:[A('mama',.3,.1,'hips serio -.2')]});
 go(s(20),'sala',{cam:cam('mama',.3,.1,'F'),actors:[A('mama',.3,.1,'idle sweet -.2')],fx:[[.55,'ding']]});
 cua(s(21),'cartel',{col:['#c9502a','#b8441f'],texto:['DIOSES CRIADOS','EN CASA AJENA'],tf:110,tx:.5,ty:.22,pup:[{id:'bebeD',x:.5,y:1.0,s:.95,act:[{t:0,face:'curioso'}]}],fx:[[.05,'pop']]});
-cua(w(21,'zeus')-.6,'zeus',{fx:[[0,'arpa']]});
-cua(w(21,'y',0),'zeus',{cabra:1,fx:[[.2,'gemido',.4],[.9,'pop']]});
+cua(w(21,'zeus')-.6,'zeus',{over:[{type:'ondas',x:.5,y:.66,col:'#ffd98a',r:.5,v:.6}],fx:[[0,'arpa']]});
+cua(w(21,'y',0),'zeus',{cabra:1,over:[{type:'notas',x:.56,y:.3,col:'#ffd98a',s:['♪','♥']}],fx:[[.2,'gemido',.4],[.9,'pop']]});
 cua(s(22),'pure',{fx:[[.5,'splash'],[.6,'risita']]});
 co(w(22,'pure')-.05,{cam:W(-.35,.72,1.0,2.7),actors:[A('mama',.4,.95,'pointL happy -.5'),A('bebeD',-.75,1.15,[[0,'idle happy .4'],[.8,'cheer alucina .3']])],fx:[[.7,'risita']]});
 go(s(23),'bedroom',{mood:'night',cam:W(.15,.95,-.1,3.0),actors:[A('papa',-.65,-.2,[[0,'idle harto .3',{tilt:8}]]),A('mama',.35,-.2,[[0,'idle harto -.3',{tilt:-8}]]),A('k3',1.35,.5,'cheer yell -.3')],fx:[[0,'chillido',.5]]});

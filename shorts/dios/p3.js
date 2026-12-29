@@ -48,7 +48,8 @@ cua(w(155,'todavia')-.05,'trofeo',{z:1.7,fx:[[0,'gemido'],[.5,'boing'],[.9,'boin
 go(s(156),'puerta',{cam:W(.0,.8,.3,2.6),actors:[A('nieta',.45,.3,'clasp worried -.4'),D(-.75,.1,[[0,'idle harto .4'],[1.2,'crouch curioso .4']])],over:[{type:'reloj',text:'1:00',x:.84,y:.15}],fx:[[.1,'toctoc',.6]]});
 go(w(156,'abuela')-.3,'puerta',{cam:cam('nieta',.45,.3,'F',{push:.1}),actors:[A('nieta',.45,.3,'clasp triste -.1')],fx:[[.4,'heart',.7]]});
 go(s(157),'puerta',{cam:cam('tuD',-.5,.1,'C',{push:.1}),actors:[D(-.5,.1,[[0,'clasp sweet .2'],[.6,'snap serio 0']])],over:[{type:'brillo',x:.5,y:.5,t:.95,a:.9}],fx:[[.95,'snap',1.3],[1.0,'coro']]});
-cua(s(158),'contador',{p:en(158,'ese'),fx:[[.1,'tick'],[.5,'tick'],[.9,'tick'],[1.3,'tick'],[en(158,'ese'),'clics',1.3],[en(158,'ese')+.3,'campana']]});
+cua(s(158),'puntitos',{over:[{type:'oscuro',a:.35,in:1}],fx:[[0,'viento',.6]]});
+{const a=w(158,'ciento')-.1,p=w(158,'ese')-a;cua(a,'contador',{p,over:[{type:'ondas',x:.5,y:.5,col:'#8fe6ff',r:1,v:.7}],fx:[[.1,'tick'],[.5,'tick'],[.9,'tick'],[p,'clics',1.3],[p+.3,'campana']]});}
 go(s(159),'street',{mood:'golden',cam:W(0,1.05,-.2,3.4),actors:[A('abu',-.5,0,'cheer happy .3'),A('nieta',.4,.2,'cheer happy -.4'),A('f1',1.3,-.3,'cheer alucina -.3')],over:[{type:'confeti'}],fx:[[0,'aplauso',.7],[.9,'bajon']]});
 co(w(159,'hablas')-.35,{mood:'night',dof:0,cam:W(.1,1.1,.3,2.5,{push:.1}),props:[P('pecera',.1,.77,.3)],actors:[A('pez',.1,.3,[[0,'idle flat -.5']],{y:.87,noBlob:true}),U(-.8,.95,'idle curioso .5')],fx:[[.1,'burbuja'],[.5,'burbuja']]});
 co(s(160),{mood:'night',cam:W(.1,.98,.3,.85,{push:.1}),dof:4,props:[P('pecera',.1,.77,.3)],actors:[A('pez',.1,.3,[[0,'idle harto .2']],{y:.87,noBlob:true})],fx:[[.2,'burbuja'],[1.0,'burbuja']]});

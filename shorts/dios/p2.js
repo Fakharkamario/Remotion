@@ -74,6 +74,7 @@ co(s(123),{cam:W(0,1.05,.9,3.0,{push:.1}),actors:[A('papa',.75,.95,'idle triste 
 cua(w(123,'hasta')-.05,'frena',{p:1.05,mano:1,fx:[[.9,'freno']]});
 cua(s(124),'frena',{v:1,fx:[[.1,'viento'],[.5,'zumbido']]});
 cua(w(124,'si',0)-.05,'frena',{p:.55,fx:[[.5,'freno',1.2],[.7,'chillido'],[.8,'whoosh']]});
+go(Math.max(w(124,'en',0),w(124,'si',0)+1.75),'street',{cam:W(0,1.3,-.3,3.8,{roll:-6}),actors:[A('chica',-1.4,0,'panic panico .6',{move:[{t:0,pos:[-1.6,0],y:.2},{t:.01,pos:[2.6,0],y:1.3,pop:1.7,ease:'lin'}]}),A('senor',-2.2,-.5,'panic panico .6',{move:[{t:0,pos:[-2.6,-.5],y:.6},{t:.01,pos:[2.2,-.5],y:1.7,pop:1.9,ease:'lin'}]}),A('perro',-.6,.5,'idle panico .6',{move:[{t:0,pos:[-.8,.5],y:.1},{t:.01,pos:[3.0,.5],y:.9,pop:1.6,ease:'lin'}]})],over:[{type:'lines',d:3}],fx:[[0,'viento',1.2],[.2,'chillido'],[.7,'ladrido']]});
 cua(w(124,'mas',0),'frena',{v:1,z:2,fx:[[.3,'whoosh']]});
 co(s(125),{cam:cam('papa',.4,1.0,'F',{push:.12}),actors:[A('papa',.4,1.0,'idle triste -.1')],fx:[[.2,'heart',.8],[1.0,'heart',.8]]});
 co(s(126),{cam:W(.1,.75,1.0,2.5),actors:[A('papa',.2,1.0,[[0,'crouch triste -.1'],[1.0,'crouch serio -.2']]),TT(-1.2,.4,'idle worried .5')],props:[P('shards',.2,.02,1.3)],fx:[[.7,'crack',.4]]});
