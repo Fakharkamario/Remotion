@@ -91,6 +91,9 @@ function leg(c, s, hipP, T, col, seed, dir, ra = 0) {
 }
 function mouth(c, x, y, m, k, col) {
   if (m === 'o') return shape(c, oval(x, y + 3, 11, 14), col, { w: 0 });
+  if (m === 'wow') { const p = shape(c, oval(x, y + 6, 17, 23), col, { w: 0 }); clipTo(c, p, () => shape(c, oval(x, y + 26, 15, 11), '#e8506a', { w: 0 })); return; }
+  if (m === 'laugh') { const p = shape(c, [[x - 32, y - 13, 1], [x, y - 8], [x + 34, y - 17, 1], [x + 25, y + 13], [x + 2, y + 26], [x - 20, y + 15]], col, { w: 4, color: col }); clipTo(c, p, () => { shape(c, [[x - 40, y - 24, 1], [x + 40, y - 28, 1], [x + 36, y - 5, 1], [x, y + 2], [x - 36, y - 2, 1]], '#fff8ea', { w: 0 }); shape(c, oval(x + 4, y + 25, 19, 12), '#e8506a', { w: 0 }); }); return; }
+  if (m === 'smirk') { ink(c, smooth([[x - 24, y + 2], [x + 4, y + 8], [x + 32, y - 13]], false), { w: 9, color: col, seed: 4 }); return; }
   if (m === 'grin') { const p = shape(c, [[x - 30, y - 8, 1], [x, y - 2], [x + 32, y - 12, 1], [x + 20, y + 12], [x - 14, y + 14]], '#fff8ea', { w: 4, color: col }); clipTo(c, p, () => { for (let i = -2; i < 3; i++) ink(c, [[x + i * 11, y - 12], [x + i * 11, y + 16]], { w: 2.4, color: col, taper: false }); }); return; }
   const d = { smile: 11, flat: 0, frown: -11 }[m] ?? 4; ink(c, smooth([[x - 25 * k, y - d * .35], [x, y + d * .75], [x + 25 * k, y - d * .6]], false), { w: 7, color: col, seed: 4 });
 }
@@ -112,7 +115,7 @@ function head(c, s, p) {
     if (!s.hero) ink(c, e, { w: 3.6, closed: true, seed: x | 0 }); if (lid > 0) { const ly = Math.min(ey - r - 4 + (2 * r + 8) * lid, ey + r * .7); ink(c, [[x - r, ly], [x + r, ly]], { w: 4, color: dark }); }
   };
   const r = s.hero ? 17 : 20, x1 = -20 + tx, x2 = 27 + tx * .85; eye(x1, r); eye(x2, r * .94);
-  const by = ey - 28 - Math.max(0, p.brow) * 13, bt = p.brow < 0 ? -p.brow * 9 : 0; [[x1, -1], [x2, 1]].forEach(([x, q]) => ink(c, smooth([[x - 20, by + (q < 0 ? -bt + 4 : bt)], [x, by - 5], [x + 20, by + (q < 0 ? bt : -bt + 4)]], false), { w: s.hero ? 9 : 7, color: dark, seed: 7 }));
+  const by0 = ey - 28 - Math.max(0, p.brow) * 13, bt = p.brow < 0 ? -p.brow * 9 : 0; [[x1, -1], [x2, 1]].forEach(([x, q]) => { const by = by0 + (s.cock ? (q > 0 ? -17 : 7) * s.cock : 0); ink(c, smooth([[x - 20, by + (q < 0 ? -bt + 4 : bt)], [x, by - 5 - (s.cock && q > 0 ? 5 : 0)], [x + 20, by + (q < 0 ? bt : -bt + 4)]], false), { w: s.hero ? 9 : 7, color: dark, seed: 7 }); });
   ink(c, smooth([[10 + tx, 6], [19 + tx * 1.2, 24], [8 + tx, 30]], false), { w: s.hero ? 5 : 5.5, color: s.hero ? s.skinDark : INK });
   if (s.glasses) { for (const [x, q] of [[x1, -1], [x2, 1]]) { ink(c, smooth([[x - 26, ey - 10], [x + 24, ey - 16 * (q > 0 ? 1.3 : .7)], [x + 25, ey + 16], [x - 20, ey + 22]]), { w: 8, color: s.glasses, closed: true, seed: 3 }); } ink(c, [[x1 + 22, ey - 2], [x2 - 24, ey - 2]], { w: 7, color: s.glasses, taper: false }); }
   if (s.stache && !s.woman) shape(c, [[6 + tx, 33], [34 + tx, 44, 1], [8 + tx, 43], [-20 + tx, 47, 1]], INK, { w: 3 }); mouth(c, 6 + tx, s.hero ? 50 : 53, p.mouth, s.hero ? 1 : .55, dark);
