@@ -66,7 +66,7 @@ cua(s(117),'ojosN',{boca:1});
 cua(s(118),'tally',{fx:[[.1,'rayado'],[.4,'rayado'],[.8,'rayado']]});
 cua(w(118,'aprendes')-.05,'ojosN',{fx:[[.2,'tick'],[.8,'tick']]});
 go(s(119),'pupitres',{cam:cam('tu15',0,.9,'C'),actors:[TT(0,.9,'facepalm harto 0')],fx:[[1.3,'grillo']]});
-go(s(120),'sala',{cam:W(2.5,1.0,-.2,2.6,{az:-20}),actors:[TT(2.3,-.2,[[0,'crossed angry .5'],[.4,'armsOut angry .6']])],shake:[{t:.5,d:.7,a:.06}],fx:[[.45,'door',1.4],[.5,'boom',1.2]]});
+go(s(120),'sala',{cam:W(2.5,1.0,-.2,2.6,{az:-20}),actors:[TT(2.3,-.2,[[0,'crossed angry .5'],[.4,'armsOut angry .6']])],shake:[{t:.5,d:.7,a:.06}],fx:[[.45,'door'],[.5,'boom',.7]]});
 cua(w(120,'terremoto')-.35,'sismo',{fx:[[0,'infra',1.2],[.25,'pop'],[.3,'crack']]});
 co(s(121),{cam:cam('papa',0,1.0,'C',{golpe:.0}),actors:[A('papa',0,1.0,'pointUp angry -.2')],shake:[{t:0,d:1.6,a:.02}],over:[{type:'lines',d:.8}],fx:[[0,'crujido']]});
 co(s(122),{cam:cam('tu15',0,1.0,'F',{push:.12}),actors:[TT(0,1.0,'crossed angry .1')],fx:[[.05,'crack',1.3]]});

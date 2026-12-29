@@ -109,13 +109,13 @@ def tramo(nom,d):
     y=y[:int(d*SR)];e=env(d,.5,.7);return y*e[:,None]
 def musica():
     v=json.load(open('vo.json'));L=v['lines'];s=lambda i:max(0,L[i]['start']-.4)
-    P=[(0,'juguete'),(s(10),'fondo'),(s(15),'chula'),(s(26),'juguete'),(s(47),'sabana'),(s(65),None),(s(68),'chula'),(s(86),'juguete'),(s(101),'chula'),(s(105),'fondo'),(s(110),'epica'),(s(118),'agua'),(s(125),'tierna'),(s(127),'fondo'),(s(132),'tierna'),(s(143),'sabana'),(s(152),'fondo'),(s(163),'epica'),(s(168),'tierna'),(s(173),'agua'),(s(202),'fondo'),(s(206),'tierna'),(s(220),'juguete'),(s(224),'agua'),(s(228),'fondo'),(s(232),'juguete'),(s(236),'tierna'),(s(239),'sabana'),(s(242),'tierna'),(s(246),'juguete'),(s(250)+1.4,None),(s(251)+.3,'epica'),(v['dur'],None)]
+    P=[(0,'juguete'),(s(6),'epica'),(s(9),'fondo'),(s(12),'juguete'),(s(32),'chula'),(s(48),'agua'),(s(60),'tierna'),(s(68),'fondo'),(s(72),'tierna'),(s(82),'chula'),(s(88),'agua'),(s(91),'tierna'),(s(97),'juguete'),(s(103),'agua'),(s(104),'sabana'),(s(111),'chula'),(s(120),'fondo'),(s(131),'epica'),(s(137),'chula'),(s(148),'juguete'),(s(156),'tierna'),(s(159),'fondo'),(s(163),'tierna'),(s(168),'epica'),(s(172),'juguete'),(s(186),'fondo'),(s(197),'agua'),(s(204),'tierna'),(s(212),'juguete'),(s(219),'tierna'),(s(224),'sabana'),(s(228),'tierna'),(s(232),'juguete'),(s(236),'epica'),(v['dur'],None)]
     import re
     y=np.zeros((int(v['dur']*SR)+SR,2))
     for (a,m),(b,_) in zip(P,P[1:]):
         if not m:continue
         q=tramo(m,b-a+.35);q=q/np.sqrt((q**2).mean())*.25;i=int(a*SR);q=q[:len(y)-i];y[i:i+len(q)]+=q;print(round(a,1),m)
-    a,b=int((L[204]['start']-.3)*SR),int((L[206]['start'])*SR);y[a:b]*=.12 # hush when the door opens
+    a,b=int((L[122]['start']-.3)*SR),int((L[124]['start'])*SR);y[a:b]*=.12 # hush after 'you are not my dad'
     sf.write('out/musica.wav',np.tanh(y),SR)
 def bajar(fx,y,margen=11):
     # effects stay `margen` dB under the voice while someone speaks
