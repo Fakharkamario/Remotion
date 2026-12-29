@@ -1,0 +1,238 @@
+0 0.1 1.7 N: Tienes seis meses. Estornudas.
+1 2.1 1.6 N: Y se va la luz en tres países.
+2 3.9 0.9 mama: ¡Salud, mi amor!
+3 5.1 3.8 N: Eres un dios. Y te criaron dos humanos que no saben ni armar un mueble.
+4 9.1 2.2 N: Hoy vas a apagar el Sol, por un berrinche...
+5 11.5 4.6 N: vas a cumplir los deseos de ocho mil millones de personas, y arruinarlo todo...
+6 16.3 3.8 N: y vas a conocer a tus verdaderos padres. Vienen con galaxia propia.
+7 20.3 1.3 N: Pero hay algo que no entiendes.
+8 21.9 3.3 N: Tus papás viven con un dios. Y jamás te pidieron un milagro.
+9 25.4 2.2 N: Ni uno. Ni cuando más lo necesitaban.
+10 27.7 3.3 N: La respuesta está en la cocina. Dentro de una lata de galletas.
+11 31.2 3.5 N: Y tú, que puedes ver a través de las paredes, nunca miraste adentro.
+12 34.9 1.0 tu: Pensé que había hilos.
+13 36.6 4.0 N: Todo empieza un martes, a las tres de la mañana. La lavadora hace ruido.
+14 40.9 1.6 papa: Rosa. Está desenchufada.
+15 42.7 3.1 N: Beto abre la puerta. Y entre dos calcetines, flota un bebé.
+16 46.0 0.6 papa: Hay un bebé.
+17 46.9 0.9 mama: ¿Y el otro calcetín?
+18 48.0 5.2 N: No lloras. Los miras. Y todas las plantas de la casa florecen. Hasta las de plástico.
+19 53.5 4.5 N: Rosa no pregunta de dónde vienes. Ni qué eres. Pregunta algo más importante.
+20 58.2 0.6 mama: ¿Ya comió?
+21 59.1 6.9 N: No eres el primero. En los mitos griegos, el pequeño Zeus creció escondido en una cueva. Y lo alimentó una cabra.
+22 66.2 3.0 N: Tú tuviste más suerte. Tuviste puré de calabaza.
+23 69.3 2.9 N: Criar a un bebé es difícil. Criar a un dios es peor.
+24 72.5 3.7 N: Un bebé normal tira la cuchara al suelo. La tuya sigue en órbita.
+25 76.4 3.0 N: Un bebé normal gatea por la alfombra. Tú, por el techo.
+26 79.6 2.1 N: Y cuando lloras, llueve. Dentro de la casa.
+27 81.9 2.1 papa: Rosa... en el pañal hay una nebulosa.
+28 84.2 0.9 mama: Pues no la toques.
+29 85.4 3.4 N: El médico te pone el termómetro. Y el termómetro se derrite.
+30 89.0 1.8 medico: Señora, tiene seis mil grados.
+31 91.0 1.0 mama: Eso son los dientes.
+32 92.3 3.4 N: Tu primera palabra no es mamá. Tampoco es papá. Es pan.
+33 95.8 1.2 N: Y cuando un dios dice pan...
+34 97.2 1.3 vecina: ¡Están lloviendo barras de pan!
+35 98.8 1.0 mama: Di que gracias, mi amor.
+36 100.0 2.5 N: Durante tres días, el barrio entero come tostadas.
+37 102.7 2.9 N: Beto pasa horas enseñándote a atrapar huevos en el aire.
+38 105.9 4.2 papa: Despacio. La mano se va con el huevo. Si lo frenas de golpe, lo rompes.
+39 110.4 4.6 N: Rompes noventa y seis. Guarda este dato. Un día va a salvar cuarenta vidas.
+40 115.7 4.3 N: A los cuatro años, Rosa pega una hoja en la nevera. Las reglas de la casa.
+41 120.2 2.0 N: Regla uno. En la mesa no se levita.
+42 122.4 2.5 N: Regla dos. No se lee la mente de las visitas.
+43 125.1 1.0 vecina: ¡Qué rica la sopa!
+44 126.3 0.5 ninotu: Mentira.
+45 127.1 4.3 N: Regla tres. Si rompes algo, lo arreglas con pegamento. No con tus poderes.
+46 131.6 0.4 ninotu: ¿Por qué?
+47 132.3 2.9 mama: Porque el pegamento tarda. Y mientras tarda, piensas.
+48 135.4 3.7 N: Pero una tarde no te quieres bañar. Y en plena rabieta, apagas el Sol.
+49 139.2 5.3 N: Y no pasa nada. Porque la luz del Sol tarda ocho minutos y veinte segundos en llegar a la Tierra.
+50 144.7 2.5 N: La gente sigue en la playa. Alguien se pone crema.
+51 147.5 0.6 N: Y de pronto...
+52 148.3 6.3 N: Oscuridad. Aúllan los perros. Las gallinas se acuestan. Y un gobierno entero se mete debajo de una mesa.
+53 154.8 2.5 N: En todo el planeta, solo una persona no tiene miedo.
+54 157.6 0.7 mama: Enciéndelo.
+55 158.6 0.3 ninotu: ¡No!
+56 159.1 0.7 mama: A la una...
+57 160.1 4.4 N: Puedes hacer temblar montañas. Pero nada en el universo da tanto miedo como eso.
+58 164.7 0.7 mama: A las dos...
+59 165.6 0.9 N: Y se hizo la luz.
+60 166.8 1.0 mama: Y ahora, a bañarse.
+61 168.1 3.4 N: A los seis años, se muere tu pez. Se llamaba Don Burbuja.
+62 171.6 3.0 N: Beto busca una caja de fósforos. Y prepara un discurso.
+63 174.9 2.5 papa: Fue un buen pez. Nadó mucho. En círculos.
+64 177.6 3.1 N: Pero tú no sabes despedirte. Así que lo tocas con un dedo.
+65 180.9 1.2 N: Y Don Burbuja abre un ojo.
+66 182.4 1.2 pez: ¿Quién me metió en una caja?
+67 183.9 7.3 N: Dicen que los peces dorados olvidan todo en tres segundos. Es mentira. En los experimentos, recuerdan cosas durante meses.
+68 191.4 4.4 N: Don Burbuja lo va a recordar todo. Para siempre. Porque ahora no puede morir.
+69 196.0 1.1 pez: ¿Cuánto es para siempre?
+70 197.4 1.7 N: Nadie en la cocina supo contestar.
+71 199.3 2.8 N: Esa noche, Rosa escribe una regla más. La última.
+72 202.3 2.2 mama: Hay cosas que no se arreglan. Se abrazan.
+73 204.7 4.3 N: Y luego llega el cumpleaños de Rosa. Tienes diez años, y ganas de presumir.
+74 209.3 1.8 ninotu: Mamá, pídeme lo que quieras. Lo que sea.
+75 211.4 0.6 mama: Un dibujo.
+76 212.2 1.0 ninotu: ¡Te puedo dar una isla!
+77 213.5 0.7 mama: ¿Y quién la barre?
+78 214.4 3.6 N: Le ofreces un castillo. Un dragón. Los anillos de Saturno.
+79 218.2 1.0 mama: Un dibujo, mi amor.
+80 219.4 4.8 N: Le haces el dibujo. Rosa lo mira un buen rato. Y lo pega en la nevera, encima de todo.
+81 224.5 2.8 N: Tú piensas que se conforma con poco. No entiendes nada.
+82 228.0 3.7 N: Te mandan a la escuela, como a todos. Con una nota para la maestra.
+83 231.9 2.0 maestra: Alérgico a hacer milagros. Qué raro.
+84 234.1 1.5 maestra: A ver. ¿Quién sabe qué es un rayo?
+85 235.8 0.3 ninotu: ¡Yo!
+86 236.4 5.5 N: Un rayo calienta el aire hasta unos treinta mil grados. Cinco veces más que la superficie del Sol.
+87 242.1 1.3 maestra: Con un dibujo bastaba.
+88 243.6 4.7 N: En el recreo, eligen equipos. Y tú, que podrías mover la Luna, te quedas para el final.
+89 248.6 3.5 N: Podrías convertirlos en sapos. Podrías obligarlos a quererte.
+90 252.3 3.3 N: Y ahí descubres lo único que un dios no puede hacer por la fuerza.
+91 255.7 3.1 N: Entonces, una niña se sienta a tu lado. Se llama Abril.
+92 259.1 0.7 abril: ¿Quieres la mitad?
+93 260.0 4.1 N: Tú puedes crear un banquete de la nada. Y ese es el mejor sándwich del universo.
+94 264.3 1.3 N: Así que le cuentas tu secreto.
+95 265.9 1.2 abril: ¿Eres un dios? ¿Y haces la tarea?
+96 267.4 0.8 ninotu: Mi mamá me obliga.
+97 268.5 3.4 N: Eso sí. A los nueve años, la maestra llama a tus papás.
+98 272.1 2.0 maestra: Su hijo convirtió el lunes en sábado.
+99 274.3 0.9 papa: ¿Y lo puede repetir?
+100 275.4 0.5 mama: ¡Beto!
+101 276.2 3.5 N: Te castigan. Una semana sin volar. Tienes que ir en autobús.
+102 279.9 2.6 N: Y ahí, con la frente pegada a la ventana, ves algo nuevo.
+103 282.6 3.5 N: Desde arriba, la gente son puntitos. Desde el autobús, tiene cara.
+104 286.3 5.4 N: Parece un cuento. Pero en Nepal hay niñas a las que tratan como diosas vivas. Las llaman Kumari.
+105 291.9 5.7 N: Las eligen de muy pequeñas. La gente se inclina ante ellas. Y las llevan en brazos a todas partes.
+106 297.8 2.6 N: Hasta que crecen. Y un día, dejan de ser diosas.
+107 300.6 5.8 N: A una le preguntaron qué fue lo más difícil de volver a ser normal. Y respondió: aprender a caminar.
+108 306.6 4.5 N: Y en una isla del Pacífico, un pueblo adoró al marido de la reina de Inglaterra.
+109 311.2 4.6 N: Le mandaron un garrote de regalo. Él les mandó una foto, con el garrote en la mano.
+110 316.0 4.9 N: Llevamos miles de años buscando dioses en el cielo. Y nadie mira a quien saca la basura.
+111 321.6 3.5 N: A los quince años te sale un grano. Los geólogos lo llaman volcán.
+112 325.3 1.9 N: Te enamoras. Y se te nota un poco.
+113 327.4 1.0 abril: ¿Por qué hay veinte arcoíris?
+114 328.7 0.5 tu: Ni idea.
+115 329.5 2.5 N: Antes de un examen, detienes el tiempo para estudiar.
+116 332.2 5.9 N: Es mala idea. Para ver algo, la luz tiene que llegar a tus ojos. Y si todo se detiene, la luz también.
+117 338.3 1.1 tu: ¿Hola? ¿Quién apagó todo?
+118 339.7 2.8 N: Pasas ahí tres semanas. Aprendes una sola cosa.
+119 342.7 1.4 tu: Que tenía que haber estudiado antes.
+120 344.3 2.7 N: Das un portazo. Y es un terremoto de grado cuatro.
+121 347.3 1.8 papa: ¡En esta casa no se hacen terremotos!
+122 349.4 0.9 tu: ¡Tú no eres mi papá!
+123 350.5 2.2 N: Silencio. Hasta la Tierra parece frenar.
+124 352.9 7.3 N: Y menos mal que solo lo parece. Si frenara de golpe, en el ecuador saldrías volando a más de mil seiscientos kilómetros por hora.
+125 360.4 1.6 N: Pero esa frase iba más rápido.
+126 362.1 4.1 N: Beto no grita. Recoge los platos rotos, uno por uno. Y saca el pegamento.
+127 366.5 1.1 papa: No. Yo soy el que se queda.
+128 367.9 2.5 N: Esa noche, desde tu cama, oyes algo en la cocina.
+129 370.6 3.3 N: Una lata que se abre. Un papelito. Una lata que se cierra.
+130 374.1 1.2 N: Y te duermes, sin preguntar.
+131 376.0 4.1 N: A los dieciocho, un autobús se cae de un puente. Con cuarenta personas.
+132 380.3 4.7 N: Y tú vuelas. Pero ojo. Si lo paras en seco, para los de adentro es igual que chocar.
+133 385.2 1.7 N: Entonces te acuerdas de los huevos.
+134 387.1 1.7 papa: Despacio. La mano se va con el huevo.
+135 389.1 5.7 N: Lo atrapas con una mano. Y bajas con él, suave, hasta el suelo. En la otra mano llevas un helado.
+136 395.0 2.0 N: Cuarenta personas. Ni un rasguño.
+137 397.2 4.2 N: Alguien lo graba. En dos horas, tu cara está en todas las pantallas del planeta.
+138 401.7 2.8 vecina: ¡Yo lo sabía! ¡Ese niño nunca necesitó paraguas!
+139 404.7 3.3 N: Te levantan una estatua. Se parece más a una papa que a ti.
+140 408.2 3.3 N: La vecina vende agua de tu manguera. A veinte dólares el litro.
+141 411.8 2.8 vecina: ¡Es agua de dios! ¡No se aceptan devoluciones!
+142 414.7 5.0 N: Al día siguiente hay una fila en tu puerta. Empieza en tu casa, y termina en otro país.
+143 420.0 3.3 N: Y los oyes a todos. A la vez. Ocho mil millones de deseos.
+144 423.6 0.8 chica: ¡Quiero ser rica!
+145 424.6 0.5 senor: ¡Que llueva!
+146 425.3 0.7 chica: ¡Que no llueva!
+147 426.2 0.9 gimnasio: ¡Que vuelvan al gimnasio!
+148 427.4 4.2 N: Tienes dieciocho años, y cero paciencia. Así que dices que sí. A todo.
+149 431.8 2.4 N: A las nueve, el planeta entero gana la lotería.
+150 434.4 4.8 N: Mil millones de dólares, entre ocho mil millones de ganadores. Te tocan doce centavos.
+151 439.4 4.3 N: Así que los haces millonarios a todos. Y a las diez, nadie abre la panadería.
+152 443.9 1.0 senor: ¡Un millón por un pan!
+153 445.1 0.6 chica: ¡Dos millones!
+154 445.9 2.6 N: A las once, llueve y no llueve. En la misma calle.
+155 448.8 3.9 N: A las doce, los dos equipos ganan la final. Todavía se están peleando.
+156 452.9 3.1 N: Y a la una, una niña te pide que su abuela no se muera nunca.
+157 456.2 1.5 N: Y tú dices que sí. Para todos.
+158 457.9 4.4 N: Cada día mueren en el mundo unas ciento setenta mil personas. Ese día, ninguna.
+159 462.6 3.0 N: Suena perfecto. Hasta que hablas con el único que ya lo probó.
+160 465.8 6.0 pez: Llevo doce años dando vueltas. Aquí hay cuarenta y dos piedras. Las conozco por su nombre.
+161 472.0 3.9 pez: Al principio, cada día era un regalo. Ahora es un martes.
+162 476.1 6.0 N: Porque si nada se acaba, nada corre prisa. Nadie llama hoy. Nadie perdona hoy. Nadie abraza hoy.
+163 482.3 3.8 N: Esa noche lo deshaces todo. Pieza por pieza. Como con el pegamento.
+164 486.3 3.4 N: La lotería. La lluvia. Y lo más difícil, el para siempre.
+165 489.8 1.1 N: Y te sientas en el techo.
+166 491.2 2.0 tu: Quise ayudar a todos. Y no ayudé a nadie.
+167 493.4 0.7 mama: ¿Ya comiste?
+168 494.8 1.4 N: Y entonces, tocan a la puerta.
+169 496.4 3.5 N: Son dos. Tienen estrellas en la piel. Y no caben por el marco.
+170 500.2 1.7 diosa: Venimos por nuestro hijo.
+171 502.1 2.2 papa: Pasen, pasen. Cuidado con la lámpara.
+172 504.5 3.4 N: Rosa hace lo único que sabe hacer cuando tiene miedo. Croquetas.
+173 508.2 0.9 tu: ¿Por qué me dejaron?
+174 509.2 3.1 dios: Fue un segundo. Nos distrajo una supernova.
+175 512.6 3.6 N: Para ellos, fue un segundo. Para Rosa, fueron dieciocho años.
+176 516.5 4.0 diosa: Tu cuarto está listo. Tiene trescientos mil soles.
+177 520.7 1.7 dios: Y allí nadie te manda a bañar.
+178 522.6 2.9 dios: Nosotros creamos una galaxia en un parpadeo.
+179 525.7 2.6 papa: Nosotros tardamos seis horas en armar esa silla.
+180 528.5 0.9 N: La silla se rompe.
+181 529.7 2.3 diosa: Y usted, humana. ¿Tiene algún poder?
+182 532.3 1.6 mama: Estiro el sueldo hasta fin de mes.
+183 534.0 1.5 diosa: ¿Estira... el tiempo?
+184 535.8 0.7 mama: Algo así.
+185 536.7 3.2 N: Todo lo que siempre quisiste. Y entonces, la diosa pregunta algo.
+186 540.1 2.7 diosa: ¿Y estos humanos? ¿Qué te pidieron a cambio?
+187 543.1 0.4 tu: Nada.
+188 543.7 2.3 diosa: Imposible. Todos piden algo.
+189 546.3 2.5 N: Y señala la nevera. Encima, hay una lata azul.
+190 549.0 1.0 diosa: ¿Qué guardan ahí?
+191 550.3 1.0 tu: Hilos. Para coser.
+192 551.5 1.5 N: A Rosa se le cae una croqueta.
+193 553.2 1.0 mama: Esa no la abras.
+194 554.4 2.1 N: Es la primera vez en tu vida que te pide algo.
+195 556.7 1.6 N: Quitas la tapa. Y no hay hilos.
+196 558.5 5.2 N: Hay papelitos. Miles. Uno por cada vez que quisieron pedirte algo... y no lo hicieron.
+197 563.9 4.1 papa: Hoy me despidieron. No se lo digas al niño. Mañana tiene examen.
+198 568.2 3.9 mama: Se rompió la calefacción. Le dije que dormir con abrigo era un juego.
+199 572.4 2.4 N: Te acuerdas de ese juego. Era tu favorito.
+200 575.0 4.2 papa: Me duele la espalda. Él podría curarme con un dedo. Pero está jugando.
+201 579.4 3.4 mama: Mi mamá está en el hospital. Casi se lo pido. Casi.
+202 583.1 3.8 N: Ese día te llevó al parque. Se reía mucho. Y tenía los ojos rojos.
+203 587.2 1.0 tu: ¿Por qué no me lo dijeron?
+204 588.3 1.9 mama: Porque el mundo entero iba a querer un dios.
+205 590.5 1.5 mama: Alguien tenía que querer un hijo.
+206 592.2 4.4 N: Los dioses se quedan callados. Por primera vez en trece mil millones de años.
+207 596.8 4.0 N: En el fondo queda un papel. Es de hoy. La tinta todavía está fresca.
+208 601.0 2.0 mama: Quiero que se quede. Pero eso no se pide.
+209 603.2 2.5 N: Miras la puerta. Detrás, hay una galaxia entera.
+210 605.9 3.5 N: Miras la mesa. Tres platos. Uno está pegado con pegamento.
+211 609.7 2.1 N: Y dices las palabras más divinas de tu vida.
+212 612.0 0.7 tu: ¿Quedan croquetas?
+213 612.9 3.4 N: La diosa prueba una. Cierra los ojos. Tiembla un planeta.
+214 616.6 1.2 diosa: ¿Quién creó esto?
+215 618.1 1.7 mama: Yo. Con las sobras del pollo.
+216 620.0 3.4 N: Y por primera vez, alguien le enseña a una diosa a pelar papas.
+217 623.6 2.0 N: Se van a medianoche. Con un táper lleno.
+218 625.9 1.1 mama: El táper me lo devuelven.
+219 627.3 2.5 N: Y esa misma noche, vas a hablar con Don Burbuja.
+220 630.0 0.8 tu: ¿Quieres descansar?
+221 631.1 1.1 pez: ¿Puedo ver el mar primero?
+222 632.5 5.2 N: Lo llevas en un vaso. Esta vez no lo arreglas. Le quitas el para siempre. Y lo dejas ir.
+223 637.9 1.0 pez: ¡Hay más piedras!
+224 639.6 0.7 N: Ahora, vuelve.
+225 640.5 3.8 N: Tú no eres un dios. Si estornudas, no se va la luz. Casi nunca.
+226 644.5 5.4 N: Aunque tampoco eres tan normal. El hierro de tu sangre se formó dentro de estrellas que explotaron.
+227 650.1 1.4 N: Literalmente, vienes de arriba.
+228 651.7 6.8 N: Pero alguien te crió aquí abajo. Alguien se quedó despierto. Alguien dijo que no tenía hambre, y te dio el último pedazo.
+229 658.6 4.5 N: Y quizá, en alguna cocina, también hay una lata. Llena de cosas que nunca te pidieron.
+230 663.4 2.1 N: Así que hoy, haz un milagro pequeño. Llama.
+231 665.7 0.9 tu: ¿Mamá? ¿Ya comiste?
+232 666.9 6.3 N: Y ahora dime. Si fueras un dios por un solo día, ¿cuál sería tu primer milagro? Escríbelo en los comentarios.
+233 673.4 2.1 N: Con cuidado. Ya viste lo de la lotería.
+234 675.7 4.1 N: Ah. ¿Y la lata? Debajo de todos los papeles, en el fondo, sí había algo más.
+235 680.1 1.3 tu: ¡Hilos! ¡Sí había hilos!
+236 681.6 2.9 dios: Buenas noches. Perdimos la tapa del táper.
+237 684.7 0.7 mama: A la una...

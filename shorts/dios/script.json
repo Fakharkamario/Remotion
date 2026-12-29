@@ -1,0 +1,1212 @@
+{
+ "title": "¿Y si fueras un dios criado por humanos?",
+ "names": {
+  "N": "Narrator",
+  "mama": "Mama",
+  "tu": "Tu",
+  "papa": "Papa",
+  "medico": "Medico",
+  "vecina": "Vecina",
+  "ninotu": "Ninotu",
+  "pez": "Pez",
+  "maestra": "Maestra",
+  "abril": "Abril",
+  "chica": "Chica",
+  "senor": "Senor",
+  "gimnasio": "Gimnasio",
+  "diosa": "Diosa",
+  "dios": "Dios"
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Tienes seis meses. Estornudas.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y se va la luz en tres países.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "mama",
+   "text": "¡Salud, mi amor!",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Eres un dios. Y te criaron dos humanos que no saben ni armar un mueble.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Hoy vas a apagar el Sol, por un berrinche...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "vas a cumplir los deseos de ocho mil millones de personas, y arruinarlo todo...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "y vas a conocer a tus verdaderos padres. Vienen con galaxia propia.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Pero hay algo que no entiendes.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Tus papás viven con un dios. Y jamás te pidieron un milagro.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Ni uno. Ni cuando más lo necesitaban.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "La respuesta está en la cocina. Dentro de una lata de galletas.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y tú, que puedes ver a través de las paredes, nunca miraste adentro.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "tu",
+   "text": "Pensé que había hilos.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Todo empieza un martes, a las tres de la mañana. La lavadora hace ruido.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "papa",
+   "text": "Rosa. Está desenchufada.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Beto abre la puerta. Y entre dos calcetines, flota un bebé.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "papa",
+   "text": "Hay un bebé.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "mama",
+   "text": "¿Y el otro calcetín?",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "No lloras. Los miras. Y todas las plantas de la casa florecen. Hasta las de plástico.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Rosa no pregunta de dónde vienes. Ni qué eres. Pregunta algo más importante.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "mama",
+   "text": "¿Ya comió?",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "No eres el primero. En los mitos griegos, el pequeño Zeus creció escondido en una cueva. Y lo alimentó una cabra.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Tú tuviste más suerte. Tuviste puré de calabaza.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Criar a un bebé es difícil. Criar a un dios es peor.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Un bebé normal tira la cuchara al suelo. La tuya sigue en órbita.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Un bebé normal gatea por la alfombra. Tú, por el techo.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Y cuando lloras, llueve. Dentro de la casa.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "papa",
+   "text": "Rosa... en el pañal hay una nebulosa.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "mama",
+   "text": "Pues no la toques.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "El médico te pone el termómetro. Y el termómetro se derrite.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "medico",
+   "text": "Señora, tiene seis mil grados.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "mama",
+   "text": "Eso son los dientes.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Tu primera palabra no es mamá. Tampoco es papá. Es pan.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Y cuando un dios dice pan...",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "vecina",
+   "text": "¡Están lloviendo barras de pan!",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "mama",
+   "text": "Di que gracias, mi amor.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Durante tres días, el barrio entero come tostadas.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Beto pasa horas enseñándote a atrapar huevos en el aire.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "papa",
+   "text": "Despacio. La mano se va con el huevo. Si lo frenas de golpe, lo rompes.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "Rompes noventa y seis. Guarda este dato. Un día va a salvar cuarenta vidas.",
+   "sec": "2 La llegada"
+  },
+  {
+   "who": "N",
+   "text": "A los cuatro años, Rosa pega una hoja en la nevera. Las reglas de la casa.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Regla uno. En la mesa no se levita.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Regla dos. No se lee la mente de las visitas.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "vecina",
+   "text": "¡Qué rica la sopa!",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "ninotu",
+   "text": "Mentira.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Regla tres. Si rompes algo, lo arreglas con pegamento. No con tus poderes.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "ninotu",
+   "text": "¿Por qué?",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Porque el pegamento tarda. Y mientras tarda, piensas.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Pero una tarde no te quieres bañar. Y en plena rabieta, apagas el Sol.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Y no pasa nada. Porque la luz del Sol tarda ocho minutos y veinte segundos en llegar a la Tierra.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "La gente sigue en la playa. Alguien se pone crema.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Y de pronto...",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Oscuridad. Aúllan los perros. Las gallinas se acuestan. Y un gobierno entero se mete debajo de una mesa.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "En todo el planeta, solo una persona no tiene miedo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Enciéndelo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "ninotu",
+   "text": "¡No!",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "A la una...",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Puedes hacer temblar montañas. Pero nada en el universo da tanto miedo como eso.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "A las dos...",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Y se hizo la luz.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Y ahora, a bañarse.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "A los seis años, se muere tu pez. Se llamaba Don Burbuja.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Beto busca una caja de fósforos. Y prepara un discurso.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "papa",
+   "text": "Fue un buen pez. Nadó mucho. En círculos.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Pero tú no sabes despedirte. Así que lo tocas con un dedo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Y Don Burbuja abre un ojo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "pez",
+   "text": "¿Quién me metió en una caja?",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Dicen que los peces dorados olvidan todo en tres segundos. Es mentira. En los experimentos, recuerdan cosas durante meses.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Don Burbuja lo va a recordar todo. Para siempre. Porque ahora no puede morir.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "pez",
+   "text": "¿Cuánto es para siempre?",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Nadie en la cocina supo contestar.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Esa noche, Rosa escribe una regla más. La última.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Hay cosas que no se arreglan. Se abrazan.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Y luego llega el cumpleaños de Rosa. Tienes diez años, y ganas de presumir.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "ninotu",
+   "text": "Mamá, pídeme lo que quieras. Lo que sea.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Un dibujo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "ninotu",
+   "text": "¡Te puedo dar una isla!",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "¿Y quién la barre?",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Le ofreces un castillo. Un dragón. Los anillos de Saturno.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "mama",
+   "text": "Un dibujo, mi amor.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Le haces el dibujo. Rosa lo mira un buen rato. Y lo pega en la nevera, encima de todo.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Tú piensas que se conforma con poco. No entiendes nada.",
+   "sec": "3 Las reglas"
+  },
+  {
+   "who": "N",
+   "text": "Te mandan a la escuela, como a todos. Con una nota para la maestra.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "maestra",
+   "text": "Alérgico a hacer milagros. Qué raro.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "maestra",
+   "text": "A ver. ¿Quién sabe qué es un rayo?",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "ninotu",
+   "text": "¡Yo!",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Un rayo calienta el aire hasta unos treinta mil grados. Cinco veces más que la superficie del Sol.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "maestra",
+   "text": "Con un dibujo bastaba.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "En el recreo, eligen equipos. Y tú, que podrías mover la Luna, te quedas para el final.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Podrías convertirlos en sapos. Podrías obligarlos a quererte.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Y ahí descubres lo único que un dios no puede hacer por la fuerza.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Entonces, una niña se sienta a tu lado. Se llama Abril.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "abril",
+   "text": "¿Quieres la mitad?",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Tú puedes crear un banquete de la nada. Y ese es el mejor sándwich del universo.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Así que le cuentas tu secreto.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "abril",
+   "text": "¿Eres un dios? ¿Y haces la tarea?",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "ninotu",
+   "text": "Mi mamá me obliga.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Eso sí. A los nueve años, la maestra llama a tus papás.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "maestra",
+   "text": "Su hijo convirtió el lunes en sábado.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "papa",
+   "text": "¿Y lo puede repetir?",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "mama",
+   "text": "¡Beto!",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Te castigan. Una semana sin volar. Tienes que ir en autobús.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Y ahí, con la frente pegada a la ventana, ves algo nuevo.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Desde arriba, la gente son puntitos. Desde el autobús, tiene cara.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Parece un cuento. Pero en Nepal hay niñas a las que tratan como diosas vivas. Las llaman Kumari.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Las eligen de muy pequeñas. La gente se inclina ante ellas. Y las llevan en brazos a todas partes.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Hasta que crecen. Y un día, dejan de ser diosas.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "A una le preguntaron qué fue lo más difícil de volver a ser normal. Y respondió: aprender a caminar.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Y en una isla del Pacífico, un pueblo adoró al marido de la reina de Inglaterra.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Le mandaron un garrote de regalo. Él les mandó una foto, con el garrote en la mano.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "Llevamos miles de años buscando dioses en el cielo. Y nadie mira a quien saca la basura.",
+   "sec": "4 La escuela"
+  },
+  {
+   "who": "N",
+   "text": "A los quince años te sale un grano. Los geólogos lo llaman volcán.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Te enamoras. Y se te nota un poco.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "abril",
+   "text": "¿Por qué hay veinte arcoíris?",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "tu",
+   "text": "Ni idea.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Antes de un examen, detienes el tiempo para estudiar.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Es mala idea. Para ver algo, la luz tiene que llegar a tus ojos. Y si todo se detiene, la luz también.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "tu",
+   "text": "¿Hola? ¿Quién apagó todo?",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Pasas ahí tres semanas. Aprendes una sola cosa.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "tu",
+   "text": "Que tenía que haber estudiado antes.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Das un portazo. Y es un terremoto de grado cuatro.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "papa",
+   "text": "¡En esta casa no se hacen terremotos!",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "tu",
+   "text": "¡Tú no eres mi papá!",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Silencio. Hasta la Tierra parece frenar.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Y menos mal que solo lo parece. Si frenara de golpe, en el ecuador saldrías volando a más de mil seiscientos kilómetros por hora.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Pero esa frase iba más rápido.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Beto no grita. Recoge los platos rotos, uno por uno. Y saca el pegamento.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "papa",
+   "text": "No. Yo soy el que se queda.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Esa noche, desde tu cama, oyes algo en la cocina.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Una lata que se abre. Un papelito. Una lata que se cierra.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "Y te duermes, sin preguntar.",
+   "sec": "5 Quince"
+  },
+  {
+   "who": "N",
+   "text": "A los dieciocho, un autobús se cae de un puente. Con cuarenta personas.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y tú vuelas. Pero ojo. Si lo paras en seco, para los de adentro es igual que chocar.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Entonces te acuerdas de los huevos.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "papa",
+   "text": "Despacio. La mano se va con el huevo.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Lo atrapas con una mano. Y bajas con él, suave, hasta el suelo. En la otra mano llevas un helado.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Cuarenta personas. Ni un rasguño.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Alguien lo graba. En dos horas, tu cara está en todas las pantallas del planeta.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "vecina",
+   "text": "¡Yo lo sabía! ¡Ese niño nunca necesitó paraguas!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Te levantan una estatua. Se parece más a una papa que a ti.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "La vecina vende agua de tu manguera. A veinte dólares el litro.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "vecina",
+   "text": "¡Es agua de dios! ¡No se aceptan devoluciones!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Al día siguiente hay una fila en tu puerta. Empieza en tu casa, y termina en otro país.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y los oyes a todos. A la vez. Ocho mil millones de deseos.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "chica",
+   "text": "¡Quiero ser rica!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "senor",
+   "text": "¡Que llueva!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "chica",
+   "text": "¡Que no llueva!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "gimnasio",
+   "text": "¡Que vuelvan al gimnasio!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Tienes dieciocho años, y cero paciencia. Así que dices que sí. A todo.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "A las nueve, el planeta entero gana la lotería.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Mil millones de dólares, entre ocho mil millones de ganadores. Te tocan doce centavos.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Así que los haces millonarios a todos. Y a las diez, nadie abre la panadería.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "senor",
+   "text": "¡Un millón por un pan!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "chica",
+   "text": "¡Dos millones!",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "A las once, llueve y no llueve. En la misma calle.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "A las doce, los dos equipos ganan la final. Todavía se están peleando.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y a la una, una niña te pide que su abuela no se muera nunca.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y tú dices que sí. Para todos.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Cada día mueren en el mundo unas ciento setenta mil personas. Ese día, ninguna.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Suena perfecto. Hasta que hablas con el único que ya lo probó.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "pez",
+   "text": "Llevo doce años dando vueltas. Aquí hay cuarenta y dos piedras. Las conozco por su nombre.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "pez",
+   "text": "Al principio, cada día era un regalo. Ahora es un martes.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Porque si nada se acaba, nada corre prisa. Nadie llama hoy. Nadie perdona hoy. Nadie abraza hoy.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Esa noche lo deshaces todo. Pieza por pieza. Como con el pegamento.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "La lotería. La lluvia. Y lo más difícil, el para siempre.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y te sientas en el techo.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "tu",
+   "text": "Quise ayudar a todos. Y no ayudé a nadie.",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "mama",
+   "text": "¿Ya comiste?",
+   "sec": "6 El mundo se entera"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces, tocan a la puerta.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Son dos. Tienen estrellas en la piel. Y no caben por el marco.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "Venimos por nuestro hijo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "papa",
+   "text": "Pasen, pasen. Cuidado con la lámpara.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Rosa hace lo único que sabe hacer cuando tiene miedo. Croquetas.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "¿Por qué me dejaron?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "dios",
+   "text": "Fue un segundo. Nos distrajo una supernova.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Para ellos, fue un segundo. Para Rosa, fueron dieciocho años.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "Tu cuarto está listo. Tiene trescientos mil soles.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "dios",
+   "text": "Y allí nadie te manda a bañar.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "dios",
+   "text": "Nosotros creamos una galaxia en un parpadeo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "papa",
+   "text": "Nosotros tardamos seis horas en armar esa silla.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "La silla se rompe.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "Y usted, humana. ¿Tiene algún poder?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Estiro el sueldo hasta fin de mes.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "¿Estira... el tiempo?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Algo así.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Todo lo que siempre quisiste. Y entonces, la diosa pregunta algo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "¿Y estos humanos? ¿Qué te pidieron a cambio?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "Nada.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "Imposible. Todos piden algo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Y señala la nevera. Encima, hay una lata azul.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "¿Qué guardan ahí?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "Hilos. Para coser.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "A Rosa se le cae una croqueta.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Esa no la abras.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Es la primera vez en tu vida que te pide algo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Quitas la tapa. Y no hay hilos.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Hay papelitos. Miles. Uno por cada vez que quisieron pedirte algo... y no lo hicieron.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "papa",
+   "text": "Hoy me despidieron. No se lo digas al niño. Mañana tiene examen.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Se rompió la calefacción. Le dije que dormir con abrigo era un juego.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Te acuerdas de ese juego. Era tu favorito.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "papa",
+   "text": "Me duele la espalda. Él podría curarme con un dedo. Pero está jugando.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Mi mamá está en el hospital. Casi se lo pido. Casi.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Ese día te llevó al parque. Se reía mucho. Y tenía los ojos rojos.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "¿Por qué no me lo dijeron?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Porque el mundo entero iba a querer un dios.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Alguien tenía que querer un hijo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Los dioses se quedan callados. Por primera vez en trece mil millones de años.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "En el fondo queda un papel. Es de hoy. La tinta todavía está fresca.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Quiero que se quede. Pero eso no se pide.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Miras la puerta. Detrás, hay una galaxia entera.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Miras la mesa. Tres platos. Uno está pegado con pegamento.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Y dices las palabras más divinas de tu vida.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "¿Quedan croquetas?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "La diosa prueba una. Cierra los ojos. Tiembla un planeta.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "diosa",
+   "text": "¿Quién creó esto?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "Yo. Con las sobras del pollo.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Y por primera vez, alguien le enseña a una diosa a pelar papas.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Se van a medianoche. Con un táper lleno.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "mama",
+   "text": "El táper me lo devuelven.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Y esa misma noche, vas a hablar con Don Burbuja.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "tu",
+   "text": "¿Quieres descansar?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "pez",
+   "text": "¿Puedo ver el mar primero?",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Lo llevas en un vaso. Esta vez no lo arreglas. Le quitas el para siempre. Y lo dejas ir.",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "pez",
+   "text": "¡Hay más piedras!",
+   "sec": "7 Los de arriba"
+  },
+  {
+   "who": "N",
+   "text": "Ahora, vuelve.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Tú no eres un dios. Si estornudas, no se va la luz. Casi nunca.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Aunque tampoco eres tan normal. El hierro de tu sangre se formó dentro de estrellas que explotaron.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Literalmente, vienes de arriba.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Pero alguien te crió aquí abajo. Alguien se quedó despierto. Alguien dijo que no tenía hambre, y te dio el último pedazo.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y quizá, en alguna cocina, también hay una lata. Llena de cosas que nunca te pidieron.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Así que hoy, haz un milagro pequeño. Llama.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "tu",
+   "text": "¿Mamá? ¿Ya comiste?",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y ahora dime. Si fueras un dios por un solo día, ¿cuál sería tu primer milagro? Escríbelo en los comentarios.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Con cuidado. Ya viste lo de la lotería.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "N",
+   "text": "Ah. ¿Y la lata? Debajo de todos los papeles, en el fondo, sí había algo más.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "tu",
+   "text": "¡Hilos! ¡Sí había hilos!",
+   "sec": "8 Final"
+  },
+  {
+   "who": "dios",
+   "text": "Buenas noches. Perdimos la tapa del táper.",
+   "sec": "8 Final"
+  },
+  {
+   "who": "mama",
+   "text": "A la una...",
+   "sec": "8 Final"
+  }
+ ]
+}
