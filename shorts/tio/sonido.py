@@ -118,7 +118,7 @@ def musica():
     for p,q in((171,172),(184,185),(208,209)): # hush: before the door, 'Nadie.', the last page
         a,b=int((L[p]['start']-.2)*SR),int((L[q]['start']-.05)*SR);y[a:b]*=.12
     sf.write('out/musica.wav',np.tanh(y),SR)
-def bajar(fx,y,margen=11):
+def bajar(fx,y,margen=13):
     # effects stay `margen` dB under the voice while someone speaks
     w=int(.12*SR);k=np.ones(w)/w
     from scipy.signal import fftconvolve as fc
