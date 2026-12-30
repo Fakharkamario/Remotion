@@ -1,0 +1,1161 @@
+{
+ "title": "¿Y si tu tío te hubiera entrenado en secreto durante 15 años?",
+ "names": {
+  "N": "Narrator",
+  "tio": "Tio",
+  "mama": "Mama",
+  "abuela": "Abuela",
+  "ninotu": "Ninotu",
+  "henry": "Henry",
+  "tu": "Tu",
+  "maestra": "Maestra",
+  "abril": "Abril",
+  "ladron": "Ladron",
+  "cajera": "Cajera",
+  "memo": "Memo",
+  "hombre": "Hombre",
+  "todos": "Todos"
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Alguien te lanza un jarrón a la cabeza. Por la espalda.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Y tú lo atrapas. Sin mirar. Sin soltar el sándwich.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Nadie te enseñó a hacer eso.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Eso creías.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Porque tu tío, el que usa chanclas con calcetines, lleva quince años entrenándote. En secreto.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "tio",
+   "text": "¡Piensa rápido!",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Cada domingo. Cada favor raro. Cada \"ven, ayúdame un segundo\".",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Hoy vas a abrir el garaje que nunca te dejó abrir...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "vas a pelear contra doce hombres de traje, con una escoba...",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "y vas a leer una libreta roja, con cinco mil cuatrocientos setenta y cinco días escritos a mano.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "En todos, sale tu nombre.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Solo falta saber una cosa. Te entrenó, ¿para qué?",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "La respuesta no es la que piensas. Tampoco es la segunda que piensas.",
+   "sec": "1 Gancho"
+  },
+  {
+   "who": "N",
+   "text": "Tienes diez años. Y tu tío Nacho se muda al cuarto de al lado. Trae una maleta, un ventilador, y once pares de chanclas.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Nadie sabe en qué trabaja.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "mama",
+   "text": "En ventas.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "abuela",
+   "text": "En nada.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "El primer día, te despierta a las cinco de la mañana.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "Arriba. Se acabó la leche.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "La tienda está a dos calles. Él te lleva por once.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "Es un atajo.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Y cada día, un camino distinto. Por el parque. Por el mercado. Una vez, por un techo.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Tú pensabas que se perdía.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Luego está la linterna. Él arregla algo debajo del fregadero. Y tú alumbras.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "Ahí no. Ahí. No, ahí. No te muevas.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Dos horas. Sin mover la mano. Con diez años.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Lo raro es que el fregadero nunca estuvo roto.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Después, las bolsas del súper. Con una sola regla.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "Un solo viaje.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Catorce bolsas. Cuatro pisos. Tus dedos pasan por tres colores.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "ninotu",
+   "text": "¿Y si hago dos viajes?",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "El que hace dos viajes, no come sandía.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Tú cargabas la sandía.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Los sábados, el patio. Una escoba, y un tío gritando.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "¡Con la cintura! ¡Se barre con la cintura!",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Y una vez por semana, Nacho pierde las llaves de casa. Qué mala suerte. Solo queda un clip.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "A los once años, abres la puerta en cuatro minutos. A los doce, en nueve segundos.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Los martes, sopa a ciegas. Te venda los ojos, y tienes que adivinar qué lleva.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "ninotu",
+   "text": "Zanahoria. Comino. Y un botón.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "¿De qué color?",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "ninotu",
+   "text": "Azul.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "No te lo comas.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "De noche, el juego del pasillo. Hay que ir por agua, sin despertar a la abuela.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Ocho tablas que crujen. Un perro. Y una abuela que oye crecer el pasto.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "abuela",
+   "text": "Te oí.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Tardas tres años en lograrlo.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Y la chancla. La chancla no avisa.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "A los diez, te da en la frente. A los once, la esquivas. A los trece, la atrapas.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Y a los quince, la devuelves.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "¡Muy bien! Digo... ¡Respeta a tu tío!",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Y luego está el escondite. Un día tardaste treinta y siete horas en encontrarlo.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Estaba en una boda. De otra familia.",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "tio",
+   "text": "Vas mejorando. ¿Quieres pastel?",
+   "sec": "2 Los favores"
+  },
+  {
+   "who": "N",
+   "text": "Pero, ¿se puede aprender algo, sin saber que lo estás aprendiendo?",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Sí. Y lo demostró un hombre que no podía recordar nada nuevo.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Se llamaba Henry. En los años cincuenta, la doctora Brenda Milner le pidió algo sencillo. Dibujar una estrella.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Pero mirándola solo en un espejo. Inténtalo en tu casa. Es horrible.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Al día siguiente, Henry no recordaba la prueba. Ni la estrella.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "henry",
+   "text": "Mucho gusto, doctora.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Pero su mano, sí. Cada día la dibujaba mejor.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Hay una parte de ti que aprende. Y no le avisa a la otra.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Y no solo pasa con humanos. Las suricatas comen escorpiones. Y a sus crías se los dan por niveles.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Primero, un escorpión muerto. Luego, uno vivo, pero sin aguijón. Y al final, el de verdad.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "La cría cree que es la cena. Es una clase.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Eso hacía Nacho. Solo que con sandías.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Tu cabeza pensaba: qué tío tan raro. Y tus manos tomaban apuntes.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "Y tenían muchos apuntes. Quince años son cinco mil cuatrocientos setenta y cinco días. Nacho no faltó a ninguno.",
+   "sec": "3 Aprender sin saber"
+  },
+  {
+   "who": "N",
+   "text": "A los quince, los domingos son de cartas. Se apuestan galletas. Y toda la familia hace trampa.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tio",
+   "text": "¿Quién miente?",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "La abuela parpadea dos veces. Tu primo Memo se rasca la oreja. Tu mamá sonríe demasiado.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tu",
+   "text": "Los tres.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tio",
+   "text": "Los cuatro.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Él también. Siempre, él también.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "A los dieciocho, te enseña a manejar. En una camioneta sin radio, sin espejo, y casi sin frenos.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tio",
+   "text": "Los frenos son para el que no planea.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Y jamás te deja usar el mapa del teléfono.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Parece una manía. Pero los taxistas de Londres pasan años memorizando su ciudad. Y en los que aprueban, crece una parte del cerebro.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Se llama hipocampo. Y ahí guardas los caminos.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Tú tienes el tuyo lleno. De once maneras de ir por leche.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "En la escuela, nadie entiende nada. En los quemados, nunca te ha tocado una pelota. Nunca.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "maestra",
+   "text": "¡Ya puedes parar! ¡El partido acabó ayer!",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Y en la feria, hay un cartel con tu cara.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Dice: este niño, no.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "A los dieciséis, tienes tu primera cita. Estás temblando. Y en la mesa de atrás, hay un hombre con un periódico al revés.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tio",
+   "text": "Siéntate mirando a la puerta.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "abril",
+   "text": "¿Conoces a ese señor?",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tu",
+   "text": "No.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Tu mentira es perfecta. Él se limpia una lágrima.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Hasta que un día preguntas.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tu",
+   "text": "Mamá. ¿El tío Nacho es normal?",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "mama",
+   "text": "Mi hermano le puso una alarma a una sandía.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "No era un no.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Y cada noche, lo mismo. Nacho entra al garaje. Cierra con tres candados. Y escribe.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tu",
+   "text": "¿Qué hay ahí adentro?",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "tio",
+   "text": "Humedad.",
+   "sec": "4 Algo no cuadra"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces, un martes, con veinticinco años, entras a una tienda por un sándwich.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "ladron",
+   "text": "¡Que nadie se mueva!",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Tú estabas mirando la mostaza.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Todo pasa en cuatro segundos.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Uno. Te lanza un jarrón. Tu mano ya estaba ahí.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Dos. Corre hacia la puerta. Tú ya sabías que el piso estaba mojado.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Tres. Se agarra de tus bolsas. Son catorce. Él no puede ni con dos.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Cuatro. Está en el suelo. Pidiendo perdón.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "ladron",
+   "text": "Es mi primer día.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "cajera",
+   "text": "¿Quién te enseñó a hacer eso?",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "tu",
+   "text": "Nadie.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Y ahí, sí, se te cae el sándwich.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Porque lo ves todo. La leche. La linterna. El pasillo. Las bolsas.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "tu",
+   "text": "La chancla.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Corres a casa. Veinte calles. Y llegas sin cansarte. Eso también es sospechoso.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Nacho duerme en el sofá, con un pepino en cada ojo. Así que haces la prueba.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Le lanzas una naranja.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "La atrapa. Sin despertarse. Y la pela.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "tio",
+   "text": "Gracias, sobrino.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "tu",
+   "text": "¿Quién eres?",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "tio",
+   "text": "Tu tío.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Y se va. Por la ventana. Es un cuarto piso.",
+   "sec": "5 Cuatro segundos"
+  },
+  {
+   "who": "N",
+   "text": "Empiezas a investigar. Y todo encaja. Demasiado.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Nacho no sale en ninguna foto. Siempre hay un dedo. Una planta. Una abuela.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "En la de tu graduación, es el árbol.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Tiene cuatro teléfonos. Uno es rojo, y nunca ha sonado.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "abuela",
+   "text": "Tu tío vende colchones.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "En quince años, nadie ha visto un colchón.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Y esa noche, lo oyes hablar en el pasillo. Bajito.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "tio",
+   "text": "Sí. Quince años. Ya casi está listo. El domingo. No sospecha nada.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Teoría uno. Eres un espía, y nadie te avisó.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Teoría dos. Eres el heredero de la mafia. De una mafia pobre.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Pasas la noche escribiendo nombres, flechas y preguntas. A las tres de la mañana, el principal sospechoso es la sandía.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "El jueves, lo sigues por toda la ciudad. De lejos. Sin ruido. Eres una sombra.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Entra a una tienda de velas. Le da un sobre a un hombre con bigote. Mide una puerta con los brazos.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Y en la tercera esquina, te dejó un jugo. Con una nota.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "tio",
+   "text": "Hidrátate.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Tu primo Memo tiene una tercera teoría.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "memo",
+   "text": "¿Y si solo te quiere?",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "La descartas.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Porque esto ya pasó una vez. Más o menos. En Hungría, un maestro llamado László Polgár dijo que un genio no nace. Se hace.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Y para probarlo, entrenó a sus tres hijas. Con ajedrez, casi desde la cuna.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Las tres llegaron a la élite. Y Judit, la menor, fue gran maestra a los quince años.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Pero ellas sabían que estaban jugando ajedrez. Tú pensabas que estabas barriendo.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Así que solo queda una cosa. El garaje.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Tres candados. Y un clip.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Nueve segundos. Los tres.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "La puerta sube. Enciendes la luz. Y adentro... estás tú.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Cientos de fotos. Tú, con la linterna. Tú, con las bolsas. Tú, dormido en la sopa.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Hilos rojos. Flechas. Y en el centro, una dirección, una fecha, y doce nombres tachados.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "El domingo.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Sobre la mesa está la libreta roja. La abres por la primera página.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "\"Día uno. No durmió. Mañana, a las cinco.\"",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "No te da tiempo de leer más. Porque alguien le puso una alarma a la sandía.",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "tu",
+   "text": "¿Es en serio?",
+   "sec": "6 El garaje"
+  },
+  {
+   "who": "N",
+   "text": "Te quedan tres días. Así que te preparas. Como sabes.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Barres. Cargas. Alumbras. Subes cuatro pisos, con catorce bolsas, a las tres de la mañana.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "abuela",
+   "text": "Nunca había estado tan limpia esta casa.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Tu mamá te mira desde la puerta. Y no dice nada. Sonríe demasiado.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Domingo. Nueve de la noche. Un salón oscuro, junto al puerto.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Vas solo. Sin plan. Y con la escoba de tu abuela.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Miras las salidas. Cuentas las ventanas. Hueles el aire. Zanahoria. Comino. Y algo dulce.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "En la puerta hay doce hombres de traje. Enormes.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "hombre",
+   "text": "Es él. ¡Llegó antes de tiempo!",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "memo",
+   "text": "¡Que no entre!",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Y entonces, quince años te salen por las manos.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "El primero ataca. Tú barres. Con la cintura.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "El segundo mira a la izquierda. Miente. Va por la derecha.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Tres, cuatro y cinco vienen juntos. Te los llevas a los tres. En un solo viaje.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "El sexto te lanza un zapato. Un zapato. A ti.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Se lo devuelves. Con el otro zapato.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "El siete y el ocho te buscan. Llevas dos minutos siendo una planta.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Nueve, diez, once y doce se miran. Y se acuestan solos.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "hombre",
+   "text": "Yo ya estaba aquí.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Solo queda el pasillo. Está oscuro. Y es de madera.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Ocho tablas. Ni un crujido.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Respiras. Levantas la escoba. Y pateas la puerta.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "todos",
+   "text": "¡Sorpresa!",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Globos. Un pastel de tres pisos. Y un cartel enorme.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "\"Felices quince.\"",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "tu",
+   "text": "Tengo veinticinco.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "tio",
+   "text": "¡Quince años de entrenamiento! ¡Es tu fiesta de quince!",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Los doce hombres de traje eran tus primos. Llevaban un mes ensayando el vals.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "memo",
+   "text": "El traje era alquilado.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "abuela",
+   "text": "¿Esa es mi escoba?",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Y sí. Bailas el vals. Con doce primos que cojean.",
+   "sec": "7 El domingo"
+  },
+  {
+   "who": "N",
+   "text": "Pero a mitad de la fiesta, falta alguien.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Nacho está afuera, sentado en la acera. Con la libreta roja en las piernas.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tu",
+   "text": "Dime la verdad. ¿Para qué me entrenaste? ¿Quién viene por mí?",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Nadie.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tu",
+   "text": "¿Eras espía?",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Vendo colchones.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Y te da la libreta.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Día uno. Ahora sí te acuerdas de ese año. Fue el año en que murió tu papá.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "No dormías. No hablabas. Le tenías miedo a la calle, al teléfono, y al pasillo oscuro.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Y Nacho no sabía qué decirte. Nunca ha sabido hablar de esas cosas.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "No sé qué decirle. Mañana lo llevo por leche.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día cuatro. Hoy salió a la calle. Me fui por el camino largo, para que durara más.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día veinte. Le tiembla la mano. Le pedí que me alumbrara. A las dos horas, me habló de su papá.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "El fregadero nunca estuvo roto.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día mil cien. Cruzó el pasillo a oscuras. Solo. Su abuela se hizo la dormida. Después, lloró.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día mil ochocientos. Me devolvió la chancla. Me dolió muchísimo. Estoy muy orgulloso.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día dos mil. Hoy se rió en la mesa. Su mamá y yo nos miramos. No dijimos nada, para que no se acabara.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Día dos mil trescientos. Su primera cita. Dijo que no me conocía. Qué bien miente. Casi aplaudo.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Levantas la vista. Y tu tío está mirando un poste.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "Yo no quería que fueras fuerte. Quería que no tuvieras miedo.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tu",
+   "text": "¿Y cómo sabías hacer todo eso?",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "No sabía. Lo practicaba la noche anterior.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Quince años ensayando de noche, lo que te iba a enseñar de día. De ese techo se cayó dos veces.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Y el escondite de las treinta y siete horas... es que se había perdido. De verdad.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Buscas la última página. Día cinco mil cuatrocientos setenta y cinco.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "El martes detuvo un robo, con un sándwich en la mano. Ya no me necesita.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Y abajo, con la letra más pequeña de toda la libreta...",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tio",
+   "text": "¿Y ahora qué hago los domingos?",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Tu primo Memo tenía razón.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "No era un espía. No era la mafia. Era un tío con miedo a decir te quiero, que encontró otra manera de decirlo. Cinco mil veces.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Cierras la libreta. Son las cinco de la mañana. Y sabes exactamente qué decir.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "tu",
+   "text": "Tío. Se acabó la leche.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "La tienda está a dos calles. Se van por once.",
+   "sec": "8 La libreta"
+  },
+  {
+   "who": "N",
+   "text": "Ahora, vuelve.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Quizá tu tío no tiene una libreta. Ni tres candados. Ni una sandía con alarma.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Pero a ti también te entrenaron.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Alguien corrió detrás de tu bicicleta. Y la soltó, sin avisarte.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Alguien te mandó solo a la tienda. Y te miró desde la ventana, hasta que volviste.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Alguien te pidió ayuda para algo que podía hacer solo. Solo para estar un rato contigo.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Tú creías que eran favores. Eran clases.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Así que hoy, haz algo muy difícil. Búscalo, y dile gracias. Aunque se ponga a mirar un poste.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Y ahora dime. ¿Qué te enseñó tu familia, sin que te dieras cuenta? Escríbelo en los comentarios.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Yo empiezo. Esquivar.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "N",
+   "text": "Ah. ¿Y te acuerdas del teléfono rojo? El que nunca había sonado.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "tio",
+   "text": "¿Bueno? Sí. Ya está listo.",
+   "sec": "9 Final"
+  },
+  {
+   "who": "tu",
+   "text": "¿Listo para qué?",
+   "sec": "9 Final"
+  },
+  {
+   "who": "abuela",
+   "text": "Pásame la escoba.",
+   "sec": "9 Final"
+  }
+ ]
+}

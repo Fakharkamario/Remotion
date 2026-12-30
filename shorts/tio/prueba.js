@@ -1,0 +1,19 @@
+import {cast} from '/project/reparto.js';import {taller} from '/project/guion.js';import {sets,props} from '/studio/mundos.js';import {inserts,overlays} from '/studio/cuadros.js';import * as m from '/project/manos.js';
+export default function(vo){const h=taller(vo),{A,W,go,cam,P,cua}=h;let t=0;const q=(s,o)=>{go(t,s,o);t+=1;},c=(s,o={})=>{cua(t,s,o);t+=1;};
+q('garaje',{cam:W(0,1.3,-.8,4.6),actors:[A('tio',-.6,-.3,'hips smile .2'),A('tu',.7,-.3,'idle alucina -.2')]});
+q('garajeF',{cam:W(0,1.4,-1,5.4),props:[P('cortina',0,0,-2.1)],actors:[A('tio',1,.0,'idle smile 0'),A('tu',-1,.2,'think curioso 0')]});
+q('pasillo',{mood:'night',cam:W(0,1.2,-1,4.2),actors:[A('ninotu',.2,.2,'walk worried 0'),A('perro',-.6,-1.5,'idle closed 0')]});
+q('camioneta',{cam:W(0,1.15,-.4,3.2),actors:[A('tu15',-.75,-.45,'idle panico .1',{y:.3,noBlob:true,k:{hL:[-7,-50],hR:[8,-50]}}),A('tio',.75,-.45,'idle smile -.3',{y:.2,noBlob:true})]});
+q('muelle',{mood:'night',cam:W(.2,1.6,-1,6),actors:[...[1,2,3,4,5,6,7,8,9,10,11,12].map((i,k)=>A('t'+i,-2.4+k*.52,-1.5+(k%2)*.35,'crossed serio 0'))]});
+q('fiesta',{cam:W(0,1.6,-1,5.4),actors:[A('memoT',-1.6,-.5,'cheer happy 0'),A('abuela',-.7,-.3,'cheer yell 0'),A('tio2',.3,-.5,'armsOut happy 0'),A('mama2',1.3,-.4,'clasp happy 0')]});
+q('boda',{cam:W(0,1.4,-1,5),actors:[A('novio',-.4,-.8,'idle happy 0'),A('novia',.4,-.8,'idle happy 0'),A('tio',1.6,-.3,'idle smile 0')]});
+q('lab',{cam:W(0,1.2,0,3.4),props:[P('espejo',.2,.77,.2)],actors:[A('henry',-.5,-.35,'idle curioso .2'),A('milner',1.2,-.2,'idle hola -.3')]});
+q('abarrotes',{cam:W(0,1.4,-1,4.4),actors:[A('cajera',2.2,-1.5,'idle panico 0',{y:.2}),A('ladron',.4,-.4,'idle panico .2'),A('tu',-1,-.3,'idle flat 0',{k:{hR:[17,-46],prop:m.sandwich()}})]});
+q('cocina',{cam:W(0,1.2,0,3.6),actors:[A('ninoV',-.6,-.3,'idle curioso 0'),A('mama',.2,-.4,'idle hola 0'),A('tio',1.1,.6,'idle smile 0',{k:{hR:[24,-50],prop:m.chancla(-.6)}})]});
+q('sala',{cam:W(-1.2,1.0,-.2,3),actors:[A('tioP',-2.1,.4,'sit closed .3',{y:.3,noBlob:true}),A('memo',.2,-.6,'idle curioso 0'),A('ninotu',-.7,-.7,'idle flat 0',{k:{hL:[-24,-34],hR:[24,-34],prop:m.bolsas(7)}})]});
+q('yard',{cam:W(0,1.1,-.5,4),actors:[A('nino12',-.6,0,'idle angry 0',{k:{hR:[10,-40],hL:[4,-48],prop:m.escoba(.2)}}),A('tio',.8,0,'cheer yell -.4'),A('t2',2,0,'panic panico 0',{k:{echado:1}})]});
+q('cafe',{cam:W(0,1.1,.2,3.4),actors:[A('tio',1,-.2,'idle serio 0',{k:{hL:[-18,-54],hR:[18,-54],prop:m.periodico(1)}}),A('tu15',-.6,.4,'idle worried 0'),A('abril',.1,.4,'idle hola 0')]});
+c('libro',{dia:'DÍA 1',L:['No durmió.','Mañana, a las cinco.']});c('libroC');c('dias',{d:.6});c('mapa',{n:11,d:.4});c('tubo');c('dedos',{});c('escalera',{d:3});c('cerradura',{txt:'4 MINUTOS'});c('cerradura',{ab:.1,txt:'9 SEGUNDOS'});c('candados',{ab:[.1,.2,.3],clip:1});
+c('sopa',{q:[['zan',0,500],['com',0,960],['bot',0,1420]]});c('estrellaE',{m:[1]});c('estrellaE',{m:[3],dia:1});c('espejoE');c('cabeza');c('suris');c('suris',{n:0});c('suris',{n:1});c('suris',{n:2});c('sandiaN');c('cuadritos',{d:.5,cero:.2});c('londres',{d:.5});c('hipo',{crece:1,t0:0,txt:'HIPOCAMPO'});c('teoria',{col:['#3a3fa0','#4348b0'],n:'1',txt:'ESPÍA'});c('pizarra',{v:.02});c('sandiaA');
+for(const k of['dedo','planta','abuela','arbol'])c('album',{m:k});c('telefonos');c('telefonos',{solo:1,suena:1});c('fachada');c('carga',{txt:'UN SOLO VIAJE'});c('tumbados');c('foto1',{pup:[{id:'ninotu',x:.5,y:1,s:.9,act:[{t:0,face:'closed'}]}]});c('muro',{c:1,t2:0});c('muro',{c:2});c('domingo');c('bici');c('bici',{suelta:0});c('clases',{t1:0});c('comentaT');c('ventanaM');c('nota',{ya:1});c('mostaza');c('miedo',{m:'calle'});c('miedo',{m:'tel'});c('miedo',{m:'pasillo'});c('retrato');c('poste');c('tablita',{pisa:[0,2,4],v:.3,mal:1});c('boletaF');
+return{title:'p',dur:t,lines:[],cast,sets,props,inserts,overlays,shots:h.shots};}

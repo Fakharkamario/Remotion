@@ -1,0 +1,228 @@
+0 0.15 2.88 N Alguien te lanza un jarrón a la cabeza. Por la espalda.
+1 3.23 3.10 N Y tú lo atrapas. Sin mirar. Sin soltar el sándwich.
+2 6.53 1.35 N Nadie te enseñó a hacer eso.
+3 8.08 0.72 N Eso creías.
+4 9.00 5.14 N Porque tu tío, el que usa chanclas con calcetines, lleva quince años entrenándote. En secreto.
+5 14.38 0.89 tio ¡Piensa rápido!
+6 15.51 3.64 N Cada domingo. Cada favor raro. Cada "ven, ayúdame un segundo".
+7 19.36 2.70 N Hoy vas a abrir el garaje que nunca te dejó abrir...
+8 22.26 3.35 N vas a pelear contra doce hombres de traje, con una escoba...
+9 25.81 5.46 N y vas a leer una libreta roja, con cinco mil cuatrocientos setenta y cinco días escritos a mano.
+10 31.47 1.15 N En todos, sale tu nombre.
+11 32.82 2.44 N Solo falta saber una cosa. Te entrenó, ¿para qué?
+12 35.45 3.83 N La respuesta no es la que piensas. Tampoco es la segunda que piensas.
+13 39.99 7.40 N Tienes diez años. Y tu tío Nacho se muda al cuarto de al lado. Trae una maleta, un ventilador, y once pares de chanclas.
+14 47.59 1.25 N Nadie sabe en qué trabaja.
+15 49.08 0.66 mama En ventas.
+16 49.98 0.55 abuela En nada.
+17 50.78 2.87 N El primer día, te despierta a las cinco de la mañana.
+18 53.89 1.66 tio Arriba. Se acabó la leche.
+19 55.79 2.64 N La tienda está a dos calles. Él te lleva por once.
+20 58.67 0.71 tio Es un atajo.
+21 59.62 4.98 N Y cada día, un camino distinto. Por el parque. Por el mercado. Una vez, por un techo.
+22 64.80 1.31 N Tú pensabas que se perdía.
+23 66.31 4.42 N Luego está la linterna. Él arregla algo debajo del fregadero. Y tú alumbras.
+24 70.97 2.46 tio Ahí no. Ahí. No, ahí. No te muevas.
+25 73.67 2.70 N Dos horas. Sin mover la mano. Con diez años.
+26 76.57 2.30 N Lo raro es que el fregadero nunca estuvo roto.
+27 79.07 2.88 N Después, las bolsas del súper. Con una sola regla.
+28 82.19 0.82 tio Un solo viaje.
+29 83.25 3.88 N Catorce bolsas. Cuatro pisos. Tus dedos pasan por tres colores.
+30 87.37 0.97 ninotu ¿Y si hago dos viajes?
+31 88.58 2.00 tio El que hace dos viajes, no come sandía.
+32 90.82 1.15 N Tú cargabas la sandía.
+33 92.18 3.02 N Los sábados, el patio. Una escoba, y un tío gritando.
+34 95.44 2.36 tio ¡Con la cintura! ¡Se barre con la cintura!
+35 98.03 5.15 N Y una vez por semana, Nacho pierde las llaves de casa. Qué mala suerte. Solo queda un clip.
+36 103.38 4.90 N A los once años, abres la puerta en cuatro minutos. A los doce, en nueve segundos.
+37 108.47 4.32 N Los martes, sopa a ciegas. Te venda los ojos, y tienes que adivinar qué lleva.
+38 113.04 1.52 ninotu Zanahoria. Comino. Y un botón.
+39 114.80 0.64 tio ¿De qué color?
+40 115.68 0.45 ninotu Azul.
+41 116.37 0.93 tio No te lo comas.
+42 117.54 4.35 N De noche, el juego del pasillo. Hay que ir por agua, sin despertar a la abuela.
+43 122.09 3.73 N Ocho tablas que crujen. Un perro. Y una abuela que oye crecer el pasto.
+44 126.06 0.45 abuela Te oí.
+45 126.75 1.52 N Tardas tres años en lograrlo.
+46 128.47 1.56 N Y la chancla. La chancla no avisa.
+47 130.24 4.89 N A los diez, te da en la frente. A los once, la esquivas. A los trece, la atrapas.
+48 135.33 1.32 N Y a los quince, la devuelves.
+49 136.89 2.36 tio ¡Muy bien! Digo... ¡Respeta a tu tío!
+50 139.49 4.22 N Y luego está el escondite. Un día tardaste treinta y siete horas en encontrarlo.
+51 143.91 2.00 N Estaba en una boda. De otra familia.
+52 146.15 1.71 tio Vas mejorando. ¿Quieres pastel?
+53 148.56 3.01 N Pero, ¿se puede aprender algo, sin saber que lo estás aprendiendo?
+54 151.76 3.15 N Sí. Y lo demostró un hombre que no podía recordar nada nuevo.
+55 155.11 6.95 N Se llamaba Henry. En los años cincuenta, la doctora Brenda Milner le pidió algo sencillo. Dibujar una estrella.
+56 162.26 3.80 N Pero mirándola solo en un espejo. Inténtalo en tu casa. Es horrible.
+57 166.26 3.48 N Al día siguiente, Henry no recordaba la prueba. Ni la estrella.
+58 169.97 1.01 henry Mucho gusto, doctora.
+59 171.22 2.56 N Pero su mano, sí. Cada día la dibujaba mejor.
+60 173.98 3.00 N Hay una parte de ti que aprende. Y no le avisa a la otra.
+61 177.18 5.60 N Y no solo pasa con humanos. Las suricatas comen escorpiones. Y a sus crías se los dan por niveles.
+62 182.99 5.39 N Primero, un escorpión muerto. Luego, uno vivo, pero sin aguijón. Y al final, el de verdad.
+63 188.58 2.20 N La cría cree que es la cena. Es una clase.
+64 190.98 2.10 N Eso hacía Nacho. Solo que con sandías.
+65 193.28 3.74 N Tu cabeza pensaba: qué tío tan raro. Y tus manos tomaban apuntes.
+66 197.22 6.62 N Y tenían muchos apuntes. Quince años son cinco mil cuatrocientos setenta y cinco días. Nacho no faltó a ninguno.
+67 204.53 5.34 N A los quince, los domingos son de cartas. Se apuestan galletas. Y toda la familia hace trampa.
+68 210.11 0.78 tio ¿Quién miente?
+69 211.13 5.50 N La abuela parpadea dos veces. Tu primo Memo se rasca la oreja. Tu mamá sonríe demasiado.
+70 216.87 0.53 tu Los tres.
+71 217.64 0.73 tio Los cuatro.
+72 218.62 1.64 N Él también. Siempre, él también.
+73 220.46 5.80 N A los dieciocho, te enseña a manejar. En una camioneta sin radio, sin espejo, y casi sin frenos.
+74 226.50 1.73 tio Los frenos son para el que no planea.
+75 228.46 2.07 N Y jamás te deja usar el mapa del teléfono.
+76 230.73 7.89 N Parece una manía. Pero los taxistas de Londres pasan años memorizando su ciudad. Y en los que aprueban, crece una parte del cerebro.
+77 238.82 2.45 N Se llama hipocampo. Y ahí guardas los caminos.
+78 241.48 2.93 N Tú tienes el tuyo lleno. De once maneras de ir por leche.
+79 244.60 5.24 N En la escuela, nadie entiende nada. En los quemados, nunca te ha tocado una pelota. Nunca.
+80 250.09 2.38 maestra ¡Ya puedes parar! ¡El partido acabó ayer!
+81 252.70 1.81 N Y en la feria, hay un cartel con tu cara.
+82 254.71 1.03 N Dice: este niño, no.
+83 255.94 7.17 N A los dieciséis, tienes tu primera cita. Estás temblando. Y en la mesa de atrás, hay un hombre con un periódico al revés.
+84 263.36 1.43 tio Siéntate mirando a la puerta.
+85 265.02 0.88 abril ¿Conoces a ese señor?
+86 266.15 0.33 tu No.
+87 266.71 2.97 N Tu mentira es perfecta. Él se limpia una lágrima.
+88 269.88 1.27 N Hasta que un día preguntas.
+89 271.40 1.47 tu Mamá. ¿El tío Nacho es normal?
+90 273.11 2.32 mama Mi hermano le puso una alarma a una sandía.
+91 275.67 0.55 N No era un no.
+92 276.42 4.99 N Y cada noche, lo mismo. Nacho entra al garaje. Cierra con tres candados. Y escribe.
+93 281.65 0.90 tu ¿Qué hay ahí adentro?
+94 282.79 0.35 tio Humedad.
+95 283.84 4.54 N Y entonces, un martes, con veinticinco años, entras a una tienda por un sándwich.
+96 288.62 0.84 ladron ¡Que nadie se mueva!
+97 289.70 1.57 N Tú estabas mirando la mostaza.
+98 291.47 1.45 N Todo pasa en cuatro segundos.
+99 293.12 2.88 N Uno. Te lanza un jarrón. Tu mano ya estaba ahí.
+100 296.20 3.96 N Dos. Corre hacia la puerta. Tú ya sabías que el piso estaba mojado.
+101 300.36 4.22 N Tres. Se agarra de tus bolsas. Son catorce. Él no puede ni con dos.
+102 304.78 2.36 N Cuatro. Está en el suelo. Pidiendo perdón.
+103 307.38 0.79 ladron Es mi primer día.
+104 308.42 1.38 cajera ¿Quién te enseñó a hacer eso?
+105 310.04 0.49 tu Nadie.
+106 310.77 1.67 N Y ahí, sí, se te cae el sándwich.
+107 312.65 3.94 N Porque lo ves todo. La leche. La linterna. El pasillo. Las bolsas.
+108 316.83 0.67 tu La chancla.
+109 317.74 4.68 N Corres a casa. Veinte calles. Y llegas sin cansarte. Eso también es sospechoso.
+110 322.62 4.05 N Nacho duerme en el sofá, con un pepino en cada ojo. Así que haces la prueba.
+111 326.87 1.31 N Le lanzas una naranja.
+112 328.38 2.31 N La atrapa. Sin despertarse. Y la pela.
+113 330.93 1.18 tio Gracias, sobrino.
+114 332.35 0.57 tu ¿Quién eres?
+115 333.17 0.59 tio Tu tío.
+116 334.00 2.38 N Y se va. Por la ventana. Es un cuarto piso.
+117 337.08 2.89 N Empiezas a investigar. Y todo encaja. Demasiado.
+118 340.17 4.56 N Nacho no sale en ninguna foto. Siempre hay un dedo. Una planta. Una abuela.
+119 344.94 1.61 N En la de tu graduación, es el árbol.
+120 346.75 2.94 N Tiene cuatro teléfonos. Uno es rojo, y nunca ha sonado.
+121 349.92 1.16 abuela Tu tío vende colchones.
+122 351.33 1.78 N En quince años, nadie ha visto un colchón.
+123 353.31 2.39 N Y esa noche, lo oyes hablar en el pasillo. Bajito.
+124 355.94 4.68 tio Sí. Quince años. Ya casi está listo. El domingo. No sospecha nada.
+125 360.86 2.53 N Teoría uno. Eres un espía, y nadie te avisó.
+126 363.59 3.50 N Teoría dos. Eres el heredero de la mafia. De una mafia pobre.
+127 367.29 7.16 N Pasas la noche escribiendo nombres, flechas y preguntas. A las tres de la mañana, el principal sospechoso es la sandía.
+128 374.65 4.80 N El jueves, lo sigues por toda la ciudad. De lejos. Sin ruido. Eres una sombra.
+129 379.65 5.72 N Entra a una tienda de velas. Le da un sobre a un hombre con bigote. Mide una puerta con los brazos.
+130 385.58 2.72 N Y en la tercera esquina, te dejó un jugo. Con una nota.
+131 388.54 0.73 tio Hidrátate.
+132 389.51 1.87 N Tu primo Memo tiene una tercera teoría.
+133 391.62 0.78 memo ¿Y si solo te quiere?
+134 392.63 0.82 N La descartas.
+135 393.65 7.40 N Porque esto ya pasó una vez. Más o menos. En Hungría, un maestro llamado László Polgár dijo que un genio no nace. Se hace.
+136 401.25 4.32 N Y para probarlo, entrenó a sus tres hijas. Con ajedrez, casi desde la cuna.
+137 405.78 4.73 N Las tres llegaron a la élite. Y Judit, la menor, fue gran maestra a los quince años.
+138 410.71 4.36 N Pero ellas sabían que estaban jugando ajedrez. Tú pensabas que estabas barriendo.
+139 415.27 2.19 N Así que solo queda una cosa. El garaje.
+140 417.67 1.41 N Tres candados. Y un clip.
+141 419.28 1.36 N Nueve segundos. Los tres.
+142 420.84 3.56 N La puerta sube. Enciendes la luz. Y adentro... estás tú.
+143 424.59 5.31 N Cientos de fotos. Tú, con la linterna. Tú, con las bolsas. Tú, dormido en la sopa.
+144 430.11 5.37 N Hilos rojos. Flechas. Y en el centro, una dirección, una fecha, y doce nombres tachados.
+145 435.67 0.41 N El domingo.
+146 436.28 3.78 N Sobre la mesa está la libreta roja. La abres por la primera página.
+147 440.26 2.84 N "Día uno. No durmió. Mañana, a las cinco."
+148 443.30 4.25 N No te da tiempo de leer más. Porque alguien le puso una alarma a la sandía.
+149 447.80 0.64 tu ¿Es en serio?
+150 449.14 2.99 N Te quedan tres días. Así que te preparas. Como sabes.
+151 452.33 5.90 N Barres. Cargas. Alumbras. Subes cuatro pisos, con catorce bolsas, a las tres de la mañana.
+152 458.46 2.18 abuela Nunca había estado tan limpia esta casa.
+153 460.88 3.86 N Tu mamá te mira desde la puerta. Y no dice nada. Sonríe demasiado.
+154 464.94 3.43 N Domingo. Nueve de la noche. Un salón oscuro, junto al puerto.
+155 468.57 2.87 N Vas solo. Sin plan. Y con la escoba de tu abuela.
+156 471.64 5.76 N Miras las salidas. Cuentas las ventanas. Hueles el aire. Zanahoria. Comino. Y algo dulce.
+157 477.60 2.51 N En la puerta hay doce hombres de traje. Enormes.
+158 480.35 1.55 hombre Es él. ¡Llegó antes de tiempo!
+159 482.14 0.43 memo ¡Que no entre!
+160 482.81 2.29 N Y entonces, quince años te salen por las manos.
+161 485.30 2.60 N El primero ataca. Tú barres. Con la cintura.
+162 488.10 3.29 N El segundo mira a la izquierda. Miente. Va por la derecha.
+163 491.58 4.65 N Tres, cuatro y cinco vienen juntos. Te los llevas a los tres. En un solo viaje.
+164 496.43 3.01 N El sexto te lanza un zapato. Un zapato. A ti.
+165 499.64 1.95 N Se lo devuelves. Con el otro zapato.
+166 501.79 3.58 N El siete y el ocho te buscan. Llevas dos minutos siendo una planta.
+167 505.57 3.00 N Nueve, diez, once y doce se miran. Y se acuestan solos.
+168 508.82 0.83 hombre Yo ya estaba aquí.
+169 509.89 3.00 N Solo queda el pasillo. Está oscuro. Y es de madera.
+170 513.09 1.59 N Ocho tablas. Ni un crujido.
+171 514.88 2.85 N Respiras. Levantas la escoba. Y pateas la puerta.
+172 517.97 0.74 todos ¡Sorpresa!
+173 518.95 3.17 N Globos. Un pastel de tres pisos. Y un cartel enorme.
+174 522.32 0.79 N "Felices quince."
+175 523.35 0.95 tu Tengo veinticinco.
+176 524.53 3.35 tio ¡Quince años de entrenamiento! ¡Es tu fiesta de quince!
+177 528.12 4.20 N Los doce hombres de traje eran tus primos. Llevaban un mes ensayando el vals.
+178 532.56 0.91 memo El traje era alquilado.
+179 533.72 0.83 abuela ¿Esa es mi escoba?
+180 534.78 2.65 N Y sí. Bailas el vals. Con doce primos que cojean.
+181 538.13 1.75 N Pero a mitad de la fiesta, falta alguien.
+182 540.08 4.22 N Nacho está afuera, sentado en la acera. Con la libreta roja en las piernas.
+183 544.54 2.75 tu Dime la verdad. ¿Para qué me entrenaste? ¿Quién viene por mí?
+184 547.53 0.46 tio Nadie.
+185 548.23 0.76 tu ¿Eras espía?
+186 549.24 0.93 tio Vendo colchones.
+187 550.41 0.82 N Y te da la libreta.
+188 551.43 4.52 N Día uno. Ahora sí te acuerdas de ese año. Fue el año en que murió tu papá.
+189 556.15 5.52 N No dormías. No hablabas. Le tenías miedo a la calle, al teléfono, y al pasillo oscuro.
+190 561.88 3.78 N Y Nacho no sabía qué decirte. Nunca ha sabido hablar de esas cosas.
+191 565.89 2.65 tio No sé qué decirle. Mañana lo llevo por leche.
+192 568.75 5.05 tio Día cuatro. Hoy salió a la calle. Me fui por el camino largo, para que durara más.
+193 574.00 5.94 tio Día veinte. Le tiembla la mano. Le pedí que me alumbrara. A las dos horas, me habló de su papá.
+194 580.18 1.51 N El fregadero nunca estuvo roto.
+195 581.93 6.54 tio Día mil cien. Cruzó el pasillo a oscuras. Solo. Su abuela se hizo la dormida. Después, lloró.
+196 588.67 5.51 tio Día mil ochocientos. Me devolvió la chancla. Me dolió muchísimo. Estoy muy orgulloso.
+197 594.37 6.88 tio Día dos mil. Hoy se rió en la mesa. Su mamá y yo nos miramos. No dijimos nada, para que no se acabara.
+198 601.45 6.46 tio Día dos mil trescientos. Su primera cita. Dijo que no me conocía. Qué bien miente. Casi aplaudo.
+199 608.15 2.69 N Levantas la vista. Y tu tío está mirando un poste.
+200 611.09 3.13 tio Yo no quería que fueras fuerte. Quería que no tuvieras miedo.
+201 614.46 1.31 tu ¿Y cómo sabías hacer todo eso?
+202 616.00 2.55 tio No sabía. Lo practicaba la noche anterior.
+203 618.79 5.22 N Quince años ensayando de noche, lo que te iba a enseñar de día. De ese techo se cayó dos veces.
+204 624.22 4.62 N Y el escondite de las treinta y siete horas... es que se había perdido. De verdad.
+205 629.03 4.01 N Buscas la última página. Día cinco mil cuatrocientos setenta y cinco.
+206 633.29 4.28 tio El martes detuvo un robo, con un sándwich en la mano. Ya no me necesita.
+207 637.80 2.97 N Y abajo, con la letra más pequeña de toda la libreta...
+208 641.01 1.41 tio ¿Y ahora qué hago los domingos?
+209 642.67 1.37 N Tu primo Memo tenía razón.
+210 644.23 7.67 N No era un espía. No era la mafia. Era un tío con miedo a decir te quiero, que encontró otra manera de decirlo. Cinco mil veces.
+211 652.10 4.46 N Cierras la libreta. Son las cinco de la mañana. Y sabes exactamente qué decir.
+212 656.80 1.39 tu Tío. Se acabó la leche.
+213 658.42 2.39 N La tienda está a dos calles. Se van por once.
+214 661.52 0.66 N Ahora, vuelve.
+215 662.38 4.76 N Quizá tu tío no tiene una libreta. Ni tres candados. Ni una sandía con alarma.
+216 667.35 1.44 N Pero a ti también te entrenaron.
+217 668.98 3.63 N Alguien corrió detrás de tu bicicleta. Y la soltó, sin avisarte.
+218 672.81 4.22 N Alguien te mandó solo a la tienda. Y te miró desde la ventana, hasta que volviste.
+219 677.24 4.74 N Alguien te pidió ayuda para algo que podía hacer solo. Solo para estar un rato contigo.
+220 682.18 2.00 N Tú creías que eran favores. Eran clases.
+221 684.37 5.51 N Así que hoy, haz algo muy difícil. Búscalo, y dile gracias. Aunque se ponga a mirar un poste.
+222 690.09 5.21 N Y ahora dime. ¿Qué te enseñó tu familia, sin que te dieras cuenta? Escríbelo en los comentarios.
+223 695.49 1.23 N Yo empiezo. Esquivar.
+224 696.93 3.37 N Ah. ¿Y te acuerdas del teléfono rojo? El que nunca había sonado.
+225 700.54 1.54 tio ¿Bueno? Sí. Ya está listo.
+226 702.31 0.71 tu ¿Listo para qué?
+227 703.26 0.85 abuela Pásame la escoba.
