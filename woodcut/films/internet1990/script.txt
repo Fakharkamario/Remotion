@@ -1,0 +1,307 @@
+# COULD YOU BECOME A MILLIONAIRE IN 1990 KNOWING ONLY ONE THING: THE INTERNET?
+@@ 0 open
+@hookticket
+In nineteen ninety, there was a way to turn seven hundred and ninety-two dollars into a million.
+@hookpaper
+It wasn't a secret. It wasn't illegal. It was printed in the newspaper.
+@hookwalk
+And in about two minutes, you are going to walk straight past it.
+@hookknow
+Because you know something that almost nobody in nineteen ninety knows. One thing. Two words. The Internet.
+@hooktease
+You will be laughed at by a banker. You will be beaten by a toaster. And for a few glorious months, you will be worth eight million dollars. | 0.35
+@title
+Could you become a millionaire in nineteen ninety, knowing only one thing? | 0.9
+@@ 1 wake
+@wake
+You wake up on the first of January, nineteen ninety, face down on a waterbed.
+@neon
+The jacket is neon. The leg warmers are neon. The soup is, for some reason, neon.
+@forgot
+And something has happened to your memory. You try to remember who wins the World Cup. Nothing. The lottery numbers. Nothing. What the fruit company is up to. Nothing.
+@onething
+The only thing left in there is one idea, sitting in the middle of the floor. The Internet. It's going to be big.
+@pocket
+In your pocket, there's eight hundred dollars. That's it. That's the whole plan. | 0.3
+@bank
+So you walk into a bank, and you tell the manager that one day, everybody on Earth will be connected to the Internet.
+@whatis
+He asks what it is. You say it's where people will look at pictures of cats, and argue with strangers. | 0.3
+@why
+He asks why anyone would want that. | 0.5
+@fairpoint
+Which is, honestly, a fair point.
+@noloan
+You leave without a loan. But you do get a free pen.
+@@ 2 dot
+@needdot
+What you need is somebody who understands machines. Which is how you find Dot.
+@dotshop
+Dot fixed televisions for forty-five years. Now she fixes computers, because she says they break more often.
+@sign
+Her new sign was meant to say, Dot's Computers. But the painter ran out of room. | 0.3
+@dotcom
+So it says, Dot Com. | 0.4
+@stare
+You stare at it for a very long time. Dot asks if you're having a stroke. | 0.3
+@pay
+You give her your eight hundred dollars, and ask her to get you onto the Internet.
+@onequestion
+Dot only has one question. When you join two lots of computers together, what goes in the middle?
+@box
+A box, you say. Just a box. It's not important.
+@whomakes
+Who makes the box? | 0.35
+@nobodyknows
+You don't know. Nobody knows. It's a box, Dot. | 0.4
+@newspaper
+On the sixteenth of February, you use the business pages to mop up some soup. There's a small story in the corner. You don't read it. | 0.4
+@rememberthat
+Remember that page. | 0.5
+@@ 3 online
+@exists
+Now, here's the good news. The Internet already exists. The bad news is who's on it.
+@who
+It's scientists, soldiers, and students. There are no shops. No videos. No maps. Nobody has told you what they had for lunch. There isn't a single web page, because nobody has invented the web.
+@ban
+And on the main network in America, making money is against the rules. It's for research and education. No selling allowed.
+@truck
+It's as if somebody built the world's first highway, and then banned trucks.
+@modem
+Still, you're in. Dot plugs a modem into the telephone. And then you hear it. The most beautiful sound in the world. | 1.6
+@modemsound
+That is a robot falling down the stairs, says Dot.
+@speed
+At that speed, one photo from your phone would take about four hours. One film would take around six months.
+@binge
+So if you want to watch something this weekend, you should have started in July.
+@sister
+And you can't use the phone while you're online. Dot's sister has been trying to call since Tuesday. | 0.4
+@toastshow
+In October, you go to an Internet trade show. The star of the show, and this is true, is a toaster.
+@toaster
+An engineer named John Romkey has connected it to the Internet. He can make toast from a computer.
+@toastproblem
+There's only one problem. Somebody still has to walk over, and put in the bread. | 0.3
+@toastbox
+Everyone looks at the toaster. Dot looks at the box it's plugged into. | 0.5
+@@ 4 web
+@planinvent
+Fine. If nobody has invented the web, then you will. You write down everything you know about how it works.
+@planpage
+It says, click on the blue words. | 0.5
+@cern
+Unfortunately, somebody is slightly ahead of you. In Switzerland, at a giant physics lab, a quiet Englishman named Tim Berners-Lee wrote down his own idea the year before.
+@vague
+His boss wrote three words on the front. Vague, but exciting. Which is also the best review you've ever had.
+@next
+By the end of nineteen ninety, he has it running. The first website, the first browser and the first web server, all on one black computer.
+@label
+There's a sticker on it, in red ink. This machine is a server. Do not power it down.
+@cleaner
+Because if somebody had unplugged that one machine to do the vacuuming, they'd have switched off the entire World Wide Web.
+@flyswiss
+So you fly to Switzerland, to buy it off him.
+@offer
+You offer him everything you have. It's a pen.
+@free
+It doesn't matter. In nineteen ninety-three, his lab gives the web away. To everyone. For nothing. For ever.
+@gopher
+That same year, its biggest rival, a system called Gopher, starts asking businesses to pay. People drop it like a hot gopher.
+@lesson
+So that's lesson one. The most valuable thing on the Internet made its inventor nothing at the till. | 0.3
+@coffee
+Meanwhile, some scientists in Cambridge point a camera at a coffee pot, so nobody has a wasted walk. It becomes the first famous webcam. It is watched by people all over the world.
+@coffeeyou
+You have been working for three years. You are less famous than a coffee pot. | 0.5
+@@ 5 names
+@ninetyfour
+Nineteen ninety-four. At last, the public is starting to notice.
+@tvshow
+On breakfast television, the presenters try to work out what the at sign means. One of them asks the question out loud. What is Internet, anyway?
+@yourmoment
+Four years. You have waited four years for somebody to ask that. You are shouting at a television.
+@names
+But then you spot something. Every website needs a name. And in nineteen ninety-four, names are free.
+@freenames
+Actually free. You fill in a form, and if nobody's taken it, it's yours.
+@burger
+A journalist notices that nobody has registered McDonald's. He phones the company to ask if they'd like it. They aren't sure what he means. So he takes it himself.
+@goldmine
+You know what this means. Every good name in the world is sitting there, for nothing. This is it. This is the million.
+@brainstorm
+You stay up all night, writing down the most valuable words in the English language.
+@badnames
+Soup dot com. Soups dot com. More soup dot com. | 0.4
+@business
+You do not write down, business dot com. That one sells for a hundred and fifty thousand dollars. And two years later, it sells again. For a reported seven and a half million.
+@typo
+You did think of pizza, though. You registered it with three Zs. | 0.4
+@drawer
+You put the paperwork in a drawer, and forget about it. | 0.4
+@@ 6 nearly
+@bezos
+Then, one day, a man sits down next to you. He's left a good job on Wall Street, and he wants to sell books on the Internet.
+@fifty
+He's asking people for about fifty thousand dollars each. He has to sit through sixty meetings to raise a million.
+@firstq
+And the first question they all ask him is, what's the Internet?
+@youknow
+You know this one! You are the only person in the room who knows this one!
+@havefifty
+So have you got fifty thousand dollars? | 0.6
+@pen
+You've got a pen. | 0.5
+@amazon
+His name is Jeff Bezos. It goes quite well.
+@pattern
+And that's when you see the problem. You've known the future for five years, and you've been too broke to buy any of it.
+@bah
+It doesn't help that the experts are against you. In nineteen ninety-five, Newsweek prints a whole page explaining why the Internet will never replace your newspaper.
+@bahquote
+It's called, The Internet? Bah! | 0.4
+@bahframe
+Dot has it framed. She doesn't agree with it. She just likes the word bah. | 0.4
+@growth
+But look at the numbers. In the middle of ninety-three, there are a hundred and thirty websites. Two years later, there are more than twenty-three thousand.
+@ownthing
+It's happening. And you're still standing on the platform, waving at the train. So you decide to stop investing in the Internet, and start selling something on it. | 0.3
+@@ 7 soup
+@idea
+And you know exactly what the world needs. | 0.4
+@soupmail
+Soup. By mail.
+@howworks
+You order it on a website. We put it in an envelope. It arrives in three to five days. Most of it.
+@company
+You need a name for the company. You look up at the sign. | 0.4
+@dotcomname
+Dot Com. | 0.4
+@investors
+And suddenly, everything changes. Because by nineteen ninety-nine, those are the two most beautiful words in the world.
+@samebanker
+You go back to the same bank. The same manager. He asks what the company does. You say, dot com. He gives you two million dollars.
+@profit
+He doesn't ask about profit. Nobody asks about profit. Asking about profit is considered a bit rude.
+@loses
+Which is lucky, because you lose four dollars on every bowl. But don't worry. You're going to make it up by selling more.
+@office
+You get an office. It has a slide. It has a second slide, for emergencies. It has a chief vision officer, and he's a dog.
+@globe
+And this is what the world is like now. A website called The Globe, started by two students, goes on the stock market, and its shares jump six hundred and six percent. In one day.
+@dotworry
+Dot asks where the money comes from. You say, the Internet. She asks where the Internet gets it. | 0.4
+@changesubject
+You go down the slide. | 0.4
+@@ 8 million
+@ipo
+November, nineteen ninety-nine. Your soup company goes on the stock market.
+@bellring
+You own a hundred thousand shares. They start the day at twelve dollars each. You ring the bell.
+@climb
+Twenty dollars. Thirty-five. Fifty. Seventy. People are screaming. A man eats his own tie.
+@eightmil
+By the end of the day, they're at eighty-four. And you are worth eight point four million dollars. | 0.35
+@didit
+You did it. You knew one thing, and you're a millionaire! Roll the credits! | 1.0
+@credits
+Written by Quincy. Directed by Quincy. Soup by Quincy. | 0.4
+@smallprint
+Dot is reading the small print. | 0.4
+@lockup
+It says you can't sell your shares for six months. | 0.6
+@fineyousay
+Which is fine. It's six months. What could possibly happen in six months? | 0.6
+@superbowl
+In January, more than a dozen dot coms buy ads at the Super Bowl. The average price is over two million dollars, for thirty seconds.
+@sockpuppet
+One of them sells dog food, and its star is a sock. Within a year, the company is gone. The sock finds other work.
+@yourad
+You buy one too. It's thirty seconds of soup. Nobody can remember what it was for.
+@march
+And then it's March. | 0.5
+@peak
+On the tenth of March, two thousand, the technology stock market reaches its highest point ever. Everybody in the world is a genius.
+@pop
+Then somebody asks what the companies actually do. | 0.9
+@@ 9 crash
+@falling
+Eighty-four dollars. Sixty. Thirty. Twelve. Four.
+@calls
+You try to sell. You can't. You've got two months left on the lock. You watch it like a man watching his own car roll into a lake.
+@slidesale
+They take the desks. They take the slide. The dog resigns.
+@unlock
+In May, you're finally allowed to sell. A hundred thousand shares of Dot Com are now worth, in total, eleven dollars. | 0.6
+@nasdaq
+You weren't the only one. In two and a half years, that market loses seventy-eight percent of its value.
+@tenyears
+So that's it. Ten years. You knew the biggest idea of the century before almost anyone alive. And you've got eleven dollars, and a pen. | 0.7
+@bench
+You sit outside the shop, in the rain, eating the last of the stock. | 0.7
+@@ 10 reveal
+@dotkeys
+And Dot comes out, jingling some keys.
+@newcar
+They belong to a new station wagon. And a new roof. And, it turns out, a small lake. | 0.4
+@howask
+You ask her how. | 0.4
+@samepage
+She hands you a newspaper. There's soup on it. | 0.6
+@thestory
+It's the sixteenth of February, nineteen ninety. And there, in the corner, is the story you never read.
+@cisco
+A little company called Cisco is selling shares for the first time, at eighteen dollars each.
+@makesbox
+And do you know what Cisco makes? | 0.6
+@thebox
+The box. | 0.7
+@boxexplain
+The box that goes in the middle. The one that joins one lot of computers to another. Every office needed one. Then every city. Then everybody.
+@rush
+In a gold rush, most of the people with shovels go home with a hole. It's the person selling the shovels who buys the lake.
+@fortyfour
+Dot bought forty-four shares. That cost seven hundred and ninety-two dollars. | 0.4
+@whosemoney
+And where did she get seven hundred and ninety-two dollars? | 0.7
+@yours
+You gave it to her. | 0.6
+@modemfree
+She'd found the modem in a dumpster. | 0.5
+@splits
+Then she did the hardest thing in the world. She did nothing. For ten years. And the shares kept splitting. Each one became two, and then three, until every share had turned into two hundred and eighty-eight.
+@total
+Forty-four shares had become twelve thousand, six hundred and seventy-two. And in March of two thousand, they were eighty dollars each.
+@million
+That's one million and fourteen thousand dollars. | 0.6
+@whysell
+You ask how she knew to sell right at the top. Did she study the charts? Did she see the crash coming?
+@roof
+The roof was leaking. | 0.8
+@@ 11 answer
+@honest
+So, could you become a millionaire in nineteen ninety, knowing only the Internet? Honestly? Yes. For less than the price of a decent sofa.
+@butluck
+But knowing the future was the easy bit. You were right about the Internet on day one. You were just wrong about everything else.
+@founders
+And you're in good company. The couple who started Cisco were out of it before the end of nineteen ninety. They sold all their shares, for about a hundred and seventy million dollars. Ten years later, those would have been worth billions.
+@waited
+Even Dot got lucky. If she'd fixed the roof two years later, more than eighty percent of it would have been gone. It took those shares about twenty-five years to climb back.
+@biggest
+So the big idea isn't enough. Everyone can see the parade. The money is usually in the boring box in the middle, that nobody bothers to ask about.
+@ask
+Unless you're Dot. Who asked. | 0.5
+@halfdot
+She gives you half, by the way. It was your eight hundred dollars. You're nearly a millionaire. | 0.4
+@tax
+Then she tells you about tax. | 0.6
+@pizza
+And that night, the phone rings. It's a pizza company. They can't spell, either. | 0.4
+@offerpizza
+They'd like to buy a name you've had in a drawer since nineteen ninety-four. | 0.5
+@finally
+And that is how you finally became a millionaire. Because of a typo. | 0.6
+@rememberthing
+You run outside to celebrate. And you leave your soup on the paperwork. | 1.0
+@outro
+I'm Quincy. Tell me which year I should wake up in next. And please, read the newspaper. | 1.6

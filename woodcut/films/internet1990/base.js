@@ -1,0 +1,16 @@
+export * from '../../engine/lib/ink.js'; export { extra, person, pose, walk, walkX } from '../../engine/lib/puppets.js';
+export { street, shopRow, desk, props, sign, board, roll$, money, through, tear, sky, DAY, lamp } from '../../engine/lib/sets.js';
+export * from '../../engine/lib/film.js'; export * from '../../engine/lib/seventies.js';
+export { QUINCY as Q } from '../../characters/quincy.js'; export { DOT } from '../../characters/dot.js'; export { emu } from '../../characters/emu.js'; export * from '../../engine/lib/nineties.js';
+import { pop as _p, view as _v, put as _u } from '../../engine/lib/film.js'; import { sign as _s, board as _b } from '../../engine/lib/sets.js'; import { bubble as _bb, burst as _bu, floor as _fl } from '../../engine/lib/seventies.js'; import { letters as _l, shape as _sh, ink as _i, oval as _o, box as _x, smooth as _sm, INK as _K, PAPER as _P, spring as _sp } from '../../engine/lib/ink.js'; import { pen as _pen, news as _n, bx as _box } from '../../engine/lib/nineties.js';
+/** pop-up sign / speech bubble / stage / Dot's default pose / running money */
+export const tag = (c, f, t, x, y, s, o = {}) => { if (f > t) { c.save(); c.resetTransform(); _p(c, f, t, x, y, () => _s(c, s, 0, 0, { size: 60, ...o })); c.restore(); } };
+export const say = (c, f, t0, t1, x, y, w, h, tx, ty, s, size = 50) => { if (f < t0 || f > t1) return; const k = _sp(f - t0 + 1, 7); c.save(); c.translate(x, y); c.scale(k, k); c.translate(-x, -y); if (typeof s === 'function') _bb(c, x, y, w, h, tx, ty, s); else _bb(c, x, y, w, h, tx, ty, q => String(s).split('\n').forEach((l, i, a) => _l(q, l, 0, (i - (a.length - 1) / 2) * size * 1.3, size, _K, { fit: w - 50 }))); c.restore(); };
+export const stage = (c, f, a, b, fl, y = 900) => { _bu(c, f, a, b); _fl(c, y, fl); };
+export const D = (o = {}) => ({ pose: 'akimbo', lid: .5, mouth: 'flat', look: [-.8, 0], ...o });
+export const cash = (c, f, v, yr, drop = 0, o = {}) => { c.save(); c.resetTransform(); _b(c, f, { label: 'MONEY', value: v, year: yr, drop, ...o }); c.restore(); };
+export const hpen = q => { q.rotate(-1.1); q.scale(.75, .75); _pen(q); };
+export const hnews = (o = {}, s = .36) => q => { q.translate(20, -40); q.scale(s, s); _n(q, o); };
+export const hbox = (s = .8, o = {}) => q => { q.translate(20, 20); q.scale(s, s); _box(q, 0, o); };
+export const cat = (c, s = 1, col = '#e8a24a') => { c.save(); c.scale(s, s); _sh(c, [[-90, -40], [-86, -130, 1], [-40, -84], [40, -84], [86, -130, 1], [90, -40], [70, 60], [0, 86], [-70, 60]], col, { w: 8 }); for (const x of [-36, 36]) { _sh(c, _o(x, -20, 17, 22), _P, { w: 5 }); _sh(c, _o(x + 3, -18, 7, 14), _K, { w: 0 }); _i(c, [[x * 1.3, 22], [x * 3, 10]], { w: 5 }); _i(c, [[x * 1.3, 32], [x * 3, 38]], { w: 5 }); } _sh(c, _o(0, 14, 10, 7), '#c9605a', { w: 4 }); _i(c, _sm([[-24, 34], [-10, 42], [0, 28], [10, 42], [24, 34]], false), { w: 6 }); c.restore(); };
+export const globe = (c, r, a = 0, col = '#6b93b0') => { _sh(c, _o(0, 0, r, r, 16), col, { w: 9 }); c.save(); c.beginPath(); c.arc(0, 0, r - 5, 0, 7); c.clip(); for (let i = 0; i < 4; i++) { const x = ((i * r * .9 + a * 40) % (r * 3.6)) - r * 1.6; _sh(c, [[x - r * .3, -r * .5], [x + r * .2, -r * .6], [x + r * .3, -r * .1], [x, r * .1], [x + r * .15, r * .5], [x - r * .15, r * .6], [x - r * .2, 0]], '#8a9a72', { w: 6 }); } c.restore(); };

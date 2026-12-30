@@ -1,0 +1,11 @@
+import { fileURLToPath } from 'node:url'; import fs from 'node:fs'; import { createRequire } from 'node:module';
+import * as K from './base.js';
+import * as B from './base.js'; const { W, H, INK, PAPER, letters, sign, shape, box, Q, put, place, pc, burst, floor, finish, globe } = B;
+const { createCanvas } = createRequire(new URL('../../engine/render.js', import.meta.url))('@napi-rs/canvas');
+const cv = createCanvas(W, H), c = cv.getContext('2d'); burst(c, 0, '#2f7f86', '#4aa3a3'); floor(c, 930, '#35426a');
+place(c, 1330, 1040, 1.75, q => pc(q, 0, { bg: '#2f5f8a', screen: g => { g.save(); g.translate(0, -225); globe(g, 78); g.restore(); } }));
+const fan = q => { for (let i = 0; i < 4; i++) { q.save(); q.rotate(-.5 + i * .28); q.translate(0, -90); q.scale(.5, .5); q.rotate(1.57); K.props.note(q, '200'); q.restore(); } };
+put(c, Q, 350, 1200, 1.45, [[0, { pose: 'present', mouth: 'grin', look: [0, 0], hold: fan }]], 40, { blink: 0 });
+c.save(); c.translate(1260, 200); c.rotate(-.03); shape(c, box(-610, -160, 1220, 320), '#b3261e', { w: 14 }); letters(c, 'BUY THE INTERNET', 0, 6, 120, PAPER, { weight: .19, fit: 1120 }); c.restore();
+sign(c, '1990', 1660, 900, { size: 130, bg: '#ffd257' });
+finish(c, (w, h) => createCanvas(w, h), 0); const o = createCanvas(1280, 720); o.getContext('2d').drawImage(cv, 0, 0, 1280, 720); fs.writeFileSync(fileURLToPath(new URL('thumbnail.png', import.meta.url)), o.toBuffer('image/png'));

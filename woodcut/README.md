@@ -27,6 +27,7 @@ https://en.wikipedia.org/wiki/Emu_War , https://www.nationalgeographic.com/histo
 ## Making a long film with voice, score and effects
 
 Example: `films/phone1975` ("Could You Build a Working Smartphone in 1975?", 14 min, 153 shots).
+Second film: `films/internet1990` ("Could You Become a Millionaire in 1990 Knowing Only One Thing: The Internet?", 14 min, 147 shots). Same steps, with its folder name.
 
 1. `script.txt` -> `voice/make_film_voice.py` -> `voice.wav` + `timing.json` (the frame of every spoken word).
 2. Shots live in `c0.js` ... `c12.js`; `w('word')` gives the frame a word is spoken, so pictures and effects land on it.

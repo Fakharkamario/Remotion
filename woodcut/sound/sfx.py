@@ -211,5 +211,39 @@ def shrink(): return sw(.65, 1500, 230) * swell(.65, .15) * .7 + .3 * sw(.65, 30
 def slurp(): return moving(.55, 700, 2600, .5) * swell(.55, .8) * (.6 + .4 * np.sin(2 * np.pi * 26 * T(.55)))[:int(.55 * SR)]
 @fx(.4)
 def polka(): return np.zeros(100)
+# --- 1990s additions
+def fm(d, f, dep, rate): t = T(d); return np.sin(2 * np.pi * np.cumsum(f + dep * np.sin(2 * np.pi * rate * t)) / SR)
+@fx(.38)
+def modem():
+    """an invented dial-up handshake: dial tones, answer tone, warbles, hiss"""
+    L = [(i * .11, .5 * (np.sin(2 * np.pi * a * T(.08)) + np.sin(2 * np.pi * b * T(.08)))) for i, (a, b) in enumerate([(697, 1209), (770, 1336), (852, 1477), (697, 1477), (941, 1336), (770, 1209), (852, 1209)])]
+    L += [(.95, fade(.7 * np.sin(2 * np.pi * 2100 * T(.6)), .02, .05)), (1.6, fade(.55 * fm(.5, 1750, 480, 14), .01, .04)), (2.12, fade(.5 * np.sign(fm(.35, 1200, 600, 30)) * .6, .01, .04)), (2.5, fade(.5 * fm(.4, 980, 200, 52) + .3 * bp(noise(.4), 600, 3200), .01, .04)), (2.9, fade(.55 * norm(bp(noise(1.5), 500, 3400)) * (.75 + .25 * np.sign(np.sin(2 * np.pi * 7 * T(1.5)))) + .2 * np.sin(2 * np.pi * 1800 * T(1.5)), .01, .3))]
+    return add(4.5, *L)
+def voicey(d, f, fm1, fm2):
+    t = T(d); x = lfilter([1], [1, -.97], np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .2 + .02 * noise(d)[:len(t)]); return bp(x, fm1 * .7, fm1 * 1.4) + .8 * bp(x, fm2 * .8, fm2 * 1.25)
+@fx(.6)
+def meow(): d = .62; t = T(d) / d; f = 520 + 330 * np.sin(np.pi * t) ** 1.2 - 120 * t; return voicey(d, f, 1000, 2600) * swell(d, .3)
+@fx(.75)
+def sheep(): d = .75; t = T(d); f = 330 * (1 + .05 * np.sign(np.sin(2 * np.pi * 9 * t))); return voicey(d, f, 750, 1700) * swell(d, .12) * (.65 + .35 * np.sin(2 * np.pi * 9 * t))
+@fx(.42)
+def vacuum(): d = 3.2; t = T(d); f = np.interp(t, [0, .5, 2.7, d], [40, 178, 182, 60]); return fade(lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 900) * .4 + norm(bp(noise(d), 500, 5000)) * .5, .3, .5)
+@fx(.8)
+def thunder(): d = 2.6; return lp(noise(d), 160) * 5 * ex(d, 1.6, .03) * (1 + .6 * lp(noise(d), 6) * 30) + .25 * bp(noise(d), 300, 2500) * ex(d, 9)
+@fx(.45)
+def drip(): return sw(.09, 700, 1900) * ex(.09, 22) + 0
+@fx(.55)
+def duck(): q = lambda: voicey(.16, np.linspace(330, 250, int(.16 * SR)), 1100, 2300) * swell(.16, .15); return add(.62, (0, q()), (.22, q()), (.42, .7 * q()))
+@fx(.5)
+def train(): d = 2.4; return add(d, (0, fade(sum(np.sin(2 * np.pi * f * T(.9)) for f in (311, 370, 466)) / 3, .04, .3)), *[(.3 + i * .24, .7 * thump(70, .18, 18) + .35 * clack(1300, .05)[:int(.05 * SR)].sum() * 0 + 0 * thump(70, .18, 18)) for i in range(8)])
+@fx(.5)
+def keys(): return add(.55, *[(i * .06 + R.random() * .03, bell(2600 + 1900 * R.random(), .2, 26) * (.5 + .5 * R.random())) for i in range(7)])
+@fx(.5)
+def choir(): d = 1.9; t = T(d); return sum(np.sin(2 * np.pi * f * t * (1 + 0) + 2.2 * np.sin(2 * np.pi * (4.6 + i * .3) * t)) * (1 + .2 * np.sin(6 * t + i)) for i, f in enumerate((261.6, 329.6, 392, 523.3, 659.3))) * swell(d, .22)
+@fx(.6)
+def tapestop(): d = .8; t = T(d) / d; f = 520 * (1 - t) ** 1.7 + 20; p = np.cumsum(f) / SR; return (lp(np.sign(np.sin(2 * np.pi * p)), 1500) * .5 + .5 * np.sin(2 * np.pi * 1.5 * p)) * (1 - t) ** .5
+@fx(.5)
+def dig(): return add(.5, (0, moving(.2, 2600, 900, .9) * swell(.2, .2)), (.24, .6 * bp(noise(.22), 300, 1800) * ex(.22, 18)))
+@fx(.38)
+def whistle(): return add(1.15, *[(a, fade(np.sin(2 * np.pi * np.cumsum(np.linspace(f, g, int(d * SR)) + 14 * np.sin(2 * np.pi * 6 * T(d))) / SR), .02, .04)) for a, f, g, d in ((0, 1180, 1320, .2), (.24, 1320, 1570, .2), (.48, 1570, 1180, .22), (.74, 1320, 1050, .34))])
 def make(name):
     fn, g = FX[name]; return norm(np.nan_to_num(np.asarray(fn(), float))) * g
