@@ -35,7 +35,7 @@ export class Diner {
 		const sg = label(2.6, 0.72, txt(1040, 288, (g) => { g.shadowColor = "#ff2f86"; g.shadowBlur = 34; g2d(g, "LATE SHIFT", 520, 150, 170, "#ffd9ea"); g.shadowBlur = 18; g.strokeStyle = "#ff5fa8"; g.lineWidth = 7; g.strokeText("LATE SHIFT", 520, 150); }), { glow: true }); R.add(at(sg, 0.9, 3.22, -2.33));
 		R.add(at(new THREE.Mesh(new THREE.BoxGeometry(12, 0.04, 0.04), glow("#4fe3ea", 1.1)), 0, 3.72, -2.35));
 		// counter
-		R.add(at(box(8.4, 0.92, 0.66, red, { r: 0.03 }), 0, 0.46, 0), at(box(8.6, 0.09, 0.9, cream, { r: 0.03 }), 0, 0.965, 0));
+		R.add(at(box(8.4, 0.92, 0.66, red, { r: 0.03 }), 0, 0.46, 0), at(geo(new THREE.BoxGeometry(8.6, 0.09, 0.9, 24, 1, 3), cream), 0, 0.965, 0));
 		for (const z of [0.455, -0.455]) R.add(at(box(8.6, 0.05, 0.03, chrome, { r: 0.01 }), 0, 0.965, z)); for (let i = 0; i < 20; i++) R.add(at(box(0.04, 0.8, 0.04, chrome), -4 + i * 0.42, 0.48, 0.34));
 		// counter props (napkin box, sugar, menus, cake dome)
 		const cp = (x: number) => { R.add(at(box(0.18, 0.2, 0.14, chrome), x, 1.11, -0.22), at(box(0.12, 0.06, 0.1, mat("#ffffff")), x, 1.22, -0.22), at(cyl(0.05, 0.06, 0.2, 8, mat("#f2b632")), x + 0.2, 1.11, -0.24), at(cyl(0.05, 0.05, 0.04, 8, mat("#d43a45")), x + 0.2, 1.23, -0.24)); };

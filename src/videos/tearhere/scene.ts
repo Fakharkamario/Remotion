@@ -50,9 +50,10 @@ export class Scene {
 		for (const p of [R, N, W, M, ...this.crowd]) p.root.visible = false;
 		for (const o of [P.g, this.clam, this.dog.g, this.shake, this.tearDrop, this.spark, this.rayG, this.macroBg, ...this.sweat]) o.visible = false;
 		this.cap.position.set(0, W.s.hh + 0.05, 0); this.cap.rotation.set(-0.05, 0, 0); this.cap.visible = true; if (this.cap.parent !== W.head) W.head.add(this.cap);
-		D.root.visible = s !== 13; this.of.g.visible = s === 13; D.update(t); this.flash = 0; P.set(0); P.g.rotation.set(0, 0, 0); P.g.scale.setScalar(1); D.lamps.visible = true;
+		D.root.visible = s !== 13; this.of.g.visible = s === 13; D.update(t); this.flash = 0; P.set(0); P.g.rotation.set(0, 0, 0); P.g.scale.setScalar(1); D.front.visible = s !== 3; // big off-camera walls crossing the lens plane glitch the software rasterizer
+		
 		const look = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, fov: number, roll = 0) => { const D = [1.22, 1.75, 1.55, 1.62, 1.6, 1.65, 1.5, 1.12, 1.68, 1.55, 1.75, 1.5, 1.55, 1.55][s];
-			cam.position.set(lx + (px - lx) * D, ly + (py - ly) * D, lz + (pz - lz) * D); cam.up.set(0, 1, 0); cam.fov = fov; cam.near = 0.03; cam.far = 60; cam.lookAt(lx, ly, lz); cam.rotateZ(roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
+			cam.position.set(lx + (px - lx) * D, ly + (py - ly) * D, lz + (pz - lz) * D); cam.up.set(0, 1, 0); cam.fov = fov; cam.near = 0.22; cam.far = 60; cam.lookAt(lx, ly, lz); cam.rotateZ(roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
 		const shake = (t0: number, amp: number) => { const q = (t - t0) * 30; return q >= 0 && q < 8 ? (Math.floor(q) % 2 ? -1 : 1) * amp * (1 - q / 8) : 0; };
 		const rosaPos = V(0, 0.08, -0.85);
 
@@ -85,7 +86,7 @@ export class Scene {
 			N.pose(t, { pos: V(0.0, 0, 0.8), ry: Math.PI - 0.62, seed: 3, yaw: mix(0.1, 0.05, k), pitch: ss(hitT, hitT + 0.25, u) * 0.24 * (1 - ss(1.7, 2, u)), lid: 0.18, ly: ss(hitT, hitT + 0.2, u) * -0.6 * (1 - ss(1.7, 2, u)), bl: 0.3 + pop(hitT, 0.3, u) * 0.6, br: 0.3 + pop(hitT, 0.3, u) * 0.6, mw: 0.13, mc: 0.05, lx: -0.35, hl: V(-0.3, 1.13, 0.55), gl: 0.55, tl: -1.5, hr: V(0.55, 1.06, 0.55), gr: 0.3 });
 			this.shake.visible = true; this.shake.position.set(-0.25, 1.06, 0.5);
 			P.g.visible = true; P.g.position.set(px, 1.035, pz); P.g.rotation.set(-Math.PI / 2, 0, mix(-0.5, -1.35, sl)); P.g.scale.setScalar(0.85);
-			look(2.55 - k * 0.12, 1.62, 0.16, -0.1, 1.45 + shake(8.35, 0.008), 0.05, 50, 0.015); D.divider.visible = false;
+			look(2.537 - k * 0.117, 1.623, 0.171, -0.1, 1.45 + shake(8.35, 0.008), 0.05, 50, 0.015); D.divider.visible = false;
 			this.light(V(0, 1.4, 0), [2.6, 2.6, 0.3], [-2.4, 1.4, 1.2], [1.6, 0.2, 2.4], { ki: 2.3 });
 		} else if (s === 4) { // "There's a little notch."
 			const up = ss(0.1, 0.55, u), tilt = ss(1.0, 1.25, u);

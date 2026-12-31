@@ -6,7 +6,7 @@ import { useThree } from "@react-three/fiber";
 import "@fontsource/lilita-one/400.css";
 import "@fontsource/courier-prime/700.css";
 import lines from "./lines.json";
-import { FPS, Scene, TOTAL } from "./scene";
+import { FPS, Scene, shotAt, TOTAL } from "./scene";
 import { cl, pop } from "./people";
 export const TEAR_FRAMES = TOTAL;
 
@@ -34,7 +34,7 @@ const Ticket: React.FC = () => {
 				<div style={{ background: "#fff4d8", minWidth: 470, maxWidth: 840, clipPath: `polygon(0 0,100% 0,${zig})`, paddingBottom: 34 }}>
 					<div style={{ background: hue, color: "#fff4d8", fontFamily: "'Courier Prime'", fontWeight: 700, fontSize: 34, letterSpacing: 3, padding: "10px 26px 4px", display: "flex", justifyContent: "space-between", gap: 40 }}><span>{l.who}</span><span style={{ opacity: 0.75 }}>No.{String(i + 1).padStart(2, "0")}</span></div>
 					<div style={{ fontFamily: "'Lilita One'", fontSize: big, lineHeight: 1.08, color: "#33203a", textAlign: "center", padding: "24px 38px 8px", textWrap: "balance" } as React.CSSProperties}>
-						{words.map((x, k) => <React.Fragment key={k}><span style={{ display: "inline-block", color: x.hi ? hue : undefined, transform: x.hi ? `scale(${1 + 0.18 * Math.sin(Math.PI * cl((u - 0.12) / 0.3))})` : undefined }}>{x.w}</span>{" "}</React.Fragment>)}
+						{words.map((x, k) => <React.Fragment key={k}><span style={{ display: "inline-block", color: x.hi ? hue : undefined, transform: x.hi ? `scale(${1 + 0.07 * Math.sin(Math.PI * cl((u - 0.12) / 0.3))})` : undefined }}>{x.w}</span>{" "}</React.Fragment>)}
 					</div>
 				</div>
 			</div>
@@ -49,7 +49,7 @@ export const TearHere: React.FC = () => {
 	const fl = [35.32, 35.5, 38.06, 38.22].reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 11) : 0), 0);
 	return (
 		<AbsoluteFill style={{ background: "#1a1433" }}>
-			{ok && <ThreeCanvas width={1080} height={1920} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 1.5, 2] }}><Inner /></ThreeCanvas>}
+			{ok && <ThreeCanvas key={shotAt(t)} width={1080} height={1920} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 1.5, 2] }}><Inner /></ThreeCanvas>}
 			<AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0,0,0,0) 55%, rgba(24,8,44,.5) 100%)" }} />
 			<AbsoluteFill style={{ background: "#dcd0ff", opacity: fl * 0.28 }} />
 			{ok && <Ticket />}
