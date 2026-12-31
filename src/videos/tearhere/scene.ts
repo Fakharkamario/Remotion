@@ -104,7 +104,7 @@ export class Scene {
 		} else if (s === 6) { // everybody down, except the kid who is late
 			const dn = (i: number) => { const d = [0.42, 0.34, 1.02, 0.38, 0.5][i], v = cl((u - d) / 0.2); return v * v * 2.2; };
 			const wd = cl((u - 0.3) / 0.22);
-			this.crowdPose(t, (i) => { const c = dn(i), late = i === 2; return { crouch: c, wide: 1.12, lid: 0, bl: 0.9, br: 0.9, mo: late && u < 0.62 ? 0 : 0.1, mw: 0.17, yaw: late ? (u < 0.55 ? 0 : Math.sin((u - 0.55) * 14) * 0.6) : 0, hl: V(this.crowd[i].root.position.x - 0.32, 1.75 - c, 2.5), hr: V(this.crowd[i].root.position.x + 0.32, 1.75 - c, 2.5), gl: 0, gr: 0, ...(late ? { hl: null, hr: null } : {}) }; }, { crouch: wd * wd * 1.75, wide: 1.12, lid: 0, bl: 1, br: 1, mo: 0.14, mw: 0.26, hl: V(-0.44, 1.98 - wd * 1.7, 2.6), hr: V(0.4, 1.98 - wd * 1.7, 2.6), gl: 0.3, gr: 0.3 });
+			this.crowdPose(t, (i) => { const c = dn(i), late = i === 2; return { crouch: c, wide: 1.12, lid: 0, bl: 0.9, br: 0.9, mo: late && u < 0.62 ? 0 : 0.1, mw: 0.17, yaw: late ? (u < 0.55 ? 0 : Math.sin((u - 0.55) * 14) * 0.6) : 0, hl: V(CX[i] - 0.32, 1.75 - c, 2.5), hr: V(CX[i] + 0.32, 1.75 - c, 2.5), gl: 0, gr: 0, ...(late ? { hl: null, hr: null } : {}) }; }, { crouch: wd * wd * 1.75, wide: 1.12, lid: 0, bl: 1, br: 1, mo: 0.14, mw: 0.26, hl: V(-0.44, 1.98 - wd * 1.7, 2.6), hr: V(0.4, 1.98 - wd * 1.7, 2.6), gl: 0.3, gr: 0.3 });
 			look(0, 1.72, 0.15, 0, 1.45, 2.8, 54 - k * 2, -0.02 + shake(15.1, 0.012));
 			this.light(V(0, 1.2, 2.8), [1.6, 2.6, -2.4], [-2.2, 1.6, 1.8], [-2.4, 0.3, -2], { ki: 2.4, ext: 3.4 });
 		} else if (s === 7) { // macro: the perfect tear (slow motion)
