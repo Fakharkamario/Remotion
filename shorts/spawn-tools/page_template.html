@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Pink Wheat download</title>
+<meta name="claude:search" content="A download page for The Pink Wheat, an 83 second vertical animated short about poisoned seed grain in Iraq in 1971. Press the pink button to save the MP4, or play the video in the page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color-scheme:dark;background:#1a1114;color:#f3ece6;font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center}
+main{width:100%;max-width:900px;padding:32px 20px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center}
+video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+h1{font:400 clamp(38px,7vw,52px)/1.05 'Patrick Hand',cursive;margin:0 0 10px}
+p{margin:0 0 20px}
+button{font:600 20px/1.2 system-ui,sans-serif;width:100%;max-width:360px;min-height:64px;border:0;border-radius:14px;background:#f58fb0;color:#2a0d17;cursor:pointer}
+button:hover{background:#ffa9c4}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.65;cursor:default}
+#s{margin:14px 0 0;min-height:3em;color:#d9c8c4}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);gap:24px}video{max-width:240px;margin:auto}section{order:-1}button{max-width:none}}
+</style></head><body><main>
+<video controls playsinline preload="none" poster="poster.jpg" src="pink_wheat_short.mp4"></video>
+<section><h1>The Pink Wheat</h1><p>MP4, 1080 × 1920, 1:23, 28 MB</p>
+<button id="b" disabled>Getting video ready…</button><p id="s" role="status"></p></section></main>
+<script>{
+const b=document.getElementById('b'),s=document.getElementById('s'),name='pink_wheat_short.mp4';let blob,dl;
+const label=t=>b.textContent=t;
+async function prep(){
+  b.disabled=true;s.textContent='';
+  try{
+    if(!blob){const r=await fetch(name);if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;
+      for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;label('Getting video ready… '+Math.round(n/1e6)+' of 28 MB')}
+      blob=new Blob(parts,{type:'video/mp4'})}
+    label('Almost ready…');dl=dl||(window.claude&&await window.claude.use('downloads'));
+    if(!dl){label('Download unavailable here');s.textContent='Open this page on claude.ai in a browser, signed in to your account, to save the video.';return}
+    label('Download video');b.disabled=false;
+  }catch(e){label('Try again');b.disabled=false;s.textContent='The video did not load. Check your connection and try again.'}
+}
+b.addEventListener('click',async()=>{
+  if(!blob||!dl)return prep();
+  b.disabled=true;s.textContent='If Claude asks, confirm to save the file.';
+  try{await dl.save({filename:name,data:blob});s.textContent='Saved. Look in your Downloads folder, or where you chose to save it.'}
+  catch(e){s.textContent=e.code==='declined'?'Download cancelled. Press the button to try again.':e.code==='rate_limited'?'A download is already waiting. Wait a moment, then try again.':e.code==='host_unavailable'?'This app cannot save files. Open this page in a browser instead.':'The download did not start. Try opening this page in a browser.'}
+  b.disabled=false;
+});
+prep();
+}</script></body></html>
