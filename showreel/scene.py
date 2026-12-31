@@ -232,7 +232,7 @@ def world(sun=(48, 0, -38)):
     mg = n.new('ShaderNodeMixShader'); l.new(lp.outputs['Is Glossy Ray'], mg.inputs[0]); l.new(b2.outputs[0], mg.inputs[1]); l.new(b3.outputs[0], mg.inputs[2]); b2 = mg
     mx = n.new('ShaderNodeMixShader'); l.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); l.new(b2.outputs[0], mx.inputs[1]); l.new(b1.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], out.inputs[0])
     L = bpy.data.lights.new('sun','SUN'); L.energy=2.5; L.angle=math.radians(9); L.color=(1,.94,.88); o=link(bpy.data.objects.new('sun',L)); o.rotation_euler=R(*sun)
-SKY = [(0,'#fdeee2'),(.16,'#f6e6e6'),(.36,'#d3d2ea'),(.62,'#aab2e2'),(1,'#858fcb')]
+SKY = [(0,'#ffe9e4'),(.16,'#f8e2ea'),(.36,'#d3d2ea'),(.62,'#aab2e2'),(1,'#858fcb')]
 def softbox(c, size, loc, energy, tgt=(0,0,0)):
     L = bpy.data.lights.new('sb','AREA'); L.shape='RECTANGLE'; L.size, L.size_y = size; L.energy=energy; o=link(bpy.data.objects.new('sb',L)); o.location=Vector(c)+Vector(loc); o.rotation_euler=(Vector(c)+Vector(tgt)-o.location).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
 
@@ -242,7 +242,7 @@ exec(open(f'{HERE}/shots.py').read()); {'AB': shot_ab, 'C': shot_c, 'D': shot_d}
 # ---------------------------------------------------------------- render
 SC.render.engine='CYCLES'; c=SC.cycles; c.device='CPU'; c.samples=A.spp; c.use_adaptive_sampling=True; c.adaptive_threshold=A.thr; c.adaptive_min_samples=16
 c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.max_bounces=5; c.diffuse_bounces=A.db; c.glossy_bounces=4; c.transparent_max_bounces=12; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=6
-c.use_light_tree=False; SC.world.cycles.sampling_method='NONE'; c.denoising_prefilter='FAST'; c.denoising_quality='BALANCED'; c.tile_size=4096
+c.use_light_tree=False; SC.world.cycles.sampling_method='NONE'; c.denoising_prefilter='ACCURATE'; c.denoising_quality='BALANCED'; c.tile_size=4096
 SC.render.use_motion_blur=True; SC.render.motion_blur_shutter=.55; SC.render.motion_blur_position='CENTER'
 SC.render.resolution_x=1920; SC.render.resolution_y=1080; SC.render.resolution_percentage=A.scale; SC.render.use_persistent_data=True
 SC.view_settings.view_transform='Khronos PBR Neutral'; SC.view_settings.look='None'; SC.render.image_settings.file_format='PNG'
