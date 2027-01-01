@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><script src=common.js></script><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;background:#e4ecf3;font:500 19px Inter;color:#16202b;overflow:hidden;position:relative}
+.top{position:absolute;left:0;right:0;top:0;height:86px;display:flex;align-items:center;padding:0 30px;gap:18px}
+.logo{display:flex;gap:12px;align-items:center;font:700 27px Inter;width:214px;letter-spacing:-.6px}.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#1aa7e8,#0a62d6);box-shadow:inset 0 -12px 0 #ffffff38}
+.s{height:52px;width:1010px;border-radius:26px;background:#cfe3f0;display:flex;align-items:center;gap:14px;padding:0 22px;color:#35475a}
+.r{margin-left:auto;display:flex;gap:22px;align-items:center}.av{width:38px;height:38px;border-radius:50%;background:#1595de;color:#fff;font:700 15px/38px Inter;text-align:center}
+.side{position:absolute;left:18px;top:100px;width:218px}.btn{background:#45b6f3;border-radius:14px;height:60px;width:176px;display:flex;gap:12px;align-items:center;padding:0 20px;font-weight:700;margin-bottom:22px}
+.n{height:46px;display:flex;gap:14px;align-items:center;padding:0 16px;border-radius:12px}.n.a{background:#61c0f5;font-weight:700}.n b{margin-left:auto}
+h5{font:700 17px Inter;padding:26px 16px 10px}.lb{height:36px;display:flex;gap:14px;align-items:center;padding:0 16px;font-size:17px}.lb i{width:14px;height:14px;border-radius:4px}
+.main{position:absolute;left:252px;top:96px;right:26px;bottom:26px;background:#f6f8fa;border-radius:22px;overflow:hidden}
+.k{position:absolute;top:26px;width:306px;height:148px;border-radius:18px;padding:20px 22px;background:#dcebf6}.k small{font:600 16px Inter;color:#4a5c6d}.k div{font:700 42px Inter;letter-spacing:-1.5px;margin-top:10px;font-variant-numeric:tabular-nums}.k em{position:absolute;right:20px;bottom:26px;font:700 17px Inter;color:#08794f}
+.h{position:absolute;left:30px;top:200px;font:700 23px Inter;letter-spacing:-.4px}
+.row{position:absolute;left:18px;right:18px;height:57px;border-radius:10px;display:flex;align-items:center;padding:0 20px}.row:nth-child(even){background:#dbeaf4}
+.row span:nth-child(1){width:46px;display:flex}.row span:nth-child(1) i{width:20px;height:20px;border:2.5px solid #2b3947;border-radius:5px}.row span:nth-child(2){width:232px;font-weight:700}.row span:nth-child(3){width:432px;color:#33424f}.row span:nth-child(4){width:190px}.row span:nth-child(5){width:150px;font-weight:700;font-variant-numeric:tabular-nums}.row span:nth-child(6){margin-left:auto;color:#4a5c6d}
+.p{padding:6px 14px;border-radius:20px;font:700 15px Inter}
+</style><body><div class=top><div class=logo><i></i>Tideway</div><div class=s id=s></div><div class=r id=r></div></div><div class=side id=side></div><div class=main id=m></div><script>
+s.innerHTML=ic(I.search,22,2.4)+'Search orders, customers';r.innerHTML=ic(I.help,26)+ic(I.gear,26)+ic(I.bell,26)+'<div class=av>MK</div>';
+side.innerHTML=`<div class=btn>${ic(I.plus,22,3)}New order</div>`+[['grid','Overview',''],['bag','Orders','11'],['users','Customers',''],['box','Inventory',''],['chart','Reports',''],['gear','Settings','']].map((a,i)=>`<div class="n ${i==1?'a':''}">${ic(I[a[0]],21,2.3)}${a[1]}<b>${a[2]}</b></div>`).join('')+'<h5>Channels</h5>'+[['#15202b','Online store'],['#1b7fd1','Wholesale'],['#e2574c','Marketplace'],['#16a077','Retail']].map(a=>`<div class=lb><i style="background:${a[0]}"></i>${a[1]}</div>`).join('');
+const K=[['Revenue',48260,'$','+12.4%'],['Orders',1284,'','+8.1%'],['Avg. order',37.59,'$','+3.9%'],['Returning',42.6,'%','+5.2%']];
+const R=[['Nora Lindqvist','Oak desk shelf, large','Shipped',184],['Theo Marsh','Ceramic pour-over set','Paid',62],['Priya Anand','Linen curtain pair, sand','Shipped',148],['Lucas Ferreira','Walnut monitor stand','Packing',96.5],['Hana Okafor','Wool desk mat, charcoal','Paid',54],['Sam Whitlock','Brass task lamp','Shipped',129],['Ines Duarte','Canvas daypack, stone','Packing',88],['Jonah Reed','Stoneware mug, set of 4','Paid',46],['Mei Tanaka','Cork pinboard, wide','Shipped',39.5],['Oscar Nyberg','Desk planter, matte white','Paid',28],['Amara Cole','Cable tray, steel','Packing',34]];
+const P={Shipped:['#bfe6d5','#055c3b'],Paid:['#bfdcf8','#0a4a8c'],Packing:['#f8dfae','#744600']};
+function draw(f){ // f = frames since the cut to the laptop
+ let h='';K.forEach((k,i)=>{const e=out(prog(f,-4+i*3,22));const v=k[1]*e;const t=k[1]%1?v.toFixed(k[2]=='%'?1:2):Math.round(v).toLocaleString('en-US');
+  h+=`<div class=k style="left:${18+i*321}px"><small>${k[0]}</small><div>${k[2]=='$'?'$':''}${t}${k[2]=='%'?'%':''}</div><em>${k[3]}</em></div>`});
+ h+='<div class=h>Latest orders</div><div>';
+ R.forEach((r,i)=>{const p=prog(f,-6+i*3.6,12),y=244+i*57+(1-back(p))*120;h+=`<div class=row style="top:${y}px;opacity:${clamp(p*2.5)}"><span><i></i></span><span>${r[0]}</span><span>${r[1]}</span><span><b class=p style="background:${P[r[2]][0]};color:${P[r[2]][1]}">${r[2]}</b></span><span>$${r[3].toFixed(2)}</span><span>Dec ${18-(i>>1)}</span></div>`});
+ m.innerHTML=h+'</div>'}
+draw(0)</script>

@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><script src=common.js></script><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:900px;background:#08090c;font:500 17px Inter;color:#f2f4f8;overflow:hidden;position:relative}
+.rail{position:absolute;left:0;top:0;bottom:0;width:78px;display:flex;flex-direction:column;align-items:center;padding-top:22px;gap:30px;color:#98a1b0}.rail i{width:32px;height:32px;border-radius:10px 16px 10px 16px;background:linear-gradient(135deg,#6fb4ff,#3c66f0);margin-bottom:34px}
+.sr{position:absolute;left:92px;top:16px;width:520px;height:44px;border-radius:12px;background:#14161c;display:flex;align-items:center;gap:12px;padding:0 16px;color:#c3cad6}
+.tr{position:absolute;right:28px;top:16px;height:44px;display:flex;gap:18px;align-items:center;font-weight:700}.tr u{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8fc2ff,#4b6bff)}
+.main{position:absolute;left:84px;right:14px;top:74px;bottom:14px;border-radius:18px;background:#101217}
+h1{font:700 32px Inter;letter-spacing:-.8px;position:absolute;left:26px;top:22px}.sub{position:absolute;left:26px;top:64px;color:#9aa3b2}
+.k{position:absolute;top:104px;width:351px;height:116px;background:#171a21;border-radius:14px;padding:18px 20px;overflow:hidden}.k s{position:absolute;right:-26px;top:-30px;width:90px;height:90px;border-radius:50%;opacity:.5}
+small{font:700 13px Inter;letter-spacing:.7px;color:#a4adbb;text-transform:uppercase}.v{font:700 33px Inter;letter-spacing:-.8px;margin-top:10px;font-variant-numeric:tabular-nums}
+.pn{position:absolute;left:22px;right:22px;background:#14171d;border-radius:14px}.c{position:absolute;width:458px;height:68px;border-radius:10px;background:#1a1e26;padding:13px 18px;font-weight:700}.c p{font:500 14px Inter;color:#929bab;margin-top:4px}.c b{position:absolute;right:16px;top:14px;font:600 15px Inter;color:#cdd4df}
+</style><body><div class=rail id=rail></div><div class=sr id=sr></div><div class=tr id=tr></div><div class=main id=m></div><script>
+rail.innerHTML='<i></i>'+['grid','users','box','chart','bag','gear'].map((a,i)=>`<span style="color:${i?'':'#6fb4ff'}">${ic(I[a],23)}</span>`).join('');sr.innerHTML=ic(I.search,20)+'Search';tr.innerHTML=ic(I.help,20)+ic(I.bell,20)+ic(I.moon,20)+'Mara Kessler<u></u>';
+const K=[['Active clients',38,'','#3d7bff'],['Total contacts',16482,'','#8d5cff'],['Gross volume',96750,'$','#15b789'],['Monthly recurring',31840,'$','#f0a020']];
+const C=[['Juniper Dental','Portland','$1,240'],['Calder & Sons','Chicago','$2,060'],['Brightline Realty','Austin','$890'],['Marlow Clinic','Denver','$1,415'],['Harrow Legal','Boston','$3,320'],['Kite Fitness','Seattle','$675']];
+const D=[18,22,20,29,34,31,42,47,45,56,61,58,70,79,83,95];
+function draw(f){ // f = frames since the cut to the monitor
+ const e=out(prog(f,0,40));let h='<h1>Studio overview</h1><div class=sub>Clients, balances and revenue across every workspace</div>';
+ K.forEach((k,i)=>h+=`<div class=k style="left:${22+i*366}px"><s style="background:${k[3]}"></s><small>${k[0]}</small><div class=v>${k[2]}${Math.round(k[1]*(.35+.65*e)).toLocaleString('en-US')}</div></div>`);
+ h+=`<div class=pn style="top:236px;height:212px"><div style="position:absolute;left:20px;top:16px"><small>Client portfolio</small></div><div style="position:absolute;right:20px;top:14px;color:#8fc2ff;font-weight:600">View all</div>`+C.map((c,i)=>`<div class=c style="left:${16+i%3*474}px;top:${46+(i/3|0)*78}px">${c[0]}<p>${c[1]}</p><b>${c[2]}</b></div>`).join('')+'</div>';
+ const W=1458,H=332,x0=430,x1=W-24,y0=H-34,y1=34,p=out(prog(f,20,48)),xs=i=>x0+(x1-x0)*i/15,ys=v=>y0-(y0-y1)*v/100;
+ let d='M'+xs(0)+' '+ys(D[0]);for(let i=1;i<16;i++){const a=xs(i-1),b=xs(i),m=(a+b)/2;d+=`C${m} ${ys(D[i-1])} ${m} ${ys(D[i])} ${b} ${ys(D[i])}`}
+ const cx=x0+(x1-x0)*p,q=clamp(p*15,0,15),j=Math.min(14,Math.floor(q)),u=q-j,vy=D[j]+(D[j+1]-D[j])*(3*u*u-2*u*u*u);
+ const S=[['Revenue',88420,'$',''],['Profit margin',71.6,'%','#4fe0b0']];
+ h+=`<div class=pn style="top:462px;height:${H}px"><div style="position:absolute;left:22px;top:18px"><small>Financial overview</small></div>`+S.map((s,i)=>`<div style="position:absolute;left:22px;top:${70+i*116}px"><small>${s[0]}</small><div class=v style="font-size:46px;margin-top:8px;color:${s[3]}">${s[2]=='$'?'$':''}${s[1]%1?(s[1]*(.35+.65*p)).toFixed(1):Math.round(s[1]*(.35+.65*p)).toLocaleString('en-US')}${s[2]=='%'?'%':''}</div></div>`).join('')+
+ `<svg width=${W} height=${H} style="position:absolute;left:0;top:0"><defs><linearGradient id=g x2=0 y2=1><stop stop-color=#4b8dff stop-opacity=.5 /><stop offset=1 stop-color=#4b8dff stop-opacity=0 /></linearGradient><clipPath id=c><rect x=0 y=0 width=${cx} height=${H} /></clipPath></defs>`+[0,25,50,75,100].map(v=>`<path d="M${x0} ${ys(v)}H${x1}" stroke=#262b35 stroke-width=1.5 /><text x=${x0-14} y=${ys(v)+5} fill=#929bab font-size=14 text-anchor=end>${v}k</text>`).join('')+['Aug','Sep','Oct','Nov','Dec'].map((t,i)=>`<text x=${x0+20+i*238} y=${H-10} fill=#929bab font-size=14>${t}</text>`).join('')+
+ `<g clip-path=url(#c)><path d="${d}L${x1} ${y0}L${x0} ${y0}Z" fill=url(#g) /><path d="${d}" fill=none stroke=#64a4ff stroke-width=5 /></g>${p>0?`<circle cx=${cx} cy=${ys(vy)} r=15 fill=#64a4ff opacity=.3 /><circle cx=${cx} cy=${ys(vy)} r=7 fill=#fff />`:''}</svg></div>`;
+ m.innerHTML=h}
+draw(0)</script>
