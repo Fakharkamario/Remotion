@@ -1,0 +1,1272 @@
+{
+ "dur": 65.73529411764704,
+ "bpm": 136,
+ "hookEnd": 6.1764705882352935,
+ "hookText": [
+  "In 1927,",
+  "a golf champion drank a MIRACLE water every day.",
+  "It was eating his SKULL."
+ ],
+ "frames": 1972,
+ "sfx": [
+  {
+   "name": "rivet",
+   "t": 0.06,
+   "gain": 0.6
+  },
+  {
+   "name": "pop",
+   "t": 1,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 1.59,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 2.27,
+   "gain": 0.7
+  },
+  {
+   "name": "gulp",
+   "t": 2.57,
+   "gain": 1.2
+  },
+  {
+   "name": "glass",
+   "t": 3.39,
+   "gain": 0.7
+  },
+  {
+   "name": "glass",
+   "t": 3.64,
+   "gain": 0.7
+  },
+  {
+   "name": "glass",
+   "t": 3.89,
+   "gain": 0.7
+  },
+  {
+   "name": "sizzle",
+   "t": 4.54,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 5.12,
+   "gain": 1.5
+  },
+  {
+   "name": "boom",
+   "t": 5.12,
+   "gain": 0.8
+  },
+  {
+   "name": "boom",
+   "t": 6.176,
+   "gain": 0.9
+  },
+  {
+   "name": "glass",
+   "t": 6.476,
+   "gain": 0.5
+  },
+  {
+   "name": "fire",
+   "t": 7.941,
+   "gain": 1
+  },
+  {
+   "name": "stamp",
+   "t": 9.244,
+   "gain": 1.5
+  },
+  {
+   "name": "sizzle",
+   "t": 9.294,
+   "gain": 0.8
+  },
+  {
+   "name": "shimmer",
+   "t": 9.926,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 11.029,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 11.329,
+   "gain": 0.7
+  },
+  {
+   "name": "crowd",
+   "t": 12.132,
+   "gain": 1
+  },
+  {
+   "name": "glass",
+   "t": 12.332,
+   "gain": 0.8
+  },
+  {
+   "name": "whoosh",
+   "t": 13.115,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 13.635,
+   "gain": 1.5
+  },
+  {
+   "name": "crack",
+   "t": 13.635,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 14.418,
+   "gain": 0.9
+  },
+  {
+   "name": "scratch",
+   "t": 15.221,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 15.521,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 16.103,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 16.403,
+   "gain": 1
+  },
+  {
+   "name": "drip",
+   "t": 17.506,
+   "gain": 1.5
+  },
+  {
+   "name": "shimmer",
+   "t": 17.606,
+   "gain": 0.8
+  },
+  {
+   "name": "sizzle",
+   "t": 18.309,
+   "gain": 0.9
+  },
+  {
+   "name": "glass",
+   "t": 19.191,
+   "gain": 0.8
+  },
+  {
+   "name": "glass",
+   "t": 19.541,
+   "gain": 0.7
+  },
+  {
+   "name": "glass",
+   "t": 19.891,
+   "gain": 0.7
+  },
+  {
+   "name": "ding",
+   "t": 20.444,
+   "gain": 0.9
+  },
+  {
+   "name": "stamp",
+   "t": 21.797,
+   "gain": 1.6
+  },
+  {
+   "name": "creak",
+   "t": 22.379,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 23.129,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 23.382,
+   "gain": 0.8
+  },
+  {
+   "name": "pop",
+   "t": 24.535,
+   "gain": 0.8
+  },
+  {
+   "name": "bell",
+   "t": 25.368,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 25.568,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 25.818,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 26.068,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 26.471,
+   "gain": 0.9
+  },
+  {
+   "name": "shimmer",
+   "t": 26.571,
+   "gain": 0.7
+  },
+  {
+   "name": "gulp",
+   "t": 27.674,
+   "gain": 1.2
+  },
+  {
+   "name": "gulp",
+   "t": 27.894,
+   "gain": 1.2
+  },
+  {
+   "name": "gulp",
+   "t": 28.114,
+   "gain": 1.2
+  },
+  {
+   "name": "drip",
+   "t": 28.556,
+   "gain": 1
+  },
+  {
+   "name": "gulp",
+   "t": 28.956,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 29.859,
+   "gain": 1
+  },
+  {
+   "name": "glass",
+   "t": 29.909,
+   "gain": 0.8
+  },
+  {
+   "name": "gulp",
+   "t": 30.762,
+   "gain": 1.2
+  },
+  {
+   "name": "gulp",
+   "t": 31.162,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 31.544,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 31.844,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 32.144,
+   "gain": 1.2
+  },
+  {
+   "name": "paper",
+   "t": 32.767,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 33.087,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 33.307,
+   "gain": 0.8
+  },
+  {
+   "name": "tick",
+   "t": 33.75,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 33.9,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 34.05,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 34.35,
+   "gain": 1.2
+  },
+  {
+   "name": "glass",
+   "t": 34.932,
+   "gain": 1
+  },
+  {
+   "name": "glass",
+   "t": 35.232,
+   "gain": 1
+  },
+  {
+   "name": "creak",
+   "t": 35.835,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 36.035,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 36.335,
+   "gain": 1
+  },
+  {
+   "name": "heart",
+   "t": 36.838,
+   "gain": 1.1
+  },
+  {
+   "name": "heart",
+   "t": 37.288,
+   "gain": 1.1
+  },
+  {
+   "name": "glass",
+   "t": 38.021,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 38.221,
+   "gain": 0.8
+  },
+  {
+   "name": "glass",
+   "t": 38.441,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 38.621,
+   "gain": 0.8
+  },
+  {
+   "name": "flood",
+   "t": 38.824,
+   "gain": 0.6
+  },
+  {
+   "name": "heart",
+   "t": 38.924,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 39.926,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 40.226,
+   "gain": 0.7
+  },
+  {
+   "name": "sizzle",
+   "t": 40.809,
+   "gain": 1.1
+  },
+  {
+   "name": "heart",
+   "t": 41.912,
+   "gain": 1
+  },
+  {
+   "name": "heart",
+   "t": 42.362,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 43.015,
+   "gain": 1.1
+  },
+  {
+   "name": "stamp",
+   "t": 43.515,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 43.897,
+   "gain": 0.6
+  },
+  {
+   "name": "paper",
+   "t": 45,
+   "gain": 1
+  },
+  {
+   "name": "stamp",
+   "t": 45.42,
+   "gain": 1.5
+  },
+  {
+   "name": "flood",
+   "t": 46.103,
+   "gain": 0.4
+  },
+  {
+   "name": "clop",
+   "t": 46.303,
+   "gain": 0.6
+  },
+  {
+   "name": "creak",
+   "t": 46.985,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 47.285,
+   "gain": 0.7
+  },
+  {
+   "name": "scratch",
+   "t": 48.188,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 48.588,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 49.291,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 49.391,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 49.491,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 49.591,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 49.691,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 50.074,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 50.424,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 50.774,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 51.176,
+   "gain": 1.1
+  },
+  {
+   "name": "gavel",
+   "t": 52.559,
+   "gain": 1.7
+  },
+  {
+   "name": "paper",
+   "t": 53.282,
+   "gain": 1.4
+  },
+  {
+   "name": "whoosh",
+   "t": 53.462,
+   "gain": 0.8
+  },
+  {
+   "name": "bell",
+   "t": 54.265,
+   "gain": 0.8
+  },
+  {
+   "name": "paper",
+   "t": 55.368,
+   "gain": 1.3
+  },
+  {
+   "name": "bell",
+   "t": 56.35,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 57.353,
+   "gain": 0.8
+  },
+  {
+   "name": "thud",
+   "t": 58.203,
+   "gain": 1.2
+  },
+  {
+   "name": "rivet",
+   "t": 58.696,
+   "gain": 1.6
+  },
+  {
+   "name": "rivet",
+   "t": 59.176,
+   "gain": 1.4
+  },
+  {
+   "name": "creak",
+   "t": 59.338,
+   "gain": 1.2
+  },
+  {
+   "name": "thud",
+   "t": 60.058,
+   "gain": 1.6
+  },
+  {
+   "name": "tick",
+   "t": 60.441,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 60.641,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 60.841,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.041,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 61.291,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.544,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.644,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.744,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.824,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.894,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.964,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.044,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.124,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.204,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.284,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.426,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.546,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.626,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 62.726,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 62.426,
+   "gain": 0.9
+  },
+  {
+   "name": "creak",
+   "t": 63.529,
+   "gain": 0.9
+  },
+  {
+   "name": "thud",
+   "t": 63.779,
+   "gain": 0.7
+  },
+  {
+   "name": "whoosh",
+   "t": 64.632,
+   "gain": 0.6
+  },
+  {
+   "name": "shimmer",
+   "t": 64.832,
+   "gain": 1
+  }
+ ],
+ "beats": [
+  {
+   "cap": "Eben Byers was a steel boss\nand a [golf champion].",
+   "start": 7.941176470588235,
+   "end": 11.029411764705882,
+   "text": "Eben Byers was a steel boss and a golf champion."
+  },
+  {
+   "cap": "In 1927 he [hurt his arm]\non a party train.",
+   "start": 11.029411764705882,
+   "end": 14.11764705882353,
+   "text": "In 1927 he hurt his arm on a party train."
+  },
+  {
+   "cap": "His doctor told him to drink\na tonic called <Radithor>.",
+   "start": 14.11764705882353,
+   "end": 17.205882352941178,
+   "text": "His doctor told him to drink a tonic called Radithor."
+  },
+  {
+   "cap": "It was water mixed\nwith real <radium>.",
+   "start": 17.205882352941178,
+   "end": 20.294117647058822,
+   "text": "It was water mixed with real radium."
+  },
+  {
+   "cap": "The seller called himself\na doctor. {He wasn’t one.}",
+   "start": 20.294117647058822,
+   "end": 23.382352941176467,
+   "text": "The seller called himself a doctor. He wasn’t one."
+  },
+  {
+   "cap": "He promised it was\n{“harmless in every respect.”}",
+   "start": 23.382352941176467,
+   "end": 26.470588235294112,
+   "text": "He promised it was “harmless in every respect.”"
+  },
+  {
+   "cap": "Byers felt great. He drank\nabout [3 bottles a day].",
+   "start": 26.470588235294112,
+   "end": 29.558823529411757,
+   "text": "Byers felt great. He drank about 3 bottles a day."
+  },
+  {
+   "cap": "He gave cases to colleagues\nand fed it to his [racehorses].",
+   "start": 29.558823529411757,
+   "end": 32.647058823529406,
+   "text": "He gave cases to colleagues and fed it to his racehorses."
+  },
+  {
+   "cap": "By 1930 he had taken\nabout [1,400 doses].",
+   "start": 32.647058823529406,
+   "end": 35.73529411764705,
+   "text": "By 1930 he had taken about 1,400 doses."
+  },
+  {
+   "cap": "Then he lost weight,\nand his {teeth fell out}.",
+   "start": 35.73529411764705,
+   "end": 38.823529411764696,
+   "text": "Then he lost weight, and his teeth fell out."
+  },
+  {
+   "cap": "The radium had settled\n{inside his bones}.",
+   "start": 38.823529411764696,
+   "end": 41.91176470588234,
+   "text": "The radium had settled inside his bones."
+  },
+  {
+   "cap": "Surgeons had to remove\n{most of his jaw}.",
+   "start": 41.91176470588234,
+   "end": 44.999999999999986,
+   "text": "Surgeons had to remove most of his jaw."
+  },
+  {
+   "cap": "In 1931 the government sent\na lawyer to [his mansion].",
+   "start": 44.999999999999986,
+   "end": 48.08823529411763,
+   "text": "In 1931 the government sent a lawyer to his mansion."
+  },
+  {
+   "cap": "He reported {holes forming}\nin Byers’s skull.",
+   "start": 48.08823529411763,
+   "end": 51.176470588235276,
+   "text": "He reported holes forming in Byers’s skull."
+  },
+  {
+   "cap": "That December, the seller had\nto [stop calling it harmless].",
+   "start": 51.176470588235276,
+   "end": 54.26470588235292,
+   "text": "That December, the seller had to stop calling it harmless."
+  },
+  {
+   "cap": "Byers {died} in March 1932.\nHe was 51.",
+   "start": 54.26470588235292,
+   "end": 57.352941176470566,
+   "text": "Byers died in March 1932. He was 51."
+  },
+  {
+   "cap": "He was buried in a coffin\n{lined with lead}.",
+   "start": 57.352941176470566,
+   "end": 60.44117647058821,
+   "text": "He was buried in a coffin lined with lead."
+  },
+  {
+   "cap": "Exhumed in 1965, his body\nwas <still radioactive>.",
+   "start": 60.44117647058821,
+   "end": 63.529411764705856,
+   "text": "Exhumed in 1965, his body was still radioactive."
+  },
+  {
+   "cap": "The man who sold it was\n{never tried} for his death.",
+   "start": 63.529411764705856,
+   "end": 65.73529411764704,
+   "text": "The man who sold it was never tried for his death."
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "kind": "hook",
+   "start": 0,
+   "end": 1.59,
+   "note": "sunny links: ball rolls to the hole"
+  },
+  {
+   "i": 1,
+   "kind": "hook",
+   "start": 1.59,
+   "end": 2.27,
+   "note": "champion lifts the gold cup"
+  },
+  {
+   "i": 2,
+   "kind": "hook",
+   "start": 2.27,
+   "end": 3.39,
+   "note": "he drinks: green light fills his face"
+  },
+  {
+   "i": 3,
+   "kind": "hook",
+   "start": 3.39,
+   "end": 4.54,
+   "note": "empty bottles slam into a wall"
+  },
+  {
+   "i": 4,
+   "kind": "hook",
+   "start": 4.54,
+   "end": 5.12,
+   "note": "x-ray: green holes bloom"
+  },
+  {
+   "i": 5,
+   "kind": "hook",
+   "start": 5.12,
+   "end": 6.176,
+   "note": "skull cracks, green burning through"
+  },
+  {
+   "i": 6,
+   "kind": "card",
+   "start": 6.176,
+   "end": 7.941,
+   "note": ""
+  },
+  {
+   "i": 7,
+   "kind": "beat",
+   "start": 7.941,
+   "end": 9.044,
+   "note": "steel boss at his mill, ladle pours"
+  },
+  {
+   "i": 8,
+   "kind": "beat",
+   "start": 9.044,
+   "end": 9.926,
+   "note": "macro: glowing pipe stamped BYERS"
+  },
+  {
+   "i": 9,
+   "kind": "beat",
+   "start": 9.926,
+   "end": 11.029,
+   "note": "the 1906 cup on his mantel"
+  },
+  {
+   "i": 10,
+   "kind": "beat",
+   "start": 11.029,
+   "end": 12.132,
+   "note": "night train tears past"
+  },
+  {
+   "i": 11,
+   "kind": "beat",
+   "start": 12.132,
+   "end": 13.015,
+   "note": "party carriage: pennants, glasses"
+  },
+  {
+   "i": 12,
+   "kind": "beat",
+   "start": 13.015,
+   "end": 14.118,
+   "note": "he tumbles out of the top berth"
+  },
+  {
+   "i": 13,
+   "kind": "beat",
+   "start": 14.118,
+   "end": 15.221,
+   "note": "doctor hands it over; arm in a sling"
+  },
+  {
+   "i": 14,
+   "kind": "beat",
+   "start": 15.221,
+   "end": 16.103,
+   "note": "prescription written"
+  },
+  {
+   "i": 15,
+   "kind": "beat",
+   "start": 16.103,
+   "end": 17.206,
+   "note": "HERO: giant bottle in a hand"
+  },
+  {
+   "i": 16,
+   "kind": "beat",
+   "start": 17.206,
+   "end": 18.309,
+   "note": "drop falls, water turns green"
+  },
+  {
+   "i": 17,
+   "kind": "beat",
+   "start": 18.309,
+   "end": 19.191,
+   "note": "element tile 88 Ra throws off rays"
+  },
+  {
+   "i": 18,
+   "kind": "beat",
+   "start": 19.191,
+   "end": 20.294,
+   "note": "bottling line"
+  },
+  {
+   "i": 19,
+   "kind": "beat",
+   "start": 20.294,
+   "end": 21.397,
+   "note": "the seller puts on the white coat look"
+  },
+  {
+   "i": 20,
+   "kind": "beat",
+   "start": 21.397,
+   "end": 22.279,
+   "note": "diploma gets stamped FALSE"
+  },
+  {
+   "i": 21,
+   "kind": "beat",
+   "start": 22.279,
+   "end": 23.382,
+   "note": "the DR. drops off his door"
+  },
+  {
+   "i": 22,
+   "kind": "beat",
+   "start": 23.382,
+   "end": 24.485,
+   "note": "street poster, people stare"
+  },
+  {
+   "i": 23,
+   "kind": "beat",
+   "start": 24.485,
+   "end": 25.368,
+   "note": "close: seller swears hand on heart"
+  },
+  {
+   "i": 24,
+   "kind": "beat",
+   "start": 25.368,
+   "end": 26.471,
+   "note": "a dollar a bottle: till overflows"
+  },
+  {
+   "i": 25,
+   "kind": "beat",
+   "start": 26.471,
+   "end": 27.574,
+   "note": "arm healed, he dances"
+  },
+  {
+   "i": 26,
+   "kind": "beat",
+   "start": 27.574,
+   "end": 28.456,
+   "note": "three bottles drain under a racing clock"
+  },
+  {
+   "i": 27,
+   "kind": "beat",
+   "start": 28.456,
+   "end": 29.559,
+   "note": "close: tips the last drop in"
+  },
+  {
+   "i": 28,
+   "kind": "beat",
+   "start": 29.559,
+   "end": 30.662,
+   "note": "crates handed to colleagues"
+  },
+  {
+   "i": 29,
+   "kind": "beat",
+   "start": 30.662,
+   "end": 31.544,
+   "note": "horse drinks from a glowing bucket"
+  },
+  {
+   "i": 30,
+   "kind": "beat",
+   "start": 31.544,
+   "end": 32.647,
+   "note": "glowing racehorse overtakes"
+  },
+  {
+   "i": 31,
+   "kind": "beat",
+   "start": 32.647,
+   "end": 33.75,
+   "note": "years flip 1928-29-30"
+  },
+  {
+   "i": 32,
+   "kind": "beat",
+   "start": 33.75,
+   "end": 34.632,
+   "note": "tally rolls to 1,400"
+  },
+  {
+   "i": 33,
+   "kind": "beat",
+   "start": 34.632,
+   "end": 35.735,
+   "note": "tiny man, mountain of empties"
+  },
+  {
+   "i": 34,
+   "kind": "beat",
+   "start": 35.735,
+   "end": 36.838,
+   "note": "scale needle sinks"
+  },
+  {
+   "i": 35,
+   "kind": "beat",
+   "start": 36.838,
+   "end": 37.721,
+   "note": "hollow in a suit too big, hand to cheek"
+  },
+  {
+   "i": 36,
+   "kind": "beat",
+   "start": 37.721,
+   "end": 38.824,
+   "note": "teeth ring into the basin"
+  },
+  {
+   "i": 37,
+   "kind": "beat",
+   "start": 38.824,
+   "end": 39.926,
+   "note": "green grains race through the blood"
+  },
+  {
+   "i": 38,
+   "kind": "beat",
+   "start": 39.926,
+   "end": 40.809,
+   "note": "skeleton lights up from the feet"
+  },
+  {
+   "i": 39,
+   "kind": "beat",
+   "start": 40.809,
+   "end": 41.912,
+   "note": "macro: cut bone, green lodged in it"
+  },
+  {
+   "i": 40,
+   "kind": "beat",
+   "start": 41.912,
+   "end": 43.015,
+   "note": "surgeons lean in under the lamp"
+  },
+  {
+   "i": 41,
+   "kind": "beat",
+   "start": 43.015,
+   "end": 43.897,
+   "note": "chart: the lower jaw crossed out"
+  },
+  {
+   "i": 42,
+   "kind": "beat",
+   "start": 43.897,
+   "end": 45,
+   "note": "close: bandaged, only the eyes"
+  },
+  {
+   "i": 43,
+   "kind": "beat",
+   "start": 45,
+   "end": 46.103,
+   "note": "case file, 1931 stamped"
+  },
+  {
+   "i": 44,
+   "kind": "beat",
+   "start": 46.103,
+   "end": 46.985,
+   "note": "seaside mansion, tiny lawyer arrives"
+  },
+  {
+   "i": 45,
+   "kind": "beat",
+   "start": 46.985,
+   "end": 48.088,
+   "note": "he steps in and his hat comes off"
+  },
+  {
+   "i": 46,
+   "kind": "beat",
+   "start": 48.088,
+   "end": 49.191,
+   "note": "Byers bandaged in a grand chair, lawyer writes"
+  },
+  {
+   "i": 47,
+   "kind": "beat",
+   "start": 49.191,
+   "end": 50.074,
+   "note": "skull in profile: holes open to green"
+  },
+  {
+   "i": 48,
+   "kind": "beat",
+   "start": 50.074,
+   "end": 51.176,
+   "note": "the written report"
+  },
+  {
+   "i": 49,
+   "kind": "beat",
+   "start": 51.176,
+   "end": 52.279,
+   "note": "calendar: December 19"
+  },
+  {
+   "i": 50,
+   "kind": "beat",
+   "start": 52.279,
+   "end": 53.162,
+   "note": "CEASE AND DESIST order, gavel falls"
+  },
+  {
+   "i": 51,
+   "kind": "beat",
+   "start": 53.162,
+   "end": 54.265,
+   "note": "seller watches the poster ripped down"
+  },
+  {
+   "i": 52,
+   "kind": "beat",
+   "start": 54.265,
+   "end": 55.368,
+   "note": "empty bed, candle goes out"
+  },
+  {
+   "i": 53,
+   "kind": "beat",
+   "start": 55.368,
+   "end": 56.25,
+   "note": "front page"
+  },
+  {
+   "i": 54,
+   "kind": "beat",
+   "start": 56.25,
+   "end": 57.353,
+   "note": "funeral in black"
+  },
+  {
+   "i": 55,
+   "kind": "beat",
+   "start": 57.353,
+   "end": 58.456,
+   "note": "cut-away: wood outside, lead inside, green held in"
+  },
+  {
+   "i": 56,
+   "kind": "beat",
+   "start": 58.456,
+   "end": 59.338,
+   "note": "macro: hammering lead sheet rivets"
+  },
+  {
+   "i": 57,
+   "kind": "beat",
+   "start": 59.338,
+   "end": 60.441,
+   "note": "mausoleum doors shut at night"
+  },
+  {
+   "i": 58,
+   "kind": "beat",
+   "start": 60.441,
+   "end": 61.544,
+   "note": "inside the crypt: coffin still glows, 1932 to 1965"
+  },
+  {
+   "i": 59,
+   "kind": "beat",
+   "start": 61.544,
+   "end": 62.426,
+   "note": "Geiger needle slams into the red"
+  },
+  {
+   "i": 60,
+   "kind": "beat",
+   "start": 62.426,
+   "end": 63.529,
+   "note": "1965 scientists recoil from the coffin"
+  },
+  {
+   "i": 61,
+   "kind": "beat",
+   "start": 63.529,
+   "end": 64.632,
+   "note": "courtroom: judge, and an empty chair"
+  },
+  {
+   "i": 62,
+   "kind": "beat",
+   "start": 64.632,
+   "end": 65.735,
+   "note": "LAST: the seller smirks over a glowing bottle"
+  }
+ ]
+}

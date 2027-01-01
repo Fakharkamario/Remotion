@@ -1,0 +1,8 @@
+# Engine copies and renders: recreate with the bizarre-history-shorts setup script
+assets/
+examples/
+scripts/
+*.mp4
+mix.wav
+sheet*.jpg
+st/
