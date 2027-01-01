@@ -388,7 +388,7 @@ export const stage = (k: string, f: number, st: State, cam: CamInfo): Stage => {
       blob(out, -2.3, 0, 2.9); steam(out, t, [CRASH_TX + 1.5, 1.05, 0.2], 1.2);
       break;
     }
-    case "whatif": inCab(cam, out, tx, { expr: "smile", wheel: 0 }); inCar(cam, out, cx, 0, asleep()); crew(cam, out, f, () => "flat"); break;
+    case "whatif": inCab(cam, out, tx, { expr: "smile", wheel: 0 }); out.places[0].z += st.truck.z - 6.5 * Math.sin(st.truck.yaw); inCar(cam, out, cx, 0, asleep()); crew(cam, out, f, () => "flat"); break;
     case "near":
       inCar(cam, out, cx, 0.3, asleep());
       SPOTS.forEach(([x, z], i) => { const sc = n > 5, r = i % 2 ? 1 : -1; out.places.push(person(cam, CREW[i], x, 0.04, z, FV, { mode: "stand", expr: sc ? "shock" : "stern", arms: sc ? (i % 3 ? ARMS.angry : ARMS.angry2) : ARMS.droop, tilt: sc ? q(3 * r + trem(3), 2) : 0, look: -1 }, {})); blob(out, x, 0.05, z); });

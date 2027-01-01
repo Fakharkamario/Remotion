@@ -195,6 +195,7 @@ export class World {
     this.work.visible = true;
     const tr = st.truck; this.truck.g.visible = tr.on;
     this.truck.pose({ x: tr.x, cush: st.crash?.cush ?? 4.4, arrow: tr.arrow, beacon: tr.beacon, lights: tr.lights, brake: tr.brake, pitch: st.crash?.tp ?? 0, dy: 0, night });
+    this.truck.g.position.z = tr.z; this.truck.g.rotation.y = tr.yaw;
     this.car.g.visible = !!st.car;
     if (st.car) this.car.pose({ ...st.car, night, spin: st.tc !== null && st.tc > 0 ? -7 : st.car.x, cone: s.k === "asleep" || s.k === "wake" ? 0 : 1 });
     this.traffic.forEach((a, i) => { const p = st.traffic[i]; a.g.visible = !!p; if (p) a.pose({ ...p, lights: 1, night: Math.max(0.2, night) }); });

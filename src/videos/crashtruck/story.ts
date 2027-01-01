@@ -112,7 +112,7 @@ const clock = (k: string, f: number): number | null => {
   }
 };
 export type CarP = { x: number; z: number; yaw?: number; v?: number };
-export type State = { crash: Crash | null; tc: number | null; truck: { x: number; on: boolean; arrow: number; beacon: number; lights: number; brake: number }; car: (CarP & { dmg: number; pitch: number; lights: number }) | null; traffic: CarP[]; night: number };
+export type State = { crash: Crash | null; tc: number | null; truck: { x: number; z: number; yaw: number; on: boolean; arrow: number; beacon: number; lights: number; brake: number }; car: (CarP & { dmg: number; pitch: number; lights: number }) | null; traffic: CarP[]; night: number };
 /** a car coming up the middle lane that swerves to the left lane before the truck */
 const swerve = (x: number): CarP => { const u = smooth((x + 62) / 34), du = x > -62 && x < -28 ? 6 * ((x + 62) / 34) * (1 - (x + 62) / 34) : 0; return { x, z: -3.6 * u, yaw: Math.atan(3.6 * du / 34) }; };
 const loop = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a));
@@ -120,17 +120,17 @@ export const stateAt = (k: string, f: number): State => {
   const s = S(k), t = f / FPS, tc = clock(k, f), u = ramp(f, s.a, s.b);
   const night = s.light2 ? s.mix!(f) : s.light === "night" ? 1 : 0;
   const c = tc === null ? null : crash(tc);
-  let tx = c ? c.truck : 0, on = true;
+  let tx = c ? c.truck : 0, tz = 0, tyaw = 0, on = true;
   if (k === "park") tx = -17 * (1 - easeStop(ramp(f, s.a, s.b - 8)));
   if (["crew", "jack", "deaf"].includes(k)) tx = 0;
   if (k === "near") on = false;
-  if (k === "whatif") { const d = Math.max(0, f - B.moved) / FPS; tx = 9.5 * d * d; } // the truck pulls away
+  if (k === "whatif") { const d = Math.max(0, f - B.moved) / FPS; tx = 6.2 * d * d; tz = -3.6 * smooth(d / 1.35); tyaw = d < 1.35 ? 0.2 * Math.sin((Math.PI * d) / 1.35) : 0; } // the truck pulls away
   const arrowOn = k === "park" ? 0 : k === "arrow" && f < B.arrow ? 0 : 1;
   const blink = (per: number, duty: number, ph = 0) => ((t * FPS + ph) % per < per * duty ? 1 : 0);
   const strobe = k === "lights" ? blink(8, 0.5) : 0;
-  const truck = { x: tx, on, arrow: arrowOn * (k === "arrow" && f < B.arrow + 9 ? 1 : blink(24, 0.6, k === "arrow" ? 24 - ((B.arrow + 9) % 24) : 0)), beacon: k === "park" ? 0.5 : k === "lights" ? strobe : 0.35 + 0.65 * blink(16, 0.5), lights: k === "lights" ? strobe : 1, brake: k === "lights" ? strobe : k === "park" ? 1 : 0.5 };
+  const truck = { x: tx, z: tz, yaw: tyaw, on, arrow: arrowOn * (k === "arrow" && f < B.arrow + 9 ? 1 : blink(24, 0.6, k === "arrow" ? 24 - ((B.arrow + 9) % 24) : 0)), beacon: k === "park" ? 0.5 : k === "lights" ? strobe : 0.35 + 0.65 * blink(16, 0.5), lights: k === "lights" ? strobe : 1, brake: k === "lights" ? strobe : k === "park" ? 1 : 0.5 };
   let car: State["car"] = c ? { x: c.car, z: 0, dmg: c.dmg, pitch: c.pitch, lights: c.dmg > 0.5 ? blink(7, 0.7) * 0.5 : 1 } : null;
-  if (k === "whatif") car = { x: -62 + 30 * Math.max(0, (f - B.moved - 8) / FPS) , z: 0, dmg: 0, pitch: 0, lights: 1 };
+  if (k === "whatif") car = { x: -45 + 29 * Math.max(0, (f - B.moved - 8) / FPS) , z: 0, dmg: 0, pitch: 0, lights: 1 };
   if (k === "near") car = { x: 32.4 - 15.5 * (1 - u) ** 1.5 * (s.b - s.a) / 34, z: 0.3, dmg: 0, pitch: -0.05 * smooth(u * 2), lights: 1 };
   const traffic: CarP[] = [];
   const other = (n: number, v: number, sp: number, ph: number) => { for (let i = 0; i < n; i++) traffic.push({ x: loop(-v * t + i * sp + ph, -150, 190), z: i % 2 ? -13.4 : -17.2, yaw: Math.PI }); };
