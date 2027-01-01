@@ -1,0 +1,1322 @@
+{
+ "dur": 64.41176470588233,
+ "bpm": 136,
+ "hookEnd": 4.852941176470588,
+ "hookText": [
+  "In 1518,",
+  "a woman started DANCING in the street.",
+  "She couldn’t STOP."
+ ],
+ "frames": 1932,
+ "sfx": [
+  {
+   "name": "bell",
+   "t": 0.05,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 1.61,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 1.93,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 2.03,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 2.28,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 2.63,
+   "gain": 1.3
+  },
+  {
+   "name": "clop",
+   "t": 2.83,
+   "gain": 1.3
+  },
+  {
+   "name": "clop",
+   "t": 3.03,
+   "gain": 1.3
+  },
+  {
+   "name": "clop",
+   "t": 3.23,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 3.41,
+   "gain": 1.3
+  },
+  {
+   "name": "stamp",
+   "t": 3.82,
+   "gain": 1.5
+  },
+  {
+   "name": "boom",
+   "t": 3.79,
+   "gain": 0.9
+  },
+  {
+   "name": "bell",
+   "t": 4.853,
+   "gain": 1.5
+  },
+  {
+   "name": "boom",
+   "t": 4.853,
+   "gain": 0.8
+  },
+  {
+   "name": "thud",
+   "t": 6.898,
+   "gain": 1.2
+  },
+  {
+   "name": "creak",
+   "t": 7.721,
+   "gain": 1.3
+  },
+  {
+   "name": "crowd",
+   "t": 8.603,
+   "gain": 0.8
+  },
+  {
+   "name": "brush",
+   "t": 9.706,
+   "gain": 1.1
+  },
+  {
+   "name": "brush",
+   "t": 9.906,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 10.909,
+   "gain": 0.9
+  },
+  {
+   "name": "clop",
+   "t": 11.159,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 11.359,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 11.509,
+   "gain": 1.2
+  },
+  {
+   "name": "whoosh",
+   "t": 11.691,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 12.794,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 13.294,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 13.897,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 14.097,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 14.297,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 14.497,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 14.929,
+   "gain": 0.7
+  },
+  {
+   "name": "thud",
+   "t": 15.229,
+   "gain": 0.7
+  },
+  {
+   "name": "thud",
+   "t": 15.529,
+   "gain": 0.7
+  },
+  {
+   "name": "whoosh",
+   "t": 15.932,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 16.182,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 16.985,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 17.105,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 17.225,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 17.345,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 17.465,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 17.685,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 17.868,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 18.068,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 18.368,
+   "gain": 1
+  },
+  {
+   "name": "heart",
+   "t": 18.971,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 19.371,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 19.171,
+   "gain": 0.8
+  },
+  {
+   "name": "clop",
+   "t": 20.074,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 20.244,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 20.414,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 20.584,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 20.754,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 21.286,
+   "gain": 1.5
+  },
+  {
+   "name": "crowd",
+   "t": 22.059,
+   "gain": 1.2
+  },
+  {
+   "name": "whoosh",
+   "t": 23.162,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 23.462,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 24.044,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 24.244,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 24.544,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 25.147,
+   "gain": 0.6
+  },
+  {
+   "name": "sizzle",
+   "t": 26.25,
+   "gain": 1.4
+  },
+  {
+   "name": "steam",
+   "t": 26.35,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 27.132,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 27.432,
+   "gain": 0.7
+  },
+  {
+   "name": "thud",
+   "t": 27.782,
+   "gain": 0.7
+  },
+  {
+   "name": "paper",
+   "t": 28.235,
+   "gain": 1.4
+  },
+  {
+   "name": "ding",
+   "t": 28.635,
+   "gain": 0.9
+  },
+  {
+   "name": "stamp",
+   "t": 29.588,
+   "gain": 1.6
+  },
+  {
+   "name": "heart",
+   "t": 30.221,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 30.621,
+   "gain": 1.2
+  },
+  {
+   "name": "creak",
+   "t": 31.324,
+   "gain": 1.3
+  },
+  {
+   "name": "crowd",
+   "t": 31.624,
+   "gain": 0.8
+  },
+  {
+   "name": "gavel",
+   "t": 32.576,
+   "gain": 1
+  },
+  {
+   "name": "gavel",
+   "t": 32.926,
+   "gain": 1
+  },
+  {
+   "name": "gavel",
+   "t": 33.276,
+   "gain": 0.9
+  },
+  {
+   "name": "crowd",
+   "t": 33.309,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 33.509,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 33.809,
+   "gain": 1.2
+  },
+  {
+   "name": "thud",
+   "t": 34.462,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 34.712,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 34.962,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 35.212,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 35.815,
+   "gain": 1.2
+  },
+  {
+   "name": "coin",
+   "t": 35.965,
+   "gain": 1.2
+  },
+  {
+   "name": "coin",
+   "t": 36.115,
+   "gain": 1.2
+  },
+  {
+   "name": "coin",
+   "t": 36.265,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 36.397,
+   "gain": 1.4
+  },
+  {
+   "name": "thud",
+   "t": 36.657,
+   "gain": 1.4
+  },
+  {
+   "name": "thud",
+   "t": 36.917,
+   "gain": 1.4
+  },
+  {
+   "name": "thud",
+   "t": 37.177,
+   "gain": 1.4
+  },
+  {
+   "name": "pop",
+   "t": 37.52,
+   "gain": 1.2
+  },
+  {
+   "name": "pop",
+   "t": 37.75,
+   "gain": 1.2
+  },
+  {
+   "name": "pop",
+   "t": 38,
+   "gain": 1.2
+  },
+  {
+   "name": "creak",
+   "t": 38.603,
+   "gain": 1.4
+  },
+  {
+   "name": "crack",
+   "t": 38.753,
+   "gain": 1.5
+  },
+  {
+   "name": "boom",
+   "t": 39.485,
+   "gain": 0.8
+  },
+  {
+   "name": "crowd",
+   "t": 40.588,
+   "gain": 1.4
+  },
+  {
+   "name": "clop",
+   "t": 40.788,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 41.088,
+   "gain": 1.2
+  },
+  {
+   "name": "tick",
+   "t": 41.691,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 41.841,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 41.991,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 42.141,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 42.291,
+   "gain": 1.2
+  },
+  {
+   "name": "paper",
+   "t": 42.574,
+   "gain": 1.4
+  },
+  {
+   "name": "scratch",
+   "t": 43.676,
+   "gain": 1.1
+  },
+  {
+   "name": "scratch",
+   "t": 43.976,
+   "gain": 1.1
+  },
+  {
+   "name": "scratch",
+   "t": 44.276,
+   "gain": 1
+  },
+  {
+   "name": "match",
+   "t": 44.779,
+   "gain": 0.8
+  },
+  {
+   "name": "steam",
+   "t": 44.979,
+   "gain": 0.6
+  },
+  {
+   "name": "bell",
+   "t": 45.279,
+   "gain": 0.7
+  },
+  {
+   "name": "bell",
+   "t": 45.662,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 46.815,
+   "gain": 1.3
+  },
+  {
+   "name": "whoosh",
+   "t": 47.868,
+   "gain": 0.8
+  },
+  {
+   "name": "ding",
+   "t": 48.368,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 48.85,
+   "gain": 1
+  },
+  {
+   "name": "gavel",
+   "t": 50.103,
+   "gain": 1.5
+  },
+  {
+   "name": "stamp",
+   "t": 50.303,
+   "gain": 1.3
+  },
+  {
+   "name": "thud",
+   "t": 51.406,
+   "gain": 1.6
+  },
+  {
+   "name": "rivet",
+   "t": 51.506,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 51.838,
+   "gain": 0.7
+  },
+  {
+   "name": "boom",
+   "t": 53.041,
+   "gain": 1.3
+  },
+  {
+   "name": "boom",
+   "t": 53.361,
+   "gain": 0.8
+  },
+  {
+   "name": "bell",
+   "t": 54.044,
+   "gain": 0.8
+  },
+  {
+   "name": "match",
+   "t": 54.144,
+   "gain": 0.6
+  },
+  {
+   "name": "groan",
+   "t": 54.926,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 55.226,
+   "gain": 1.3
+  },
+  {
+   "name": "clop",
+   "t": 56.029,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 56.279,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 56.529,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 56.779,
+   "gain": 1.1
+  },
+  {
+   "name": "creak",
+   "t": 56.129,
+   "gain": 0.8
+  },
+  {
+   "name": "tick",
+   "t": 57.132,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 57.282,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 57.432,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 57.582,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 57.782,
+   "gain": 1
+  },
+  {
+   "name": "fire",
+   "t": 58.015,
+   "gain": 0.8
+  },
+  {
+   "name": "bell",
+   "t": 58.215,
+   "gain": 0.8
+  },
+  {
+   "name": "shimmer",
+   "t": 59.118,
+   "gain": 1.3
+  },
+  {
+   "name": "ding",
+   "t": 59.468,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 60.271,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 60.521,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 60.771,
+   "gain": 0.8
+  },
+  {
+   "name": "shimmer",
+   "t": 61.203,
+   "gain": 1
+  },
+  {
+   "name": "bell",
+   "t": 61.403,
+   "gain": 0.7
+  },
+  {
+   "name": "pop",
+   "t": 62.306,
+   "gain": 1.3
+  },
+  {
+   "name": "heart",
+   "t": 63.409,
+   "gain": 1.3
+  },
+  {
+   "name": "clop",
+   "t": 63.859,
+   "gain": 1.5
+  },
+  {
+   "name": "clop",
+   "t": 64.109,
+   "gain": 1.5
+  }
+ ],
+ "beats": [
+  {
+   "cap": "In July 1518, Frau Troffea\nstepped into [the street].",
+   "start": 6.617647058823529,
+   "end": 9.705882352941178,
+   "text": "In July 1518, Frau Troffea stepped into the street."
+  },
+  {
+   "cap": "There was no music.\nShe just [began to dance].",
+   "start": 9.705882352941178,
+   "end": 12.794117647058826,
+   "text": "There was no music. She just began to dance."
+  },
+  {
+   "cap": "She danced for days,\nstopping only [to sleep].",
+   "start": 12.794117647058826,
+   "end": 15.882352941176475,
+   "text": "She danced for days, stopping only to sleep."
+  },
+  {
+   "cap": "Within about a week,\n[30 people] had joined her.",
+   "start": 15.882352941176475,
+   "end": 18.97058823529412,
+   "text": "Within about a week, 30 people had joined her."
+  },
+  {
+   "cap": "Their feet swelled\nand {bled into their shoes}.",
+   "start": 18.97058823529412,
+   "end": 22.058823529411764,
+   "text": "Their feet swelled and bled into their shoes."
+  },
+  {
+   "cap": "Some cried out for help,\nbut {kept on dancing}.",
+   "start": 22.058823529411764,
+   "end": 25.14705882352941,
+   "text": "Some cried out for help, but kept on dancing."
+  },
+  {
+   "cap": "The city asked its doctors.\nThey blamed {hot blood}.",
+   "start": 25.14705882352941,
+   "end": 28.235294117647054,
+   "text": "The city asked its doctors. They blamed hot blood."
+  },
+  {
+   "cap": "Their cure sounded simple:\n[dance even more].",
+   "start": 28.235294117647054,
+   "end": 31.3235294117647,
+   "text": "Their cure sounded simple: dance even more."
+  },
+  {
+   "cap": "So the city opened halls\nand built [a stage].",
+   "start": 31.3235294117647,
+   "end": 34.41176470588235,
+   "text": "So the city opened halls and built a stage."
+  },
+  {
+   "cap": "A later chronicle says it\neven [paid musicians].",
+   "start": 34.41176470588235,
+   "end": 37.49999999999999,
+   "text": "A later chronicle says it even paid musicians."
+  },
+  {
+   "cap": "It {backfired}.\nMore people joined in.",
+   "start": 37.49999999999999,
+   "end": 40.58823529411764,
+   "text": "It backfired. More people joined in."
+  },
+  {
+   "cap": "By August there may have\nbeen [400 dancers].",
+   "start": 40.58823529411764,
+   "end": 43.67647058823528,
+   "text": "By August there may have been 400 dancers."
+  },
+  {
+   "cap": "Later writers claimed\n{15 people died} a day.",
+   "start": 43.67647058823528,
+   "end": 46.76470588235293,
+   "text": "Later writers claimed 15 people died a day."
+  },
+  {
+   "cap": "But city records from 1518\n[don’t mention any deaths].",
+   "start": 46.76470588235293,
+   "end": 49.85294117647057,
+   "text": "But city records from 1518 don’t mention any deaths."
+  },
+  {
+   "cap": "Then the city {banned}\nmusic and dancing.",
+   "start": 49.85294117647057,
+   "end": 52.94117647058822,
+   "text": "Then the city banned music and dancing."
+  },
+  {
+   "cap": "Many feared a curse from\na saint called [Saint Vitus].",
+   "start": 52.94117647058822,
+   "end": 56.02941176470586,
+   "text": "Many feared a curse from a saint called Saint Vitus."
+  },
+  {
+   "cap": "Dancers were taken by wagon\nto [his shrine].",
+   "start": 56.02941176470586,
+   "end": 59.11764705882351,
+   "text": "Dancers were taken by wagon to his shrine."
+  },
+  {
+   "cap": "Later accounts say they got\n[red shoes]. Then it stopped.",
+   "start": 59.11764705882351,
+   "end": 62.20588235294115,
+   "text": "Later accounts say they got red shoes. Then it stopped."
+  },
+  {
+   "cap": "The twist? 500 years later,\n{nobody knows why}.",
+   "start": 62.20588235294115,
+   "end": 64.41176470588233,
+   "text": "The twist? 500 years later, nobody knows why."
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "kind": "hook",
+   "start": 0,
+   "end": 1.31,
+   "note": "dawn over the one-spired city, birds burst up"
+  },
+  {
+   "i": 1,
+   "kind": "hook",
+   "start": 1.31,
+   "end": 1.93,
+   "note": "she stands blank in the lane, head jerks"
+  },
+  {
+   "i": 2,
+   "kind": "hook",
+   "start": 1.93,
+   "end": 2.63,
+   "note": "she dances, red skirt flying, people stop"
+  },
+  {
+   "i": 3,
+   "kind": "hook",
+   "start": 2.63,
+   "end": 3.41,
+   "note": "macro: shoes hammering cobbles"
+  },
+  {
+   "i": 4,
+   "kind": "hook",
+   "start": 3.41,
+   "end": 3.79,
+   "note": "day flips to night on her terrified face"
+  },
+  {
+   "i": 5,
+   "kind": "hook",
+   "start": 3.79,
+   "end": 4.853,
+   "note": "red: her black shape dancing among dozens"
+  },
+  {
+   "i": 6,
+   "kind": "card",
+   "start": 4.853,
+   "end": 6.618,
+   "note": ""
+  },
+  {
+   "i": 7,
+   "kind": "beat",
+   "start": 6.618,
+   "end": 7.721,
+   "note": "map: Strasbourg on the Rhine, pin drops"
+  },
+  {
+   "i": 8,
+   "kind": "beat",
+   "start": 7.721,
+   "end": 8.603,
+   "note": "door swings open and she comes out"
+  },
+  {
+   "i": 9,
+   "kind": "beat",
+   "start": 8.603,
+   "end": 9.706,
+   "note": "wide: alone in a busy lane"
+  },
+  {
+   "i": 10,
+   "kind": "beat",
+   "start": 9.706,
+   "end": 10.809,
+   "note": "silent instruments on a wall"
+  },
+  {
+   "i": 11,
+   "kind": "beat",
+   "start": 10.809,
+   "end": 11.691,
+   "note": "macro: one foot taps, then both"
+  },
+  {
+   "i": 12,
+   "kind": "beat",
+   "start": 11.691,
+   "end": 12.794,
+   "note": "she whirls; husband gapes"
+  },
+  {
+   "i": 13,
+   "kind": "beat",
+   "start": 12.794,
+   "end": 13.897,
+   "note": "sun and moon race over her"
+  },
+  {
+   "i": 14,
+   "kind": "beat",
+   "start": 13.897,
+   "end": 14.779,
+   "note": "days scratched on a beam"
+  },
+  {
+   "i": 15,
+   "kind": "beat",
+   "start": 14.779,
+   "end": 15.882,
+   "note": "asleep, but the feet under the blanket kick"
+  },
+  {
+   "i": 16,
+   "kind": "beat",
+   "start": 15.882,
+   "end": 16.985,
+   "note": "a neighbour’s arm jerks up by itself"
+  },
+  {
+   "i": 17,
+   "kind": "beat",
+   "start": 16.985,
+   "end": 17.868,
+   "note": "figures pop in up to 30"
+  },
+  {
+   "i": 18,
+   "kind": "beat",
+   "start": 17.868,
+   "end": 18.971,
+   "note": "six neighbours dance behind her"
+  },
+  {
+   "i": 19,
+   "kind": "beat",
+   "start": 18.971,
+   "end": 20.074,
+   "note": "macro: feet swell and glow sore"
+  },
+  {
+   "i": 20,
+   "kind": "beat",
+   "start": 20.074,
+   "end": 20.956,
+   "note": "red prints track across the stones"
+  },
+  {
+   "i": 21,
+   "kind": "beat",
+   "start": 20.956,
+   "end": 22.059,
+   "note": "a worn-through shoe set down by a tired hand"
+  },
+  {
+   "i": 22,
+   "kind": "beat",
+   "start": 22.059,
+   "end": 23.162,
+   "note": "she screams mid-dance"
+  },
+  {
+   "i": 23,
+   "kind": "beat",
+   "start": 23.162,
+   "end": 24.044,
+   "note": "hand reaches out of the dark"
+  },
+  {
+   "i": 24,
+   "kind": "beat",
+   "start": 24.044,
+   "end": 25.147,
+   "note": "two men cannot hold him still"
+  },
+  {
+   "i": 25,
+   "kind": "beat",
+   "start": 25.147,
+   "end": 26.25,
+   "note": "council table, doctors confer"
+  },
+  {
+   "i": 26,
+   "kind": "beat",
+   "start": 26.25,
+   "end": 27.132,
+   "note": "blood boils in the vein"
+  },
+  {
+   "i": 27,
+   "kind": "beat",
+   "start": 27.132,
+   "end": 28.235,
+   "note": "doctor taps the chart of a red-hot body"
+  },
+  {
+   "i": 28,
+   "kind": "beat",
+   "start": 28.235,
+   "end": 29.338,
+   "note": "doctor unrolls the cure"
+  },
+  {
+   "i": 29,
+   "kind": "beat",
+   "start": 29.338,
+   "end": 30.221,
+   "note": "wax seal slams on the order"
+  },
+  {
+   "i": 30,
+   "kind": "beat",
+   "start": 30.221,
+   "end": 31.324,
+   "note": "she hears it, still dancing"
+  },
+  {
+   "i": 31,
+   "kind": "beat",
+   "start": 31.324,
+   "end": 32.426,
+   "note": "great hall doors swing wide, light pours out"
+  },
+  {
+   "i": 32,
+   "kind": "beat",
+   "start": 32.426,
+   "end": 33.309,
+   "note": "carpenters hammer the stage"
+  },
+  {
+   "i": 33,
+   "kind": "beat",
+   "start": 33.309,
+   "end": 34.412,
+   "note": "dancers fill the finished stage"
+  },
+  {
+   "i": 34,
+   "kind": "beat",
+   "start": 34.412,
+   "end": 35.515,
+   "note": "lute player and drummer strike up"
+  },
+  {
+   "i": 35,
+   "kind": "beat",
+   "start": 35.515,
+   "end": 36.397,
+   "note": "coins drop into a player’s palm"
+  },
+  {
+   "i": 36,
+   "kind": "beat",
+   "start": 36.397,
+   "end": 37.5,
+   "note": "macro: drumskin jumps, notes fly"
+  },
+  {
+   "i": 37,
+   "kind": "beat",
+   "start": 37.5,
+   "end": 38.603,
+   "note": "onlookers start to twitch"
+  },
+  {
+   "i": 38,
+   "kind": "beat",
+   "start": 38.603,
+   "end": 39.485,
+   "note": "stage buckles under the crowd"
+  },
+  {
+   "i": 39,
+   "kind": "beat",
+   "start": 39.485,
+   "end": 40.588,
+   "note": "the councillor sees what he has done"
+  },
+  {
+   "i": 40,
+   "kind": "beat",
+   "start": 40.588,
+   "end": 41.691,
+   "note": "square packed from wall to wall"
+  },
+  {
+   "i": 41,
+   "kind": "beat",
+   "start": 41.691,
+   "end": 42.574,
+   "note": "tally rolls 50 to 400"
+  },
+  {
+   "i": 42,
+   "kind": "beat",
+   "start": 42.574,
+   "end": 43.676,
+   "note": "the month turns to August"
+  },
+  {
+   "i": 43,
+   "kind": "beat",
+   "start": 43.676,
+   "end": 44.779,
+   "note": "quill writes 15 a day in a chronicle"
+  },
+  {
+   "i": 44,
+   "kind": "beat",
+   "start": 44.779,
+   "end": 45.662,
+   "note": "fifteen candles snuffed one by one"
+  },
+  {
+   "i": 45,
+   "kind": "beat",
+   "start": 45.662,
+   "end": 46.765,
+   "note": "graveyard, one pair of shoes on the grass"
+  },
+  {
+   "i": 46,
+   "kind": "beat",
+   "start": 46.765,
+   "end": 47.868,
+   "note": "hand pulls a scroll from the archive"
+  },
+  {
+   "i": 47,
+   "kind": "beat",
+   "start": 47.868,
+   "end": 48.75,
+   "note": "magnifier slides to an empty line: deaths"
+  },
+  {
+   "i": 48,
+   "kind": "beat",
+   "start": 48.75,
+   "end": 49.853,
+   "note": "archivist shrugs"
+  },
+  {
+   "i": 49,
+   "kind": "beat",
+   "start": 49.853,
+   "end": 50.956,
+   "note": "NO DANCING nailed up"
+  },
+  {
+   "i": 50,
+   "kind": "beat",
+   "start": 50.956,
+   "end": 51.838,
+   "note": "drum and lute chained in a chest"
+  },
+  {
+   "i": 51,
+   "kind": "beat",
+   "start": 51.838,
+   "end": 52.941,
+   "note": "silent square, guard, wind"
+  },
+  {
+   "i": 52,
+   "kind": "beat",
+   "start": 52.941,
+   "end": 54.044,
+   "note": "statue of the saint, lightning"
+  },
+  {
+   "i": 53,
+   "kind": "beat",
+   "start": 54.044,
+   "end": 54.926,
+   "note": "people kneel with candles"
+  },
+  {
+   "i": 54,
+   "kind": "beat",
+   "start": 54.926,
+   "end": 56.029,
+   "note": "the statue’s eyes light up red"
+  },
+  {
+   "i": 55,
+   "kind": "beat",
+   "start": 56.029,
+   "end": 57.132,
+   "note": "wagon rolls, they still dance aboard"
+  },
+  {
+   "i": 56,
+   "kind": "beat",
+   "start": 57.132,
+   "end": 58.015,
+   "note": "map: dotted road to the shrine"
+  },
+  {
+   "i": 57,
+   "kind": "beat",
+   "start": 58.015,
+   "end": 59.118,
+   "note": "chapel on the hill at night, torches climb"
+  },
+  {
+   "i": 58,
+   "kind": "beat",
+   "start": 59.118,
+   "end": 60.221,
+   "note": "priest’s hands offer glowing red shoes"
+  },
+  {
+   "i": 59,
+   "kind": "beat",
+   "start": 60.221,
+   "end": 61.103,
+   "note": "red feet slow down and stand still"
+  },
+  {
+   "i": 60,
+   "kind": "beat",
+   "start": 61.103,
+   "end": 62.206,
+   "note": "September dawn: dancers breathe out"
+  },
+  {
+   "i": 61,
+   "kind": "beat",
+   "start": 62.206,
+   "end": 63.309,
+   "note": "same lane, modern historians baffled"
+  },
+  {
+   "i": 62,
+   "kind": "beat",
+   "start": 63.309,
+   "end": 64.412,
+   "note": "LAST: her alone in a spotlight; the shoe taps again"
+  }
+ ]
+}
