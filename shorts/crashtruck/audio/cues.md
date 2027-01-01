@@ -1,0 +1,29 @@
+# Sound cues (s, frame @30)
+
+-   0.00 s (f    0): engine rushing in
+-   1.23 s (f   37): crash 1 (hook)
+-   2.10 s (f   63): heartbeat speeding up, wheel rattle from 'urge'
+-   5.63 s (f  169): truck pulls up, air brakes
+-   9.47 s (f  284): arrow board thunk + hum
+-  10.92 s (f  328): coffee slurp
+-  11.77 s (f  353): pass-bys accelerate, crickets fade in with the night
+-  15.03 s (f  451): distant engine grows
+-  18.93 s (f  568): air horn x2
+-  19.43 s (f  583): light switch clicks
+-  22.03 s (f  661): snoring, muffled cabin
+-  24.63 s (f  739): ghost whoosh + sprint
+-  25.47 s (f  764): heartbeat + engine closing in
+-  27.53 s (f  826): leather grip squeaks
+-  29.07 s (f  872): sharp inhale
+-  31.00 s (f  930): BAM: sub drop, metal, glass (75 ms of silence before it)
+-  36.03 s (f 1081): nine ribs fold, accordion wheeze
+-  39.50 s (f 1185): airbag pop + hiss
+-  40.37 s (f 1211): door, stomping feet, steam
+-  46.27 s (f 1388): point swish + whip pan
+-  47.33 s (f 1420): jackhammers, compressor, shovels
+-  51.57 s (f 1547): a worker whistles; a car passes unheard
+-  53.20 s (f 1596): noise drops to crickets
+-  54.90 s (f 1647): gulp
+-  55.53 s (f 1666): rewind
+-  58.27 s (f 1748): riser, skid, shouts
+-  59.47 s (f 1784): soft boom, back to the calm night

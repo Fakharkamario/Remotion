@@ -1,0 +1,5 @@
+voice/takes/
+voice/voice_raw.wav
+audio/stems/
+audio/mix.wav
+__pycache__/
