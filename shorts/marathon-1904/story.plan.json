@@ -1,0 +1,1335 @@
+{
+ "dur": 64.63235294117645,
+ "bpm": 136,
+ "hookEnd": 5.073529411764706,
+ "hookText": [
+  "In 1904,",
+  "an Olympic runner was given RAT POISON.",
+  "He WON."
+ ],
+ "frames": 1939,
+ "sfx": [
+  {
+   "name": "shot",
+   "t": 0.02,
+   "gain": 1.1
+  },
+  {
+   "name": "crowd",
+   "t": 0.1,
+   "gain": 1.1
+  },
+  {
+   "name": "clop",
+   "t": 0.4,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 0.7,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 1.38,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 1.6,
+   "gain": 1.2
+  },
+  {
+   "name": "clop",
+   "t": 1.83,
+   "gain": 1.2
+  },
+  {
+   "name": "whoosh",
+   "t": 2.06,
+   "gain": 1.2
+  },
+  {
+   "name": "boom",
+   "t": 2.62,
+   "gain": 1.2
+  },
+  {
+   "name": "stamp",
+   "t": 2.67,
+   "gain": 1
+  },
+  {
+   "name": "stamp",
+   "t": 3.95,
+   "gain": 1.5
+  },
+  {
+   "name": "crowd",
+   "t": 3.92,
+   "gain": 1.3
+  },
+  {
+   "name": "boom",
+   "t": 5.074,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 5.174,
+   "gain": 1.2
+  },
+  {
+   "name": "shimmer",
+   "t": 5.374,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 7.118,
+   "gain": 1.2
+  },
+  {
+   "name": "paper",
+   "t": 7.941,
+   "gain": 1.2
+  },
+  {
+   "name": "thud",
+   "t": 8.121,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 8.824,
+   "gain": 1.3
+  },
+  {
+   "name": "tick",
+   "t": 10.026,
+   "gain": 1.2
+  },
+  {
+   "name": "tick",
+   "t": 10.226,
+   "gain": 1.2
+  },
+  {
+   "name": "bell",
+   "t": 10.426,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 11.079,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 11.579,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 11.912,
+   "gain": 1.2
+  },
+  {
+   "name": "steam",
+   "t": 12.112,
+   "gain": 0.8
+  },
+  {
+   "name": "pop",
+   "t": 13.015,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 13.165,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 13.315,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 13.465,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 13.665,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 14.118,
+   "gain": 0.9
+  },
+  {
+   "name": "heart",
+   "t": 14.418,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 15,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 16.103,
+   "gain": 1.2
+  },
+  {
+   "name": "rivet",
+   "t": 16.303,
+   "gain": 0.6
+  },
+  {
+   "name": "rivet",
+   "t": 16.453,
+   "gain": 0.6
+  },
+  {
+   "name": "rivet",
+   "t": 16.603,
+   "gain": 0.6
+  },
+  {
+   "name": "brush",
+   "t": 17.206,
+   "gain": 1.2
+  },
+  {
+   "name": "scratch",
+   "t": 17.506,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 18.088,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 18.338,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 18.388,
+   "gain": 0.8
+  },
+  {
+   "name": "clop",
+   "t": 18.588,
+   "gain": 1
+  },
+  {
+   "name": "drip",
+   "t": 19.341,
+   "gain": 1.2
+  },
+  {
+   "name": "drip",
+   "t": 19.791,
+   "gain": 1.4
+  },
+  {
+   "name": "scratch",
+   "t": 20.394,
+   "gain": 0.7
+  },
+  {
+   "name": "pop",
+   "t": 20.744,
+   "gain": 1.2
+  },
+  {
+   "name": "scratch",
+   "t": 21.226,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 21.526,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 21.826,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 22.279,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 22.779,
+   "gain": 0.9
+  },
+  {
+   "name": "brush",
+   "t": 23.382,
+   "gain": 1
+  },
+  {
+   "name": "heart",
+   "t": 23.482,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 23.932,
+   "gain": 1.2
+  },
+  {
+   "name": "thud",
+   "t": 24.265,
+   "gain": 1.2
+  },
+  {
+   "name": "crowd",
+   "t": 24.465,
+   "gain": 0.7
+  },
+  {
+   "name": "clop",
+   "t": 25.368,
+   "gain": 0.9
+  },
+  {
+   "name": "clop",
+   "t": 25.718,
+   "gain": 0.9
+  },
+  {
+   "name": "clop",
+   "t": 26.068,
+   "gain": 0.9
+  },
+  {
+   "name": "groan",
+   "t": 26.521,
+   "gain": 1.1
+  },
+  {
+   "name": "pop",
+   "t": 27.403,
+   "gain": 1.1
+  },
+  {
+   "name": "shimmer",
+   "t": 27.503,
+   "gain": 0.8
+  },
+  {
+   "name": "gulp",
+   "t": 28.606,
+   "gain": 1.1
+  },
+  {
+   "name": "whoosh",
+   "t": 29.559,
+   "gain": 1
+  },
+  {
+   "name": "stamp",
+   "t": 29.879,
+   "gain": 1.4
+  },
+  {
+   "name": "splash",
+   "t": 30.691,
+   "gain": 0.9
+  },
+  {
+   "name": "sizzle",
+   "t": 30.941,
+   "gain": 0.7
+  },
+  {
+   "name": "splash",
+   "t": 31.594,
+   "gain": 0.7
+  },
+  {
+   "name": "drip",
+   "t": 31.894,
+   "gain": 1
+  },
+  {
+   "name": "drip",
+   "t": 32.144,
+   "gain": 1
+  },
+  {
+   "name": "drip",
+   "t": 32.747,
+   "gain": 1
+  },
+  {
+   "name": "brush",
+   "t": 32.947,
+   "gain": 0.7
+  },
+  {
+   "name": "clop",
+   "t": 33.529,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 33.879,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 34.229,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 34.782,
+   "gain": 1.3
+  },
+  {
+   "name": "drip",
+   "t": 35.032,
+   "gain": 1
+  },
+  {
+   "name": "drip",
+   "t": 35.785,
+   "gain": 1.3
+  },
+  {
+   "name": "drip",
+   "t": 36.035,
+   "gain": 1.3
+  },
+  {
+   "name": "drip",
+   "t": 36.285,
+   "gain": 1.3
+  },
+  {
+   "name": "heart",
+   "t": 36.135,
+   "gain": 1
+  },
+  {
+   "name": "scratch",
+   "t": 36.718,
+   "gain": 0.8
+  },
+  {
+   "name": "pop",
+   "t": 37.118,
+   "gain": 1.2
+  },
+  {
+   "name": "bell",
+   "t": 37.721,
+   "gain": 0.8
+  },
+  {
+   "name": "glass",
+   "t": 38.021,
+   "gain": 0.7
+  },
+  {
+   "name": "whoosh",
+   "t": 38.824,
+   "gain": 0.8
+  },
+  {
+   "name": "ding",
+   "t": 39.274,
+   "gain": 1
+  },
+  {
+   "name": "match",
+   "t": 39.706,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 39.856,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 40.106,
+   "gain": 1
+  },
+  {
+   "name": "brush",
+   "t": 40.809,
+   "gain": 0.9
+  },
+  {
+   "name": "stamp",
+   "t": 41.359,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 41.912,
+   "gain": 1.3
+  },
+  {
+   "name": "heart",
+   "t": 42.192,
+   "gain": 1.2
+  },
+  {
+   "name": "creak",
+   "t": 42.412,
+   "gain": 1.3
+  },
+  {
+   "name": "steam",
+   "t": 43.114,
+   "gain": 1
+  },
+  {
+   "name": "bell",
+   "t": 43.244,
+   "gain": 0.7
+  },
+  {
+   "name": "heart",
+   "t": 43.897,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 44.447,
+   "gain": 1
+  },
+  {
+   "name": "gulp",
+   "t": 45.05,
+   "gain": 1.2
+  },
+  {
+   "name": "splash",
+   "t": 45.1,
+   "gain": 0.6
+  },
+  {
+   "name": "gulp",
+   "t": 45.45,
+   "gain": 1.2
+  },
+  {
+   "name": "gulp",
+   "t": 45.982,
+   "gain": 1.4
+  },
+  {
+   "name": "gulp",
+   "t": 46.282,
+   "gain": 1.4
+  },
+  {
+   "name": "gulp",
+   "t": 46.582,
+   "gain": 1.2
+  },
+  {
+   "name": "ring",
+   "t": 46.985,
+   "gain": 0.7
+  },
+  {
+   "name": "whoosh",
+   "t": 47.185,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 48.088,
+   "gain": 1.1
+  },
+  {
+   "name": "groan",
+   "t": 48.388,
+   "gain": 0.9
+  },
+  {
+   "name": "brush",
+   "t": 48.971,
+   "gain": 1.2
+  },
+  {
+   "name": "brush",
+   "t": 49.371,
+   "gain": 1.2
+  },
+  {
+   "name": "brush",
+   "t": 49.721,
+   "gain": 1.1
+  },
+  {
+   "name": "crowd",
+   "t": 50.074,
+   "gain": 1
+  },
+  {
+   "name": "groan",
+   "t": 50.274,
+   "gain": 0.8
+  },
+  {
+   "name": "clop",
+   "t": 51.226,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 51.526,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 51.826,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 52.059,
+   "gain": 1.4
+  },
+  {
+   "name": "bell",
+   "t": 52.209,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 53.462,
+   "gain": 1.3
+  },
+  {
+   "name": "crowd",
+   "t": 53.262,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 54.415,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 54.565,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 54.715,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 54.865,
+   "gain": 1.1
+  },
+  {
+   "name": "heart",
+   "t": 55.147,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 55.547,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 55.947,
+   "gain": 1
+  },
+  {
+   "name": "brush",
+   "t": 56.25,
+   "gain": 0.8
+  },
+  {
+   "name": "pop",
+   "t": 56.43,
+   "gain": 1.3
+  },
+  {
+   "name": "crowd",
+   "t": 57.353,
+   "gain": 1.4
+  },
+  {
+   "name": "clop",
+   "t": 57.553,
+   "gain": 1
+  },
+  {
+   "name": "clop",
+   "t": 57.853,
+   "gain": 1
+  },
+  {
+   "name": "shimmer",
+   "t": 58.335,
+   "gain": 1
+  },
+  {
+   "name": "crowd",
+   "t": 58.535,
+   "gain": 0.9
+  },
+  {
+   "name": "whoosh",
+   "t": 59.338,
+   "gain": 1
+  },
+  {
+   "name": "rivet",
+   "t": 59.488,
+   "gain": 0.6
+  },
+  {
+   "name": "rivet",
+   "t": 59.638,
+   "gain": 0.6
+  },
+  {
+   "name": "rivet",
+   "t": 59.788,
+   "gain": 0.6
+  },
+  {
+   "name": "ring",
+   "t": 59.838,
+   "gain": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 60.441,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 60.591,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 60.741,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 60.891,
+   "gain": 1
+  },
+  {
+   "name": "tick",
+   "t": 61.041,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 61.191,
+   "gain": 1.1
+  },
+  {
+   "name": "stamp",
+   "t": 61.604,
+   "gain": 1.6
+  },
+  {
+   "name": "stamp",
+   "t": 62.566,
+   "gain": 1.3
+  },
+  {
+   "name": "ding",
+   "t": 62.946,
+   "gain": 1.4
+  },
+  {
+   "name": "coin",
+   "t": 63.629,
+   "gain": 1.3
+  },
+  {
+   "name": "shimmer",
+   "t": 63.829,
+   "gain": 1.2
+  },
+  {
+   "name": "heart",
+   "t": 64.229,
+   "gain": 1.2
+  }
+ ],
+ "beats": [
+  {
+   "cap": "In August 1904, St. Louis\nheld [the Olympic marathon].",
+   "start": 6.838235294117647,
+   "end": 9.926470588235295,
+   "text": "In August 1904, St. Louis held the Olympic marathon."
+  },
+  {
+   "cap": "It started at 3 p.m.,\nin about {90-degree heat}.",
+   "start": 9.926470588235295,
+   "end": 13.014705882352944,
+   "text": "It started at 3 p.m., in about 90-degree heat."
+  },
+  {
+   "cap": "32 men lined up. One was\nnamed [Thomas Hicks].",
+   "start": 13.014705882352944,
+   "end": 16.10294117647059,
+   "text": "32 men lined up. One was named Thomas Hicks."
+  },
+  {
+   "cap": "Cars drove beside them,\nkicking up {clouds of dust}.",
+   "start": 16.10294117647059,
+   "end": 19.191176470588236,
+   "text": "Cars drove beside them, kicking up clouds of dust."
+  },
+  {
+   "cap": "There was almost no water.\nIt was reportedly [a test].",
+   "start": 19.191176470588236,
+   "end": 22.27941176470588,
+   "text": "There was almost no water. It was reportedly a test."
+  },
+  {
+   "cap": "One runner breathed in\nso much dust he {nearly died}.",
+   "start": 22.27941176470588,
+   "end": 25.367647058823525,
+   "text": "One runner breathed in so much dust he nearly died."
+  },
+  {
+   "cap": "With 10 miles left, Hicks\nled, but {begged to lie down}.",
+   "start": 25.367647058823525,
+   "end": 28.45588235294117,
+   "text": "With 10 miles left, Hicks led, but begged to lie down."
+  },
+  {
+   "cap": "He asked for water.\nHis helpers {said no}.",
+   "start": 28.45588235294117,
+   "end": 31.544117647058815,
+   "text": "He asked for water. His helpers said no."
+  },
+  {
+   "cap": "They wet his mouth\nwith [a warm sponge] instead.",
+   "start": 31.544117647058815,
+   "end": 34.632352941176464,
+   "text": "They wet his mouth with a warm sponge instead."
+  },
+  {
+   "cap": "Then they gave him egg white\nand {strychnine}, a rat poison.",
+   "start": 34.632352941176464,
+   "end": 37.72058823529411,
+   "text": "Then they gave him egg white and strychnine, a rat poison."
+  },
+  {
+   "cap": "Back then, tiny doses\nwere used as [a stimulant].",
+   "start": 37.72058823529411,
+   "end": 40.808823529411754,
+   "text": "Back then, tiny doses were used as a stimulant."
+  },
+  {
+   "cap": "But a bit too much\ncan {stop your breathing}.",
+   "start": 40.808823529411754,
+   "end": 43.8970588235294,
+   "text": "But a bit too much can stop your breathing."
+  },
+  {
+   "cap": "He kept fading, so they gave\nhim {more}, with [brandy].",
+   "start": 43.8970588235294,
+   "end": 46.985294117647044,
+   "text": "He kept fading, so they gave him more, with brandy."
+  },
+  {
+   "cap": "He began {seeing things},\nand could barely walk.",
+   "start": 46.985294117647044,
+   "end": 50.07352941176469,
+   "text": "He began seeing things, and could barely walk."
+  },
+  {
+   "cap": "His helpers held him up\nas he [crossed the line].",
+   "start": 50.07352941176469,
+   "end": 53.161764705882334,
+   "text": "His helpers held him up as he crossed the line."
+  },
+  {
+   "cap": "He won [Olympic gold].\nHe reportedly {lost 8 pounds}.",
+   "start": 53.161764705882334,
+   "end": 56.24999999999998,
+   "text": "He won Olympic gold. He reportedly lost 8 pounds."
+  },
+  {
+   "cap": "But he wasn’t first.\n[Fred Lorz] got there earlier.",
+   "start": 56.24999999999998,
+   "end": 59.338235294117624,
+   "text": "But he wasn’t first. Fred Lorz got there earlier."
+  },
+  {
+   "cap": "Lorz had ridden 11 miles\n{in a car}. He was banned.",
+   "start": 59.338235294117624,
+   "end": 62.42647058823527,
+   "text": "Lorz had ridden 11 miles in a car. He was banned."
+  },
+  {
+   "cap": "The twist? The car was\ncheating. {The poison wasn’t}.",
+   "start": 62.42647058823527,
+   "end": 64.63235294117645,
+   "text": "The twist? The car was cheating. The poison wasn’t."
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "kind": "hook",
+   "start": 0,
+   "end": 1.38,
+   "note": "runners burst out of the stadium in dust"
+  },
+  {
+   "i": 1,
+   "kind": "hook",
+   "start": 1.38,
+   "end": 2.06,
+   "note": "Hicks runs at us, grinding on"
+  },
+  {
+   "i": 2,
+   "kind": "hook",
+   "start": 2.06,
+   "end": 2.62,
+   "note": "a spoon is pushed at his mouth"
+  },
+  {
+   "i": 3,
+   "kind": "hook",
+   "start": 2.62,
+   "end": 3.92,
+   "note": "RAT POISON tin, skull, rat"
+  },
+  {
+   "i": 4,
+   "kind": "hook",
+   "start": 3.92,
+   "end": 5.074,
+   "note": "he staggers through the tape in gold light"
+  },
+  {
+   "i": 5,
+   "kind": "card",
+   "start": 5.074,
+   "end": 6.838,
+   "note": ""
+  },
+  {
+   "i": 6,
+   "kind": "beat",
+   "start": 6.838,
+   "end": 7.941,
+   "note": "map: pin drops on St. Louis by the Mississippi"
+  },
+  {
+   "i": 7,
+   "kind": "beat",
+   "start": 7.941,
+   "end": 8.824,
+   "note": "race poster slapped on a wall"
+  },
+  {
+   "i": 8,
+   "kind": "beat",
+   "start": 8.824,
+   "end": 9.926,
+   "note": "full grandstand, hats fly"
+  },
+  {
+   "i": 9,
+   "kind": "beat",
+   "start": 9.926,
+   "end": 11.029,
+   "note": "clock hand lands on three"
+  },
+  {
+   "i": 10,
+   "kind": "beat",
+   "start": 11.029,
+   "end": 11.912,
+   "note": "thermometer shoots up"
+  },
+  {
+   "i": 11,
+   "kind": "beat",
+   "start": 11.912,
+   "end": 13.015,
+   "note": "sweating runner under a huge sun"
+  },
+  {
+   "i": 12,
+   "kind": "beat",
+   "start": 13.015,
+   "end": 14.118,
+   "note": "32 little runners count up"
+  },
+  {
+   "i": 13,
+   "kind": "beat",
+   "start": 14.118,
+   "end": 15,
+   "note": "start line, five men crouch and wait"
+  },
+  {
+   "i": 14,
+   "kind": "beat",
+   "start": 15,
+   "end": 16.103,
+   "note": "Hicks, number 20"
+  },
+  {
+   "i": 15,
+   "kind": "beat",
+   "start": 16.103,
+   "end": 17.206,
+   "note": "car roars at us out of dust"
+  },
+  {
+   "i": 16,
+   "kind": "beat",
+   "start": 17.206,
+   "end": 18.088,
+   "note": "macro: wheel spits dust"
+  },
+  {
+   "i": 17,
+   "kind": "beat",
+   "start": 18.088,
+   "end": 19.191,
+   "note": "runners choke beside the cars"
+  },
+  {
+   "i": 18,
+   "kind": "beat",
+   "start": 19.191,
+   "end": 20.294,
+   "note": "last drop falls from a tin cup"
+  },
+  {
+   "i": 19,
+   "kind": "beat",
+   "start": 20.294,
+   "end": 21.176,
+   "note": "long empty course map, one well"
+  },
+  {
+   "i": 20,
+   "kind": "beat",
+   "start": 21.176,
+   "end": 22.279,
+   "note": "organiser takes notes, unmoved"
+  },
+  {
+   "i": 21,
+   "kind": "beat",
+   "start": 22.279,
+   "end": 23.382,
+   "note": "runner coughs, mouth covered"
+  },
+  {
+   "i": 22,
+   "kind": "beat",
+   "start": 23.382,
+   "end": 24.265,
+   "note": "inside the chest: dust piles up"
+  },
+  {
+   "i": 23,
+   "kind": "beat",
+   "start": 24.265,
+   "end": 25.368,
+   "note": "found lying by the road"
+  },
+  {
+   "i": 24,
+   "kind": "beat",
+   "start": 25.368,
+   "end": 26.471,
+   "note": "milestone: 10 miles to go"
+  },
+  {
+   "i": 25,
+   "kind": "beat",
+   "start": 26.471,
+   "end": 27.353,
+   "note": "he sags, hands begging"
+  },
+  {
+   "i": 26,
+   "kind": "beat",
+   "start": 27.353,
+   "end": 28.456,
+   "note": "he dreams of a bed"
+  },
+  {
+   "i": 27,
+   "kind": "beat",
+   "start": 28.456,
+   "end": 29.559,
+   "note": "dry lips, he thinks of a full glass"
+  },
+  {
+   "i": 28,
+   "kind": "beat",
+   "start": 29.559,
+   "end": 30.441,
+   "note": "giant hand: stop"
+  },
+  {
+   "i": 29,
+   "kind": "beat",
+   "start": 30.441,
+   "end": 31.544,
+   "note": "helper tips the glass onto the road"
+  },
+  {
+   "i": 30,
+   "kind": "beat",
+   "start": 31.544,
+   "end": 32.647,
+   "note": "hand squeezes a sponge over a steaming pail"
+  },
+  {
+   "i": 31,
+   "kind": "beat",
+   "start": 32.647,
+   "end": 33.529,
+   "note": "sponge dabs his mouth"
+  },
+  {
+   "i": 32,
+   "kind": "beat",
+   "start": 33.529,
+   "end": 34.632,
+   "note": "he runs on, mouth open, sun above"
+  },
+  {
+   "i": 33,
+   "kind": "beat",
+   "start": 34.632,
+   "end": 35.735,
+   "note": "egg cracks into a glass"
+  },
+  {
+   "i": 34,
+   "kind": "beat",
+   "start": 35.735,
+   "end": 36.618,
+   "note": "skull bottle tips its drops in"
+  },
+  {
+   "i": 35,
+   "kind": "beat",
+   "start": 36.618,
+   "end": 37.721,
+   "note": "rat sniffs the poison and backs off"
+  },
+  {
+   "i": 36,
+   "kind": "beat",
+   "start": 37.721,
+   "end": 38.824,
+   "note": "druggist shows a jar"
+  },
+  {
+   "i": 37,
+   "kind": "beat",
+   "start": 38.824,
+   "end": 39.706,
+   "note": "magnifier: one grain on a spoon"
+  },
+  {
+   "i": 38,
+   "kind": "beat",
+   "start": 39.706,
+   "end": 40.809,
+   "note": "sparks race down the nerves of a runner"
+  },
+  {
+   "i": 39,
+   "kind": "beat",
+   "start": 40.809,
+   "end": 41.912,
+   "note": "powder heaps too high, spoon tips"
+  },
+  {
+   "i": 40,
+   "kind": "beat",
+   "start": 41.912,
+   "end": 42.794,
+   "note": "ribs clamp tight around the lungs"
+  },
+  {
+   "i": 41,
+   "kind": "beat",
+   "start": 42.794,
+   "end": 43.897,
+   "note": "candle goes out"
+  },
+  {
+   "i": 42,
+   "kind": "beat",
+   "start": 43.897,
+   "end": 45,
+   "note": "colour drains from his face"
+  },
+  {
+   "i": 43,
+   "kind": "beat",
+   "start": 45,
+   "end": 45.882,
+   "note": "brandy and poison pour together"
+  },
+  {
+   "i": 44,
+   "kind": "beat",
+   "start": 45.882,
+   "end": 46.985,
+   "note": "helpers hold him and tip the glass"
+  },
+  {
+   "i": 45,
+   "kind": "beat",
+   "start": 46.985,
+   "end": 48.088,
+   "note": "eyes spin"
+  },
+  {
+   "i": 46,
+   "kind": "beat",
+   "start": 48.088,
+   "end": 48.971,
+   "note": "the road melts: giant cups and finish lines float"
+  },
+  {
+   "i": 47,
+   "kind": "beat",
+   "start": 48.971,
+   "end": 50.074,
+   "note": "macro: shoes drag through the dust"
+  },
+  {
+   "i": 48,
+   "kind": "beat",
+   "start": 50.074,
+   "end": 51.176,
+   "note": "two men hold him, feet dangling"
+  },
+  {
+   "i": 49,
+   "kind": "beat",
+   "start": 51.176,
+   "end": 52.059,
+   "note": "feet hang above the track"
+  },
+  {
+   "i": 50,
+   "kind": "beat",
+   "start": 52.059,
+   "end": 53.162,
+   "note": "through the tape under FINISH"
+  },
+  {
+   "i": 51,
+   "kind": "beat",
+   "start": 53.162,
+   "end": 54.265,
+   "note": "medal drops onto his chest"
+  },
+  {
+   "i": 52,
+   "kind": "beat",
+   "start": 54.265,
+   "end": 55.147,
+   "note": "scale needle falls by 8 pounds"
+  },
+  {
+   "i": 53,
+   "kind": "beat",
+   "start": 55.147,
+   "end": 56.25,
+   "note": "doctors bend over him"
+  },
+  {
+   "i": 54,
+   "kind": "beat",
+   "start": 56.25,
+   "end": 57.353,
+   "note": "the tape was already broken, footprints lead away"
+  },
+  {
+   "i": 55,
+   "kind": "beat",
+   "start": 57.353,
+   "end": 58.235,
+   "note": "Lorz jogs in fresh and grinning"
+  },
+  {
+   "i": 56,
+   "kind": "beat",
+   "start": 58.235,
+   "end": 59.338,
+   "note": "a lady lowers a wreath on his head"
+  },
+  {
+   "i": 57,
+   "kind": "beat",
+   "start": 59.338,
+   "end": 60.441,
+   "note": "he waves from the car as runners suffer"
+  },
+  {
+   "i": 58,
+   "kind": "beat",
+   "start": 60.441,
+   "end": 61.324,
+   "note": "11 miles tick along the map"
+  },
+  {
+   "i": 59,
+   "kind": "beat",
+   "start": 61.324,
+   "end": 62.426,
+   "note": "BANNED stamped across his photo"
+  },
+  {
+   "i": 60,
+   "kind": "beat",
+   "start": 62.426,
+   "end": 63.529,
+   "note": "verdicts: car crossed out, poison ticked"
+  },
+  {
+   "i": 61,
+   "kind": "beat",
+   "start": 63.529,
+   "end": 64.632,
+   "note": "LAST: the poison bottle wears the gold medal; a rat looks up"
+  }
+ ]
+}
