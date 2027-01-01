@@ -11,7 +11,7 @@
 -  18.93 s (f  568): air horn x2
 -  19.43 s (f  583): light switch clicks
 -  22.03 s (f  661): snoring, muffled cabin
--  24.63 s (f  739): ghost whoosh + sprint
+-  24.20 s (f  726): ghost whoosh + sprint
 -  25.47 s (f  764): heartbeat + engine closing in
 -  27.53 s (f  826): leather grip squeaks
 -  29.07 s (f  872): sharp inhale

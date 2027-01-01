@@ -315,9 +315,9 @@ export const stage = (k: string, f: number, st: State, cam: CamInfo): Stage => {
       inCab(cam, out, tx, { expr: "nervous", wheel: trem(3), tilt: trem(1.5), look: f > B.ghost ? 1 : 0 });
       // his instincts: a see-through double that bolts out of the cab and away
       const g = f - B.ghost;
-      if (g >= 0) for (const [lag, op] of [[0.16, 0.16], [0.08, 0.3], [0, 0.72]] as const) {
-        const e = Math.max(0, g / FPS - lag), fly = clamp01(e / 0.42), x = tx + CAB_X + 0.2 + 1.2 * fly + 5.2 * Math.max(0, e - 0.42), z = SEAT_Z + 3.0 * fly, y = (1 - fly) * 1.1 + 1.0 * Math.sin(Math.PI * fly), ph = q((e * 2.7) % 1, 40);
-        const fo: FrontOpts = { mode: "march", phase: ph, expr: "shock", facing: 1, arms: A([22, -14, 30, -52], [22, -14, 30, -52]), tint: "rgba(120,200,255,0.42)", light: -2.1 };
+      if (g >= 0) for (const [lag, op] of [[0.18, 0.2], [0.09, 0.38], [0, 0.94]] as const) {
+        const e = Math.max(0, g / FPS - lag), fly = clamp01(e / 0.42), x = tx + CAB_X + 0.2 + 1.2 * fly + 3.3 * Math.max(0, e - 0.42), z = SEAT_Z + 3.0 * fly, y = (1 - fly) * 1.1 + 1.0 * Math.sin(Math.PI * fly), ph = q((e * 2.7) % 1, 40);
+        const fo: FrontOpts = { mode: "march", phase: ph, expr: "shock", facing: 1, arms: A([22, -14, 30, -52], [22, -14, 30, -52]), tint: "rgba(205,240,255,0.62)", light: -2.1 };
         fxp(out, `gh${ph}`, [600, 1000], (p) => narrator(p, fo), [x, y + 0.475 * 1000 * SU, z], 600 * SU, 1000 * SU, { soft: true, op });
       }
       break;

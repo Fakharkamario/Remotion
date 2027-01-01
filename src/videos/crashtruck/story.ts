@@ -29,7 +29,7 @@ const L = 2; // pictures land 2 frames before their word
 export const B = {
   hit0: at(0, "crash") - 1, sweat: at(1, "fighting") - L,
   arrow: at(2, "flashing") - L, honk: at(5, "honk") - 1, flash: at(5, "flash") - L,
-  ghost: at(7, "get") - 4, stay: at(7, "but") - L, grip: p0(8) - L, press: at(8, "press") - L, rush: at(8, "and") - L, bam: at(8, "bam") - 1,
+  ghost: at(7, "tells") - 2, stay: at(7, "but") - L, grip: p0(8) - L, press: at(8, "press") - L, rush: at(8, "and") - L, bam: at(8, "bam") - 1,
   cushion: at(9, "but") - L, crumple: at(9, "crumples") - 6, instead: at(9, "instead") - L, airbag: at(9, "sudden") - L,
   turn: at(10, "looks") - L, angry: at(10, "angrily") - L, shout: p0(11) - 1, point: at(12, "point") - L,
   quiet: at(15, "quiet") - L, moved: at(16, "moved") - L, would: at(16, "he") - L, all: at(16, "all") - 3,
@@ -163,14 +163,17 @@ const CAMF: Record<string, (f: number, u: number, n: number) => Cam> = {
   lights: (_f, _u, n) => push(C([-8.6, 1.1, -3.4], [1.6, 2.7, 0], 46, -0.04), n, 0.003),
   rush: (f, _u, n) => { const x = stateAt("rush", f).car!.x; return C([x + 8.2 - 0.05 * n, 0.62, 1.9], [x, 0.95, 0], 42, 0.05); },
   asleep: (f, _u, n) => { const x = stateAt("asleep", f).car!.x; return push(C([x + 3.6, 1.98, 0.3], [x - 0.3, 1.62, -0.33], 27, -0.04), n, 0.003); },
-  ghost: (f, _u, n) => push(go(C([8.6, 2.3, 9.2], [6.6, 2.0, 0.6], 40), C([11.6, 1.9, 9.6], [9.4, 1.55, 1.6], 42, 0.03), glide(ramp(f, B.ghost, B.ghost + 26))), n, 0.001),
+  ghost: (f, _u, n) => push(go(C([8.6, 2.3, 9.2], [6.6, 2.0, 0.6], 40), C([11.6, 1.9, 9.6], [9.4, 1.55, 1.6], 42, 0.03), glide(ramp(f, B.ghost + 4, B.ghost + 40))), n, 0.001),
   stay: (_f, _u, n) => push(C([9.6, 2.58, -0.75], HEAD, 33), n, 0.0042),
   grip: (_f, _u, n) => push(C([8.75, 2.62, -0.62], [6.6, 2.14, -0.42], 34, 0.04), n, 0.004),
   press: (_f, _u, n) => push(C([6.95, 2.55, -4.0], [6.5, 2.42, -0.42], 31, -0.03), n, 0.003),
   rush2: (f, _u, n) => { const x = stateAt("rush2", f).car!.x; return C([x + 6.4 - 0.12 * n, 0.6, 1.5], [x, 0.9, 0], 46, -0.06); },
-  bam: (_f, _u, n) => push(C([-7.2, 1.35, 9.4], [-3.6, 1.7, 0], 50, 0.03), n, 0.0025),
+  bam: (_f, _u, n) => push(C([-5.4, 1.35, 9.4], [-2.2, 1.7, 0], 50, 0.03), n, 0.0025),
   jolt: (_f, _u, n) => push(C([9.9, 2.5, 0.1], [6.95, 2.42, -0.5], 40, 0.05), n, 0.003),
-  cushion: (f) => { const s = S("cushion"); return go(go(C([-9.6, 2.5, 5.0], [-2.6, 1.0, 0], 44, 0.02), C([-4.6, 2.5, 5.6], [-3.2, 0.95, 0], 44, -0.02), glide(ramp(f, s.a, B.crumple + 8))), C([-1.2, 2.9, 5.0], [-2.6, 0.9, 0], 42, -0.04), smooth(ramp(f, B.crumple, s.b))); },
+  cushion: (f) => { // glide along the cushion, then stay locked on it while it folds
+    const s = S("cushion"), c = stateAt("cushion", f).crash!, mid = c.truck - 0.36 - c.cush * 0.5, e = smooth(ramp(f, B.crumple - 6, s.b - 20));
+    return go(go(C([-9.6, 2.5, 5.0], [-2.6, 1.0, 0], 44, 0.02), C([-5.4, 2.5, 6.3], [-3.0, 0.95, 0], 46, -0.02), glide(ramp(f, s.a, B.crumple + 4))), C([mid - 1.5, 2.3, 6.0], [mid - 0.75, 0.95, 0], 44, -0.04), e);
+  },
   wake: (f, _u, n) => { const x = stateAt("wake", f).car!.x; return push(C([x + 1.45, 1.86, 0.0], [x - 0.3, 1.56, -0.36], 49, 0.05), n, 0.0035); },
   out: (f, _u, n) => { const r = ramp(f, S("out").a, B.turn), x = -6.6 + 4.3 * (0.6 * smooth(r) + 0.4 * r); return push(go(C([x - 0.5, 1.5, 8.9], [x + 0.7, 1.5, 1.2], 42), C([-2.5, 1.45, 8.4], [-1.9, 1.65, 1.2], 42), glide(ramp(f, B.turn - 6, B.turn + 20))), n, 0.002); },
   shout: (_f, _u, n) => push(C([-1.7, 1.45, 6.0], [-2.3, 1.58, 2.9], 36, 0.05), n, 0.0055),
