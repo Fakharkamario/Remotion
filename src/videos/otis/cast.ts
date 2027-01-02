@@ -296,7 +296,7 @@ export const stage = (k: string, f: number, st: State, cam: CamInfo): Stage => {
     }
     case "doubt": { const sp = talking(5, f) && Math.floor(f / 3) % 2 === 0; stand(cam, out, DOUBT, -1.3, 0, 0.3, { expr: sp ? "askO" : "ask", arms: ARMS.chin, blink: 0, tilt: q(5 * smooth(ramp(n, 0, 8)), 1), headTilt: q(6 * smooth(ramp(n, 2, 12)), 1) }); stand(cam, out, FOLK[7], -2.5, 0, 0.9, { expr: "ask", arms: ARMS.hips }); stand(cam, out, FOLK[14], -0.2, 0, 1.0, { expr: "stern", arms: ARMS.cross }); break; }
     case "stops": { const a = f >= B.stopTalk, b = f > B.stopTalk + 13; stand(cam, out, ME, -2.7, 0.16, -2.7, { ...OT, hat: true, expr: b ? "sly" : a ? "flat" : "talk", arms: a ? (b ? ARMS.hips : ARMS.droop) : ARMS.open, blink: lidAt(t, 2, [B.stopTalk / FPS, (B.stopTalk + 13) / FPS]), headTilt: b ? -5 : 0 }); break; }
-    case "hall": case "crowd": aboard(cam, out, y, { expr: "smile", arms: ARMS.hips, blink: lid }); crowd(cam, out, f, k === "hall" ? "watch" : "wow", { near: k === "hall" ? 3 : 2.7 }); break;
+    case "hall": case "crowd": aboard(cam, out, y, { expr: "smile", arms: ARMS.hips, blink: lid }); crowd(cam, out, f, k === "hall" ? "watch" : "wow", { near: k === "hall" ? 3 : 1.9 }); break;
     case "climb": { const up = f > B.lift; aboard(cam, out, y, { expr: up ? "grin" : "smile", arms: up ? ARMS.offer : ARMS.hips, blink: lid, look: up ? 0 : 1 }); crowd(cam, out, f, "wow", { aisle: 2.6 }); break; }
     case "high": { aboard(cam, out, y, { expr: "smile", arms: ARMS.hips, blink: lid }).pitch = 0.5; axeman(cam, out, f, 0.06, "nervous").pitch = 0.15; crowd(cam, out, f, "wow", { pitch: 0.6 }); break; }
     case "look": aboard(cam, out, y, { expr: "sly", look: 1, facing: 1, arms: ARMS.hips, blink: lidAt(t, 2), headTilt: q(8 * smooth(ramp(n, 2, 12)), 1) }); crowd(cam, out, f, "wow"); break;
@@ -306,7 +306,7 @@ export const stage = (k: string, f: number, st: State, cam: CamInfo): Stage => {
       const a = f < B.chop - 5 ? -0.12 * smooth(ramp(f, s.a, B.chop - 6)) : -0.12 + 1.12 * ramp(f, B.chop - 5, B.chop); axeman(cam, out, f, a, f < B.chop - 3 ? "pained" : "shock"); aboard(cam, out, y, { expr: f < B.chop ? "stern" : "shock", arms: f < B.chop ? ARMS.hips : ARMS.fear }); crowd(cam, out, f, "wow");
       const h = f - B.chop; if (h >= 0) { if (h < 9) fxp(out, `spk${q(h / 9, 9)}`, 400, (c) => fxSparks(c, h / 9), [0, y + Hoist.CUT + 0.1, 0.75], 1.7); splinters(out, h * 0.6, [0, y + Hoist.CUT, 0.1], 12, 0.45); } break;
     }
-    case "scream": { crowd(cam, out, f, "scream", { near: 2.7 }); const a = q((n % 8) / 8, 8); for (const [x, z] of [[-1.6, 5.2], [1.9, 5.6], [0.2, 7.2]]) fxp(out, `scr${a}`, [400, 300], (c) => fxScream(c, a), [x, 2.3, z], 1.5, 1.1); break; }
+    case "scream": { crowd(cam, out, f, "scream", { near: 1.9 }); const a = q((n % 8) / 8, 8); for (const [x, z] of [[-1.6, 5.2], [1.9, 5.6], [0.2, 7.2]]) fxp(out, `scr${a}`, [400, 300], (c) => fxScream(c, a), [x, 2.3, z], 1.5, 1.1); break; }
     case "drop": {
       const d = f - B.drop; aboard(cam, out, y + (d > 0 ? 0.1 * smooth(d / 6) : 0), { expr: d > 0 ? "shock" : "pained", arms: d > 0 ? ARMS.cheer1 : ARMS.fear, tilt: trem(4) }); axeman(cam, out, f, 1, "shock"); crowd(cam, out, f, "scream"); break;
     }

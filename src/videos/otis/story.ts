@@ -95,7 +95,7 @@ export const stateAt = (k: string, f: number): State => {
     if (k === "climb") h.y = 0.32 + (TOP - 0.32) * smooth(ramp(f, B.lift - 2, s.b + 16)) ** 1.15;
     if (k === "chop" && f >= B.chop) { h.cut = (f - B.chop) / FPS * 0.55; h.bend = release(f, B.chop, 5); h.y = TOP - 0.05 * ramp(f, B.chop, B.chop + 8) ** 2; }
     if (k === "scream") { h.cut = 0.2; h.bend = 0; }
-    if (k === "drop") { const d = f - B.drop; h.cut = 0.25 + n / FPS * 0.5; h.bend = 0; h.y = TOP - 0.05 - 0.09 * ramp(f, s.a, B.drop) - (d > 0 ? Math.min(FALL - 0.14, 0.012 * d * d) : 0); h.shake = 0.03 * Math.sin(f * 1.9) * ramp(f, s.a, B.drop); }
+    if (k === "drop") { const d = f - B.drop; h.cut = 0.25 + n / FPS * 0.5; h.bend = 0; h.y = TOP - 0.05 - 0.09 * ramp(f, s.a, B.drop) - (FALL - 0.14) * clamp01(d / (B.stop - B.drop)) ** 2; h.shake = 0.03 * Math.sin(f * 1.9) * ramp(f, s.a, B.drop); }
     if (["inches", "safe", "cheer", "hang"].includes(k)) { h.cut = k === "inches" ? 0.8 + n / FPS : 4 + n / FPS; h.bend = 0; h.y = TOP - FALL + (k === "inches" ? 0.05 * Math.exp(-n / 4) * Math.cos(n * 1.5) : 0); h.shake = k === "inches" ? 0.035 * Math.exp(-n / 7) * Math.cos(n * 1.2) : sway; }
     if (k === "mech") h.bend = 1 + 0.03 * Math.sin(t * 5);
     if (k === "mech") h.hi = f > B.hold ? 0.35 + 0.35 * Math.sin((f - B.hold) * 0.35) : 0;
@@ -144,7 +144,7 @@ const CAMF: Record<string, (f: number, u: number, n: number) => Cam> = {
   cutit: (_f, _u, n) => push(C([-0.35, 7.3, 2.95], [-0.15, 7.46, 0.25], 40, 0.05), n, 0.006),
   chop: (_f, _u, n) => push(C([-1.3, 10.3, 4.9], [0.3, 10.5, 0.3], 42, 0.05), n, 0.004),
   scream: (_f, _u, n) => push(C([-0.9, 2.5, 2.9], [0.3, 1.0, 7.0], 46, -0.05), n, 0.006),
-  drop: (f, _u, n) => { const d = Math.max(0, f - B.drop); return push(C([1.5, 5.5 - 0.02 * d * d, 6.3], [0, 7.5 - 0.055 * d * d * 0.6, 0], 48, 0.06 * Math.min(1, d / 8)), n, 0.002); },
+  drop: (f, _u, n) => push(go(C([1.5, 5.5, 6.3], [0, 7.35, 0], 48, 0), C([1.0, 5.5, 4.2], [0, 7.05, 0], 64, 0.13), clamp01((f - B.drop) / (B.stop - B.drop)) ** 1.6), n, 0.001), // vertigo zoom while he falls
   inches: (_f, _u, n) => push(C([0.9, 6.6, 6.2], [0, 7.25, 0], 42, 0.02), n, 0.003),
   safe: (_f, _u, n) => push(C([-0.7, 7.0, 4.7], [0.05, 7.35, 0.2], 40, -0.02), n, 0.004),
   cheer: (_f, u) => go(C([-3.4, 1.9, 13.2], [0, 5.0, 0], 50, 0.03), C([-2.6, 2.3, 12.0], [0, 4.9, 0], 50, 0), smooth(u)),
