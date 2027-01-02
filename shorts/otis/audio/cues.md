@@ -1,0 +1,25 @@
+# Sound cues (s, frame @30)
+
+-   0.10 s (f    3): rope strain under the hook
+-   1.73 s (f   52): height whoosh
+-   2.83 s (f   85): street: hooves, cart, birds
+-   6.57 s (f  197): passers-by walk past
+-  10.33 s (f  310): warehouse rope snaps
+-  12.30 s (f  369): load smashes on the pavement
+-  17.03 s (f  511): monocle glint
+-  18.43 s (f  553): the street goes quiet
+-  20.10 s (f  603): crowd of the exhibition hall
+-  24.27 s (f  728): winch ratchet lifts him
+-  26.50 s (f  795): blade glints
+-  29.47 s (f  884): axe + rope snap
+-  30.23 s (f  907): crowd screams
+-  32.70 s (f  981): hooks bite: clank, then silence
+-  35.07 s (f 1052): hats up: cheer + applause
+-  35.90 s (f 1077): cutaway: strain, spring tension
+-  41.20 s (f 1236): cut
+-  42.23 s (f 1267): spring twang
+-  44.43 s (f 1333): hook seats on the tooth
+-  52.13 s (f 1564): elevator bell + hum
+-  54.55 s (f 1637): servant snoring
+-  56.70 s (f 1701): heavy steps, creaking stair
+-  63.40 s (f 1902): last clank: the hooks
