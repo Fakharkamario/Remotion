@@ -56,3 +56,12 @@ https://www.nationalacademies.org/read/24906/chapter/19 · https://www.renthop.c
 18. That became the penthouse.
 19. And if the rope breaks?
 20. Then you stop.
+
+## Production notes
+- **Star:** the Narrator as Elisha Otis (`src/videos/otis/narrator.ts`, outfit option `fit: "otis"`: frock coat, red waistcoat, bow tie, top hat over the curls). Face, curls and ink are unchanged.
+- **Length:** 1943 frames, 64.8 s, 1080x1920, 30 fps. All timing comes from `voice/words.json`; `src/videos/otis/story.ts` holds the 37 shots, cameras, kicks and lens.
+- **Sets** (`rigs.ts`): Crystal Palace with the working hoist (bending wagon spring, hooks, toothed rails), a New York street, the sliced-open Broadway shop, the penthouse at night.
+- **Voice:** Chatterbox default voice, `voice/make_voice.py` -> `align.py`; phrase 5 is pinned to take 0 in `picks.json`.
+- **Sound:** `~/tts/bin/python shorts/otis/audio/make_audio.py` -> `mix.wav` (-14 LUFS, about -1 dBTP), cue list in `audio/cues.md`. After a timing change run `node scripts/otis-shots.mjs shorts/otis/audio/shots.json` first.
+- **Stills:** `node scripts/otis-stills.mjs out/otis/x_ <shot|shot+N|frame>,... 0.5 3`.
+- **Render:** bundle once, then `npx remotion render out/otis/bundle OtisShort <part>.mp4 --frames=a-b --concurrency=4 --crf 16 --jpeg-quality 95 --muted --timeout=240000 --gl=swangle` in shot-aligned chunks; concat, then mux `mix.wav`.
